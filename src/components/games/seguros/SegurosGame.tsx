@@ -13,6 +13,13 @@ import './seguros.css';
 
 const store = makeGameStorage<GameState>('seguros');
 
+// Saves from before the game had modes lack `config.mode` and a compatible
+// coverage shape: they are ignored rather than migrated.
+const loadSave = (): GameState | null => {
+  const s = store.load();
+  return s?.config?.mode ? s : null;
+};
+
 export default function SegurosGame({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
   return (
     <GameLocaleContext.Provider value={locale}>
@@ -25,7 +32,7 @@ function SegurosGameInner() {
   const [state, setState] = useState<GameState | null>(null);
   const [hasSave, setHasSave] = useState(false);
 
-  useEffect(() => { setHasSave(!!store.load()); }, []);
+  useEffect(() => { setHasSave(!!loadSave()); }, []);
 
   useEffect(() => {
     if (!state) return;
@@ -38,7 +45,7 @@ function SegurosGameInner() {
       <SetupScreen
         hasSave={hasSave}
         onStart={(cfg: GameConfig) => setState(createInitialState(cfg))}
-        onResume={() => { const s = store.load(); if (s) setState(s); }}
+        onResume={() => { const s = loadSave(); if (s) setState(s); }}
       />
     );
   }

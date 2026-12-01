@@ -152,7 +152,7 @@ export const JUEGOS: Juego[] = [
     href: '/juegos/seguros/',
     color: '#2E5E3A',
     nota_aula:
-      'El profesor proyecta la pantalla y lleva el marcador; cada equipo decide su cobertura ronda a ronda.',
+      'El profesor proyecta la pantalla y lleva el marcador; cada equipo decide su cobertura ronda a ronda. Dos tipos de partida: rápida, o con contrato completo (modalidades, franquicia, exclusiones y seguro obligatorio).',
     unidades_relacionadas: [
       {
         asignatura: 'eco-1bach',

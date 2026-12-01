@@ -34,3 +34,36 @@
 .sg-event .dano { font-family: var(--font-mono); color: var(--color-terra-deep); }
 .sg-outcome--safe { color: var(--color-eco1); }
 .sg-outcome--hit { color: var(--color-terra); }
+
+/* Setup: game mode */
+.sg-modes { border: 0; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.6rem; }
+.sg-modes legend { font-size: 0.85rem; color: var(--color-ink-mute); font-weight: 600; padding: 0; margin-bottom: 0.4rem; }
+.sg-mode { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.8rem 1rem; border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-paper); cursor: pointer; }
+.sg-mode:hover { border-color: var(--color-ink-mute); }
+.sg-mode:has(input:checked) { border-color: var(--color-terra); }
+.sg-mode input { margin-top: 0.35rem; accent-color: var(--color-terra); }
+.sg-mode__desc { display: block; font-size: 0.95rem; color: var(--color-ink-soft); }
+
+/* 'completo': tier cells, policy terms, clause, insurer account */
+.sg-scroll { overflow-x: auto; }
+.sg-cell--tier { width: auto; min-width: 5.5rem; height: auto; min-height: 2rem; padding: 0.3rem 0.5rem; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; color: var(--color-ink-mute); }
+.sg-cell--tier[data-level="1"] { background: var(--color-eco1-soft); border-color: var(--color-eco1); color: var(--color-eco1); }
+.sg-cell--tier[data-level="2"] { background: var(--color-eco1); border-color: var(--color-eco1); color: #fff; }
+.sg-cell:hover { border-color: var(--color-eco1); }
+.sg-cell:active { transform: translateY(1px); }
+.sg-must { display: block; font-size: 0.68rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--color-terra-deep); }
+.sg-terms { margin: 1.2rem 0; padding: 0.9rem 1.2rem; border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-paper); }
+.sg-terms summary { font-weight: 600; cursor: pointer; }
+.sg-terms dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.9rem 1.6rem; margin: 0.9rem 0; }
+.sg-terms dt { font-weight: 700; }
+.sg-terms dt .sg-must { display: inline; margin-left: 0.5rem; }
+.sg-terms dd { margin: 0.15rem 0 0; font-size: 0.92rem; color: var(--color-ink-soft); }
+.sg-terms p, .sg-note { font-size: 0.92rem; color: var(--color-ink-soft); margin: 0; }
+.sg-note { margin: 0 0 1rem; }
+.sg-clause { margin: 0.6rem 0 0; }
+.sg-account { display: flex; flex-wrap: wrap; gap: 0.6rem 2.4rem; margin: 0.8rem 0; }
+.sg-account dt { font-size: 0.85rem; color: var(--color-ink-mute); font-weight: 600; }
+.sg-account dd { margin: 0; font-family: var(--font-mono); font-size: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { .sg-cell:active { transform: none; } }
+/* `.prima` is a block label inside header and name cells; as a cell of its own it must stay a cell. */
+.sg-grid td.prima { display: table-cell; font-size: 0.85rem; }

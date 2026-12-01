@@ -14,6 +14,7 @@ export default function Scoreboard({ state }: { state: GameState }) {
   const c = COPY[locale];
   const insurances = localizeInsurances(locale);
   const rows = ranking(state);
+  const completo = state.config.mode === 'completo';
   return (
     <ol class="sg-score">
       {rows.map((t, i) => (
@@ -21,7 +22,9 @@ export default function Scoreboard({ state }: { state: GameState }) {
           <span class="pos">{i + 1}.</span>
           <span class="name">{localizeTeamName(t.name, locale)}</span>
           <span class="cov">
-            {insurances.filter((ins) => t.coverage[ins.key]).map((ins) => ins.label).join(' · ') || c.sinSeguros}
+            {insurances.filter((ins) => t.coverage[ins.key]).map((ins) =>
+              completo ? `${ins.label}: ${ins.niveles[t.coverage[ins.key] - 1].label.toLowerCase()}` : ins.label,
+            ).join(' · ') || c.sinSeguros}
           </span>
           <span class="cash">{t.cash} €</span>
         </li>

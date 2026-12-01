@@ -41,7 +41,7 @@ export const JUEGOS_CA: Partial<Record<string, JuegoCA>> = {
       "Cada equip decideix quines assegurances paga. Quan arriba l'imprevist, qui està cobert respira; qui no, paga. Guanya qui més s'assegura o qui més arrisca?",
     modo: 'classe per equips · projector',
     nota_aula:
-      'El professor projecta la pantalla i porta el marcador; cada equip decideix la seua cobertura ronda a ronda.',
+      'El professor projecta la pantalla i porta el marcador; cada equip decideix la seua cobertura ronda a ronda. Dos tipus de partida: ràpida, o amb contracte complet (modalitats, franquícia, exclusions i assegurança obligatòria).',
   },
   'teoria-juegos': {
     title: 'Teoria de jocs',
