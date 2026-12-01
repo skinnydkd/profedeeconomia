@@ -15,8 +15,8 @@ import { EVENT_CARDS } from '@/lib/games/econrisk/events';
 import { TERRITORIES } from '@/lib/games/econrisk/map';
 import { FACTIONS_CA, EVENT_CARDS_CA, TERRITORIES_CA } from './econrisk-ca';
 // seguros
-import { INSURANCES, EVENT_DECK, DEFAULT_CONFIG } from '@/lib/games/seguros/data';
-import { INSURANCES_CA, EVENT_DECK_CA, TEAM_NAMES_CA } from './seguros-ca';
+import { INSURANCES, EVENT_DECK, EVENT_DECK_COMPLETO, DEFAULT_CONFIG } from '@/lib/games/seguros/data';
+import { INSURANCES_CA, TIERS_CA, EVENT_DECK_CA, CLAUSES_CA, TEAM_NAMES_CA } from './seguros-ca';
 
 /**
  * Content overlay completeness: every id/key present in the Spanish game data
@@ -144,8 +144,23 @@ describe('seguros content overlay completeness', () => {
   });
 
   it('every event deck card key is translated, non-empty', () => {
-    for (const card of EVENT_DECK) {
+    for (const card of [...EVENT_DECK, ...EVENT_DECK_COMPLETO]) {
       expect(EVENT_DECK_CA[card.key], `event ${card.key}`).toBeTruthy();
+    }
+  });
+
+  it('Valencian tiers and clauses exist and quote the same amounts as the Spanish ones', () => {
+    const amounts = (t: string) => (t.match(/[\d.]+ €/g) ?? []).join('|');
+    for (const ins of INSURANCES) {
+      for (const i of [0, 1] as const) {
+        expect(TIERS_CA[ins.key][i].label, `tier label ${ins.key} ${i}`).toBeTruthy();
+        expect(TIERS_CA[ins.key][i].desc, `tier desc ${ins.key} ${i}`).toBeTruthy();
+        expect(amounts(TIERS_CA[ins.key][i].desc), `tier ${ins.key} ${i}`).toBe(amounts(ins.niveles[i].desc));
+      }
+    }
+    for (const card of EVENT_DECK_COMPLETO.filter((c) => c.clausula)) {
+      expect(CLAUSES_CA[card.key], `clause ${card.key}`).toBeTruthy();
+      expect(amounts(CLAUSES_CA[card.key]), `clause ${card.key}`).toBe(amounts(card.clausula!));
     }
   });
 
