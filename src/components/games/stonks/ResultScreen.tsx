@@ -20,6 +20,9 @@ export const COPY = {
     real: (y: number) => `en poder adquisitivo de ${y}`,
     imprevisto: 'Imprevisto',
     costs: 'Lo que ha costado moverla',
+    cartera: 'Tu cartera este semestre',
+    mercado: 'Lo que ha hecho cada activo',
+    held: (n: string) => `tenías ${n} €`,
     commission: 'Comisiones',
     tax: 'Impuestos por plusvalías',
     forced:
@@ -35,6 +38,9 @@ export const COPY = {
     real: (y: number) => `en poder adquisitiu de ${y}`,
     imprevisto: 'Imprevist',
     costs: 'El que ha costat moure-la',
+    cartera: 'La teua cartera este semestre',
+    mercado: 'El que ha fet cada actiu',
+    held: (n: string) => `hi tenies ${n} €`,
     commission: 'Comissions',
     tax: 'Impostos per plusvàlues',
     forced:
@@ -47,6 +53,9 @@ export const COPY = {
 };
 
 const euros = (n: number) => Math.round(n).toLocaleString('es-ES');
+/** Signed, with a real minus sign: '+1.250' / '−340'. */
+const signed = (n: number) => `${n >= 0 ? '+' : '−'}${euros(Math.abs(n))}`;
+const signedPct = (r: number) => `${r >= 0 ? '+' : '−'}${Math.abs(r * 100).toFixed(1).replace('.', ',')} %`;
 
 export function ResultScreen({ state, onNext }: Props) {
   const locale = useGameLocale();
@@ -59,6 +68,11 @@ export function ResultScreen({ state, onNext }: Props) {
   // The board of the semester just played, plus any company that died in it —
   // availableAssets has already dropped the dead one.
   const rows = availableAssets(state).filter((a) => returns?.[a.id] != null);
+
+  // What the player's own money did, before costs and life events.
+  const gains = state.lastGains ?? {};
+  const held = Object.values(gains).reduce((sum, g) => sum + g.held, 0);
+  const gained = Object.values(gains).reduce((sum, g) => sum + g.gain, 0);
 
   return (
     <div class="sk-phone">
@@ -103,17 +117,30 @@ export function ResultScreen({ state, onNext }: Props) {
         </ul>
       )}
 
+      {held > 0.5 && (
+        <div class="sk-own">
+          <span>{c.cartera}</span>
+          <span class={gained >= 0 ? 'pos' : 'neg'}>
+            {signedPct(gained / held)} · {signed(gained)} €
+          </span>
+        </div>
+      )}
+
       {returns && (
-        <ul class="sk-returns">
+        <ul class="sk-returns" aria-label={c.mercado}>
           {rows.map((raw) => {
             const a = localizeAsset(raw, locale);
             const r = returns[a.id]!;
+            const own = gains[a.id];
             return (
               <li key={a.id}>
-                <span>{a.label}</span>
+                <span class="nm">
+                  {a.label}
+                  {own && own.held > 0.5 && <small>{c.held(euros(own.held))}</small>}
+                </span>
                 <span class={r >= 0 ? 'pos' : 'neg'}>
-                  {r >= 0 ? '+' : ''}
-                  {(r * 100).toFixed(1)} %
+                  {signedPct(r)}
+                  {own && own.held > 0.5 && <small>{signed(own.gain)} €</small>}
                 </span>
               </li>
             );
