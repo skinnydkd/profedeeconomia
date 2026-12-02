@@ -49,6 +49,8 @@ export const JUEGOS: Juego[] = [
     imprimible: false,
     href: '/juegos/stonks/',
     color: '#1F6E6E',
+    nota_aula:
+      'Para comparar resultados, dad a la clase un mismo código (cualquier palabra) en la pantalla inicial: todos juegan los mismos 25 años, con las mismas empresas e imprevistos. También vale enlazar /juegos/stonks/?clase=CODIGO.',
     unidades_relacionadas: [
       {
         asignatura: 'eco-1bach',

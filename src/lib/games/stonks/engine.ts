@@ -22,6 +22,40 @@ export const currentYear = (s: GameState): number =>
 export const currentHalf = (s: GameState): 0 | 1 =>
   (Math.min(s.round, TOTAL_ROUNDS - 1) % 2) as 0 | 1;
 
+// ── Class games ───────────────────────────────────────────────────────────
+
+/** What a typed class code is reduced to: 'aula 3 ' and 'AULA3' are the same game. */
+export const normalizeCode = (raw: string): string =>
+  raw.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12);
+
+/** FNV-1a: any text a teacher invents becomes a seed, so no code has to be issued or stored. */
+function seedFromCode(code: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < code.length; i++) h = Math.imul(h ^ code.charCodeAt(i), 0x01000193);
+  return h >>> 0;
+}
+
+/** mulberry32. */
+function seededRng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * The randomness for the semester about to be played. A class game derives it
+ * from the code and the round, never from a running generator, so a student who
+ * reloads and resumes still gets the life events the rest of the class got.
+ */
+export function roundRng(s: GameState): () => number {
+  if (!s.classCode) return Math.random;
+  return seededRng(seedFromCode(s.classCode) ^ Math.imul(s.round + 1, 0x9E3779B1));
+}
+
 const pick = <T>(xs: T[], rng: () => number): T =>
   xs[Math.min(Math.floor(rng() * xs.length), xs.length - 1)];
 
@@ -71,7 +105,9 @@ export const emptyHoldings = (): Record<AssetId, Position> =>
 export const zeroAllocation = (): Record<AssetId, number> =>
   Object.fromEntries(ASSET_IDS.map((id) => [id, 0])) as Record<AssetId, number>;
 
-export function createInitialState(rng: () => number = Math.random): GameState {
+/** With a class code the window and the companies come from the code, not from `rng`. */
+export function createInitialState(rng: () => number = Math.random, classCode: string | null = null): GameState {
+  if (classCode) rng = seededRng(seedFromCode(classCode));
   const startYear = drawWindow(rng);
   const holdings = emptyHoldings();
   // Initial capital is defined in start-year euros, so every window opens the same.
@@ -83,12 +119,15 @@ export function createInitialState(rng: () => number = Math.random): GameState {
     seenCards: [],
     holdings,
     allocation: zeroAllocation(),
+    lastAllocation: null,
+    classCode,
     pendingGain: 0,
     totalCosts: 0,
     peakStockShare: 0,
     ai: { value: INITIAL_CASH, cost: INITIAL_CASH },
     lastEvent: null,
     lastReturns: null,
+    lastGains: null,
     lastCosts: null,
     lastDeath: null,
     deaths: [],
@@ -166,9 +205,66 @@ function planSemester(s: GameState, holdings: Record<AssetId, Position>): Plan {
   return { holdings: executed.holdings, commission, tax };
 }
 
-/** What confirming the current allocation would cost, shown before committing. */
-export function previewCost(s: GameState): { commission: number; tax: number } {
-  const { commission, tax } = planSemester(s, withIncome(s));
+/**
+ * A hold needs a previous split to buy by, so the first semester cannot be one.
+ * Nor can a semester whose pending tax bill (left by a forced sale) is larger
+ * than the income: paying it would mean selling, and a hold never sells.
+ */
+export const canHold = (s: GameState): boolean =>
+  !!s.lastAllocation && capitalGainsTax(s.pendingGain) <= inflate(INCOME_PER_SEMESTER, s);
+
+/**
+ * The board as it opens: the last confirmed split, minus whatever can no longer
+ * be bought. A company that died leaves its share unassigned on purpose, so the
+ * player has to decide where that money goes.
+ */
+export function openingAllocation(s: GameState): Record<AssetId, number> {
+  const next = zeroAllocation();
+  if (!s.lastAllocation) return next;
+  for (const a of availableAssets(s)) next[a.id] = s.lastAllocation[a.id] || 0;
+  return next;
+}
+
+/**
+ * Hold: sell nothing, and buy with this semester's income by the last confirmed
+ * split. Whatever that split kept in cash, or pointed at an asset that no longer
+ * trades, stays in cash.
+ *
+ * Nothing is sold, so no gain is realised and the only cost is the commission
+ * on what is bought. This is the buy-and-hold the benchmark plays, and the two
+ * must cost the same: a holder of 100 % world index stays level with it.
+ */
+function planHold(s: GameState, holdings: Record<AssetId, Position>): Plan {
+  const last = s.lastAllocation ?? zeroAllocation();
+  const income = inflate(INCOME_PER_SEMESTER, s);
+  const targets = availableAssets(s).filter((a) => a.id !== 'efectivo' && (last[a.id] || 0) > 0);
+  const share = (id: AssetId): number => (last[id] || 0) / 100;
+
+  // Only gains left over from a forced sale: a hold realises none. It comes out
+  // of the income first (canHold guarantees it fits), and the rest is invested.
+  const tax = capitalGainsTax(s.pendingGain);
+  const toInvest = income - tax;
+  const commission = toInvest * targets.reduce((sum, a) => sum + share(a.id), 0) * commissionRate(currentYear(s));
+  const budget = toInvest - commission;
+
+  const next = { ...holdings };
+  let spent = commission + tax;
+  for (const a of targets) {
+    const amount = budget * share(a.id);
+    next[a.id] = credit(next[a.id], amount);
+    spent += amount;
+  }
+  // `holdings` already includes the income, so cash always covers `spent`.
+  next.efectivo = { value: next.efectivo.value - spent, cost: next.efectivo.cost - spent };
+  return { holdings: next, commission, tax };
+}
+
+const plan = (s: GameState, hold: boolean): Plan =>
+  hold && canHold(s) ? planHold(s, withIncome(s)) : planSemester(s, withIncome(s));
+
+/** What confirming the current allocation (or holding) would cost, shown before committing. */
+export function previewCost(s: GameState, hold = false): { commission: number; tax: number } {
+  const { commission, tax } = plan(s, hold);
   return { commission, tax };
 }
 
@@ -178,23 +274,26 @@ export function previewCost(s: GameState): { commission: number; tax: number } {
  *   moves, 4. any company whose final semester this is collapses, 5. life event.
  * Pricing BEFORE the returns is what makes a still portfolio cost nothing.
  */
-export function advanceSemester(s: GameState, rng: () => number = Math.random): GameState {
+export function advanceSemester(s: GameState, rng: () => number = Math.random, hold = false): GameState {
   const year = currentYear(s);
   const half = currentHalf(s);
   const income = inflate(INCOME_PER_SEMESTER, s);
 
   // 1-2. Income arrives, then the allocation is priced and executed.
-  const plan = planSemester(s, withIncome(s));
-  let holdings = plan.holdings;
+  const held = hold && canHold(s);
+  const done = plan(s, held);
+  let holdings = done.holdings;
   let pendingGain = 0;
   let forced = false;
 
   // 3. The market moves. Value changes; cost basis never does.
   const lastReturns: Partial<Record<AssetId, number>> = {};
+  const lastGains: NonNullable<GameState['lastGains']> = {};
   for (const id of ASSET_IDS) {
     const r = semesterReturn(id, year, half);
     if (r === null) continue;
     lastReturns[id] = r;
+    if (holdings[id].value > 0) lastGains[id] = { held: holdings[id].value, gain: holdings[id].value * r };
     holdings[id] = { ...holdings[id], value: holdings[id].value * (1 + r) };
   }
 
@@ -207,6 +306,7 @@ export function advanceSemester(s: GameState, rng: () => number = Math.random): 
       lastDeath = id;
       deaths.push(id);
       pendingGain += holdings[id].value - holdings[id].cost;
+      if (lastGains[id]) lastGains[id] = { held: lastGains[id]!.held, gain: -lastGains[id]!.held };
       holdings[id] = { value: 0, cost: 0 };
     }
   }
@@ -239,15 +339,17 @@ export function advanceSemester(s: GameState, rng: () => number = Math.random): 
     round: nextRound,
     holdings,
     allocation: zeroAllocation(),
+    lastAllocation: held ? s.lastAllocation : { ...s.allocation },
     pendingGain,
-    totalCosts: s.totalCosts + plan.commission + plan.tax,
+    totalCosts: s.totalCosts + done.commission + done.tax,
     peakStockShare: nominal > 0
       ? Math.max(s.peakStockShare, biggestStock / nominal)
       : s.peakStockShare,
     ai,
     lastEvent,
     lastReturns,
-    lastCosts: { commission: plan.commission, tax: plan.tax, forced },
+    lastGains,
+    lastCosts: { commission: done.commission, tax: done.tax, forced },
     lastDeath,
     deaths,
     history: [...s.history, {

@@ -2,7 +2,7 @@
 import type { GameState, AssetGroup } from '@/lib/games/stonks/types';
 import {
   availableAssets, allocationSum, isAllocationValid, netWorth, realNetWorth,
-  currentYear, currentHalf, previewCost, TOTAL_ROUNDS,
+  currentYear, currentHalf, previewCost, canHold, TOTAL_ROUNDS,
 } from '@/lib/games/stonks/engine';
 import { ALLOCATION_STEP } from '@/lib/games/stonks/data';
 import { useGameLocale } from '../locale-context';
@@ -16,6 +16,7 @@ interface Props {
   onChange: (id: string, delta: number) => void;
   onOpenCard: (id: string) => void;
   onConfirm: () => void;
+  onHold: () => void;
 }
 
 const GROUP_ORDER: AssetGroup[] = ['seguro', 'bolsa', 'empresa'];
@@ -33,8 +34,14 @@ export const COPY = {
     total: 'Total repartido',
     cost: (com: string, tax: string) =>
       `Mover la cartera te costará ${com} € de comisiones y ${tax} € de impuestos.`,
-    costFree: 'Dejarla como está no cuesta nada.',
-    confirmar: 'Confirmar',
+    costFree: 'Este reparto no cuesta nada.',
+    confirmar: 'Confirmar este reparto',
+    hold: 'Mantener sin vender',
+    holdHint: (com: string, tax: string | null) =>
+      'No vendes nada y el ingreso del semestre se compra como la última vez. ' +
+      (tax
+        ? `Comisión de ${com} € y ${tax} € de impuestos que quedaron pendientes de la venta forzosa.`
+        : `Sin impuestos; comisión de ${com} €.`),
     riesgo: { baja: 'Riesgo bajo', media: 'Riesgo medio', alta: 'Riesgo alto', extrema: 'Riesgo extremo' },
   },
   ca: {
@@ -49,21 +56,28 @@ export const COPY = {
     total: 'Total repartit',
     cost: (com: string, tax: string) =>
       `Moure la cartera et costarà ${com} € de comissions i ${tax} € d’impostos.`,
-    costFree: 'Deixar-la com està no costa res.',
-    confirmar: 'Confirma',
+    costFree: 'Este repartiment no costa res.',
+    confirmar: 'Confirma este repartiment',
+    hold: 'Mantindre sense vendre',
+    holdHint: (com: string, tax: string | null) =>
+      'No vens res i l’ingrés del semestre es compra com l’última vegada. ' +
+      (tax
+        ? `Comissió de ${com} € i ${tax} € d’impostos que van quedar pendents de la venda forçosa.`
+        : `Sense impostos; comissió de ${com} €.`),
     riesgo: { baja: 'Risc baix', media: 'Risc mitjà', alta: 'Risc alt', extrema: 'Risc extrem' },
   },
 };
 
 const euros = (n: number) => Math.round(n).toLocaleString('es-ES');
 
-export function AllocateScreen({ state, onChange, onOpenCard, onConfirm }: Props) {
+export function AllocateScreen({ state, onChange, onOpenCard, onConfirm, onHold }: Props) {
   const locale = useGameLocale();
   const c = COPY[locale];
   const board = availableAssets(state);
   const sum = allocationSum(state);
   const valid = isAllocationValid(state);
   const { commission, tax } = previewCost(state);
+  const holdCost = previewCost(state, true);
   // Suppress the preview entirely at zero: the ABSENCE of a cost line is what
   // teaches that leaving a portfolio alone is free.
   const showsCost = commission + tax > 0.5;
@@ -154,6 +168,15 @@ export function AllocateScreen({ state, onChange, onOpenCard, onConfirm }: Props
       <button class="sk-cta" disabled={!valid} onClick={onConfirm}>
         {c.confirmar}
       </button>
+
+      {canHold(state) && (
+        <div class="sk-hold">
+          <button class="sk-cta ghost" onClick={onHold}>
+            {c.hold}
+          </button>
+          <p class="sk-costline">{c.holdHint(euros(holdCost.commission), holdCost.tax > 0.5 ? euros(holdCost.tax) : null)}</p>
+        </div>
+      )}
     </div>
   );
 }

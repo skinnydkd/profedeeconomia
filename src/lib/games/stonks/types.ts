@@ -44,12 +44,18 @@ export interface GameState {
   seenCards: string[];                  // cards already shown
   holdings: Record<AssetId, Position>;  // includes `efectivo`; there is no separate cash field
   allocation: Record<AssetId, number>;  // integer % for the round in progress
+  /** Last split the player confirmed: what the board opens with and what a hold buys by. */
+  lastAllocation: Record<AssetId, number> | null;
+  /** Class games: the code every student types, which seeds window, companies and life events. */
+  classCode: string | null;
   pendingGain: number;                  // gains realised by forced liquidation, taxed next semester
   totalCosts: number;                   // running total of commission + tax, for the closing lessons
   peakStockShare: number;               // largest share of net worth ever held in one company (0..1)
   ai: Position;
   lastEvent: LifeEvent | null;
   lastReturns: Partial<Record<AssetId, number>> | null;
+  /** What the player held in each asset going into the semester, and the euros it made or lost. */
+  lastGains: Partial<Record<AssetId, { held: number; gain: number }>> | null;
   lastCosts: { commission: number; tax: number; forced: boolean } | null;
   lastDeath: StockId | null;
   deaths: StockId[];                    // every company that died while the game ran

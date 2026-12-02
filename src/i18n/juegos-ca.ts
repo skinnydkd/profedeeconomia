@@ -14,6 +14,8 @@ export const JUEGOS_CA: Partial<Record<string, JuegoCA>> = {
     descripcion:
       'Inverteix durant 25 anys repartint el teu patrimoni entre diferents actius. Acabaràs amb més que la IA?',
     modo: '1 jugador',
+    nota_aula:
+      "Per a comparar resultats, doneu a la classe un mateix codi (qualsevol paraula) a la pantalla inicial: tots juguen els mateixos 25 anys, amb les mateixes empreses i imprevistos. També val enllaçar /ca/juegos/stonks/?clase=CODI.",
   },
   econrisk: {
     title: 'Econrisk',

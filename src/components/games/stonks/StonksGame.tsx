@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'preact/hooks';
 import type { GameState } from '@/lib/games/stonks/types';
 import {
-  createInitialState, advanceSemester, availableAssets,
+  createInitialState, advanceSemester, availableAssets, openingAllocation, roundRng,
   currentYear, currentHalf, netWorth,
 } from '@/lib/games/stonks/engine';
 import { CLASS_CARD_ID } from '@/lib/games/stonks/data/cards';
@@ -25,10 +25,10 @@ import './stonks.css';
 //   start → (Empezar)    → intro
 //   intro → (Empezar)    → news
 //   news  → (Invertir)   → allocate   [+ any unseen asset cards queue up here]
-//   allocate → (Confirmar) → advanceSemester → results | reveal (after 50)
+//   allocate → (Confirmar | Mantener) → advanceSemester → results | reveal (after 50)
 //   results → (Siguiente) → news
 //   reveal  → (Ver resultado) → finished
-//   finished → (Jugar otra vez) → intro (fresh window)
+//   finished → (Jugar otra vez) → start
 
 const store = makeGameStorage<GameState>('stonks');
 
@@ -82,9 +82,9 @@ function StonksGameInner() {
 
   // Transitions ----------------------------------------------------------------
 
-  const start = () => {
+  const start = (code: string) => {
     setHasSave(false);
-    setState({ ...createInitialState(), phase: 'intro' });
+    setState({ ...createInitialState(Math.random, code || null), phase: 'intro' });
   };
 
   const cont = () => {
@@ -97,7 +97,8 @@ function StonksGameInner() {
   const toAllocate = () =>
     setState((s) => {
       setCardQueue(pendingCards(s));
-      return { ...s, phase: 'allocate' };
+      // Opens on the last confirmed split, so only the changes need tapping in.
+      return { ...s, allocation: openingAllocation(s), phase: 'allocate' };
     });
 
   const change = (id: string, delta: number) =>
@@ -116,13 +117,16 @@ function StonksGameInner() {
       return rest;
     });
 
-  const confirm = () => setState((s) => advanceSemester(s));
+  const confirm = () => setState((s) => advanceSemester(s, roundRng(s)));
+
+  const hold = () => setState((s) => advanceSemester(s, roundRng(s), true));
 
   const next = () => setState((s) => (s.phase === 'results' ? { ...s, phase: 'news' } : s));
 
   const toFinished = () => setState((s) => ({ ...s, phase: 'finished' }));
 
-  const restart = () => setState({ ...createInitialState(), phase: 'intro' });
+  // Back to the start screen, where a class can type its code again or play a fresh window.
+  const restart = () => setState(createInitialState());
 
   // Render --------------------------------------------------------------------
 
@@ -132,7 +136,7 @@ function StonksGameInner() {
         <StartScreen hasSave={hasSave} onStart={start} onContinue={cont} />
       )}
       {state.phase === 'intro' && (
-        <WindowIntro startYear={state.startYear} onContinue={toNews} />
+        <WindowIntro startYear={state.startYear} classCode={state.classCode} onContinue={toNews} />
       )}
       {state.phase === 'news' && (
         <NewsScreen
@@ -147,6 +151,7 @@ function StonksGameInner() {
           onChange={change}
           onOpenCard={openCard}
           onConfirm={confirm}
+          onHold={hold}
         />
       )}
       {state.phase === 'results' && <ResultScreen state={state} onNext={next} />}
