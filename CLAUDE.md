@@ -143,6 +143,7 @@ Validada el 2026-05-10. Variant C va guanyar enfront de A (editorial pur, vermel
 - **Generació diapositives**: motor natiu d'Astro (renderitzat propi a `src/`; substitueix Marp, ja deprecat)
 - **Analytics**: Google Analytics 4 (`G-3ECWVDWNF2`) només amb consentiment explícit (banner AEPD, `src/lib/consent.ts`) + Vercel Web Analytics (sense galetes, declarada a `/legal/privacidad/`). Plausible descartat.
 - **Jocs amb servidor**: només PartyKit (Cajút i Insider, carpeta `party/`). Els jocs amb Supabase (Jocs Econòmics amb rànquing i les lligues en línia del Business Game) es van retirar el 2026-11-24: producció mai va tindre projecte Supabase. `/jocs-economics/*` redirigeix a `/juegos/`; el Business Game queda només en mode local. `supabase/migrations/` es conserva com a històric
+- **Buscador**: Pagefind. L'índex es genera a `postbuild` (`scripts/build-search-index.mjs`) sobre `dist/`, així que no existeix en `npm run dev`; només entren les pàgines amb `data-pagefind-body` (les indexables de `BaseLayout`). Per a provar-lo: `npm run build` i servir `dist/`
 - **Errors**: Sentry no està instal·lat en aquest projecte
 
 ### Fase 2 (no començat)
