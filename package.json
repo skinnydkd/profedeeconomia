@@ -9,7 +9,7 @@
     "start": "astro dev",
     "prebuild": "npm run build:cajut-manifest && npm run build:jocs-bank",
     "build": "astro build",
-    "postbuild": "node scripts/strip-pdfs-on-vercel.mjs",
+    "postbuild": "node scripts/build-search-index.mjs && node scripts/strip-pdfs-on-vercel.mjs",
     "upload:pdfs": "node --env-file=.env scripts/upload-pdfs-to-blob.mjs",
     "preview": "astro preview",
     "astro": "astro",
@@ -64,6 +64,7 @@
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.10",
     "pagedjs-cli": "^0.4.3",
+    "pagefind": "^1.6.0",
     "partykit": "^0.0.115",
     "vitest": "^4.1.7"
   }
