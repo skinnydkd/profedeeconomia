@@ -1,6 +1,7 @@
 ---
 import SiteHeader from '@components/SiteHeader.astro';
 import SiteFooter from '@components/SiteFooter.astro';
+import SearchDialog from '@components/SearchDialog.astro';
 import Analytics from '@components/Analytics.astro';
 import ConsentBanner from '@components/ConsentBanner.astro';
 import { ASIGNATURA_SLUGS } from '@/lib/asignaturas';
@@ -170,7 +171,9 @@ const resolvedOgImage = new URL(ogImage ?? autoOgImage, Astro.site).toString();
          reach it right after the skip link instead of after the whole page. -->
     <ConsentBanner />
     <SiteHeader />
-    <main id="main" lang={seo.contentLangAttr ?? undefined}>
+    <SearchDialog />
+    {/* data-pagefind-body: only indexable pages enter the site search index. */}
+    <main id="main" lang={seo.contentLangAttr ?? undefined} data-pagefind-body={noindex || seo.noindex ? undefined : ''}>
       <slot />
     </main>
     <SiteFooter />

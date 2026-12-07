@@ -1,0 +1,295 @@
+---
+// Site search: a native <dialog> over the Pagefind index that `postbuild`
+// writes to /pagefind/ (scripts/build-search-index.mjs). The index does not
+// exist under `astro dev`, where the dialog shows the "unavailable" message.
+import { ASIGNATURAS_LIST, SECCIONES_TRANSVERSALES } from '@/lib/asignaturas';
+import { getLocale } from '@/i18n/locale';
+import { t, type UIKey } from '@/i18n/ui';
+import { localizeAsignatura } from '@/i18n/asignaturas-ca';
+
+const locale = getLocale(Astro.currentLocale);
+
+// First URL segment -> readable name, shown above each result.
+const labels: Record<string, string> = {};
+for (const a of ASIGNATURAS_LIST) labels[a.slug] = localizeAsignatura(a, locale).title;
+for (const s of SECCIONES_TRANSVERSALES) labels[s.slug] = t(`sec.${s.slug}.label` as UIKey, locale);
+labels.olimpiada = t('nav.olimpiada', locale);
+
+const copy = {
+  one: t('search.count.one', locale),
+  many: t('search.count.many', locale),
+  none: t('search.none', locale),
+  unavailable: t('search.unavailable', locale),
+};
+---
+
+<dialog class="search" data-search aria-labelledby="search-label" data-labels={JSON.stringify(labels)} data-copy={JSON.stringify(copy)}>
+  <div class="search-panel">
+    <form class="search-form" data-search-form>
+      <label id="search-label" for="search-input">{t('search.label', locale)}</label>
+      <div class="search-row">
+        <input
+          id="search-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          placeholder={t('search.placeholder', locale)}
+        />
+        <button class="search-close" type="button" data-search-close>{t('search.close', locale)}</button>
+      </div>
+    </form>
+    <p class="search-status" data-search-status aria-live="polite">{t('search.hint', locale)}</p>
+    <ol class="search-results" data-search-results></ol>
+    <button class="search-more" type="button" data-search-more hidden>{t('search.more', locale)}</button>
+  </div>
+</dialog>
+
+<script>
+  type PagefindResult = { data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }> };
+  type Pagefind = {
+    init: () => Promise<void>;
+    debouncedSearch: (term: string) => Promise<{ results: PagefindResult[] } | null>;
+  };
+
+  const PAGE = 10;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search]');
+  const input = dialog?.querySelector<HTMLInputElement>('input');
+  const status = dialog?.querySelector<HTMLElement>('[data-search-status]');
+  const list = dialog?.querySelector<HTMLOListElement>('[data-search-results]');
+  const more = dialog?.querySelector<HTMLButtonElement>('[data-search-more]');
+
+  if (dialog && input && status && list && more) {
+    const labels = JSON.parse(dialog.dataset.labels ?? '{}') as Record<string, string>;
+    const copy = JSON.parse(dialog.dataset.copy ?? '{}') as Record<string, string>;
+    const hint = status.textContent ?? '';
+    let pagefind: Promise<Pagefind> | undefined;
+    let pending: PagefindResult[] = [];
+    // Bumped on every keystroke: a batch that resolves late belongs to an older query and is dropped.
+    let gen = 0;
+
+    const load = (): Promise<Pagefind> => {
+      // A variable path keeps Vite from resolving a file that only exists after the build.
+      const src = '/pagefind/pagefind.js';
+      pagefind ??= (import(/* @vite-ignore */ src) as Promise<Pagefind>).then(async (pf) => {
+        await pf.init();
+        return pf;
+      });
+      return pagefind;
+    };
+
+    const open = (): void => {
+      if (dialog.open) return;
+      dialog.showModal();
+      input.select();
+      load().catch(() => {
+        pagefind = undefined;
+        status.textContent = copy.unavailable;
+      });
+    };
+
+    // An arrow function, so the null checks above still narrow inside it.
+    const renderMore = async (): Promise<void> => {
+      const mine = gen;
+      const batch = await Promise.all(pending.splice(0, PAGE).map((r) => r.data()));
+      if (mine !== gen) return;
+      for (const r of batch) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = r.url;
+        const section = labels[r.url.replace(/^\/ca(?=\/)/, '').split('/')[1] ?? ''];
+        if (section) {
+          const where = document.createElement('span');
+          where.className = 'search-where';
+          where.textContent = section;
+          a.append(where);
+        }
+        const title = document.createElement('span');
+        title.className = 'search-title';
+        title.textContent = r.meta.title ?? r.url;
+        const excerpt = document.createElement('span');
+        excerpt.className = 'search-excerpt';
+        // Pagefind escapes the page text; the only markup in it is <mark>.
+        excerpt.innerHTML = r.excerpt;
+        a.append(title, excerpt);
+        li.append(a);
+        list.append(li);
+      }
+      more.hidden = pending.length === 0;
+    };
+
+    input.addEventListener('input', async () => {
+      gen++;
+      const q = input.value.trim();
+      if (!q) {
+        pending = [];
+        list.replaceChildren();
+        more.hidden = true;
+        status.textContent = hint;
+        return;
+      }
+      try {
+        const found = await (await load()).debouncedSearch(q);
+        if (!found) return; // superseded by a newer keystroke
+        const n = found.results.length;
+        pending = found.results;
+        list.replaceChildren();
+        status.textContent =
+          n === 0 ? copy.none.replace('{q}', () => q) : n === 1 ? copy.one : copy.many.replace('{n}', String(n));
+        await renderMore();
+      } catch {
+        pagefind = undefined;
+        status.textContent = copy.unavailable;
+      }
+    });
+
+    more.addEventListener('click', async () => {
+      const next = list.children.length;
+      try {
+        await renderMore();
+        list.children[next]?.querySelector('a')?.focus();
+      } catch {
+        status.textContent = copy.unavailable;
+      }
+    });
+
+    document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
+    });
+    // Enter in the field must not submit (and so close) anything.
+    dialog.querySelector('[data-search-form]')?.addEventListener('submit', (e) => e.preventDefault());
+    dialog.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the backdrop lands on the dialog element itself.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  :global(html:has(dialog.search[open])) { overflow: hidden; }
+  .search {
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: min(44rem, calc(100dvh - 2rem));
+    margin: clamp(1rem, 9vh, 6rem) auto auto;
+    padding: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    box-shadow: 0 18px 50px rgba(42, 31, 24, 0.18);
+    overflow: hidden;
+  }
+  .search[open] { display: flex; }
+  .search::backdrop { background: rgba(42, 31, 24, 0.45); }
+  .search-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+  .search-form label {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    font-variation-settings: "SOFT" 80, "WONK" 0;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+  }
+  .search-row { display: flex; gap: 0.75rem; }
+  .search-row input {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    padding: 0.65rem 0.8rem;
+  }
+  .search-row input::placeholder { color: var(--color-ink-mute); }
+  .search-row input:focus-visible { outline: 2px solid var(--color-terra); outline-offset: 1px; border-color: var(--color-terra); }
+  .search-close,
+  .search-more {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    background: transparent;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .search-close:hover,
+  .search-more:hover { color: var(--color-terra-ink); border-color: var(--color-terra); }
+  .search-close:active,
+  .search-more:active { background: var(--color-bg-cream); }
+  .search-more { align-self: flex-start; margin-top: 1rem; }
+  .search-status {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .search-results {
+    list-style: none;
+    margin: 0.75rem -0.6rem 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .search-results :global(li + li) { border-top: 1px solid var(--color-line-soft); }
+  .search-results :global(a) {
+    display: block;
+    padding: 0.85rem 0.6rem;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  /* The list clips its overflow, so the focus ring is drawn inside the link. */
+  .search-results :global(a:focus-visible) { outline-offset: -2px; }
+  .search-results :global(a:hover),
+  .search-results :global(a:focus-visible) { background: var(--color-bg-cream); }
+  .search-results :global(a:hover .search-title),
+  .search-results :global(a:focus-visible .search-title) { color: var(--color-terra-ink); }
+  .search-results :global(.search-where) {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-terra-ink);
+    margin-bottom: 0.15rem;
+  }
+  .search-results :global(.search-title) {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .search-results :global(.search-excerpt) {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .search-results :global(mark) {
+    background: var(--color-mustard-soft);
+    color: var(--color-ink);
+    padding: 0 0.1em;
+    border-radius: 2px;
+  }
+  @media (max-width: 480px) {
+    .search-panel { padding: 1.1rem 1.1rem 1rem; }
+    .search-form label { font-size: 1.2rem; }
+  }
+</style>
