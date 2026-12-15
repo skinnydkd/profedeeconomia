@@ -3,6 +3,7 @@ export * from './assets';
 export * from './market';
 export * from './inflation';
 export * from './life-events';
+export * from './milestones';
 
 /**
  * Both are expressed in euros of the WINDOW'S START YEAR; the engine inflates
@@ -12,8 +13,16 @@ export * from './life-events';
 export const INITIAL_CASH = 5000;
 export const INCOME_PER_SEMESTER = 3000;
 
-export const ALLOCATION_STEP = 5;
-export const ALLOCATION_MAX = 100;
+/**
+ * Time deposits. The rate is the year's average deposit rate (market.ts) times
+ * a term factor, fixed when the deposit is opened. The factors are a game
+ * ASSUMPTION, not data: they only say that a longer commitment pays more.
+ */
+export const DEPOSIT_TERMS = [
+  { semesters: 1, factor: 0.85 },
+  { semesters: 2, factor: 1 },
+  { semesters: 6, factor: 1.1 },
+] as const;
 
 /** What «El Mercat» buys: the world, not one country's stock market. */
 export const INDEX_ASSET = 'mundial' as const;

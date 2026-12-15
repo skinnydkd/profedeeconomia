@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
   createInitialState, advanceSemester, availableAssets, netWorth, realNetWorth,
-  finalize, currentYear, currentHalf,
+  finalize, currentYear, currentHalf, buy, sell, openDeposit, cancelDeposit, setAutoInvest, spendable, profit,
   TOTAL_ROUNDS, FIRST_START_YEAR, LAST_START_YEAR,
 } from './engine';
+import { ASSET_IDS } from './data';
 import type { GameState } from './types';
 
 // Every window, played to the end. The per-unit tests pin each rule; this one
@@ -19,23 +20,24 @@ function rng(seed: number): () => number {
   };
 }
 
-/** Spreads 100 % over the board, remainder onto the first asset. */
-function spread(s: GameState): Record<string, number> {
-  const board = availableAssets(s);
-  const step = Math.floor(100 / board.length / 5) * 5;
-  const alloc: Record<string, number> = {};
-  for (const a of board) alloc[a.id] = step;
-  alloc[board[0].id] += 100 - step * board.length;
-  return alloc;
+/** A restless player: buys, sells, opens and breaks deposits at random. */
+function restless(s: GameState, r: () => number): GameState {
+  for (const a of availableAssets(s)) {
+    const roll = r();
+    if (a.id === 'deposito') {
+      if (roll < 0.4) s = openDeposit(s, [1, 2, 6][Math.floor(r() * 3)], spendable(s) * r());
+      else if (roll < 0.5 && s.lots.length) s = cancelDeposit(s, s.lots[0].id);
+    } else if (roll < 0.35) s = buy(s, a.id, spendable(s) * r());
+    else if (roll < 0.55) s = sell(s, a.id, s.holdings[a.id].value * r());
+    else if (roll < 0.6) s = setAutoInvest(s, a.id);
+  }
+  return s;
 }
 
-function play(startSeed: number, pick: (s: GameState) => Record<string, number>) {
+function play(startSeed: number, act: (s: GameState, r: () => number) => GameState) {
   const r = rng(startSeed);
   let s = createInitialState(r);
-  for (let i = 0; i < TOTAL_ROUNDS; i++) {
-    s = { ...s, allocation: { ...s.allocation, ...pick(s) } };
-    s = advanceSemester(s, r);
-  }
+  while (s.round < TOTAL_ROUNDS) s = advanceSemester(act(s, r), r);
   return s;
 }
 
@@ -55,12 +57,11 @@ describe('a full 25-year run', () => {
 
   it('reaches the end with finite, non-negative money on every seed', () => {
     for (let seed = 1; seed <= 120; seed++) {
-      const s = play(seed, spread);
+      const s = play(seed, restless);
       const where = `seed ${seed} (${s.startYear})`;
 
       expect(s.round, where).toBe(TOTAL_ROUNDS);
-      // The engine stops at the reveal; 'finished' is the UI's next click.
-      expect(s.phase, where).toBe('reveal');
+      expect(s.phase, where).toBe('finished');
       expect(s.history, where).toHaveLength(TOTAL_ROUNDS);
 
       for (const v of [netWorth(s), realNetWorth(s), s.ai.value]) {
@@ -85,17 +86,26 @@ describe('a full 25-year run', () => {
     const seen: string[] = [];
     for (let i = 0; i < TOTAL_ROUNDS; i++) {
       seen.push(`${currentYear(s)}-${currentHalf(s)}`);
-      s = { ...s, allocation: { ...s.allocation, ...spread(s) } };
-      s = advanceSemester(s, r);
+      s = advanceSemester(restless(s, r), r);
     }
     expect(seen[0]).toBe(`${start}-0`);
     expect(seen.at(-1)).toBe(`${start + 24}-1`);
     expect(new Set(seen).size).toBe(TOTAL_ROUNDS);
   });
 
+  /** The closing screen prints this sum line by line, so it has to add up. */
+  it('explains every euro: paid in + events + profit of each product - tax', () => {
+    for (let seed = 1; seed <= 120; seed++) {
+      const s = play(seed, restless);
+      const products = ASSET_IDS.reduce((sum, id) => sum + profit(s, id).gain, 0);
+      const total = s.received + s.eventsNet + products - s.totalTax;
+      expect(total / netWorth(s), `seed ${seed}`).toBeCloseTo(1, 8);
+    }
+  });
+
   it('never lets a dead company keep a value on the board', () => {
     for (let seed = 1; seed <= 120; seed++) {
-      const s = play(seed, spread);
+      const s = play(seed, restless);
       for (const dead of s.deaths) {
         expect(s.holdings[dead]?.value ?? 0, `seed ${seed}, ${dead}`).toBe(0);
         expect(availableAssets(s).map((a) => a.id), `seed ${seed}`).not.toContain(dead);
@@ -105,7 +115,7 @@ describe('a full 25-year run', () => {
 
   it('sitting in cash for 25 years loses purchasing power', () => {
     // The whole point of showing the real column: doing nothing is not neutral.
-    const s = play(3, () => ({ efectivo: 100 }));
+    const s = play(3, (x) => x);
     expect(realNetWorth(s)).toBeLessThan(netWorth(s));
   });
 });

@@ -2,7 +2,7 @@
 import type { AssetMeta, AssetId, StockId, Half } from '../types';
 
 /**
- * The 18 assets a game can offer. Availability is keyed to the SEMESTER an
+ * The 19 assets a game can offer. Availability is keyed to the SEMESTER an
  * asset really existed, not to a round index — that is what stops bitcoin
  * from turning up in 1984.
  *
@@ -13,6 +13,7 @@ import type { AssetMeta, AssetId, StockId, Half } from '../types';
 export const ASSETS: AssetMeta[] = [
   // ── Base assets, available from the first semester of the data ──────────
   { id: 'efectivo', label: 'Efectivo',               risk: 'baja',    group: 'seguro', fromYear: 1971, fromHalf: 0 },
+  { id: 'cuenta',   label: 'Cuenta de ahorro',       risk: 'baja',    group: 'seguro', fromYear: 1971, fromHalf: 0 },
   { id: 'deposito', label: 'Depósito a plazo',       risk: 'baja',    group: 'seguro', fromYear: 1971, fromHalf: 0 },
   { id: 'deuda',    label: 'Deuda pública española', risk: 'baja',    group: 'seguro', fromYear: 1971, fromHalf: 0 },
   { id: 'oro',      label: 'Oro',                    risk: 'media',   group: 'seguro', fromYear: 1971, fromHalf: 0 },

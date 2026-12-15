@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/locale';
 import { finalize } from './engine';
 import { assetMeta } from './data/assets';
 
-const eur = (n: number): string => `${Math.round(n).toLocaleString('es-ES')} €`;
+const eur = (n: number): string => `${Math.round(n).toLocaleString('es-ES', { useGrouping: 'always' })}\u00a0€`;
 const pct = (n: number): string => `${Math.round(n * 100)} %`;
 
 /**
@@ -35,7 +35,6 @@ const TEXT = {
     concentration: (share: number) =>
       `Llegaste a tener el ${pct(share)} de todo tu patrimonio en una sola empresa. ` +
       'Cuando sale bien parece visión de futuro; cuando sale mal no hay de dónde agarrarse.',
-    and: ' y ',
     deaths: (names: string, many: boolean) =>
       `${names} ${many ? 'desaparecieron' : 'desapareció'} durante tu partida. ` +
       'No fue por sorpresa: hubo años de señales que casi nadie quiso leer a tiempo.',
@@ -62,7 +61,6 @@ const TEXT = {
     concentration: (share: number) =>
       `Vas arribar a tindre el ${pct(share)} de tot el teu patrimoni en una sola empresa. ` +
       'Quan ix bé pareix visió de futur; quan ix malament no hi ha on agafar-se.',
-    and: ' i ',
     deaths: (names: string, many: boolean) =>
       `${names} ${many ? 'van desaparéixer' : 'va desaparéixer'} durant la teua partida. ` +
       'No va ser per sorpresa: hi va haver anys de senyals que quasi ningú no va voler llegir a temps.',
@@ -90,7 +88,8 @@ export function buildLessons(s: GameState, locale: Locale = 'es'): string[] {
 
   // 1. Nominal euros grew and purchasing power did not follow.
   if (first && last && last.nominal > first.nominal && last.real < last.nominal * 0.9) {
-    out.push(t.inflation(last.nominal, s.startYear, last.real));
+    // Same after-tax figure as the headline above it, deflated by the same index.
+    out.push(t.inflation(player, s.startYear, (player * last.real) / last.nominal));
   }
 
   // 2. What moving the portfolio actually cost.
@@ -103,7 +102,7 @@ export function buildLessons(s: GameState, locale: Locale = 'es'): string[] {
 
   // 4. A company on the board disappeared.
   if (s.deaths.length > 0) {
-    const names = s.deaths.map((id) => assetMeta[id].realName).join(t.and);
+    const names = new Intl.ListFormat(locale).format(s.deaths.map((id) => assetMeta[id].realName!));
     out.push(t.deaths(names, s.deaths.length > 1));
   }
 

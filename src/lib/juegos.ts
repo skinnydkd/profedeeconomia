@@ -41,7 +41,7 @@ export const JUEGOS: Juego[] = [
     slug: 'stonks',
     title: 'Stonks',
     descripcion:
-      'Reparte tu patrimonio cada seis meses durante 25 años reales de historia económica, sorteados entre 1971 y 2025. ¿Le ganarás al mercado?',
+      'Mueve tu dinero entre el banco, la bolsa y empresas sin nombre durante 25 años reales, sorteados entre 1971 y 2025. ¿Le ganarás al mercado?',
     tipo: 'simulador',
     nivel: ['bach', 'fp'],
     modo: '1 jugador',

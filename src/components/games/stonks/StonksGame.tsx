@@ -2,35 +2,36 @@
 import { useState, useEffect } from 'preact/hooks';
 import type { GameState } from '@/lib/games/stonks/types';
 import {
-  createInitialState, advanceSemester, availableAssets, openingAllocation, roundRng,
-  currentYear, currentHalf, netWorth,
+  createInitialState, advanceSemester, needsAttention, roundRng, netWorth,
 } from '@/lib/games/stonks/engine';
-import { CLASS_CARD_ID } from '@/lib/games/stonks/data/cards';
 import { makeGameStorage } from '@/lib/games/storage';
-import { ALLOCATION_MAX } from '@/lib/games/stonks/data';
 import { StartScreen } from './StartScreen';
 import { WindowIntro } from './WindowIntro';
-import { NewsScreen } from './NewsScreen';
-import { AllocateScreen } from './AllocateScreen';
+import { BoardScreen } from './BoardScreen';
 import { AssetCardModal } from './AssetCardModal';
-import { ResultScreen } from './ResultScreen';
-import { RevealScreen } from './RevealScreen';
 import { FinalScreen } from './FinalScreen';
 import { GameLocaleContext } from '../locale-context';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locale';
 import './stonks.css';
 
-// Root Preact island — game UI state machine.
-//
-//   start → (Empezar)    → intro
-//   intro → (Empezar)    → news
-//   news  → (Invertir)   → allocate   [+ any unseen asset cards queue up here]
-//   allocate → (Confirmar | Mantener) → advanceSemester → results | reveal (after 50)
-//   results → (Siguiente) → news
-//   reveal  → (Ver resultado) → finished
-//   finished → (Jugar otra vez) → start
+// Root Preact island: start → intro → board (50 semesters) → finished → start.
 
 const store = makeGameStorage<GameState>('stonks');
+
+/** Long enough to read the headline before the next semester plays. */
+const PLAY_INTERVAL_MS = 2500;
+
+/** Saves written before the single board have no product ledger and cannot be migrated. */
+const usable = (s: GameState | null): s is GameState => !!s?.flows && Array.isArray(s.lots);
+
+/** Plays up to `n` semesters, stopping early if one of them needs a look. */
+function advance(s: GameState, n: number): GameState {
+  for (let i = 0; i < n && s.phase === 'board'; i++) {
+    s = advanceSemester(s, roundRng(s));
+    if (needsAttention(s)) break;
+  }
+  return s;
+}
 
 export default function StonksGame({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
   return (
@@ -40,35 +41,15 @@ export default function StonksGame({ locale = DEFAULT_LOCALE }: { locale?: Local
   );
 }
 
-/**
- * Cards the player has not seen yet for the assets on this semester's board.
- * The shared "buying one company" card jumps the queue the first time any
- * company appears, because it is the context the profile cards assume.
- */
-function pendingCards(s: GameState): string[] {
-  const seen = new Set(s.seenCards);
-  const board = availableAssets(s);
-  const queue: string[] = [];
-  if (board.some((a) => a.group === 'empresa') && !seen.has(CLASS_CARD_ID)) {
-    queue.push(CLASS_CARD_ID);
-  }
-  for (const a of board) if (!seen.has(a.id)) queue.push(a.id);
-  return queue;
-}
-
 function StonksGameInner() {
   // Initialized unconditionally (never reading storage during server render)
   // to avoid an SSR/client hydration mismatch — mirrors QuizPlayer pattern.
   const [state, setState] = useState<GameState>(createInitialState);
   const [hasSave, setHasSave] = useState(false);
-  const [cardQueue, setCardQueue] = useState<string[]>([]);
+  const [card, setCard] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
 
-  useEffect(() => {
-    const saved = store.load();
-    // Saves written before the replant have no window and cannot be migrated;
-    // resuming one would silently deal a different 25 years (design spec §13).
-    setHasSave(!!saved && typeof saved.startYear === 'number' && Array.isArray(saved.stocks));
-  }, []);
+  useEffect(() => setHasSave(usable(store.load())), []);
 
   useEffect(() => {
     if (state.phase === 'finished') {
@@ -80,7 +61,24 @@ function StonksGameInner() {
     }
   }, [state]);
 
-  // Transitions ----------------------------------------------------------------
+  // A new screen starts at its top, not where the last one was scrolled to.
+  useEffect(() => {
+    if (state.phase !== 'start') window.scrollTo(0, 0);
+  }, [state.phase]);
+
+  useEffect(() => {
+    if (!playing) return;
+    if (state.phase !== 'board') {
+      setPlaying(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      const next = advance(state, 1);
+      setState(next);
+      if (needsAttention(next)) setPlaying(false);
+    }, PLAY_INTERVAL_MS);
+    return () => clearTimeout(timer);
+  }, [playing, state]);
 
   const start = (code: string) => {
     setHasSave(false);
@@ -89,46 +87,13 @@ function StonksGameInner() {
 
   const cont = () => {
     const saved = store.load();
-    if (saved && typeof saved.startYear === 'number') setState(saved);
+    if (usable(saved)) setState(saved);
   };
 
-  const toNews = () => setState((s) => ({ ...s, phase: 'news' }));
-
-  const toAllocate = () =>
-    setState((s) => {
-      setCardQueue(pendingCards(s));
-      // Opens on the last confirmed split, so only the changes need tapping in.
-      return { ...s, allocation: openingAllocation(s), phase: 'allocate' };
-    });
-
-  const change = (id: string, delta: number) =>
-    setState((s) => {
-      const current = s.allocation[id as keyof typeof s.allocation] || 0;
-      const next = Math.max(0, Math.min(ALLOCATION_MAX, current + delta));
-      return { ...s, allocation: { ...s.allocation, [id]: next } };
-    });
-
-  const openCard = (id: string) => setCardQueue((q) => (q.includes(id) ? q : [id, ...q]));
-
-  const closeCard = () =>
-    setCardQueue((q) => {
-      const [shown, ...rest] = q;
-      if (shown) setState((s) => ({ ...s, seenCards: [...new Set([...s.seenCards, shown])] }));
-      return rest;
-    });
-
-  const confirm = () => setState((s) => advanceSemester(s, roundRng(s)));
-
-  const hold = () => setState((s) => advanceSemester(s, roundRng(s), true));
-
-  const next = () => setState((s) => (s.phase === 'results' ? { ...s, phase: 'news' } : s));
-
-  const toFinished = () => setState((s) => ({ ...s, phase: 'finished' }));
-
-  // Back to the start screen, where a class can type its code again or play a fresh window.
-  const restart = () => setState(createInitialState());
-
-  // Render --------------------------------------------------------------------
+  const openCard = (id: string) => {
+    setPlaying(false);
+    setCard(id);
+  };
 
   return (
     <div class="sk">
@@ -136,31 +101,28 @@ function StonksGameInner() {
         <StartScreen hasSave={hasSave} onStart={start} onContinue={cont} />
       )}
       {state.phase === 'intro' && (
-        <WindowIntro startYear={state.startYear} classCode={state.classCode} onContinue={toNews} />
-      )}
-      {state.phase === 'news' && (
-        <NewsScreen
-          year={currentYear(state)}
-          half={currentHalf(state)}
-          onContinue={toAllocate}
+        <WindowIntro
+          startYear={state.startYear}
+          classCode={state.classCode}
+          onContinue={() => setState((s) => ({ ...s, phase: 'board' }))}
         />
       )}
-      {state.phase === 'allocate' && (
-        <AllocateScreen
+      {state.phase === 'board' && (
+        <BoardScreen
           state={state}
-          onChange={change}
+          playing={playing}
+          onChange={setState}
+          onAdvance={(n) => setState((s) => advance(s, n))}
+          onTogglePlay={() => setPlaying((p) => !p)}
           onOpenCard={openCard}
-          onConfirm={confirm}
-          onHold={hold}
         />
       )}
-      {state.phase === 'results' && <ResultScreen state={state} onNext={next} />}
-      {state.phase === 'reveal' && <RevealScreen state={state} onContinue={toFinished} />}
-      {state.phase === 'finished' && <FinalScreen state={state} onRestart={restart} />}
-
-      {cardQueue.length > 0 && state.phase === 'allocate' && (
-        <AssetCardModal id={cardQueue[0]} onClose={closeCard} />
+      {/* Back to the start screen, where a class can type its code again. */}
+      {state.phase === 'finished' && (
+        <FinalScreen state={state} onRestart={() => setState(createInitialState())} />
       )}
+
+      {card && <AssetCardModal id={card} onClose={() => setCard(null)} />}
     </div>
   );
 }

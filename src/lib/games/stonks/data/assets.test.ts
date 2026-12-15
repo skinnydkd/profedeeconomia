@@ -5,10 +5,10 @@ import {
 } from './assets';
 
 describe('asset catalogue', () => {
-  it('holds 18 assets: 9 base and 9 companies', () => {
-    expect(ASSETS).toHaveLength(18);
+  it('holds 19 assets: 10 base and 9 companies', () => {
+    expect(ASSETS).toHaveLength(19);
     expect(STOCK_IDS).toHaveLength(9);
-    expect(ASSETS.filter((a) => a.group !== 'empresa')).toHaveLength(9);
+    expect(ASSETS.filter((a) => a.group !== 'empresa')).toHaveLength(10);
   });
 
   it('has unique ids', () => {
@@ -62,9 +62,9 @@ describe('asset catalogue', () => {
     }
   });
 
-  it('makes the eight core assets available from the first semester of 1971', () => {
+  it('makes the nine core assets available from the first semester of 1971', () => {
     const core = ASSETS.filter((a) => a.group !== 'empresa' && a.id !== 'bitcoin');
-    expect(core).toHaveLength(8);
+    expect(core).toHaveLength(9);
     for (const a of core) expect(isAvailable(a, 1971, 0), a.id).toBe(true);
   });
 

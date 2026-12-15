@@ -13,7 +13,7 @@ describe('deep cards', () => {
       expect(cardFor(id), `profile card ${id}`).toBeDefined();
       expect(cardFor(`${id}_reveal`), `reveal card ${id}`).toBeDefined();
     }
-    expect(CARDS).toHaveLength(9 + 1 + STOCK_IDS.length * 2);
+    expect(CARDS).toHaveLength(10 + 1 + STOCK_IDS.length * 2);
   });
 
   it('has no duplicate ids', () => {

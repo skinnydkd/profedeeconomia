@@ -16,9 +16,9 @@ export const COPY = {
   es: {
     title: 'Stonks',
     intro:
-      'Te tocan 25 años al azar entre 1971 y 2025, y decides cada seis meses cómo repartir tu dinero. ' +
+      'Te tocan 25 años al azar entre 1971 y 2025 para mover tu dinero entre el banco, los mercados y empresas sin nombre. ' +
       'Enfrente tienes a «El Mercado», que se limita a comprar el índice mundial y no vender nunca. ' +
-      'Mover la cartera cuesta comisiones e impuestos, y la inflación se lleva su parte de todo.',
+      'Comprar y vender cuesta comisiones e impuestos, y la inflación se lleva su parte de todo. Al final sabrás qué empresas eran.',
     continue: 'Continuar partida',
     start: 'Empezar',
     startClass: 'Empezar la partida de clase',
@@ -31,9 +31,9 @@ export const COPY = {
   ca: {
     title: 'Stonks',
     intro:
-      'Et toquen 25 anys a l’atzar entre 1971 i 2025, i decidixes cada sis mesos com repartir els diners. ' +
+      'Et toquen 25 anys a l’atzar entre 1971 i 2025 per a moure els diners entre el banc, els mercats i empreses sense nom. ' +
       'Enfront tens «El Mercat», que es limita a comprar l’índex mundial i no ven mai. ' +
-      'Moure la cartera costa comissions i impostos, i la inflació se’n du la seua part de tot.',
+      'Comprar i vendre costa comissions i impostos, i la inflació se’n du la seua part de tot. Al final sabràs quines empreses eren.',
     continue: 'Continua la partida',
     start: 'Comença',
     startClass: 'Comença la partida de classe',

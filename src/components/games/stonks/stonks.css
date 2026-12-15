@@ -1,17 +1,9 @@
 /*
- * stonks.css — Variant C game styles for the Stonks investment simulator.
- *
- * Naming convention:
- *   .sk-*  General game container and shared elements
- *   .kf-*  Final "Karioki Final" result card
- *
- * Risk color palette:
- *   baja    → teal     #1F6E6E
- *   media   → mustard  #A87A2A
- *   alta    → terracota #C44E2C
- *   extrema → terracota deep #9C3A1C
- *
- * No gradients. No emojis. Typography-only risk labels.
+ * stonks.css: styles for the Stonks investment simulator.
+ *   .sk-*  the game (start, intro, board, dialogs)
+ *   .kf-*  the closing screen
+ * Teal is a gain, terracotta a loss, and the sign is always written too.
+ * No gradients, no emoji, no one-sided accent rules.
  */
 
 /* =========================================================
@@ -43,259 +35,6 @@
   flex-direction: column;
   gap: 1.25rem;
   margin: 1rem auto;
-}
-
-/* =========================================================
-   Top bar — year / round
-   ========================================================= */
-
-.sk-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 1px solid var(--color-line, #E5D4BD);
-  padding-bottom: 0.75rem;
-}
-
-.sk-year {
-  font-family: var(--font-serif, "Fraunces", Georgia, serif);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--color-ink, #2A1F18);
-  line-height: 1;
-  font-variation-settings: "SOFT" 80, "WONK" 0;
-}
-
-.sk-round {
-  font-size: 0.8rem;
-  color: var(--color-ink-mute, #8A7868);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-/* =========================================================
-   Wealth indicator
-   ========================================================= */
-
-.sk-wealth {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  background: var(--color-bg, #FBF6EC);
-  border-radius: 4px;
-  padding: 0.625rem 0.875rem;
-}
-
-.sk-wealth .l {
-  font-size: 0.8rem;
-  color: var(--color-ink-soft, #5C4A3D);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.sk-wealth .v {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-ink, #2A1F18);
-}
-
-/* =========================================================
-   News block
-   ========================================================= */
-
-.sk-news {
-  padding: 0.75rem 1rem;
-  background: var(--color-terra-soft, #FBE3D6);
-  border-radius: 4px;
-}
-
-.sk-news .eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-terra, #C44E2C);
-  margin-bottom: 0.35rem;
-}
-
-.sk-news .t {
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--color-ink, #2A1F18);
-}
-
-.sk-news .t.serif {
-  font-family: var(--font-serif, "Fraunces", Georgia, serif);
-  font-size: 1.1rem;
-  font-variation-settings: "SOFT" 80, "WONK" 0;
-}
-
-/* =========================================================
-   Asset rows
-   ========================================================= */
-
-.sk-assets {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.sk-asset {
-  border: 1px solid var(--color-line, #E5D4BD);
-  border-radius: 4px;
-  padding: 0.625rem 0.75rem;
-  transition: border-color 0.15s;
-}
-
-.sk-asset.locked {
-  opacity: 0.45;
-  background: var(--color-bg, #FBF6EC);
-}
-
-.sk-asset .row1 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.sk-asset .nm {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--color-ink, #2A1F18);
-}
-
-/* Typographic risk labels — no emojis */
-.sk-asset .risk {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.1em 0.45em;
-  border-radius: 3px;
-  margin-left: 0.35rem;
-}
-
-.sk-asset .r-baja    { color: var(--color-eco1, #1F6E6E); background: var(--color-eco1-soft, #DBEDED); }
-.sk-asset .r-media   { color: var(--color-mustard-deep, #A87A2A); background: #F5E5BC; }
-.sk-asset .r-alta    { color: var(--color-terra, #C44E2C); background: var(--color-terra-soft, #FBE3D6); }
-.sk-asset .r-extrema { color: var(--color-terra-deep, #9C3A1C); background: #FDDDD0; }
-
-.sk-asset .lock {
-  font-size: 0.72rem;
-  color: var(--color-ink-mute, #8A7868);
-  font-style: italic;
-  margin-left: 0.35rem;
-}
-
-/* Controls: minus/plus buttons + percentage */
-.sk-asset .ctrl {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  flex-shrink: 0;
-}
-
-.sk-btn {
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 1px solid var(--color-line, #E5D4BD);
-  background: var(--color-paper, #FFFFFF);
-  border-radius: 3px;
-  cursor: pointer;
-  font-size: 1.1rem;
-  line-height: 1;
-  color: var(--color-ink, #2A1F18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.1s, border-color 0.1s;
-  padding: 0;
-}
-
-/* On touch screens the 28 px buttons were hard to hit, ten taps per asset
-   and round: give them the recommended 44 px. */
-@media (pointer: coarse) {
-  .sk-btn { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; }
-}
-
-.sk-btn:hover {
-  background: var(--color-bg-soft, #F8E8D0);
-  border-color: var(--color-mustard, #D4A24C);
-}
-
-.sk-btn:active {
-  background: var(--color-mustard-soft, #F5E5BC);
-}
-
-.sk-pct {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-width: 2.5rem;
-  text-align: center;
-  color: var(--color-ink, #2A1F18);
-}
-
-/* Allocation bar */
-.sk-bar {
-  margin-top: 0.4rem;
-  height: 3px;
-  background: var(--color-line, #E5D4BD);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.sk-bar i {
-  display: block;
-  height: 100%;
-  background: var(--color-terra, #C44E2C);
-  border-radius: 2px;
-  transition: width 0.2s var(--ease-soft, ease);
-  font-style: normal;
-}
-
-/* Risk-coloured bar variant */
-.sk-asset.risk-baja    .sk-bar i { background: var(--color-eco1, #1F6E6E); }
-.sk-asset.risk-media   .sk-bar i { background: var(--color-mustard-deep, #A87A2A); }
-.sk-asset.risk-alta    .sk-bar i { background: var(--color-terra, #C44E2C); }
-.sk-asset.risk-extrema .sk-bar i { background: var(--color-terra-deep, #9C3A1C); }
-
-/* =========================================================
-   Total indicator
-   ========================================================= */
-
-.sk-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.85rem;
-  padding: 0.35rem 0;
-  border-top: 1px solid var(--color-line-soft, #EFE2CB);
-}
-
-.sk-total .lab {
-  color: var(--color-ink-soft, #5C4A3D);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.75rem;
-}
-
-.sk-total .ok {
-  color: var(--color-eco1, #1F6E6E);
-  font-weight: 700;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-}
-
-.sk-total .bad {
-  color: var(--color-terra, #C44E2C);
-  font-weight: 700;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
 }
 
 /* =========================================================
@@ -339,44 +78,6 @@
 }
 
 /* =========================================================
-   Results list (returns per asset)
-   ========================================================= */
-
-.sk-returns {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.sk-returns li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
-  padding: 0.2rem 0;
-  border-bottom: 1px solid var(--color-line-soft, #EFE2CB);
-}
-
-.sk-returns li:last-child {
-  border-bottom: none;
-}
-
-.sk-returns .pos {
-  color: var(--color-eco1, #1F6E6E);
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-weight: 600;
-}
-
-.sk-returns .neg {
-  color: var(--color-terra, #C44E2C);
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-weight: 600;
-}
-
-/* =========================================================
    Start screen
    ========================================================= */
 
@@ -398,237 +99,12 @@
 }
 
 /* =========================================================
-   Final card — .kf-* namespace
-   ========================================================= */
-
-.kf-card {
-  width: 100%;
-  max-width: 600px;
-  background: var(--color-paper, #FFFFFF);
-  border: 1px solid var(--color-line, #E5D4BD);
-  border-radius: 6px;
-  padding: 2rem 1.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  margin: 1rem auto;
-}
-
-.kf-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--color-ink-mute, #8A7868);
-}
-
-.kf-verdict {
-  font-family: var(--font-serif, "Fraunces", Georgia, serif);
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--color-ink, #2A1F18);
-  font-variation-settings: "SOFT" 80, "WONK" 0;
-}
-
-.kf-verdict .ac {
-  color: var(--color-terra, #C44E2C);
-}
-
-/* Scores side by side */
-.kf-scores {
-  display: flex;
-  gap: 1rem;
-}
-
-.kf-score {
-  flex: 1;
-  padding: 0.875rem 1rem;
-  border-radius: 4px;
-  background: var(--color-bg, #FBF6EC);
-  border: 1px solid var(--color-line, #E5D4BD);
-}
-
-.kf-score.you {
-  border-color: var(--color-terra, #C44E2C);
-  background: var(--color-terra-soft, #FBE3D6);
-}
-
-.kf-score .l {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-ink-soft, #5C4A3D);
-  margin-bottom: 0.25rem;
-}
-
-.kf-score .v {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--color-ink, #2A1F18);
-}
-
-/* Chart area */
-.kf-chart {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.kf-legend {
-  display: flex;
-  gap: 1.25rem;
-  font-size: 0.8rem;
-  color: var(--color-ink-soft, #5C4A3D);
-}
-
-.kf-legend span {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.kf-legend i {
-  display: inline-block;
-  width: 1.2rem;
-  height: 3px;
-  border-radius: 2px;
-  font-style: normal;
-}
-
-/* Lessons section */
-.kf-lessons h3 {
-  font-family: var(--font-serif, "Fraunces", Georgia, serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 0 0 0.75rem;
-  color: var(--color-ink, #2A1F18);
-  font-variation-settings: "SOFT" 80, "WONK" 0;
-}
-
-.kf-lessons ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.kf-lessons li {
-  padding-left: 1.1rem;
-  position: relative;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--color-ink-soft, #5C4A3D);
-}
-
-.kf-lessons li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--color-mustard, #D4A24C);
-  font-weight: 700;
-}
-
-.kf-lessons .kf-note {
-  margin: 0.9rem 0 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--color-ink-soft, #5C4A3D);
-}
-
-/* CTA row in final card */
-.kf-cta {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.kf-cta .kf-cta-primary {
-  flex: 1;
-  padding: 0.8rem 1rem;
-  background: var(--color-terra, #C44E2C);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 4px;
-  font-family: var(--font-sans, sans-serif);
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.kf-cta .kf-cta-primary:hover {
-  background: var(--color-terra-deep, #9C3A1C);
-}
-
-/* =========================================================
    Serif utility (used on titles inside screens)
    ========================================================= */
 
 .serif {
   font-family: var(--font-serif, "Fraunces", Georgia, serif);
   font-variation-settings: "SOFT" 80, "WONK" 0;
-}
-
-/* =========================================================
-   Replant additions — window intro, groups, cards, reveal
-   Variant C rules apply: symmetric 1px borders, no one-sided
-   accent rules, no gradients, no emoji.
-   ========================================================= */
-
-.sk-eyebrow {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-terra, #C44E2C);
-}
-
-.sk-window {
-  font-size: clamp(2.4rem, 9vw, 3.4rem);
-  line-height: 1;
-  margin: 0;
-  font-variation-settings: "SOFT" 80, "WONK" 0;
-}
-
-.sk-note {
-  font-size: 0.85rem;
-  color: var(--color-ink-mute, #8A7868);
-  margin: 0;
-}
-
-/* Real-terms figure, under the nominal one */
-.sk-wealth .r {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.78rem;
-  color: var(--color-ink-mute, #8A7868);
-  margin-top: 0.15rem;
-}
-
-/* Asset group headings */
-.sk-group {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-ink-mute, #8A7868);
-  margin: 1.1rem 0 0.5rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--color-line-soft, #EFE2CB);
-}
-.sk-assets section:first-child .sk-group { margin-top: 0; }
-
-.sk-asset-id { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; }
-
-.sk-asset-sub {
-  display: block;
-  width: 100%;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.68rem;
-  color: var(--color-ink-mute, #8A7868);
 }
 
 /* ⓘ button — typographic, never an emoji */
@@ -650,42 +126,6 @@
 .sk-info:hover, .sk-info:focus-visible {
   border-color: var(--color-terra, #C44E2C);
   color: var(--color-terra, #C44E2C);
-}
-
-/* Cost preview and per-semester cost breakdown */
-.sk-costline {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--color-ink-soft, #5C4A3D);
-  margin: 0;
-}
-
-.sk-costs {
-  list-style: none;
-  margin: 0;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--color-line, #E5D4BD);
-  font-size: 0.85rem;
-}
-.sk-costs li { display: flex; justify-content: space-between; gap: 1rem; }
-.sk-costs li + li { margin-top: 0.3rem; }
-.sk-costs-h {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-mute, #8A7868);
-  margin-bottom: 0.4rem;
-  display: block !important;
-}
-
-/* Something happened that the player should not skim past */
-.sk-alert {
-  border: 1px solid var(--color-terra, #C44E2C);
-  color: var(--color-terra-deep, #9C3A1C);
-  padding: 0.8rem 0.9rem;
-  font-size: 0.88rem;
-  line-height: 1.5;
 }
 
 /* Deep asset card ------------------------------------------------------- */
@@ -729,60 +169,6 @@
 }
 .sk-modal .sk-cta { margin-top: 0.5rem; }
 
-/* Reveal ---------------------------------------------------------------- */
-
-.sk-reveal { max-width: 560px; }
-.sk-reveal-title { margin: 0; font-size: 1.9rem; font-variation-settings: "SOFT" 80; }
-
-.sk-reveal-card {
-  border: 1px solid var(--color-line, #E5D4BD);
-  padding: 1.1rem 1.1rem 1rem;
-}
-.sk-reveal-card h3 {
-  margin: 0.35rem 0 0.7rem;
-  font-size: 1.35rem;
-  color: var(--color-terra, #C44E2C);
-  font-variation-settings: "SOFT" 80;
-}
-.sk-reveal-card p {
-  margin: 0 0 0.7rem;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--color-ink-soft, #5C4A3D);
-}
-.sk-reveal-card p:last-child { margin-bottom: 0; }
-
-.sk-reveal-blind {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  color: var(--color-ink-mute, #8A7868);
-}
-.sk-reveal-lab {
-  display: block;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-size: 0.64rem;
-  margin-bottom: 0.2rem;
-}
-
-/* Final screen additions ------------------------------------------------ */
-
-.kf-settle,
-.kf-datanote {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--color-ink-mute, #8A7868);
-  margin: 0.4rem 0 0;
-}
-
-.kf-legend i.dashed {
-  background: repeating-linear-gradient(
-    to right,
-    var(--color-terra, #C44E2C) 0 4px,
-    transparent 4px 7px
-  ) !important;
-}
-
 /* =========================================================
    Class code (start screen)
    ========================================================= */
@@ -817,55 +203,237 @@
 .sk-link:hover { color: var(--color-ink, #2A1F18); }
 .sk-class .sk-note { margin: 0; text-align: left; }
 
+
 /* =========================================================
-   Hold (allocate screen) and own portfolio (result screen)
+   Shared by the board, the dialogs and the closing screen
    ========================================================= */
 
-.sk-hold { display: flex; flex-direction: column; gap: 0.5rem; }
+.sk-year { font-size: 2rem; line-height: 1; color: var(--color-ink, #2A1F18); }
+.sk-window { font-size: 2.2rem; line-height: 1.15; margin: 0; }
+.sk-note { font-size: 0.95rem; color: var(--color-ink-soft, #5C4A3D); margin: 0; }
+.sk .pos { color: #1B6060; }
+.sk .neg { color: var(--color-terra-deep, #9C3A1C); }
+.sk .num, .sk dd { font-family: var(--font-mono, "JetBrains Mono", monospace); font-variant-numeric: tabular-nums; }
+.sk-sub { font-size: 0.95rem; line-height: 1.4; color: var(--color-ink-soft, #5C4A3D); margin: 0; }
 
-.sk-own {
+.sk-board button:not(.sk-info), .sk-dialog button {
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-ink, #2A1F18);
+  border-radius: 6px;
+  background: var(--color-paper, #FFFFFF);
+  color: var(--color-ink, #2A1F18);
+  font: 600 1rem var(--font-sans, sans-serif);
+  cursor: pointer;
+}
+.sk-board button:hover:not(:disabled), .sk-dialog button:hover:not(:disabled) { background: #F5EDD9; }
+.sk-board button:active:not(:disabled), .sk-dialog button:active:not(:disabled) { transform: translateY(1px); }
+.sk-board button:disabled, .sk-dialog button:disabled {
+  border-color: var(--color-line, #E5D4BD);
+  color: #7A6858;
+  cursor: not-allowed;
+}
+.sk-board button.sk-go:not(:disabled), .sk-dialog button.sk-go:not(:disabled) {
+  background: var(--color-terra-deep, #9C3A1C);
+  border-color: var(--color-terra-deep, #9C3A1C);
+  color: #FFFFFF;
+}
+.sk-board button.sk-go:hover:not(:disabled), .sk-dialog button.sk-go:hover:not(:disabled) { background: #7F2E15; }
+.sk :is(button, input, select, .kf-scroll):focus-visible { outline: 3px solid var(--color-eco1, #1F6E6E); outline-offset: 2px; }
+
+/* The circle is small, the target is not. */
+.sk-info { position: relative; width: 1.5rem; height: 1.5rem; font-size: 0.95rem; color: var(--color-ink-soft, #5C4A3D); }
+.sk-info::after { content: ""; position: absolute; inset: -10px; }
+
+/* =========================================================
+   Board
+   ========================================================= */
+
+.sk-board {
+  width: 100%;
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.sk-side { position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.sk-board :is(h1, h2, h3, p, dl, dd, ul) { margin: 0; }
+.sk-board ul { list-style: none; padding: 0; }
+.sk-when h1 { font-size: 1.7rem; line-height: 1.15; }
+.sk-when p { font-size: 1rem; color: var(--color-ink-soft, #5C4A3D); }
+.sk-progress, .sk-lotbars div { height: 6px; margin-top: 0.5rem; border-radius: 3px; background: var(--color-line, #E5D4BD); overflow: hidden; }
+.sk-progress i { display: block; height: 100%; background: var(--color-terra, #C44E2C); }
+.sk-lotbars i { display: block; height: 100%; background: var(--color-eco1, #1F6E6E); }
+
+.sk-money { display: grid; gap: 1rem; }
+.sk-money dt { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; color: var(--color-ink-soft, #5C4A3D); }
+.sk-money dd { font-size: 1.3rem; line-height: 1.25; }
+.sk-money dd.big { font-size: 1.9rem; font-weight: 500; }
+.sk-money dd.sk-sub { font-family: inherit; font-size: 0.95rem; }
+
+.sk-stack { display: flex; gap: 2px; height: 18px; border-radius: 4px; overflow: hidden; margin-bottom: 0.5rem; background: var(--color-line, #E5D4BD); }
+.sk-mix li { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
+.sk-mix li i { width: 12px; height: 12px; border-radius: 3px; }
+.sk-mix li b { margin-left: auto; font: 400 1rem var(--font-mono, monospace); }
+
+.sk-auto { display: grid; gap: 0.5rem; font-size: 1rem; line-height: 1.4; }
+.sk-auto select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-ink, #2A1F18);
+  border-radius: 6px;
+  background: var(--color-paper, #FFFFFF);
+  color: inherit;
+  font: 1rem var(--font-sans, sans-serif);
+}
+.sk-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.sk-controls .sk-go { grid-column: 1 / -1; min-height: 52px; }
+
+.sk-main { display: grid; gap: 2rem; min-width: 0; }
+.sk-headline { font-size: 1.35rem; line-height: 1.35; max-width: 60ch; }
+.sk-notices { display: grid; gap: 0.5rem; }
+.sk-notices li { padding: 0.75rem 1rem; border: 1px solid var(--color-line, #E5D4BD); border-radius: 6px; background: #F5EDD9; font-size: 1rem; line-height: 1.45; }
+.sk-notices li.alert { border-color: var(--color-terra-deep, #9C3A1C); background: var(--color-paper, #FFFFFF); }
+
+.sk-main h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; margin-bottom: 0.75rem; }
+.sk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr)); gap: 1rem; }
+.sk-tile {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  padding: 0.75rem 0.9rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
   border: 1px solid var(--color-line, #E5D4BD);
-  font-size: 0.9rem;
-  font-weight: 600;
+  border-radius: 8px;
+  background: var(--color-paper, #FFFFFF);
 }
-.sk-own .pos, .sk-own .neg { font-family: var(--font-mono, "JetBrains Mono", monospace); white-space: nowrap; }
-.sk-own .pos { color: var(--color-eco1, #1F6E6E); }
-.sk-own .neg { color: var(--color-terra-deep, #9C3A1C); }
+.sk-tile header { display: flex; justify-content: space-between; align-items: start; gap: 0.5rem; }
+.sk-tile h3 { font-size: 1.15rem; line-height: 1.25; }
+.sk-spark { display: block; width: 100%; height: 56px; }
+.sk-tile dl { display: grid; gap: 0.25rem; margin-top: auto; }
+.sk-tile dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; font-size: 1rem; }
+.sk-tile dt { color: var(--color-ink-soft, #5C4A3D); }
+.sk-tile dd { margin-left: auto !important; font-size: 0.95rem; text-align: right; }
+.sk-lotbars { display: grid; gap: 0.5rem; font-size: 0.95rem; }
+.sk-act { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.25rem; }
 
-.sk-returns li > span { display: flex; flex-direction: column; }
-.sk-returns li > span:last-child { align-items: flex-end; white-space: nowrap; }
-.sk-returns small {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--color-ink-mute, #8A7868);
+@media (max-width: 900px) {
+  /* One column; the side panel dissolves so its controls can stay in reach. */
+  .sk-board { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  .sk-side { display: contents; }
+  .sk-money { grid-template-columns: 1fr 1fr; }
+  .sk-money div:nth-child(2) { grid-row: 1; grid-column: 1 / -1; }
+  .sk-money dd { font-size: 1.15rem; }
+  .sk-main { order: 1; }
+  .sk-mix { order: 2; }
+  .sk-controls {
+    order: 3;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 -1rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--color-line, #E5D4BD);
+    background: var(--color-bg, #FBF6EC);
+  }
 }
-.sk-returns .pos small, .sk-returns .neg small { color: inherit; }
 
 /* =========================================================
-   Reference portfolios (final card)
+   Trade dialog
    ========================================================= */
 
-.kf-whatif h3 {
-  font-family: var(--font-serif, "Fraunces", Georgia, serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 0 0 0.5rem;
-  font-variation-settings: "SOFT" 80, "WONK" 0;
+.sk-dialog {
+  width: min(480px, calc(100vw - 2rem));
+  max-height: 90dvh;
+  margin: auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-line, #E5D4BD);
+  border-radius: 8px;
+  background: var(--color-paper, #FFFFFF);
+  color: var(--color-ink, #2A1F18);
+  font-size: 1rem;
+  line-height: 1.5;
 }
-.kf-whatif p { margin: 0 0 0.75rem; font-size: 0.9rem; line-height: 1.55; color: var(--color-ink-soft, #5C4A3D); }
-.kf-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
-.kf-whatif table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-.kf-whatif th, .kf-whatif td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--color-line-soft, #EFE2CB); text-align: right; white-space: nowrap; }
-.kf-whatif th:first-child { text-align: left; white-space: normal; }
-.kf-whatif thead th { font-size: 0.75rem; font-weight: 600; color: var(--color-ink-mute, #8A7868); }
-.kf-whatif tbody th { font-weight: 500; }
-.kf-whatif td { font-family: var(--font-mono, "JetBrains Mono", monospace); }
-.kf-whatif tr.you th, .kf-whatif tr.you td { font-weight: 700; color: var(--color-terra-deep, #9C3A1C); }
-.kf-whatif .kf-note { font-size: 0.8rem; color: var(--color-ink-mute, #8A7868); }
+.sk-dialog::backdrop { background: rgba(42, 31, 24, 0.55); }
+.sk-dialog h2 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.2; }
+.sk-dialog p { margin: 0.5rem 0; color: var(--color-ink-soft, #5C4A3D); }
+.sk-dialog form > label { display: block; margin-top: 1rem; font-weight: 600; }
+.sk-amount { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+.sk-amount input {
+  flex: 1 1 7rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-ink, #2A1F18);
+  border-radius: 6px;
+  font: 1.15rem var(--font-mono, monospace);
+}
+.sk-terms { margin: 1rem 0 0; padding: 0; border: 0; }
+.sk-terms legend { padding: 0; font-weight: 600; }
+.sk-terms label { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; border-bottom: 1px solid var(--color-line, #E5D4BD); cursor: pointer; }
+.sk-terms input { width: 1.2rem; height: 1.2rem; accent-color: var(--color-terra-deep, #9C3A1C); }
+.sk-terms b { margin-left: auto; font: 500 1rem var(--font-mono, monospace); }
+#sk-cost { min-height: 4.5rem; }
+.sk-dialog-act { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+.sk-lots { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.sk-lots li { display: grid; gap: 0.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-line, #E5D4BD); }
+
+@media (max-width: 480px) {
+  .sk-dialog { padding: 1.25rem; }
+  .sk-amount input { flex-basis: 100%; }
+  .sk-amount button { flex: 1; }
+}
+
+/* =========================================================
+   Closing screen
+   ========================================================= */
+
+.kf-card { width: 100%; max-width: 920px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 1rem 3rem; font-size: 1.0625rem; line-height: 1.6; }
+.kf-card :is(h1, h2, h3, p, dl, dd) { margin: 0; }
+.kf-card h1 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); line-height: 1.15; }
+.kf-card h2 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 0.75rem; }
+.kf-card p { max-width: 68ch; }
+.kf-card .kf-note { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.5; color: var(--color-ink-soft, #5C4A3D); }
+.kf-scores { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: 1.5rem !important; }
+.kf-scores dt { color: var(--color-ink-soft, #5C4A3D); }
+.kf-scores dd { font-size: 1.7rem; font-weight: 500; line-height: 1.25; }
+.kf-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.95rem; }
+.kf-legend span { display: flex; align-items: center; gap: 0.4rem; }
+.kf-legend i { width: 1.4rem; height: 3px; }
+.kf-legend i.dashed { height: 0; border-top: 3px dashed var(--color-terra, #C44E2C); }
+
+.kf-scroll { overflow-x: auto; margin-top: 1rem; }
+.kf-card table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.kf-card :is(th, td) { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--color-line, #E5D4BD); text-align: right; white-space: nowrap; }
+.kf-card th { font-weight: 600; }
+.kf-card thead th { font-weight: 500; color: var(--color-ink-soft, #5C4A3D); }
+.kf-card th:first-child { text-align: left; white-space: normal; min-width: 8.5rem; }
+.kf-card td { font-family: var(--font-mono, monospace); font-size: 0.95rem; }
+.kf-card tr.you :is(th, td) { font-weight: 700; background: #F5EDD9; }
+.kf-bar { display: grid; grid-template-columns: 1fr 1fr; width: clamp(80px, 14vw, 150px); height: 14px; }
+.kf-bar i { height: 100%; min-width: 2px; }
+.kf-bar i.pos { grid-column: 2; background: var(--color-eco1, #1F6E6E); }
+.kf-bar i.neg { grid-column: 1; justify-self: end; background: var(--color-terra, #C44E2C); }
+
+.kf-sum { max-width: 34rem; }
+.kf-sum div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--color-line, #E5D4BD); }
+.kf-sum dd { white-space: nowrap; }
+.kf-sum .total { font-weight: 700; border-bottom: 0; }
+
+.kf-company { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 2rem; padding: 2rem 0; border-bottom: 1px solid var(--color-line, #E5D4BD); }
+.kf-company h3 { font-size: 1.5rem; line-height: 1.2; }
+.kf-company p { margin-top: 0.5rem; }
+.kf-company svg { width: 100%; height: auto; font-family: var(--font-sans, sans-serif); font-size: 14px; fill: var(--color-ink, #2A1F18); }
+.kf-story { grid-column: 1 / -1; }
+.kf-lessons { display: grid; gap: 0.5rem; margin: 0; padding-left: 1.2rem; max-width: 68ch; list-style: disc; }
+.kf-lessons li::marker { color: var(--color-mustard-deep, #A87A2A); }
+/* Background halo, so the line of one date does not cross the text of another. */
+.kf-mark { paint-order: stroke; stroke: var(--color-bg, #FBF6EC); stroke-width: 4px; }
+@media (max-width: 700px) {
+  .kf-company { grid-template-columns: minmax(0, 1fr); }
+  .kf-company svg { font-size: 16px; }
+}
+@media (max-width: 480px) { .kf-evolution text { font-size: 22px; } }
