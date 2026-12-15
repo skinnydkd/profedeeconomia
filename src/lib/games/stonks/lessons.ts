@@ -38,6 +38,9 @@ const TEXT = {
     deaths: (names: string, many: boolean) =>
       `${names} ${many ? 'desaparecieron' : 'desapareció'} durante tu partida. ` +
       'No fue por sorpresa: hubo años de señales que casi nadie quiso leer a tiempo.',
+    buyouts: (names: string) =>
+      `${names}: otra compañía absorbió la empresa y dejó de cotizar. ` +
+      'Sus accionistas cobraron lo que se pagó por cada acción, aunque ellos la hubieran comprado mucho más cara.',
     ahead: (gap: number) =>
       `Has terminado ${eur(gap)} por encima de «El Mercado», que se limitó a comprar el índice mundial y no vender nunca.`,
     behind: (gap: number) =>
@@ -64,6 +67,9 @@ const TEXT = {
     deaths: (names: string, many: boolean) =>
       `${names} ${many ? 'van desaparéixer' : 'va desaparéixer'} durant la teua partida. ` +
       'No va ser per sorpresa: hi va haver anys de senyals que quasi ningú no va voler llegir a temps.',
+    buyouts: (names: string) =>
+      `${names}: una altra companyia va absorbir l’empresa i va deixar de cotitzar. ` +
+      'Els accionistes van cobrar el que es va pagar per cada acció, encara que ells l’hagueren comprada molt més cara.',
     ahead: (gap: number) =>
       `Has acabat ${eur(gap)} per damunt de «El Mercat», que es va limitar a comprar l’índex mundial i no vendre mai.`,
     behind: (gap: number) =>
@@ -101,10 +107,11 @@ export function buildLessons(s: GameState, locale: Locale = 'es'): string[] {
   }
 
   // 4. A company on the board disappeared.
-  if (s.deaths.length > 0) {
-    const names = new Intl.ListFormat(locale).format(s.deaths.map((id) => assetMeta[id].realName!));
-    out.push(t.deaths(names, s.deaths.length > 1));
-  }
+  const names = (ids: typeof s.deaths) => new Intl.ListFormat(locale).format(ids.map((id) => assetMeta[id].realName!));
+  const bust = s.deaths.filter((id) => (assetMeta[id].finalReturn ?? -1) <= -1);
+  const bought = s.deaths.filter((id) => !bust.includes(id));
+  if (bust.length > 0) out.push(t.deaths(names(bust), bust.length > 1));
+  if (bought.length > 0) out.push(t.buyouts(names(bought)));
 
   // 5. Against the benchmark that did nothing at all.
   const gap = player - ai;

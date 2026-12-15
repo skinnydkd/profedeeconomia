@@ -29,7 +29,7 @@ export const COPY = {
       'Compra, ven o no toques res, i avança quan vulgues. No saps què ve: només veuràs la notícia del moment.',
     note: 'Cada partida sorteja 25 anys distints i cinc empreses distintes.',
     classNote: (code: string) =>
-      `Partida de classe ${code}: tot el que use este codi juga estos mateixos anys, amb les mateixes empreses i els mateixos imprevistos.`,
+      `Partida de classe ${code}: tots els que usen este codi juguen estos mateixos anys, amb les mateixes empreses i els mateixos imprevistos.`,
     start: 'Comença',
   },
 };

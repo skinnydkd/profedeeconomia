@@ -86,6 +86,9 @@ export function TradeDialog({ state, id, mode, onTrade, onClose }: Props) {
   const [text, setText] = useState('');
   const [term, setTerm] = useState<number>(2);
   useEffect(() => ref.current?.showModal(), []);
+  // Native close, so the browser returns the focus to the button that opened it;
+  // the dialog's close event then calls onClose.
+  const close = () => ref.current?.close();
 
   const isDeposit = id === 'deposito';
   const label = localizeAsset(assetMeta[id], locale).label;
@@ -94,7 +97,7 @@ export function TradeDialog({ state, id, mode, onTrade, onClose }: Props) {
   // Whole euros on screen; asking for all of them means the cents as well.
   const typed = Number(text);
   const amount = typed >= Math.floor(max) ? max : typed;
-  const valid = Number.isFinite(typed) && typed >= 1 && typed <= Math.ceil(max);
+  const valid = Number.isInteger(typed) && typed >= 1 && typed <= Math.ceil(max);
   const commission = valid ? amount * tradeRate(state, id) : 0;
   const tax = valid && mode === 'sell' ? taxDue(sell(state, id, amount)) - taxDue(state) : 0;
   const intro = localizeCard(cardFor(id), locale)?.body[0];
@@ -104,7 +107,7 @@ export function TradeDialog({ state, id, mode, onTrade, onClose }: Props) {
     if (!valid) return;
     onTrade((s) =>
       isDeposit ? openDeposit(s, term, amount) : mode === 'buy' ? buy(s, id, amount) : sell(s, id, amount));
-    onClose();
+    close();
   };
 
   return (
@@ -117,7 +120,7 @@ export function TradeDialog({ state, id, mode, onTrade, onClose }: Props) {
             <li key={l.id}>
               <strong>{c.lot(euros(l.principal), timeLeft(l.left, locale))}</strong>
               <span>{c.lose(euros(l.principal), euros(l.value - l.principal))}</span>
-              <button type="button" onClick={() => { onTrade((s) => cancelDeposit(s, l.id)); onClose(); }}>
+              <button type="button" onClick={() => { onTrade((s) => cancelDeposit(s, l.id)); close(); }}>
                 {c.cancelLot}
               </button>
             </li>
@@ -173,7 +176,7 @@ export function TradeDialog({ state, id, mode, onTrade, onClose }: Props) {
       )}
 
       <div class="sk-dialog-act">
-        <button type="button" onClick={onClose}>{c.close}</button>
+        <button type="button" onClick={close}>{c.close}</button>
         {!(isDeposit && mode === 'sell') && (
           <button type="submit" form="sk-trade" class="sk-go" disabled={!valid}>{verb}</button>
         )}
