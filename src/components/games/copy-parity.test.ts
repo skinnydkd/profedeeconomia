@@ -1,9 +1,11 @@
 import { describe, it, expect } from 'vitest';
 // stonks
 import { COPY as StonksStart } from './stonks/StartScreen';
-import { COPY as StonksNews } from './stonks/NewsScreen';
-import { COPY as StonksAllocate } from './stonks/AllocateScreen';
-import { COPY as StonksResult } from './stonks/ResultScreen';
+import { COPY as StonksNotices } from './stonks/SemesterNotices';
+import { COPY as StonksBoard } from './stonks/BoardScreen';
+import { COPY as StonksTrade } from './stonks/TradeDialog';
+import { COPY as StonksReveal } from './stonks/CompaniesReveal';
+import { COPY as StonksPrices } from './stonks/PriceCharts';
 import { COPY as StonksFinal } from './stonks/FinalScreen';
 import { COPY as StonksChart } from './stonks/EvolucionChart';
 // econopoly
@@ -67,9 +69,11 @@ import { COPY as InsPlayerWord } from './insider/screens/PlayerWordOrSilence';
  */
 const ISLANDS: [string, { es: Record<string, unknown>; ca: Record<string, unknown> }][] = [
   ['stonks/StartScreen', StonksStart],
-  ['stonks/NewsScreen', StonksNews],
-  ['stonks/AllocateScreen', StonksAllocate],
-  ['stonks/ResultScreen', StonksResult],
+  ['stonks/SemesterNotices', StonksNotices],
+  ['stonks/BoardScreen', StonksBoard],
+  ['stonks/TradeDialog', StonksTrade],
+  ['stonks/CompaniesReveal', StonksReveal],
+  ['stonks/PriceCharts', StonksPrices],
   ['stonks/FinalScreen', StonksFinal],
   ['stonks/EvolucionChart', StonksChart],
   ['econopoly/EconopolyGame', EcoPolyRoot],

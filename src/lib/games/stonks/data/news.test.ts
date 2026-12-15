@@ -1,5 +1,7 @@
 // src/lib/games/stonks/data/news.test.ts
 import { describe, it, expect } from 'vitest';
+import { ASSETS } from './assets';
+import { NEWS_CA } from '@/i18n/games/stonks-news-ca';
 import { NEWS, newsFor } from './news';
 import { MARKET_FIRST_YEAR, MARKET_LAST_YEAR } from './market';
 
@@ -56,5 +58,14 @@ describe('semester news', () => {
 
   it('answers with an empty string outside the range instead of throwing', () => {
     expect(newsFor(1950, 0)).toBe('');
+  });
+});
+
+describe('playing blind', () => {
+  it('never names a company of the game: the headline is read before that semester is played', () => {
+    for (const a of ASSETS.filter((x) => x.realName)) {
+      for (const n of NEWS) expect(n.text, `${n.year}-${n.half}`).not.toContain(a.realName!);
+      for (const [key, text] of Object.entries(NEWS_CA)) expect(text, key).not.toContain(a.realName!);
+    }
   });
 });

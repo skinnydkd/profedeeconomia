@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/locale';
 import { finalize } from './engine';
 import { assetMeta } from './data/assets';
 
-const eur = (n: number): string => `${Math.round(n).toLocaleString('es-ES')} €`;
+const eur = (n: number): string => `${Math.round(n).toLocaleString('es-ES', { useGrouping: 'always' })}\u00a0€`;
 const pct = (n: number): string => `${Math.round(n * 100)} %`;
 
 /**
@@ -35,11 +35,12 @@ const TEXT = {
     concentration: (share: number) =>
       `Llegaste a tener el ${pct(share)} de todo tu patrimonio en una sola empresa. ` +
       'Cuando sale bien parece visión de futuro; cuando sale mal no hay de dónde agarrarse.',
-    and: ' y ',
     deaths: (names: string, many: boolean) =>
       `${names} ${many ? 'desaparecieron' : 'desapareció'} durante tu partida. ` +
-      `No ${many ? 'quebraron' : 'quebró'} por sorpresa: ${many ? 'quebraron' : 'quebró'} ` +
-      'después de años de señales que casi nadie quiso leer a tiempo.',
+      'No fue por sorpresa: hubo años de señales que casi nadie quiso leer a tiempo.',
+    buyouts: (names: string) =>
+      `${names}: otra compañía absorbió la empresa y dejó de cotizar. ` +
+      'Sus accionistas cobraron lo que se pagó por cada acción, aunque ellos la hubieran comprado mucho más cara.',
     ahead: (gap: number) =>
       `Has terminado ${eur(gap)} por encima de «El Mercado», que se limitó a comprar el índice mundial y no vender nunca.`,
     behind: (gap: number) =>
@@ -63,11 +64,12 @@ const TEXT = {
     concentration: (share: number) =>
       `Vas arribar a tindre el ${pct(share)} de tot el teu patrimoni en una sola empresa. ` +
       'Quan ix bé pareix visió de futur; quan ix malament no hi ha on agafar-se.',
-    and: ' i ',
     deaths: (names: string, many: boolean) =>
       `${names} ${many ? 'van desaparéixer' : 'va desaparéixer'} durant la teua partida. ` +
-      `No ${many ? 'van fer' : 'va fer'} fallida per sorpresa: ${many ? 'la van fer' : 'la va fer'} ` +
-      'després d’anys de senyals que quasi ningú no va voler llegir a temps.',
+      'No va ser per sorpresa: hi va haver anys de senyals que quasi ningú no va voler llegir a temps.',
+    buyouts: (names: string) =>
+      `${names}: una altra companyia va absorbir l’empresa i va deixar de cotitzar. ` +
+      'Els accionistes van cobrar el que es va pagar per cada acció, encara que ells l’hagueren comprada molt més cara.',
     ahead: (gap: number) =>
       `Has acabat ${eur(gap)} per damunt de «El Mercat», que es va limitar a comprar l’índex mundial i no vendre mai.`,
     behind: (gap: number) =>
@@ -92,7 +94,8 @@ export function buildLessons(s: GameState, locale: Locale = 'es'): string[] {
 
   // 1. Nominal euros grew and purchasing power did not follow.
   if (first && last && last.nominal > first.nominal && last.real < last.nominal * 0.9) {
-    out.push(t.inflation(last.nominal, s.startYear, last.real));
+    // Same after-tax figure as the headline above it, deflated by the same index.
+    out.push(t.inflation(player, s.startYear, (player * last.real) / last.nominal));
   }
 
   // 2. What moving the portfolio actually cost.
@@ -104,10 +107,11 @@ export function buildLessons(s: GameState, locale: Locale = 'es'): string[] {
   }
 
   // 4. A company on the board disappeared.
-  if (s.deaths.length > 0) {
-    const names = s.deaths.map((id) => assetMeta[id].realName).join(t.and);
-    out.push(t.deaths(names, s.deaths.length > 1));
-  }
+  const names = (ids: typeof s.deaths) => new Intl.ListFormat(locale).format(ids.map((id) => assetMeta[id].realName!));
+  const bust = s.deaths.filter((id) => (assetMeta[id].finalReturn ?? -1) <= -1);
+  const bought = s.deaths.filter((id) => !bust.includes(id));
+  if (bust.length > 0) out.push(t.deaths(names(bust), bust.length > 1));
+  if (bought.length > 0) out.push(t.buyouts(names(bought)));
 
   // 5. Against the benchmark that did nothing at all.
   const gap = player - ai;

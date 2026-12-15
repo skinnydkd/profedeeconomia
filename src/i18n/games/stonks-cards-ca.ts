@@ -14,6 +14,16 @@ export const CARD_BODIES_CA: Record<string, { title: string; body: string[] }> =
       'No servix per a fer créixer un patrimoni. Servix per a dos coses concretes: la despesa dels pròxims mesos i l’imprevist que no vols cobrir venent justament quan el mercat està en mínims.',
     ],
   },
+  cuenta: {
+    title: 'Compte d’estalvi',
+    body: [
+      'És la llibreta o el compte de tota la vida: deixes els diners al banc, et paga un interés xicotet i els retires quan vols, sense avisar i sense penalització.',
+      'L’interés ix del mateix lloc que el d’un depòsit: el banc presta els teus diners més cars del que te’ls paga a tu. Com que te’ls pots emportar qualsevol dia, et paga molt menys que si et compromets a no tocar-los.',
+      'El risc és el mateix que el de l’efectiu, un poc més a poc a poc. El saldo no baixa mai, però si el compte paga un 2 % i els preus pugen un 10 %, cada any compres un 8 % menys amb eixos diners.',
+      'El 1983 les llibretes i els comptes corrents espanyols pagaven de mitjana al voltant d’un 2 %, mentre que els depòsits a termini passaven del 10 %. El 2015 els comptes a la vista de les famílies pagaven un 0,12 %, segons el Banc d’Espanya.',
+      'No servix per a fer créixer un patrimoni. Servix per al coixí: els diners que pots necessitar demà i que no vols haver d’aconseguir venent una altra cosa.',
+    ],
+  },
   deposito: {
     title: 'Depòsit a termini',
     body: [

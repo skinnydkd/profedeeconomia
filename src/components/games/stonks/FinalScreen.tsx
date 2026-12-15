@@ -1,12 +1,16 @@
 /** @jsxImportSource preact */
-import type { GameState } from '@/lib/games/stonks/types';
-import { finalize, WINDOW_YEARS, TOTAL_ROUNDS } from '@/lib/games/stonks/engine';
+import type { AssetId, GameState } from '@/lib/games/stonks/types';
+import { finalize, profit, WINDOW_YEARS, TOTAL_ROUNDS } from '@/lib/games/stonks/engine';
 import { buildLessons } from '@/lib/games/stonks/lessons';
 import { cpiIndex, toReal } from '@/lib/games/stonks/money';
 import {
   REFERENCES, runReference, maxDrawdown, CONTRIBUTED_REAL, type ReferenceId,
 } from '@/lib/games/stonks/references';
+import { assetMeta } from '@/lib/games/stonks/data/assets';
+import { localizeAsset } from '@/i18n/games/stonks-ca';
+import { CompaniesReveal } from './CompaniesReveal';
 import { EvolucionChart } from './EvolucionChart';
+import { euros, signedEuros, tone } from './format';
 import { useGameLocale } from '../locale-context';
 
 // Final card: what the 25 years came to after tax, in euros and in purchasing
@@ -14,17 +18,35 @@ import { useGameLocale } from '../locale-context';
 
 export const COPY = {
   es: {
-    eyebrow: (from: number, to: number) => `${from} — ${to} · ${WINDOW_YEARS} años`,
-    verdictPre: 'Has',
-    won: 'ganado a',
-    lost: 'perdido contra',
-    verdictPost: '«El Mercado»',
+    won: (from: number, to: number, gap: string) =>
+      `Has jugado de ${from} a ${to} y has ganado a «El Mercado» por ${gap}`,
+    lost: (from: number, to: number, gap: string) =>
+      `Has jugado de ${from} a ${to} y «El Mercado» te ha ganado por ${gap}`,
     patrimonio: 'Tu patrimonio',
     ai: '«El Mercado»',
     settle: 'Cifras después de liquidar y pagar los impuestos sobre las plusvalías.',
     legendYou: 'Tú, en euros',
     legendReal: 'Tú, en poder adquisitivo',
     legendAi: '«El Mercado»',
+    productsTitle: 'Qué ha hecho cada producto',
+    productsIntro: (best: string, gain: string, worst: string | null, loss: string) =>
+      `Lo que más te ha dado: ${best} (${gain}).` + (worst ? ` Lo que peor ha salido: ${worst} (${loss}).` : ''),
+    noProducts: 'No has invertido en nada: todo ha estado en efectivo los 25 años.',
+    colProduct: 'Producto',
+    colIn: 'Has puesto',
+    colOut: 'Has sacado',
+    colValue: 'Valor final',
+    colGain: 'Ganancia',
+    productsNote:
+      'La ganancia es lo que has sacado más el valor final, menos lo que has puesto. Ya descuenta las comisiones, no los impuestos.',
+    sumTitle: 'De dónde sale tu dinero',
+    sum: {
+      received: 'Capital inicial e ingresos',
+      events: 'Imprevistos',
+      products: 'Ganancia de los productos',
+      tax: 'Impuestos',
+      total: 'Tu patrimonio',
+    },
     lessonsTitle: 'Lo que ha pasado en tu partida',
     classCode: (code: string) => `Partida de clase ${code}`,
     whatIf: '¿Y si no hubieras tocado nada?',
@@ -43,27 +65,46 @@ export const COPY = {
       bolsa_es: 'Todo en bolsa española',
     },
     contributed: (total: string, y: number) =>
-      `Entre el capital inicial y los ingresos habéis puesto ${total} € en euros de ${y}. ` +
+      `Entre el capital inicial y los ingresos habéis puesto ${total} en euros de ${y}. ` +
       'Quien acaba por debajo de esa cifra en la tercera columna ha perdido poder de compra, aunque tenga más euros.',
     caidaNote:
       'Mayor caída: lo máximo que llegó a bajar el patrimonio desde un máximo anterior, con los ingresos ya sumados.',
     dataNote:
-      'Rendimientos anuales históricos redondeados y no auditados; el reparto por semestres ' +
-      'sigue el método documentado en el código.',
+      'Rendimientos anuales históricos redondeados y no auditados. El interés de la cuenta de ahorro sale del ' +
+      'Banco de España para 1974-1993 y 2015-2025, y es una estimación en el resto. Lo que paga de más o de ' +
+      'menos cada plazo de los depósitos es una hipótesis del juego.',
     restart: 'Jugar otra vez',
   },
   ca: {
-    eyebrow: (from: number, to: number) => `${from} — ${to} · ${WINDOW_YEARS} anys`,
-    verdictPre: 'Has',
-    won: 'guanyat',
-    lost: 'perdut contra',
-    verdictPost: '«El Mercat»',
+    won: (from: number, to: number, gap: string) =>
+      `Has jugat de ${from} a ${to} i has guanyat «El Mercat» per ${gap}`,
+    lost: (from: number, to: number, gap: string) =>
+      `Has jugat de ${from} a ${to} i «El Mercat» t’ha guanyat per ${gap}`,
     patrimonio: 'El teu patrimoni',
     ai: '«El Mercat»',
     settle: 'Xifres després de liquidar i pagar els impostos sobre les plusvàlues.',
     legendYou: 'Tu, en euros',
     legendReal: 'Tu, en poder adquisitiu',
     legendAi: '«El Mercat»',
+    productsTitle: 'Què ha fet cada producte',
+    productsIntro: (best: string, gain: string, worst: string | null, loss: string) =>
+      `El que més t’ha donat: ${best} (${gain}).` + (worst ? ` El que pitjor ha eixit: ${worst} (${loss}).` : ''),
+    noProducts: 'No has invertit en res: tot ha estat en efectiu els 25 anys.',
+    colProduct: 'Producte',
+    colIn: 'Hi has posat',
+    colOut: 'N’has tret',
+    colValue: 'Valor final',
+    colGain: 'Guany',
+    productsNote:
+      'El guany és el que n’has tret més el valor final, menys el que hi has posat. Ja descompta les comissions, no els impostos.',
+    sumTitle: 'D’on ixen els teus diners',
+    sum: {
+      received: 'Capital inicial i ingressos',
+      events: 'Imprevistos',
+      products: 'Guany dels productes',
+      tax: 'Impostos',
+      total: 'El teu patrimoni',
+    },
     lessonsTitle: 'El que ha passat en la teua partida',
     classCode: (code: string) => `Partida de classe ${code}`,
     whatIf: 'I si no hagueres tocat res?',
@@ -82,13 +123,14 @@ export const COPY = {
       bolsa_es: 'Tot en borsa espanyola',
     },
     contributed: (total: string, y: number) =>
-      `Entre el capital inicial i els ingressos heu posat ${total} € en euros de ${y}. ` +
+      `Entre el capital inicial i els ingressos heu posat ${total} en euros de ${y}. ` +
       'Qui acaba per davall d’eixa xifra en la tercera columna ha perdut poder de compra, encara que tinga més euros.',
     caidaNote:
       'Major caiguda: el màxim que va arribar a baixar el patrimoni des d’un màxim anterior, amb els ingressos ja sumats.',
     dataNote:
-      'Rendiments anuals històrics arredonits i no auditats; el repartiment per semestres ' +
-      'segueix el mètode documentat al codi.',
+      'Rendiments anuals històrics arredonits i no auditats. L’interés del compte d’estalvi ix del ' +
+      'Banc d’Espanya per a 1974-1993 i 2015-2025, i és una estimació en la resta. El que paga de més o de ' +
+      'menys cada termini dels depòsits és una hipòtesi del joc.',
     restart: 'Torna a jugar',
   },
 };
@@ -98,18 +140,38 @@ interface Props {
   onRestart: () => void;
 }
 
-const euros = (n: number) => Math.round(n).toLocaleString('es-ES');
-
 export function FinalScreen({ state, onRestart }: Props) {
   const locale = useGameLocale();
   const c = COPY[locale];
-  const { player, ai } = finalize(state);
-  const won = player >= ai;
-  const from = state.history[0]?.year ?? state.startYear;
-  const to = state.history.at(-1)?.year ?? state.startYear + WINDOW_YEARS - 1;
+  const { player, ai, tax } = finalize(state);
+  const from = state.startYear;
+  const to = from + WINDOW_YEARS - 1;
+
+  const products = (Object.keys(state.flows) as AssetId[])
+    .map((id) => {
+      const { label } = localizeAsset(assetMeta[id], locale);
+      const { realName } = assetMeta[id];
+      return {
+        id,
+        label: realName ? `${realName} (${label})` : label,
+        flow: state.flows[id]!,
+        value: state.holdings[id].value,
+        gain: profit(state, id).gain,
+      };
+    })
+    .sort((a, b) => b.gain - a.gain);
+  const widest = Math.max(...products.map((p) => Math.abs(p.gain)), 1);
+  const best = products[0];
+  const worst = products.length > 1 ? products.at(-1)! : null;
+  const sum = [
+    { label: c.sum.received, value: state.received },
+    { label: c.sum.events, value: state.eventsNet },
+    { label: c.sum.products, value: products.reduce((total, p) => total + p.gain, 0) },
+    { label: c.sum.tax, value: -(state.totalTax + tax) },
+  ];
 
   const deflate = (n: number) => toReal(n, cpiIndex(state.startYear, TOTAL_ROUNDS));
-  const pct = (n: number) => (Math.round(n * 100) ? `−${Math.round(n * 100)} %` : '0 %');
+  const fallOf = (n: number) => (Math.round(n * 100) ? `−${Math.round(n * 100)} %` : '0 %');
   const refIds = Object.keys(REFERENCES) as ReferenceId[];
   const table = [
     { key: 'you', label: c.you, final: player, real: deflate(player), fall: maxDrawdown(state.history.map((h) => h.nominal)) },
@@ -122,59 +184,88 @@ export function FinalScreen({ state, onRestart }: Props) {
 
   return (
     <div class="kf-card">
-      <div class="kf-eyebrow">
-        {c.eyebrow(from, to)}
-        {state.classCode && ` · ${c.classCode(state.classCode)}`}
-      </div>
+      <header>
+        <h1 class="serif">{(player >= ai ? c.won : c.lost)(from, to, euros(Math.abs(player - ai)))}</h1>
+        {state.classCode && <p>{c.classCode(state.classCode)}</p>}
+        <dl class="kf-scores">
+          <div><dt>{c.patrimonio}</dt><dd>{euros(player)}</dd></div>
+          <div><dt>{c.ai}</dt><dd>{euros(ai)}</dd></div>
+        </dl>
+        <p class="kf-note">{c.settle}</p>
+      </header>
 
-      <div class="kf-verdict serif">
-        {c.verdictPre} <span class="ac">{won ? c.won : c.lost}</span> {c.verdictPost}
-      </div>
-
-      <div class="kf-scores">
-        <div class="kf-score you">
-          <div class="l">{c.patrimonio}</div>
-          <div class="v">{euros(player)} €</div>
-        </div>
-        <div class="kf-score ai">
-          <div class="l">{c.ai}</div>
-          <div class="v">{euros(ai)} €</div>
-        </div>
-      </div>
-      <p class="kf-settle">{c.settle}</p>
-
-      <div class="kf-chart">
+      <div>
         <EvolucionChart history={state.history} />
         <div class="kf-legend">
-          <span>
-            <i style={{ background: '#C44E2C' }} />
-            {c.legendYou}
-          </span>
-          <span>
-            <i class="dashed" style={{ background: '#C44E2C' }} />
-            {c.legendReal}
-          </span>
-          <span>
-            <i style={{ background: '#8A7868' }} />
-            {c.legendAi}
-          </span>
+          <span><i style={{ background: '#C44E2C' }} />{c.legendYou}</span>
+          <span><i class="dashed" />{c.legendReal}</span>
+          <span><i style={{ background: '#8A7868' }} />{c.legendAi}</span>
         </div>
       </div>
 
-      <div class="kf-lessons">
-        <h3 class="serif">{c.lessonsTitle}</h3>
-        <ul>
-          {buildLessons(state, locale).map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ul>
-        <p class="kf-note">{c.dataNote}</p>
-      </div>
+      <section>
+        <h2 class="serif">{c.productsTitle}</h2>
+        {best ? (
+          <>
+            <p>{c.productsIntro(best.label, signedEuros(best.gain), worst?.label ?? null, signedEuros(worst?.gain ?? 0))}</p>
+            <div class="kf-scroll" tabIndex={0} role="region" aria-label={c.productsTitle}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{c.colProduct}</th>
+                    <td aria-hidden="true" />
+                    <th scope="col">{c.colIn}</th>
+                    <th scope="col">{c.colOut}</th>
+                    <th scope="col">{c.colValue}</th>
+                    <th scope="col">{c.colGain}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {products.map((p) => (
+                    <tr key={p.id}>
+                      <th scope="row">{p.label}</th>
+                      <td aria-hidden="true">
+                        <div class="kf-bar">
+                          <i class={p.gain < 0 ? 'neg' : 'pos'} style={{ width: `${(Math.abs(p.gain) / widest) * 100}%` }} />
+                        </div>
+                      </td>
+                      <td>{euros(p.flow.in)}</td>
+                      <td>{euros(p.flow.out)}</td>
+                      <td>{euros(p.value)}</td>
+                      <td class={tone(p.gain)}>{signedEuros(p.gain)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="kf-note">{c.productsNote}</p>
+          </>
+        ) : <p>{c.noProducts}</p>}
+      </section>
 
-      <div class="kf-whatif">
-        <h3 class="serif">{c.whatIf}</h3>
+      <section>
+        <h2 class="serif">{c.sumTitle}</h2>
+        <dl class="kf-sum">
+          {sum.map((r, i) => (
+            <div key={r.label}><dt>{r.label}</dt><dd>{i === 0 ? euros(r.value) : signedEuros(r.value)}</dd></div>
+          ))}
+          <div class="total"><dt>{c.sum.total}</dt><dd>{euros(player)}</dd></div>
+        </dl>
+      </section>
+
+      <CompaniesReveal state={state} />
+
+      <section>
+        <h2 class="serif">{c.lessonsTitle}</h2>
+        <ul class="kf-lessons">
+          {buildLessons(state, locale).map((l) => <li key={l}>{l}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="serif">{c.whatIf}</h2>
         <p>{c.whatIfIntro}</p>
-        <div class="kf-scroll">
+        <div class="kf-scroll" tabIndex={0} role="region" aria-label={c.whatIf}>
           <table>
             <thead>
               <tr>
@@ -188,9 +279,9 @@ export function FinalScreen({ state, onRestart }: Props) {
               {table.map((row) => (
                 <tr key={row.key} class={row.key === 'you' ? 'you' : undefined}>
                   <th scope="row">{row.label}</th>
-                  <td>{euros(row.final)} €</td>
-                  <td>{euros(row.real)} €</td>
-                  <td>{pct(row.fall)}</td>
+                  <td>{euros(row.final)}</td>
+                  <td>{euros(row.real)}</td>
+                  <td>{fallOf(row.fall)}</td>
                 </tr>
               ))}
             </tbody>
@@ -198,15 +289,10 @@ export function FinalScreen({ state, onRestart }: Props) {
         </div>
         <p class="kf-note">{c.contributed(euros(CONTRIBUTED_REAL), state.startYear)}</p>
         <p class="kf-note">{c.caidaNote}</p>
-      </div>
+      </section>
 
-      <p class="kf-datanote">{c.dataNote}</p>
-
-      <div class="kf-cta">
-        <button class="kf-cta-primary" onClick={onRestart}>
-          {c.restart}
-        </button>
-      </div>
+      <p class="kf-note">{c.dataNote}</p>
+      <button class="sk-cta" onClick={onRestart}>{c.restart}</button>
     </div>
   );
 }

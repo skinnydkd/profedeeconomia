@@ -1,13 +1,13 @@
 // src/lib/games/stonks/engine.ts
-import type { AssetId, AssetMeta, GameState, Position, StockId } from './types';
+import type { AssetId, AssetMeta, GameState, Position, SemesterReport, StockId } from './types';
 import { capitalGainsTax, commissionRate, cpiIndex, toReal } from './money';
-import { semesterReturn } from './data/market';
+import { ANNUAL, semesterReturn } from './data/market';
 import {
   ASSETS, ASSET_IDS, assetMeta, isAvailable, STAR_STOCKS,
-  INITIAL_CASH, INCOME_PER_SEMESTER, LIFE_EVENTS, LIFE_EVENT_CHANCE,
+  INITIAL_CASH, INCOME_PER_SEMESTER, LIFE_EVENTS, LIFE_EVENT_CHANCE, DEPOSIT_TERMS,
 } from './data';
 import { aiAdvance } from './ai';
-import { credit, offeredIds, payFrom, rebalance, sumCosts, sumValues } from './advance-core';
+import { addCash, bookFlow, breakLot, credit, liquidate, payFrom, sumCosts, sumValues, withLots } from './advance-core';
 
 export const WINDOW_YEARS = 25;
 export const TOTAL_ROUNDS = WINDOW_YEARS * 2;
@@ -102,34 +102,37 @@ export function drawStocks(startYear: number, rng: () => number): StockId[] {
 export const emptyHoldings = (): Record<AssetId, Position> =>
   Object.fromEntries(ASSET_IDS.map((id) => [id, { value: 0, cost: 0 }])) as Record<AssetId, Position>;
 
-export const zeroAllocation = (): Record<AssetId, number> =>
-  Object.fromEntries(ASSET_IDS.map((id) => [id, 0])) as Record<AssetId, number>;
-
 /** With a class code the window and the companies come from the code, not from `rng`. */
 export function createInitialState(rng: () => number = Math.random, classCode: string | null = null): GameState {
   if (classCode) rng = seededRng(seedFromCode(classCode));
   const startYear = drawWindow(rng);
   const holdings = emptyHoldings();
-  // Initial capital is defined in start-year euros, so every window opens the same.
-  holdings.efectivo = { value: INITIAL_CASH, cost: INITIAL_CASH };
+  // Initial capital is defined in start-year euros, so every window opens the
+  // same. The first pay packet is already in it: income lands at the START of
+  // each semester, or the player would lose one semester of return on every
+  // euro they earn against a benchmark that invests on payday.
+  const cash = INITIAL_CASH + INCOME_PER_SEMESTER;
+  holdings.efectivo = { value: cash, cost: cash };
   return {
     startYear,
     round: 0,
     stocks: drawStocks(startYear, rng),
-    seenCards: [],
     holdings,
-    allocation: zeroAllocation(),
-    lastAllocation: null,
+    lots: [],
+    nextLotId: 1,
+    flows: {},
+    trades: [],
+    autoInvest: null,
     classCode,
     pendingGain: 0,
+    received: cash,
+    eventsNet: 0,
+    totalTax: 0,
     totalCosts: 0,
     peakStockShare: 0,
     ai: { value: INITIAL_CASH, cost: INITIAL_CASH },
-    lastEvent: null,
-    lastReturns: null,
-    lastGains: null,
-    lastCosts: null,
-    lastDeath: null,
+    lastReturns: {},
+    report: null,
     deaths: [],
     history: [],
     phase: 'start',
@@ -146,7 +149,7 @@ export function availableAssets(s: GameState): AssetMeta[] {
   });
 }
 
-// ── Semester advance ──────────────────────────────────────────────────────
+// ── Figures for the board ─────────────────────────────────────────────────
 
 export const netWorth = (s: GameState): number => sumValues(s.holdings);
 
@@ -157,208 +160,235 @@ export const realNetWorth = (s: GameState): number =>
 export const inflate = (amount: number, s: GameState): number =>
   amount * cpiIndex(s.startYear, s.round);
 
-export const allocationSum = (s: GameState): number =>
-  availableAssets(s).reduce((sum, a) => sum + (s.allocation[a.id] || 0), 0);
+/** «El Mercado» with this semester's pay packet invested, so it compares with `netWorth`. */
+export const marketWorth = (s: GameState): number =>
+  s.round >= TOTAL_ROUNDS
+    ? s.ai.value
+    : s.ai.value + inflate(INCOME_PER_SEMESTER, s) * (1 - commissionRate(currentYear(s)));
 
-export const isAllocationValid = (s: GameState): boolean => allocationSum(s) === 100;
+/** Tax already owed for what has been sold; it is collected when the semester is played. */
+export const taxDue = (s: GameState): number => capitalGainsTax(s.pendingGain);
 
-/**
- * The semester's pay packet, in the player's cash before they allocate.
- *
- * Income arrives at the START of the semester on purpose. Paying it at the end
- * would cost the player one semester of return on every euro they earn, and a
- * benchmark that invests on payday would then beat a perfectly passive player
- * by about 2 % over 25 years for a reason no student could ever discover.
- */
-const withIncome = (s: GameState): Record<AssetId, Position> => ({
-  ...s.holdings,
-  efectivo: credit(s.holdings.efectivo, inflate(INCOME_PER_SEMESTER, s)),
-});
+/** Cash the player may spend: what is in hand minus the tax set aside. */
+export const spendable = (s: GameState): number =>
+  Math.max(0, s.holdings.efectivo.value - taxDue(s));
 
-interface Plan {
-  holdings: Record<AssetId, Position>;
-  commission: number;
-  tax: number;
+/** Accumulated profit of a product, in euros and over the most money ever put in it. */
+export function profit(s: GameState, id: AssetId): { gain: number; pct: number } {
+  const f = s.flows[id];
+  if (!f) return { gain: 0, pct: 0 };
+  const gain = f.out + s.holdings[id].value - f.in;
+  return { gain, pct: f.peak > 0 ? gain / f.peak : 0 };
 }
 
 /**
- * Price the move, then execute it against what is left after paying for it.
- *
- * Two passes: the first prices the trade against the whole pot, the second
- * allocates the pot minus that bill. The alternative — allocate everything,
- * then bill — leaves a player who chose 100 % equities with no cash to pay
- * with, forcing a sale and a phantom tax charge every single semester.
- *
- * The second pass moves marginally less than the first, so the bill is a
- * hair's breadth high. It is quoted from the first pass either way, which is
- * what keeps previewCost honest: the figure shown is the figure charged.
+ * Price of a product since the window opened (or since it was listed), 100 at
+ * the first point. `round` is the semester the price OPENS, so nothing beyond
+ * `untilRound` is ever shown to a player who is still in it.
  */
-function planSemester(s: GameState, holdings: Record<AssetId, Position>): Plan {
-  const offered = offeredIds(availableAssets(s));
-  const total = sumValues(holdings);
-
-  const priced = rebalance(holdings, s.allocation, offered, total);
-  const commission = priced.turnover * commissionRate(currentYear(s));
-  const tax = capitalGainsTax(priced.realised + s.pendingGain);
-
-  const executed = rebalance(holdings, s.allocation, offered, Math.max(0, total - commission - tax));
-  return { holdings: executed.holdings, commission, tax };
-}
-
-/**
- * A hold needs a previous split to buy by, so the first semester cannot be one.
- * Nor can a semester whose pending tax bill (left by a forced sale) is larger
- * than the income: paying it would mean selling, and a hold never sells.
- */
-export const canHold = (s: GameState): boolean =>
-  !!s.lastAllocation && capitalGainsTax(s.pendingGain) <= inflate(INCOME_PER_SEMESTER, s);
-
-/**
- * The board as it opens: the last confirmed split, minus whatever can no longer
- * be bought. A company that died leaves its share unassigned on purpose, so the
- * player has to decide where that money goes.
- */
-export function openingAllocation(s: GameState): Record<AssetId, number> {
-  const next = zeroAllocation();
-  if (!s.lastAllocation) return next;
-  for (const a of availableAssets(s)) next[a.id] = s.lastAllocation[a.id] || 0;
-  return next;
-}
-
-/**
- * Hold: sell nothing, and buy with this semester's income by the last confirmed
- * split. Whatever that split kept in cash, or pointed at an asset that no longer
- * trades, stays in cash.
- *
- * Nothing is sold, so no gain is realised and the only cost is the commission
- * on what is bought. This is the buy-and-hold the benchmark plays, and the two
- * must cost the same: a holder of 100 % world index stays level with it.
- */
-function planHold(s: GameState, holdings: Record<AssetId, Position>): Plan {
-  const last = s.lastAllocation ?? zeroAllocation();
-  const income = inflate(INCOME_PER_SEMESTER, s);
-  const targets = availableAssets(s).filter((a) => a.id !== 'efectivo' && (last[a.id] || 0) > 0);
-  const share = (id: AssetId): number => (last[id] || 0) / 100;
-
-  // Only gains left over from a forced sale: a hold realises none. It comes out
-  // of the income first (canHold guarantees it fits), and the rest is invested.
-  const tax = capitalGainsTax(s.pendingGain);
-  const toInvest = income - tax;
-  const commission = toInvest * targets.reduce((sum, a) => sum + share(a.id), 0) * commissionRate(currentYear(s));
-  const budget = toInvest - commission;
-
-  const next = { ...holdings };
-  let spent = commission + tax;
-  for (const a of targets) {
-    const amount = budget * share(a.id);
-    next[a.id] = credit(next[a.id], amount);
-    spent += amount;
+export function priceSeries(id: AssetId, startYear: number, untilRound: number): { round: number; price: number }[] {
+  const out: { round: number; price: number }[] = [];
+  let price = 100;
+  for (let r = 0; r < untilRound; r++) {
+    const ret = semesterReturn(id, startYear + Math.floor(r / 2), (r % 2) as 0 | 1);
+    if (ret === null) continue;
+    if (out.length === 0) out.push({ round: r, price });
+    price *= 1 + ret;
+    out.push({ round: r + 1, price });
   }
-  // `holdings` already includes the income, so cash always covers `spent`.
-  next.efectivo = { value: next.efectivo.value - spent, cost: next.efectivo.cost - spent };
-  return { holdings: next, commission, tax };
+  return out;
 }
 
-const plan = (s: GameState, hold: boolean): Plan =>
-  hold && canHold(s) ? planHold(s, withIncome(s)) : planSemester(s, withIncome(s));
+// ── Buying and selling ────────────────────────────────────────────────────
 
-/** What confirming the current allocation (or holding) would cost, shown before committing. */
-export function previewCost(s: GameState, hold = false): { commission: number; tax: number } {
-  const { commission, tax } = plan(s, hold);
-  return { commission, tax };
+/** The bank charges nothing to move money in and out of its own accounts. */
+export const tradeRate = (s: GameState, id: AssetId): number =>
+  id === 'cuenta' ? 0 : commissionRate(currentYear(s));
+
+const tradeable = (s: GameState, id: AssetId): boolean =>
+  id !== 'efectivo' && id !== 'deposito' && availableAssets(s).some((a) => a.id === id);
+
+/** Put `amount` € of cash into a product. The commission comes out of that amount. */
+export function buy(s: GameState, id: AssetId, amount: number): GameState {
+  const spent = Math.min(amount, spendable(s));
+  if (!(spent > 0) || !tradeable(s, id)) return s;
+  const commission = spent * tradeRate(s, id);
+  const paid = addCash(s, -spent);
+  return {
+    ...paid,
+    holdings: { ...paid.holdings, [id]: credit(paid.holdings[id], spent - commission) },
+    flows: bookFlow(s.flows, id, spent),
+    trades: [...s.trades, { round: s.round, id, kind: 'buy' }],
+    totalCosts: s.totalCosts + commission,
+  };
+}
+
+/** Sell `amount` € of a product. The gain is taxed when the semester is played. */
+export function sell(s: GameState, id: AssetId, amount: number): GameState {
+  const sold = Math.min(amount, s.holdings[id].value);
+  if (!(sold > 0) || !tradeable(s, id)) return s;
+  const commission = sold * tradeRate(s, id);
+  const next = addCash(liquidate(s, id, sold), sold - commission);
+  return {
+    ...next,
+    flows: bookFlow(s.flows, id, -(sold - commission)),
+    trades: [...s.trades, { round: s.round, id, kind: 'sell' }],
+    totalCosts: s.totalCosts + commission,
+  };
+}
+
+/** Yearly rate a deposit of `term` semesters would fix if opened today. */
+export function depositRate(s: GameState, term: number): number {
+  const t = DEPOSIT_TERMS.find((x) => x.semesters === term);
+  return t ? (ANNUAL[currentYear(s)].deposito ?? 0) * t.factor : 0;
+}
+
+export const accountRate = (s: GameState): number => ANNUAL[currentYear(s)].cuenta ?? 0;
+
+export function openDeposit(s: GameState, term: number, amount: number): GameState {
+  const principal = Math.min(amount, spendable(s));
+  if (!(principal > 0) || !DEPOSIT_TERMS.some((t) => t.semesters === term)) return s;
+  const lot = { id: s.nextLotId, principal, value: principal, rate: depositRate(s, term), term, left: term };
+  return {
+    ...withLots(addCash(s, -principal), [...s.lots, lot]),
+    nextLotId: s.nextLotId + 1,
+    flows: bookFlow(s.flows, 'deposito', principal),
+  };
+}
+
+export const cancelDeposit = breakLot;
+
+/** Deposits are left out: they need a term, which is a decision of its own. */
+export const setAutoInvest = (s: GameState, id: AssetId | null): GameState =>
+  id === null || tradeable(s, id) ? { ...s, autoInvest: id } : s;
+
+// ── Semester advance ──────────────────────────────────────────────────────
+
+/** The semester's pay packet, and its automatic purchase if the player set one up. */
+function payday(s: GameState): GameState {
+  const income = inflate(INCOME_PER_SEMESTER, s);
+  const paid = { ...addCash(s, income), received: s.received + income };
+  return paid.autoInvest ? buy(paid, paid.autoInvest, income) : paid;
 }
 
 /**
  * One semester. The order is load-bearing:
- *   1. income lands, 2. the allocation is priced and executed, 3. the market
- *   moves, 4. any company whose final semester this is collapses, 5. life event.
- * Pricing BEFORE the returns is what makes a still portfolio cost nothing.
+ *   1. tax on what was sold, 2. the market moves and deposits accrue, 3. deposits
+ *   that reach their term pay back, 4. any company whose final semester this is
+ *   leaves the board, 5. life event, 6. the books close, 7. next pay packet.
  */
-export function advanceSemester(s: GameState, rng: () => number = Math.random, hold = false): GameState {
+export function advanceSemester(s: GameState, rng: () => number = Math.random): GameState {
+  if (s.round >= TOTAL_ROUNDS) return s;
   const year = currentYear(s);
   const half = currentHalf(s);
-  const income = inflate(INCOME_PER_SEMESTER, s);
 
-  // 1-2. Income arrives, then the allocation is priced and executed.
-  const held = hold && canHold(s);
-  const done = plan(s, held);
-  let holdings = done.holdings;
-  let pendingGain = 0;
-  let forced = false;
+  // 1. Tax. A net loss is kept to offset later gains.
+  // ponytail: no expiry, Spanish law allows four years; track it by year if it ever matters.
+  const due = payFrom({ ...s, pendingGain: Math.min(0, s.pendingGain) }, taxDue(s));
+  let next = due.state;
+  let forced = due.forced;
 
-  // 3. The market moves. Value changes; cost basis never does.
-  const lastReturns: Partial<Record<AssetId, number>> = {};
-  const lastGains: NonNullable<GameState['lastGains']> = {};
+  // 2. The market moves. Value changes; cost basis never does.
+  const lastReturns: GameState['lastReturns'] = {};
+  const holdings = { ...next.holdings };
   for (const id of ASSET_IDS) {
+    if (id === 'deposito') continue;               // deposits follow their own contract
     const r = semesterReturn(id, year, half);
     if (r === null) continue;
     lastReturns[id] = r;
-    if (holdings[id].value > 0) lastGains[id] = { held: holdings[id].value, gain: holdings[id].value * r };
     holdings[id] = { ...holdings[id], value: holdings[id].value * (1 + r) };
   }
+  next = { ...next, holdings };
 
-  // 4. A company dies: the position is gone and the loss is real.
-  let lastDeath: StockId | null = null;
-  const deaths = [...s.deaths];
+  // 3. Deposits: half a year of the rate they were signed at.
+  const grown = next.lots.map((l) => ({ ...l, value: l.value * Math.sqrt(1 + l.rate), left: l.left - 1 }));
+  const done = grown.filter((l) => l.left <= 0);
+  const matured = done.reduce((sum, l) => sum + l.value, 0);
+  next = withLots(next, grown.filter((l) => l.left > 0));
+  if (matured > 0) {
+    next = addCash(next, matured);
+    next = {
+      ...next,
+      pendingGain: next.pendingGain + matured - done.reduce((sum, l) => sum + l.principal, 0),
+      flows: bookFlow(next.flows, 'deposito', -matured),
+    };
+  }
+
+  // 4. A company leaves the board. Its final return is already in the value, and
+  //    whatever is left (a buy-out price, or nothing at all) is paid in cash.
+  const deaths: SemesterReport['deaths'] = [];
   for (const id of s.stocks) {
     const m = assetMeta[id];
-    if (m.untilYear === year && (m.untilHalf ?? 1) === half) {
-      lastDeath = id;
-      deaths.push(id);
-      pendingGain += holdings[id].value - holdings[id].cost;
-      if (lastGains[id]) lastGains[id] = { held: lastGains[id]!.held, gain: -lastGains[id]!.held };
-      holdings[id] = { value: 0, cost: 0 };
-    }
+    if (m.untilYear !== year || (m.untilHalf ?? 1) !== half) continue;
+    const paid = next.holdings[id].value;
+    const realised = paid - next.holdings[id].cost;
+    next = addCash(next, paid);
+    next = {
+      ...next,
+      holdings: { ...next.holdings, [id]: { value: 0, cost: 0 } },
+      pendingGain: next.pendingGain + realised,
+      flows: paid > 0 ? bookFlow(next.flows, id, -paid) : next.flows,
+      autoInvest: next.autoInvest === id ? null : next.autoInvest,
+    };
+    deaths.push({ id, paid });
   }
 
-  // 5. Life event. An expense larger than cash forces a sale at whatever price
-  //    the market happens to be offering, which is exactly the point.
-  let lastEvent: GameState['lastEvent'] = null;
+  // 5. Life event. An expense larger than cash and savings forces a sale at
+  //    whatever price the market is offering, which is exactly the point.
+  let event: SemesterReport['event'] = null;
+  let eventAmount = 0;
   if (rng() < LIFE_EVENT_CHANCE) {
-    const ev = LIFE_EVENTS[Math.min(Math.floor(rng() * LIFE_EVENTS.length), LIFE_EVENTS.length - 1)];
-    const amount = inflate(ev.amount, s);
-    lastEvent = ev;
+    event = LIFE_EVENTS[Math.min(Math.floor(rng() * LIFE_EVENTS.length), LIFE_EVENTS.length - 1)];
+    const amount = inflate(event.amount, s);
     if (amount >= 0) {
-      holdings.efectivo = credit(holdings.efectivo, amount);
+      next = addCash(next, amount);
+      eventAmount = amount;
     } else {
-      const paid = payFrom(holdings, -amount);
-      holdings = paid.holdings;
-      pendingGain += paid.realised;
-      forced = paid.forced;
+      const bill = payFrom(next, -amount);
+      next = bill.state;
+      eventAmount = -bill.paid;
+      forced = forced || bill.forced;
     }
   }
 
-  // 6. Book the semester.
-  const nextRound = s.round + 1;
-  const nominal = sumValues(holdings);
-  const ai = aiAdvance(s.ai, year, half, income);
-  const biggestStock = s.stocks.reduce((max, id) => Math.max(max, holdings[id].value), 0);
-
-  return {
-    ...s,
-    round: nextRound,
-    holdings,
-    allocation: zeroAllocation(),
-    lastAllocation: held ? s.lastAllocation : { ...s.allocation },
-    pendingGain,
-    totalCosts: s.totalCosts + done.commission + done.tax,
-    peakStockShare: nominal > 0
-      ? Math.max(s.peakStockShare, biggestStock / nominal)
-      : s.peakStockShare,
+  // 6. Close the books.
+  const round = s.round + 1;
+  const nominal = sumValues(next.holdings);
+  const ai = aiAdvance(s.ai, year, half, inflate(INCOME_PER_SEMESTER, s));
+  const biggestStock = s.stocks.reduce((max, id) => Math.max(max, next.holdings[id].value), 0);
+  const before = new Set(availableAssets(s).map((a) => a.id));
+  next = {
+    ...next,
+    round,
     ai,
-    lastEvent,
     lastReturns,
-    lastGains,
-    lastCosts: { commission: done.commission, tax: done.tax, forced },
-    lastDeath,
-    deaths,
+    eventsNet: s.eventsNet + eventAmount,
+    totalTax: s.totalTax + due.paid,
+    totalCosts: s.totalCosts + due.paid,
+    peakStockShare: nominal > 0 ? Math.max(s.peakStockShare, biggestStock / nominal) : s.peakStockShare,
+    deaths: [...s.deaths, ...deaths.map((d) => d.id)],
     history: [...s.history, {
       year, half, nominal,
-      real: toReal(nominal, cpiIndex(s.startYear, nextRound)),
+      real: toReal(nominal, cpiIndex(s.startYear, round)),
       ai: ai.value,
     }],
-    phase: nextRound >= TOTAL_ROUNDS ? 'reveal' : 'results',
+    phase: round >= TOTAL_ROUNDS ? 'finished' : s.phase,
   };
+  next.report = {
+    event, eventAmount, forced, tax: due.paid, matured, deaths,
+    arrivals: round >= TOTAL_ROUNDS
+      ? []
+      : availableAssets(next).map((a) => a.id).filter((id) => !before.has(id)),
+  };
+
+  // 7. The next pay packet, already on the table when the board opens.
+  return round >= TOTAL_ROUNDS ? next : payday(next);
+}
+
+/** True when the semester left something the player should see before going on. */
+export function needsAttention(s: GameState): boolean {
+  const r = s.report;
+  return !!r && (!!r.event || r.forced || r.matured > 0 || r.deaths.length > 0 || r.arrivals.length > 0);
 }
 
 /**
@@ -366,10 +396,12 @@ export function advanceSemester(s: GameState, rng: () => number = Math.random, h
  * latent gains, so a player who traded all the way through is compared fairly
  * against a benchmark that never sold.
  */
-export function finalize(s: GameState): { player: number; ai: number } {
+export function finalize(s: GameState): { player: number; ai: number; tax: number } {
   const value = netWorth(s);
+  const tax = capitalGainsTax(value - sumCosts(s.holdings) + s.pendingGain);
   return {
-    player: value - capitalGainsTax(value - sumCosts(s.holdings) + s.pendingGain),
+    player: value - tax,
     ai: s.ai.value - capitalGainsTax(s.ai.value - s.ai.cost),
+    tax,
   };
 }

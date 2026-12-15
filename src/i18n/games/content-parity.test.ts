@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 // stonks
-import { ASSETS, NEWS, CARDS, LIFE_EVENTS, CLASS_CARD_ID } from '@/lib/games/stonks/data';
+import { ASSETS, NEWS, CARDS, LIFE_EVENTS, CLASS_CARD_ID, MILESTONES } from '@/lib/games/stonks/data';
 import {
-  ASSETS_CA, NEWS_CA, CARD_BODIES_CA, LIFE_EVENTS_CA,
+  ASSETS_CA, NEWS_CA, CARD_BODIES_CA, LIFE_EVENTS_CA, MILESTONES_CA,
   localizeAsset, localizeNews, localizeCard,
 } from './stonks-ca';
 // econopoly
@@ -47,6 +47,13 @@ describe('stonks content overlay completeness', () => {
   it('every life event id is translated, non-empty', () => {
     for (const e of LIFE_EVENTS) {
       expect(LIFE_EVENTS_CA[e.id], `life event ${e.id}`).toBeTruthy();
+    }
+  });
+
+  it('every company milestone is translated, with the same year', () => {
+    for (const [id, marks] of Object.entries(MILESTONES)) {
+      const ca = MILESTONES_CA[id as keyof typeof MILESTONES_CA];
+      expect(ca.map((t) => t.slice(0, 5)), id).toEqual(marks.map((m) => m.text.slice(0, 5)));
     }
   });
 

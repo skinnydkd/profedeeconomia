@@ -91,15 +91,15 @@ describe('the sentence about companies that disappeared', () => {
   it('agrees in the singular for one company', () => {
     const l = buildLessons(finished({ deaths: ['e_enron'] })).join(' ');
     expect(l).toContain('Enron desapareció durante tu partida');
-    expect(l).toContain('No quebró por sorpresa');
+    expect(l).toContain('No fue por sorpresa');
   });
 
   it('agrees in the plural for two — a run can kill more than one', () => {
-    const l = buildLessons(finished({ deaths: ['e_enron', 'e_terra'] })).join(' ');
-    expect(l).toContain('Enron y Terra desaparecieron durante tu partida');
-    expect(l).toContain('No quebraron por sorpresa');
+    const l = buildLessons(finished({ deaths: ['e_enron', 'e_popular'] })).join(' ');
+    expect(l).toContain('Enron y Banco Popular desaparecieron durante tu partida');
+    expect(l).toContain('No fue por sorpresa');
     expect(l).not.toContain('desapareció');
-    expect(l).not.toContain('No quebró');
+    expect(l).not.toMatch(/quebr/);
   });
 });
 
@@ -117,12 +117,21 @@ describe('buildLessons in Valencian', () => {
   it('agrees in number for the companies that disappeared', () => {
     expect(buildLessons(finished({ deaths: ['e_enron'] }), 'ca').join(' '))
       .toContain('Enron va desaparéixer durant la teua partida');
-    expect(buildLessons(finished({ deaths: ['e_enron', 'e_terra'] }), 'ca').join(' '))
-      .toContain('Enron i Terra van desaparéixer durant la teua partida');
+    expect(buildLessons(finished({ deaths: ['e_enron', 'e_popular'] }), 'ca').join(' '))
+      .toContain('Enron i Banco Popular van desaparéixer durant la teua partida');
   });
 
   it('pads a quiet game with Valencian generic lessons, never Spanish ones', () => {
     const l = buildLessons(finished({ history: [] }), 'ca').join(' ');
     expect(l).not.toMatch(/riesgo|interés compuesto|impuesto/);
+  });
+});
+
+describe('companies that left the board', () => {
+  it('does not call a buy-out a collapse that had been announced for years', () => {
+    expect(buildLessons(finished({ deaths: ['e_terra'] })).join(' ')).toMatch(/Terra.*absorbi/);
+    expect(buildLessons(finished({ deaths: ['e_terra'] })).join(' ')).not.toMatch(/señales/);
+    expect(buildLessons(finished({ deaths: ['e_enron', 'e_terra'] })).join(' ')).toMatch(/Enron.*señales/);
+    expect(buildLessons(finished({ deaths: ['e_enron', 'e_terra'] }), 'ca').join(' ')).toMatch(/Terra.*absorbi/);
   });
 });

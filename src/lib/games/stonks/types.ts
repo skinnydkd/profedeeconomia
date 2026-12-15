@@ -1,6 +1,6 @@
 // src/lib/games/stonks/types.ts
 export type BaseAssetId =
-  | 'efectivo' | 'deposito' | 'deuda' | 'oro' | 'vivienda'
+  | 'efectivo' | 'cuenta' | 'deposito' | 'deuda' | 'oro' | 'vivienda'
   | 'bolsa_es' | 'sp500' | 'mundial' | 'bitcoin';
 
 export type StockId =
@@ -19,7 +19,7 @@ export interface AssetMeta {
   id: AssetId;
   label: string;          // es — row name. For stocks: the sector ('Semiconductores')
   profile?: string;       // es — stocks only: 'EE. UU. · sale a bolsa en 1999'
-  realName?: string;      // stocks only: revealed on RevealScreen
+  realName?: string;      // stocks only: revealed on the closing screen
   risk: Risk;
   group: AssetGroup;
   fromYear: number;
@@ -37,28 +37,60 @@ export interface SemesterNews { year: number; half: Half; text: string; }
 /** id is an AssetId, 'clase_empresa', or `${StockId}_reveal`. */
 export interface AssetCard { id: string; title: string; body: string[]; }
 
+/** A time deposit: principal, what it is worth with interest so far, and its fixed yearly rate. */
+export interface DepositLot {
+  id: number;
+  principal: number;
+  value: number;
+  rate: number;
+  term: number;           // semesters
+  left: number;           // semesters to maturity
+}
+
+/**
+ * Euros the player has moved into and out of a product, commissions included.
+ * Accumulated profit = out + current value − in. `peak` is the most they ever
+ * had in it net of withdrawals: the base for the percentage, because rolling
+ * one deposit over ten times is not ten times the money.
+ */
+export interface Flow { in: number; out: number; peak: number; }
+
+export interface Trade { round: number; id: AssetId; kind: 'buy' | 'sell'; }
+
+/** What happened while the last semester was played, for the notices on the board. */
+export interface SemesterReport {
+  event: LifeEvent | null;
+  eventAmount: number;                  // in the semester's own euros, signed
+  forced: boolean;                      // something had to be sold (or a deposit broken) to pay
+  tax: number;
+  matured: number;                      // euros paid back by deposits that reached their term
+  deaths: { id: StockId; paid: number }[];
+  arrivals: AssetId[];                  // products offered for the first time this semester
+}
+
 export interface GameState {
   startYear: number;                    // 1971..2001
   round: number;                        // 0..50 (50 = finished)
   stocks: StockId[];                    // the 5 companies drawn for this game
-  seenCards: string[];                  // cards already shown
-  holdings: Record<AssetId, Position>;  // includes `efectivo`; there is no separate cash field
-  allocation: Record<AssetId, number>;  // integer % for the round in progress
-  /** Last split the player confirmed: what the board opens with and what a hold buys by. */
-  lastAllocation: Record<AssetId, number> | null;
+  holdings: Record<AssetId, Position>;  // `efectivo` is the cash; `deposito` mirrors the sum of `lots`
+  lots: DepositLot[];
+  nextLotId: number;
+  flows: Partial<Record<AssetId, Flow>>;
+  trades: Trade[];
+  /** Product every pay packet is invested in as it lands, or null to leave it in cash. */
+  autoInvest: AssetId | null;
   /** Class games: the code every student types, which seeds window, companies and life events. */
   classCode: string | null;
-  pendingGain: number;                  // gains realised by forced liquidation, taxed next semester
+  pendingGain: number;                  // realised gains not yet taxed; a net loss carries forward
+  received: number;                     // initial capital plus every pay packet
+  eventsNet: number;                    // life events actually paid or collected
+  totalTax: number;
   totalCosts: number;                   // running total of commission + tax, for the closing lessons
   peakStockShare: number;               // largest share of net worth ever held in one company (0..1)
   ai: Position;
-  lastEvent: LifeEvent | null;
-  lastReturns: Partial<Record<AssetId, number>> | null;
-  /** What the player held in each asset going into the semester, and the euros it made or lost. */
-  lastGains: Partial<Record<AssetId, { held: number; gain: number }>> | null;
-  lastCosts: { commission: number; tax: number; forced: boolean } | null;
-  lastDeath: StockId | null;
-  deaths: StockId[];                    // every company that died while the game ran
+  lastReturns: Partial<Record<AssetId, number>>;
+  report: SemesterReport | null;
+  deaths: StockId[];                    // every company that disappeared while the game ran
   history: { year: number; half: Half; nominal: number; real: number; ai: number }[];
-  phase: 'start' | 'intro' | 'news' | 'allocate' | 'results' | 'reveal' | 'finished';
+  phase: 'start' | 'intro' | 'board' | 'finished';
 }

@@ -29,6 +29,17 @@ export const CARDS: AssetCard[] = [
     ],
   },
   {
+    id: 'cuenta',
+    title: 'Cuenta de ahorro',
+    body: [
+      'Es la libreta o la cuenta de toda la vida: dejas el dinero en el banco, te paga un interés pequeño y lo retiras cuando quieres, sin avisar y sin penalización.',
+      'El interés sale del mismo sitio que el de un depósito: el banco presta tu dinero más caro de lo que te lo paga a ti. Como puedes llevártelo cualquier día, te paga mucho menos que si te comprometes a no tocarlo.',
+      'El riesgo es el mismo que el del efectivo, un poco más despacio. El saldo nunca baja, pero si la cuenta paga un 2 % y los precios suben un 10 %, cada año compras un 8 % menos con ese dinero.',
+      'En 1983 las libretas y cuentas corrientes españolas pagaban de media alrededor de un 2 %, mientras los depósitos a plazo pasaban del 10 %. En 2015 las cuentas a la vista de las familias pagaban un 0,12 %, según el Banco de España.',
+      'No sirve para hacer crecer un patrimonio. Sirve para el colchón: el dinero que puedes necesitar mañana y que no quieres tener que conseguir vendiendo otra cosa.',
+    ],
+  },
+  {
     id: 'deposito',
     title: 'Depósito a plazo',
     body: [

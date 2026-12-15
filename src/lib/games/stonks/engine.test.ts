@@ -142,11 +142,11 @@ describe('availableAssets', () => {
     expect(availableAssets(s).map((a) => a.id)).toContain('e_enron');
   });
 
-  it('offers the eight core assets in 1971 and no crypto', () => {
+  it('offers the nine core assets in 1971 and no crypto', () => {
     const base = createInitialState(Math.random);
     const s: GameState = { ...base, startYear: 1971, stocks: [], round: 0 };
     const ids = availableAssets(s).map((a) => a.id);
-    expect(ids).toHaveLength(8);
+    expect(ids).toHaveLength(9);
     expect(ids).not.toContain('bitcoin');
   });
 });

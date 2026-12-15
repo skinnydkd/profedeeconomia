@@ -1,96 +1,9 @@
 // src/lib/games/stonks/advance-core.ts
-// The rebalance itself, kept apart from the semester orchestration in engine.ts
-// so the money-moving rules can be read and tested on their own.
-import type { AssetId, GameState, Position } from './types';
+// The money-moving rules, kept apart from the semester orchestration in
+// engine.ts so they can be read and tested on their own.
+import type { AssetId, Flow, GameState, Position } from './types';
 import { ASSET_IDS } from './data';
 import { sellFrom } from './money';
-
-export interface Rebalanced {
-  holdings: Record<AssetId, Position>;
-  turnover: number;
-  realised: number;
-}
-
-/**
- * Move every position towards its share of `investable`. Sells realise gains at
- * average cost; buys extend the cost basis.
- *
- * Two rules carry the whole lesson:
- *
- *   · Turnover is what MOVED, not what is held. A portfolio left alone costs
- *     nothing — the thing the closing screen has always claimed and never
- *     enforced.
- *   · `efectivo` is excluded from turnover. Cash is not a security and no
- *     broker charges you to move money out of your own account; counting it
- *     would bill every euro of income twice on its way into the market.
- */
-export function rebalance(
-  holdings: Record<AssetId, Position>,
-  allocation: Record<AssetId, number>,
-  offered: Set<AssetId>,
-  investable: number,
-): Rebalanced {
-  const next = { ...holdings };
-  let turnover = 0;
-  let realised = 0;
-
-  const targetFor = (id: AssetId): number =>
-    offered.has(id) ? (investable * (allocation[id] || 0)) / 100 : 0;
-
-  // Sells first, so the proceeds are real before anything is bought.
-  for (const id of ASSET_IDS) {
-    const diff = next[id].value - targetFor(id);
-    if (diff > 0) {
-      const { position, realised: gain } = sellFrom(next[id], diff);
-      next[id] = position;
-      if (id !== 'efectivo') turnover += diff;
-      realised += gain;
-    }
-  }
-  for (const id of ASSET_IDS) {
-    const diff = targetFor(id) - next[id].value;
-    if (diff > 0) {
-      next[id] = { value: next[id].value + diff, cost: next[id].cost + diff };
-      if (id !== 'efectivo') turnover += diff;
-    }
-  }
-  return { holdings: next, turnover, realised };
-}
-
-/**
- * Take `amount` € out of cash; if cash is short, liquidate the rest
- * proportionally across every other position.
- *
- * Gains realised this way are RETURNED rather than taxed here, so the caller
- * can defer them to the next semester. Taxing them on the spot would recurse:
- * tax → forced sale → gain → more tax.
- */
-export function payFrom(
-  holdings: Record<AssetId, Position>,
-  amount: number,
-): { holdings: Record<AssetId, Position>; realised: number; forced: boolean } {
-  const next = { ...holdings };
-  const fromCash = Math.min(amount, next.efectivo.value);
-  next.efectivo = {
-    value: next.efectivo.value - fromCash,
-    cost: Math.max(0, next.efectivo.cost - fromCash),
-  };
-  const short = amount - fromCash;
-  if (short <= 1e-9) return { holdings: next, realised: 0, forced: false };
-
-  const others = ASSET_IDS.filter((id) => id !== 'efectivo' && next[id].value > 0);
-  const pool = others.reduce((sum, id) => sum + next[id].value, 0);
-  if (pool <= 0) return { holdings: next, realised: 0, forced: true };
-
-  let realised = 0;
-  const take = Math.min(short, pool);
-  for (const id of others) {
-    const { position, realised: gain } = sellFrom(next[id], take * (next[id].value / pool));
-    next[id] = position;
-    realised += gain;
-  }
-  return { holdings: next, realised, forced: true };
-}
 
 /** Add money to a position with no latent gain attached (income, a windfall). */
 export const credit = (p: Position, amount: number): Position =>
@@ -102,8 +15,80 @@ export const sumValues = (h: Record<AssetId, Position>): number =>
 export const sumCosts = (h: Record<AssetId, Position>): number =>
   ASSET_IDS.reduce((sum, id) => sum + h[id].cost, 0);
 
-/** Convenience for callers that only have a GameState. */
-export const offeredIds = (assets: { id: AssetId }[]): Set<AssetId> =>
-  new Set(assets.map((a) => a.id));
+/** Book euros put into (positive) or taken out of (negative) a product. */
+export function bookFlow(flows: GameState['flows'], id: AssetId, amount: number): GameState['flows'] {
+  const f: Flow = flows[id] ?? { in: 0, out: 0, peak: 0 };
+  const next = amount >= 0 ? { ...f, in: f.in + amount } : { ...f, out: f.out - amount };
+  next.peak = Math.max(f.peak, next.in - next.out);
+  return { ...flows, [id]: next };
+}
 
-export type { GameState };
+/** Keep `holdings.deposito` equal to the sum of the open deposits. */
+export const withLots = (s: GameState, lots: GameState['lots']): GameState => ({
+  ...s,
+  lots,
+  holdings: {
+    ...s.holdings,
+    deposito: {
+      value: lots.reduce((sum, l) => sum + l.value, 0),
+      cost: lots.reduce((sum, l) => sum + l.principal, 0),
+    },
+  },
+});
+
+export const addCash = (s: GameState, amount: number): GameState =>
+  ({ ...s, holdings: { ...s.holdings, efectivo: credit(s.holdings.efectivo, amount) } });
+
+/** Sell `amount` € of a traded product at no commission: the caller bills it if it applies. */
+export function liquidate(s: GameState, id: AssetId, amount: number): GameState {
+  const { position, realised } = sellFrom(s.holdings[id], amount);
+  return {
+    ...s,
+    holdings: { ...s.holdings, [id]: position },
+    pendingGain: s.pendingGain + realised,
+  };
+}
+
+/** Break a deposit early: the principal comes back and the interest is lost. */
+export function breakLot(s: GameState, lotId: number): GameState {
+  const lot = s.lots.find((l) => l.id === lotId);
+  if (!lot) return s;
+  const next = addCash(withLots(s, s.lots.filter((l) => l.id !== lotId)), lot.principal);
+  return { ...next, flows: bookFlow(next.flows, 'deposito', -lot.principal) };
+}
+
+/**
+ * Take `amount` € from the player. Cash pays first, then the savings account,
+ * which is what it is there for. Only when both run out is anything FORCED:
+ * the traded products are sold in proportion, and after them the deposits are
+ * broken one by one.
+ *
+ * Gains realised this way go to `pendingGain` rather than being taxed here.
+ * Taxing them on the spot would recurse: tax → forced sale → gain → more tax.
+ */
+export function payFrom(s: GameState, amount: number): { state: GameState; paid: number; forced: boolean } {
+  let next = s;
+  let forced = false;
+  const short = () => amount - next.holdings.efectivo.value;
+  const raise = (id: AssetId, euros: number) => {
+    next = addCash(liquidate(next, id, euros), euros);
+    next = { ...next, flows: bookFlow(next.flows, id, -euros) };
+  };
+
+  if (short() > 1e-9 && next.holdings.cuenta.value > 0) {
+    raise('cuenta', Math.min(short(), next.holdings.cuenta.value));
+  }
+  if (short() > 1e-9) {
+    const ids = ASSET_IDS.filter((id) => id !== 'efectivo' && id !== 'deposito' && next.holdings[id].value > 0);
+    const pool = ids.reduce((sum, id) => sum + next.holdings[id].value, 0);
+    const take = Math.min(short(), pool);
+    for (const id of ids) raise(id, take * (next.holdings[id].value / pool));
+    forced = pool > 0;
+  }
+  while (short() > 1e-9 && next.lots.length > 0) {
+    next = breakLot(next, next.lots[0].id);
+    forced = true;
+  }
+  const paid = Math.min(amount, next.holdings.efectivo.value);
+  return { state: addCash(next, -paid), paid, forced };
+}
