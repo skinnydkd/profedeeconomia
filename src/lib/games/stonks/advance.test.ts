@@ -287,3 +287,17 @@ describe('finalize', () => {
     expect(player / ai).toBeCloseTo(1, 2);
   });
 });
+
+describe('a company bought out by its parent', () => {
+  it('pays its holders the final price in cash instead of vanishing with the money', () => {
+    // Telefónica absorbed Terra in 2005 at a little over 3 EUR a share.
+    const s = game({ startYear: 2001, stocks: ['e_terra'], round: 9 });   // 2005 H2
+    s.holdings.efectivo = { value: 0, cost: 0 };
+    s.holdings.e_terra = { value: 10000, cost: 10000 };
+    s.allocation = { ...s.allocation, e_terra: 100 };
+    const next = advanceSemester(s, quiet);
+    expect(next.lastDeath).toBe('e_terra');
+    expect(next.holdings.e_terra.value).toBe(0);
+    expect(next.holdings.efectivo.value).toBeGreaterThan(6500);   // -35 % on what was invested
+  });
+});

@@ -38,8 +38,7 @@ const TEXT = {
     and: ' y ',
     deaths: (names: string, many: boolean) =>
       `${names} ${many ? 'desaparecieron' : 'desapareció'} durante tu partida. ` +
-      `No ${many ? 'quebraron' : 'quebró'} por sorpresa: ${many ? 'quebraron' : 'quebró'} ` +
-      'después de años de señales que casi nadie quiso leer a tiempo.',
+      'No fue por sorpresa: hubo años de señales que casi nadie quiso leer a tiempo.',
     ahead: (gap: number) =>
       `Has terminado ${eur(gap)} por encima de «El Mercado», que se limitó a comprar el índice mundial y no vender nunca.`,
     behind: (gap: number) =>
@@ -66,8 +65,7 @@ const TEXT = {
     and: ' i ',
     deaths: (names: string, many: boolean) =>
       `${names} ${many ? 'van desaparéixer' : 'va desaparéixer'} durant la teua partida. ` +
-      `No ${many ? 'van fer' : 'va fer'} fallida per sorpresa: ${many ? 'la van fer' : 'la va fer'} ` +
-      'després d’anys de senyals que quasi ningú no va voler llegir a temps.',
+      'No va ser per sorpresa: hi va haver anys de senyals que quasi ningú no va voler llegir a temps.',
     ahead: (gap: number) =>
       `Has acabat ${eur(gap)} per damunt de «El Mercat», que es va limitar a comprar l’índex mundial i no vendre mai.`,
     behind: (gap: number) =>

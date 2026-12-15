@@ -297,7 +297,7 @@ export function advanceSemester(s: GameState, rng: () => number = Math.random, h
     holdings[id] = { ...holdings[id], value: holdings[id].value * (1 + r) };
   }
 
-  // 4. A company dies: the position is gone and the loss is real.
+  // 4. A company dies: the position is gone; whatever is left is paid out in cash.
   let lastDeath: StockId | null = null;
   const deaths = [...s.deaths];
   for (const id of s.stocks) {
@@ -306,7 +306,8 @@ export function advanceSemester(s: GameState, rng: () => number = Math.random, h
       lastDeath = id;
       deaths.push(id);
       pendingGain += holdings[id].value - holdings[id].cost;
-      if (lastGains[id]) lastGains[id] = { held: lastGains[id]!.held, gain: -lastGains[id]!.held };
+      // A buyout (finalReturn > -1) pays out what is left; value is already post-return.
+      holdings.efectivo = credit(holdings.efectivo, holdings[id].value);
       holdings[id] = { value: 0, cost: 0 };
     }
   }
