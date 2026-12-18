@@ -17,7 +17,9 @@
 // seat. If the host's playerId reconnects, they automatically reclaim it.
 
 import type * as Party from 'partykit/server';
-import type { ClientMsg, PublicState, PrivateState, ServerMsg } from '../../src/lib/games-multi/insider/types';
+import { isValidSecret } from '../../src/lib/games-multi/secret';
+import { publicIdFor } from '../../src/lib/games-multi/public-id';
+import type { ClientMsg, InsiderErrorReason, PublicState, PrivateState, ServerMsg } from '../../src/lib/games-multi/insider/types';
 import {
   createLobby,
   startRound,
@@ -27,9 +29,10 @@ import {
   advanceToNextRound,
   advanceSpeaker,
   isFinished,
+  fold,
 } from './state';
 import type { GameState, TallyResult } from './state';
-import { cleanPlayerName, isPlayerId, parseClientMsg } from './messages';
+import { parseClientMsg } from './messages';
 import {
   MAX_PLAYERS,
   MIN_PLAYERS,
@@ -85,7 +88,7 @@ export default class InsiderServer implements Party.Server {
   }
 
   /** Send error to a connection. */
-  private sendError(connId: string, reason: string): void {
+  private sendError(connId: string, reason: InsiderErrorReason): void {
     this.sendTo(connId, { type: 'error', reason });
   }
 
@@ -147,6 +150,7 @@ export default class InsiderServer implements Party.Server {
       votesCast: Object.keys(gs.votes).length,
       lastReveal: null,  // updated by callers
       lastGuess: null,   // updated by callers
+      voteTie: false,    // updated by callers
       word: wordPublic,
       finalRanking,
     };
@@ -302,6 +306,7 @@ export default class InsiderServer implements Party.Server {
         ? { eliminatedId: tally.eliminatedId, wasImpostor: tally.wasImpostor }
         : null,
       lastGuess: guessResult ?? null,
+      voteTie: tally.tie,
       // Reveal the word when impostor is caught
       word: tally.wasImpostor ? (this.state.word ?? null) : null,
     };
@@ -327,18 +332,18 @@ export default class InsiderServer implements Party.Server {
   async onConnect(conn: Party.Connection, ctx: Party.ConnectionContext): Promise<void> {
     // Parse query params from the request URL
     const url = new URL(ctx.request.url);
-    const playerId = url.searchParams.get('playerId') ?? conn.id;
-    const name = url.searchParams.get('name') ?? 'Jugador';
-    const asHost = url.searchParams.get('asHost') === '1' || url.searchParams.get('asHost') === 'true';
-
-    if (!isPlayerId(playerId)) {
+    // The client presents a private secret; the id every other player sees (and that
+    // votes and the roster use) is derived from it, so knowing that id proves nothing.
+    const secret = url.searchParams.get('secret');
+    if (!isValidSecret(secret)) {
       this.sendTo(conn.id, { type: 'error', reason: 'invalid-message' });
       conn.close();
       return;
     }
+    const playerId = publicIdFor(secret);
 
     // Store playerId on the connection state for later lookups
-    conn.setState({ playerId, name, asHost });
+    conn.setState({ playerId });
 
     // If we already know this player (reconnect), update connId immediately
     const existingMeta = this.players.get(playerId);
@@ -366,19 +371,10 @@ export default class InsiderServer implements Party.Server {
       return;
     }
 
-    // New connection — register with a placeholder (will be confirmed by join msg)
+    // New connection: it is registered by its `join` message, which runs every
+    // check (phase, room, alias). Registering here too let a late student into a
+    // running game and skipped the duplicate-alias check.
     this.connToPlayer.set(conn.id, playerId);
-    // Don't add to players map yet; wait for explicit join message with name.
-    // But if name is in query (client auto-sends join), we can pre-register.
-    // We pre-register here so that reconnect from onConnect (without waiting for message) works.
-    // Same checks as a join: otherwise the join message reports what is wrong.
-    const cleanName = cleanPlayerName(name);
-    if (cleanName && cleanName !== 'Jugador' && this.hasRoomFor(asHost)) {
-      this.registerPlayer(conn.id, playerId, cleanName, asHost);
-      this.sendPrivate(playerId);
-      this.broadcastPublic();
-    }
-    // If name is missing, the client will send a join message shortly.
   }
 
   async onMessage(message: string, sender: Party.Connection): Promise<void> {
@@ -396,11 +392,7 @@ export default class InsiderServer implements Party.Server {
 
     switch (msg.type) {
       case 'join':
-        // One player per connection: the id it connected with, not a new one per message.
-        if (msg.playerId !== playerId) {
-          this.sendError(sender.id, 'invalid-message');
-          break;
-        }
+        // One player per connection: the id derived from its secret, not one per message.
         this.handleJoin(sender.id, playerId, msg.name, msg.asHost ?? false);
         break;
 
@@ -490,8 +482,16 @@ export default class InsiderServer implements Party.Server {
       this.connToPlayer.delete(existing.connId);
       existing.connId = connId;
       existing.connected = true;
-      existing.name = name; // allow name update on reconnect
       this.connToPlayer.set(connId, playerId);
+      // A student may change alias on reconnect, but never to one already taken.
+      if (this.state.players[playerId] && name !== existing.name) {
+        if (this.nameTaken(name, playerId)) {
+          this.sendError(connId, 'name-taken');
+          name = existing.name;
+        } else {
+          existing.name = name;
+        }
+      }
 
       // Reclaim host seat if original host reconnects or if no host and asHost requested
       if (existing.isHost || (asHost && !this.hostPlayerId)) {
@@ -517,11 +517,15 @@ export default class InsiderServer implements Party.Server {
 
     // New player
     if (this.state.phase !== 'lobby') {
-      this.sendError(connId, 'Game already in progress');
+      this.sendError(connId, 'game-in-progress');
       return;
     }
     if (!this.hasRoomFor(asHost)) {
       this.sendError(connId, 'room-full');
+      return;
+    }
+    if (!(asHost && !this.hostPlayerId) && this.nameTaken(name)) {
+      this.sendError(connId, 'name-taken');
       return;
     }
 
@@ -573,17 +577,17 @@ export default class InsiderServer implements Party.Server {
     impostorCountOverride?: number,
   ): void {
     if (!this.isHost(playerId)) {
-      this.sendError(connId, 'Only the host can start the game');
+      this.sendError(connId, 'not-host');
       return;
     }
     if (this.state.phase !== 'lobby') {
-      this.sendError(connId, 'Game already started');
+      this.sendError(connId, 'game-already-started');
       return;
     }
 
     const playerCount = Object.keys(this.state.players).length;
     if (playerCount < MIN_PLAYERS) {
-      this.sendError(connId, `Not enough players (minimum ${MIN_PLAYERS})`);
+      this.sendError(connId, 'not-enough-players');
       return;
     }
 
@@ -608,7 +612,7 @@ export default class InsiderServer implements Party.Server {
 
   private handleAdvancePhase(connId: string, playerId: string): void {
     if (!this.isHost(playerId)) {
-      this.sendError(connId, 'Only the host can advance the phase');
+      this.sendError(connId, 'not-host');
       return;
     }
 
@@ -631,7 +635,7 @@ export default class InsiderServer implements Party.Server {
         if (this.pendingTally) {
           this.doReveal(this.pendingTally, { guess: '', correct: false });
         } else {
-          this.doReveal({ state: this.state, eliminatedId: null, wasImpostor: false });
+          this.doReveal({ state: this.state, eliminatedId: null, wasImpostor: false, tie: false });
         }
         break;
       case 'reveal':
@@ -648,26 +652,26 @@ export default class InsiderServer implements Party.Server {
         }
         break;
       default:
-        this.sendError(connId, `Cannot advance from phase: ${this.state.phase}`);
+        this.sendError(connId, 'cannot-advance');
     }
   }
 
   private handleVote(connId: string, playerId: string, targetId: string): void {
     if (this.state.phase !== 'voting') {
-      this.sendError(connId, 'Not in voting phase');
+      this.sendError(connId, 'not-voting-phase');
       return;
     }
     const playerState = this.state.players[playerId];
     if (!playerState?.alive) {
-      this.sendError(connId, 'Dead players cannot vote');
+      this.sendError(connId, 'dead-cannot-vote');
       return;
     }
     if (playerId in this.state.votes) {
-      this.sendError(connId, 'Already voted');
+      this.sendError(connId, 'already-voted');
       return;
     }
     if (!this.state.players[targetId]?.alive) {
-      this.sendError(connId, 'Cannot vote for a dead player');
+      this.sendError(connId, 'invalid-target');
       return;
     }
 
@@ -697,15 +701,15 @@ export default class InsiderServer implements Party.Server {
 
   private handleGuess(connId: string, playerId: string, word: string): void {
     if (this.state.phase !== 'guess') {
-      this.sendError(connId, 'Not in guess phase');
+      this.sendError(connId, 'not-guess-phase');
       return;
     }
     if (!this.pendingTally) {
-      this.sendError(connId, 'No pending tally');
+      this.sendError(connId, 'no-pending-guess');
       return;
     }
     if (this.pendingTally.eliminatedId !== playerId) {
-      this.sendError(connId, 'Only the eliminated impostor can guess');
+      this.sendError(connId, 'not-the-guesser');
       return;
     }
 
@@ -736,7 +740,7 @@ export default class InsiderServer implements Party.Server {
 
   private handleRestart(connId: string, playerId: string): void {
     if (!this.isHost(playerId)) {
-      this.sendError(connId, 'Only the host can restart');
+      this.sendError(connId, 'not-host');
       return;
     }
 
@@ -767,6 +771,12 @@ export default class InsiderServer implements Party.Server {
 
   private isHost(playerId: string): boolean {
     return this.hostPlayerId === playerId;
+  }
+
+  /** Another student already has this alias (case, accents and spacing ignored). */
+  private nameTaken(name: string, exceptPlayerId?: string): boolean {
+    const wanted = fold(name);
+    return Object.values(this.state.players).some((p) => p.id !== exceptPlayerId && fold(p.name) === wanted);
   }
 
   /** A new student fits while the room has fewer than MAX_PLAYERS; the host seat is apart. */

@@ -1,7 +1,6 @@
 // Pure state machine for Insider game — all functions are pure (no side effects)
-// Tie-break rule for tallyAndEliminate: when multiple players have the same max votes,
-// the player with the LOWEST id alphabetically (localeCompare) is eliminated.
-// This rule is deterministic and tested.
+// Tie rule for tallyAndEliminate: when several players share the max votes, nobody
+// is eliminated (the old "lowest id dies" rule punished whoever joined first).
 
 import { assignRoles } from './roles';
 import { applyRoundScores } from './scoring';
@@ -33,11 +32,21 @@ export interface TallyResult {
   state: GameState;
   eliminatedId: string | null;
   wasImpostor: boolean;
+  /** True when the top votes were shared and nobody was eliminated. */
+  tie: boolean;
 }
 
 export interface GuessResult {
   state: GameState;
   guessCorrect: boolean;
+}
+
+/**
+ * Text as compared by the game: no accents or diacritics, lowercase, trimmed,
+ * runs of spaces collapsed. Used for aliases and for the impostor's word guess.
+ */
+export function fold(s: string): string {
+  return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
 /** Creates an empty lobby state. */
@@ -103,14 +112,13 @@ export function applyVote(state: GameState, voterId: string, targetId: string): 
 
 /**
  * Counts votes among alive players and eliminates the most-voted one.
- * Tie-break rule: lowest id alphabetically (using localeCompare) is eliminated.
- * This is deterministic and must be tested.
+ * On a tie for the most votes nobody is eliminated (tie: true).
  */
 export function tallyAndEliminate(state: GameState): TallyResult {
   // Guard: no votes cast — return without elimination
   const voteEntries = Object.entries(state.votes);
   if (voteEntries.length === 0) {
-    return { state, eliminatedId: null, wasImpostor: false };
+    return { state, eliminatedId: null, wasImpostor: false, tie: false };
   }
 
   // Count votes (only votes targeting alive players count)
@@ -126,7 +134,7 @@ export function tallyAndEliminate(state: GameState): TallyResult {
 
   // Guard: all votes targeted dead players — no valid elimination
   if (Object.keys(tally).length === 0) {
-    return { state, eliminatedId: null, wasImpostor: false };
+    return { state, eliminatedId: null, wasImpostor: false, tie: false };
   }
 
   // Find maximum vote count
@@ -135,8 +143,9 @@ export function tallyAndEliminate(state: GameState): TallyResult {
   // Collect all candidates with max votes
   const candidates = Object.keys(tally).filter((id) => tally[id] === maxVotes);
 
-  // Tie-break: lowest id alphabetically
-  candidates.sort((a, b) => a.localeCompare(b));
+  if (candidates.length > 1) {
+    return { state, eliminatedId: null, wasImpostor: false, tie: true };
+  }
   const eliminatedId = candidates[0]!;
 
   const wasImpostor = state.impostors.has(eliminatedId);
@@ -172,6 +181,7 @@ export function tallyAndEliminate(state: GameState): TallyResult {
     },
     eliminatedId,
     wasImpostor,
+    tie: false,
   };
 }
 
@@ -179,8 +189,7 @@ export function tallyAndEliminate(state: GameState): TallyResult {
  * Applies an impostor's guess attempt. Returns whether it was correct and updates state.
  */
 export function applyGuess(state: GameState, guessWord: string): GuessResult {
-  const normalize = (s: string) => s.trim().toLowerCase();
-  const guessCorrect = normalize(guessWord) === normalize(state.word ?? '');
+  const guessCorrect = fold(guessWord) === fold(state.word ?? '');
 
   return {
     state: {

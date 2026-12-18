@@ -33,8 +33,8 @@ export const COPY = {
     turnos: (n: number) => `${n} ${n === 1 ? 'turno' : 'turnos'}`,
   },
   ca: {
-    eresImpostor: "Eres l'impostor",
-    eresCiudadano: 'Eres ciutadà',
+    eresImpostor: "Ets l'impostor",
+    eresCiudadano: 'Ets ciutadà',
     noConoces: 'No coneixes la paraula',
     laPalabraEs: 'La paraula és',
     hintImpostor:

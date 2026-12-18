@@ -8,6 +8,7 @@ import {
   advanceToNextRound,
   advanceSpeaker,
   isFinished,
+  fold,
 } from './state';
 import { WORDS } from './words';
 
@@ -105,8 +106,8 @@ describe('tallyAndEliminate — tie-break rule', () => {
     expect(result.wasImpostor).toBe(true);
   });
 
-  it('tie-break: eliminates the player with lowest id alphabetically', () => {
-    // 'alice' and 'charlie' both get 1 vote — 'alice' < 'charlie' alphabetically → alice eliminated
+  it('a tie eliminates nobody: no death, no score change, flagged as a tie', () => {
+    // 'alice' and 'charlie' get one vote each. The lowest id used to die for it.
     let state = createLobby();
     state = {
       ...state,
@@ -119,13 +120,13 @@ describe('tallyAndEliminate — tie-break rule', () => {
       impostors: new Set(['charlie']),
     };
     const result = tallyAndEliminate(state);
-    // 'alice' < 'charlie' → alice is eliminated (lowest id alphabetically)
-    expect(result.eliminatedId).toBe('alice');
+    expect(result.eliminatedId).toBeNull();
     expect(result.wasImpostor).toBe(false);
+    expect(result.tie).toBe(true);
+    expect(Object.values(result.state.players).every((p) => p.alive && p.score === 0)).toBe(true);
   });
 
-  it('tie-break: lowest id alphabetically wins among tied candidates', () => {
-    // 'bob' and 'dave' each get 2 votes — 'bob' < 'dave' → bob eliminated
+  it('a tie between several leaders also eliminates nobody', () => {
     let state = createLobby();
     state = {
       ...state,
@@ -138,8 +139,11 @@ describe('tallyAndEliminate — tie-break rule', () => {
       votes: { alice: 'bob', charlie: 'bob', bob: 'dave', dave: 'dave' },
       impostors: new Set(['alice']),
     };
-    const result = tallyAndEliminate(state);
-    expect(result.eliminatedId).toBe('bob');
+    expect(tallyAndEliminate(state)).toMatchObject({ eliminatedId: null, tie: true });
+  });
+
+  it('no votes at all is not reported as a tie', () => {
+    expect(tallyAndEliminate(createLobby())).toMatchObject({ eliminatedId: null, tie: false });
   });
 
   it('marks eliminated player alive=false and sets phase to reveal', () => {
@@ -166,6 +170,16 @@ describe('applyGuess', () => {
     state = { ...state, word: 'Inflación' };
     const result = applyGuess(state, 'inflación');
     expect(result.guessCorrect).toBe(true);
+  });
+
+  it('ignores accents, case and extra spaces', () => {
+    let state = createLobby();
+    state = { ...state, word: 'Inflación' };
+    for (const guess of ['inflacion', 'INFLACION', ' Inflación ', 'inflacio\u0301n']) {
+      expect(applyGuess(state, guess).guessCorrect, guess).toBe(true);
+    }
+    expect(applyGuess({ ...state, word: 'Oferta y demanda' }, 'oferta   y demanda').guessCorrect).toBe(true);
+    expect(applyGuess(state, 'inflaciones').guessCorrect).toBe(false);
   });
 
   it('returns correct=false when guess does not match', () => {
@@ -330,5 +344,12 @@ describe('advanceSpeaker', () => {
     state = advanceSpeaker(state); // index=2
     expect(state.currentSpeakerIndex).toBe(2);
     expect(state.currentSpeakerIndex >= state.speakerOrder.length).toBe(true);
+  });
+});
+
+describe('fold', () => {
+  it('lowercases, trims, collapses spaces and strips diacritics', () => {
+    expect(fold('  ÁNGEL   Núñez ')).toBe('angel nunez');
+    expect(fold('Ànnia')).toBe(fold('annia'));
   });
 });

@@ -54,7 +54,7 @@ export type AddPlayerResult =
 
 export type RecordAnswerResult =
   | { ok: true; state: MatchState; gained: number }
-  | { ok: false; reason: 'wrong-phase' | 'wrong-question' | 'already-answered' | 'not-a-player' };
+  | { ok: false; reason: 'wrong-phase' | 'wrong-question' | 'already-answered' | 'not-a-player' | 'invalid-option' };
 
 // --- Implementacions ---
 
@@ -72,7 +72,7 @@ export function createInitialState(roomCode: string): MatchState {
   };
 }
 
-export function registerHost(state: MatchState, hostId: string): MatchState {
+export function registerHost(state: MatchState, hostId: string | null): MatchState {
   return { ...state, hostId };
 }
 
@@ -88,8 +88,10 @@ export function addPlayer(
   rawNick: string,
   now: number,
 ): AddPlayerResult {
-  if (state.phase !== 'lobby') return { ok: false, reason: 'match-started' };
+  // A known player rejoining (a reload) is checked first: in any phase it is
+  // "already in", never "the match has started".
   if (state.players.has(id)) return { ok: false, reason: 'already-joined' };
+  if (state.phase !== 'lobby') return { ok: false, reason: 'match-started' };
   if (state.players.size >= MAX_PLAYERS) return { ok: false, reason: 'too-many' };
   const nick = isValidNick(rawNick);
   if (!nick) return { ok: false, reason: 'invalid-nick' };
@@ -165,6 +167,9 @@ export function recordAnswer(
     return { ok: false, reason: 'already-answered' };
   }
   const q = state.questions[questionIndex];
+  if (!Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= q.opciones.length) {
+    return { ok: false, reason: 'invalid-option' };
+  }
   const elapsedMs = Math.max(0, now - state.questionStartedAt);
   const wasCorrect = optionIndex === q.correcta;
   const gained = scoreFor(wasCorrect, elapsedMs, TIMER_QUESTION_S);

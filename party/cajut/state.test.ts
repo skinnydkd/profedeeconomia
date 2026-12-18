@@ -130,6 +130,26 @@ describe('addPlayer', () => {
     const r = addPlayer(started, 'p2', 'Late', NOW);
     expect(r).toEqual({ ok: false, reason: 'match-started' });
   });
+
+  it('reports a player already in the roster as already-joined in any phase, not match-started', () => {
+    const a = addPlayer(base, 'p1', 'Alice', NOW);
+    if (!a.ok) throw new Error('expected ok');
+    const cfg = configureMatch(a.state, { asignaturaSlug: 'x', unidades: [1], totalQuestions: 'all' }, SAMPLE_QUESTIONS);
+    const started = startMatch(cfg, NOW);
+    expect(addPlayer(started, 'p1', 'Alice', NOW)).toEqual({ ok: false, reason: 'already-joined' });
+  });
+});
+
+describe('recordAnswer — option index range', () => {
+  it('rejects an option index outside the question options', () => {
+    let s = registerHost(createInitialState('A7K2'), 'host-1');
+    s = (addPlayer(s, 'p1', 'Alice', NOW) as { ok: true; state: MatchState }).state;
+    s = startMatch(configureMatch(s, { asignaturaSlug: 'x', unidades: [1], totalQuestions: 'all' }, SAMPLE_QUESTIONS), NOW);
+    for (const bad of [-1, 4, 99, 1.5, Number.NaN]) {
+      expect(recordAnswer(s, 'p1', 0, bad, NOW + 1000)).toEqual({ ok: false, reason: 'invalid-option' });
+    }
+    expect(recordAnswer(s, 'p1', 0, 3, NOW + 1000).ok).toBe(true);
+  });
 });
 
 describe('removePlayer / kickPlayer / setPlayerConnection', () => {

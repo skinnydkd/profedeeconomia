@@ -4,7 +4,7 @@
 // No additional reconnect logic needed — the server handles re-joining via playerId.
 //
 // Usage:
-//   const client = createInsiderClient({ host, roomCode, playerId, name, asHost: true });
+//   const client = createInsiderClient({ host, roomCode, secret, name, asHost: true });
 //   const unsub = client.on('public', (msg) => setState(msg.state));
 //   client.send({ type: 'startGame', totalRounds: 5 });
 //   // on unmount:
@@ -17,7 +17,8 @@ import type { ClientMsg, ServerMsg, PublicState, PrivateState } from './types';
 export interface InsiderClientOptions {
   host: string;
   roomCode: string;
-  playerId: string;
+  /** The player's private token (see ../secret.ts); the server derives the public id from it. */
+  secret: string;
   name: string;
   asHost?: boolean;
 }
@@ -40,11 +41,7 @@ export interface InsiderClient {
 }
 
 export function createInsiderClient(opts: InsiderClientOptions): InsiderClient {
-  const query: Record<string, string> = {
-    playerId: opts.playerId,
-    name: opts.name,
-    asHost: opts.asHost ? '1' : '0',
-  };
+  const query: Record<string, string> = { secret: opts.secret };
 
   const ws = new PartySocket({
     host: opts.host,
@@ -78,7 +75,6 @@ export function createInsiderClient(opts: InsiderClientOptions): InsiderClient {
     const joinMsg: ClientMsg = {
       type: 'join',
       name: opts.name,
-      playerId: opts.playerId,
       asHost: opts.asHost ?? false,
     };
     ws.send(JSON.stringify(joinMsg));

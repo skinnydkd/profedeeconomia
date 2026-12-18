@@ -7,6 +7,9 @@ import type { CajutClientOptions, ClientMsg, ServerMsg } from './types';
 
 export type ConnectionStatus = 'connected' | 'timeout' | 'closed' | 'error';
 
+/** Errors after which the server has closed the socket for good: do not reconnect. */
+const STOP_RECONNECT = new Set(['room-not-found', 'room-taken']);
+
 /** Max wait for the first socket open before telling the user the server is unreachable. */
 export const CONNECT_TIMEOUT_MS = 10_000;
 
@@ -31,8 +34,7 @@ export function createCajutClient(opts: CajutClientOptions & ExtraOptions): Caju
     host: opts.host,
     party: 'cajut',
     room: opts.roomCode,
-    id: opts.playerId,
-    query: opts.asHost ? { asHost: '1' } : undefined,
+    query: opts.asHost ? { secret: opts.secret, asHost: '1' } : { secret: opts.secret },
   } as any);
 
   // Auto-join on open
@@ -65,17 +67,19 @@ export function createCajutClient(opts: CajutClientOptions & ExtraOptions): Caju
 
   const onMessage = (ev: MessageEvent) => {
     let type: ServerMsg['type'] | null = null;
+    let reason: string | null = null;
     try {
       const parsed = JSON.parse(typeof ev.data === 'string' ? ev.data : '') as ServerMsg;
       type = parsed.type;
+      if (parsed.type === 'error') reason = parsed.reason;
       const set = handlers.get(parsed.type);
       if (set) for (const fn of set) fn(parsed);
     } catch {
       // ignore non-JSON
     }
-    // Kicked by the host: closing from this side is what stops PartySocket from
-    // reconnecting (and re-joining with the same nick) on its own.
-    if (type === 'kicked') socket.close();
+    // Kicked by the host, or the room has no host / another host: closing from this
+    // side is what stops PartySocket from reconnecting (and re-joining) on its own.
+    if (type === 'kicked' || (type === 'error' && reason !== null && STOP_RECONNECT.has(reason))) socket.close();
   };
   socket.addEventListener('message', onMessage);
 

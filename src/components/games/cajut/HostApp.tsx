@@ -2,7 +2,7 @@
 // src/components/games/cajut/HostApp.tsx
 // Root Preact island for the host/projector view at /juegos/cajut/host/
 // Wide layout intended for classroom projectors.
-// SSR-safe: sessionStorage reads are deferred to useEffect only.
+// SSR-safe: storage reads are deferred to useEffect only.
 
 import { useEffect, useState } from 'preact/hooks';
 import { createCajutClient, type CajutClient } from '../../../lib/games-multi/cajut/client';
@@ -16,26 +16,35 @@ import { HostFinal } from './screens/HostFinal';
 import './cajut.css';
 import { GameLocaleContext, useGameLocale } from '../locale-context';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locale';
-import { loadString, saveString } from '@/lib/storage';
+import { getOrCreateSecret } from '../../../lib/games-multi/secret';
 
 interface Props {
   partykitHost: string;
   locale?: Locale;
 }
 
-const HOST_ID_KEY = 'pde:cajut:hostId';
-
 type ServerError = Extract<ServerMsg, { type: 'error' }>['reason'];
 
-// Storage may be blocked by the browser: then the id lasts for this page load.
-function getOrCreateHostId(): string | null {
-  if (typeof window === 'undefined') return null;
-  let id = loadString(HOST_ID_KEY, 'session');
-  if (!id) {
-    id = crypto.randomUUID();
-    saveString(HOST_ID_KEY, id, 'session');
-  }
-  return id;
+interface HostSession {
+  roomCode: string;
+  /** Private token that proves this browser is the room's host. */
+  secret: string;
+}
+
+// One secret per room code, in localStorage: reopening the host URL in a new tab
+// (or after closing the browser) reclaims the same room instead of being demoted.
+// Storage may be blocked by the browser: then the secret lasts for this page load.
+function openRoom(roomCode: string): HostSession {
+  return { roomCode, secret: getOrCreateSecret(`pde:cajut:hostSecret:${roomCode}`, 'local') };
+}
+
+/** A fresh room code in the address bar (also used when the server says the code is taken). */
+function reserveNewRoom(): HostSession {
+  const code = generateRoomCode();
+  const url = new URL(window.location.href);
+  url.searchParams.set('room', code);
+  window.history.replaceState({}, '', url.toString());
+  return openRoom(code);
 }
 
 function generateRoomCode(): string {
@@ -55,8 +64,7 @@ export default function HostApp({ partykitHost, locale = DEFAULT_LOCALE }: Props
 
 function HostAppInner({ partykitHost }: { partykitHost: string }) {
   const locale = useGameLocale();
-  const [hostId, setHostId] = useState<string | null>(null);
-  const [roomCode, setRoomCode] = useState<string | null>(null);
+  const [session, setSession] = useState<HostSession | null>(null);
   const [client, setClient] = useState<CajutClient | null>(null);
   const [publicState, setPublicState] = useState<PublicState | null>(null);
   const [_privateState, setPrivateState] = useState<PrivateState | null>(null);
@@ -65,39 +73,36 @@ function HostAppInner({ partykitHost }: { partykitHost: string }) {
   const [startError, setStartError] = useState<ServerError | null>(null);
   const [connIssue, setConnIssue] = useState(false);
 
-  // SSR-safe: only read sessionStorage in useEffect
+  // SSR-safe: only read storage in useEffect
   useEffect(() => {
-    setHostId(getOrCreateHostId());
-    const url = new URL(window.location.href);
-    let code = url.searchParams.get('room');
-    if (!code) {
-      code = generateRoomCode();
-      url.searchParams.set('room', code);
-      window.history.replaceState({}, '', url.toString());
-    }
-    setRoomCode(code);
+    const code = new URL(window.location.href).searchParams.get('room');
+    setSession(code ? openRoom(code) : reserveNewRoom());
   }, []);
 
-  // Create the client once we have hostId + roomCode
+  // Create the client once we have the room and its host secret
   useEffect(() => {
-    if (!hostId || !roomCode) return;
+    if (!session) return;
     const c = createCajutClient({
       host: partykitHost,
-      roomCode,
-      playerId: hostId,
+      roomCode: session.roomCode,
+      secret: session.secret,
       asHost: true,
       onStatus: (s) => setConnIssue(s !== 'connected'),
     });
     c.on('public', (m) => setPublicState(m.state));
     c.on('private', (m) => setPrivateState(m.state));
     c.on('hello', (m) => setServerBankVersion(m.bankVersion));
-    c.on('error', (m) => setStartError(m.reason));
+    c.on('error', (m) => {
+      // Another browser already hosts this code (or two random codes collided): use a new one.
+      if (m.reason === 'room-taken') setSession(reserveNewRoom());
+      else setStartError(m.reason);
+    });
     setClient(c);
     return () => c.close();
-  }, [hostId, roomCode, partykitHost]);
+  }, [session, partykitHost]);
 
-  if (!hostId || !roomCode || !publicState) {
-    return <HostLanding roomCode={roomCode} connIssue={connIssue} />;
+  if (!session || !publicState) {
+    return <HostLanding roomCode={session?.roomCode ?? null} connIssue={connIssue} />;
   }
 
   const phase = publicState.phase;

@@ -21,6 +21,9 @@ export const COPY = {
     ciudadanosPuntos: 'Los ciudadanos que votaron correctamente han ganado puntos.',
     impostorSobrevive: 'El impostor sobrevive y gana puntos extra.',
     esperandoFase: 'Esperando la siguiente fase…',
+    empate: 'Empate',
+    nadieEliminado: 'Nadie eliminado',
+    empateHint: 'Los votos se han repartido y nadie sale de la partida esta ronda.',
   },
   ca: {
     revelando: 'Revelant el resultat…',
@@ -32,6 +35,9 @@ export const COPY = {
     ciudadanosPuntos: 'Els ciutadans que han votat correctament han guanyat punts.',
     impostorSobrevive: "L'impostor sobreviu i guanya punts extra.",
     esperandoFase: 'Esperant la fase següent…',
+    empate: 'Empat',
+    nadieEliminado: 'Ningú eliminat',
+    empateHint: "Els vots s'han repartit i ningú no ix de la partida esta ronda.",
   },
 };
 
@@ -41,6 +47,21 @@ export function PlayerReveal({ publicState, privateState: _privateState }: Props
   const eliminated = lastReveal
     ? publicState.players.find((p) => p.id === lastReveal.eliminatedId)
     : null;
+
+  // A tied vote: nobody is eliminated, so there is no lastReveal.
+  if (publicState.voteTie) {
+    return (
+      <>
+        <div class="ins-eyebrow" style="text-align:center;">{c.resultadoVotacion}</div>
+        <div class="ins-reveal-box" style="margin:0;">
+          <div class="lab">{c.empate}</div>
+          <div class="name serif">{c.nadieEliminado}</div>
+        </div>
+        <div class="ins-hint" style="text-align:center;">{c.empateHint}</div>
+        <div class="ins-notice" style="text-align:center;">{c.esperandoFase}</div>
+      </>
+    );
+  }
 
   if (!lastReveal || !eliminated) {
     return (
