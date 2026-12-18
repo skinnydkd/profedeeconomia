@@ -1220,15 +1220,201 @@
 }
 
 /* =========================================================
-   Responsive: hide panel on very small screens
+   Action bar summary (only shown on phones, see below)
+   ========================================================= */
+
+.ep2-actionbar-sum {
+  display: none;
+}
+
+/* =========================================================
+   Phones (<= 640px): square board that fits the width, panel below it,
+   and the turn actions pinned to a bottom bar so a full turn is playable.
    ========================================================= */
 
 @media (max-width: 640px) {
-  .ep2-panel {
+  /* Room for the fixed action bar so the log is never hidden behind it */
+  .ep2 {
+    padding-bottom: 14rem;
+  }
+
+  .ep2-topbar {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .ep2-topbar-title {
+    font-size: 1.15rem;
+  }
+
+  .ep2-body {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .ep2-board-wrap {
+    flex: none;
+    padding: 0.5rem;
+    overflow: visible;
+  }
+
+  /* Board: 8 square-ish columns that fill the width; names are dropped, the
+     sector chip + price stay (name of the current square is in the action bar) */
+  .ep2-board {
+    width: 100%;
+    gap: 2px;
+    grid-template-rows: repeat(8, 1fr);
+    border-radius: 6px;
+  }
+
+  .ep2-cell {
+    padding: 2px 3px;
+    font-size: 10px;
+    min-width: 0;
+  }
+
+  .ep2-cell .chip {
+    font-size: 10px;
+    padding: 1px 3px;
+  }
+
+  .ep2-cell .nm {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ep2-cell .pr {
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .ep2-cell.corner,
+  .ep2-cell.special {
+    padding: 1px;
+  }
+
+  /* Narrow sans keeps words like "Noticia" on one line in a ~38px cell */
+  .ep2-cell.corner .cl,
+  .ep2-cell.special .sl {
+    font-family: var(--font-sans, "Switzer", system-ui, sans-serif);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .ep2-cell.corner .ci,
+  .ep2-cell.special .si {
     display: none;
   }
 
-  .ep2-board {
-    grid-template-rows: repeat(8, 60px);
+  .ep2-center {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .ep2-center .round-lab {
+    letter-spacing: 0.06em;
+  }
+
+  .ep2-center .subt {
+    max-width: 100%;
+  }
+
+  /* Tokens: small discs in a row between chip and price */
+  .tok2 {
+    width: 9px;
+    height: 9px;
+    border-width: 1.5px;
+    box-shadow: none;
+    top: 16px;
+    bottom: auto;
+  }
+
+  .tok2.t1 { left: 2px; }
+  .tok2.t2 { left: 12px; }
+  .tok2.t3 { left: 22px; }
+  .tok2.t4 { left: 32px; }
+  .tok2.t5 { left: 17px; }
+  .tok2.t6 { left: 27px; }
+
+  .tok2.active {
+    box-shadow: 0 0 0 1.5px var(--color-ink);
+  }
+
+  .ep2-rd-badge {
+    top: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    font-size: 9px;
+    line-height: 1;
+  }
+
+  .ep2-ticker,
+  .ep2-log {
+    width: 100%;
+  }
+
+  /* Panel: stacked under the board instead of hidden */
+  .ep2-panel {
+    width: 100%;
+    min-width: 0;
+    border-left: none;
+    border-top: 1px solid var(--color-line);
+    padding: 0.75rem;
+    overflow: visible;
+    flex-shrink: 1;
+  }
+
+  /* Action bar pinned to the bottom of the viewport */
+  .ep2-actionbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    max-height: 45dvh;
+    overflow-y: auto;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    background: var(--color-paper);
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .ep2-actionbar-sum {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    min-width: 0;
+  }
+
+  .ep2-actionbar-sum .where {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-serif, "Fraunces", Georgia, serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-ink-soft);
+  }
+
+  .ep2-actionbar .ep2-action {
+    padding: 8px 10px;
+  }
+
+  .ep2-actionbar .ep2-btns button {
+    min-height: 44px;
+    /* beats the 11px inline size set on the R+D upgrade buttons */
+    font-size: 0.9375rem !important;
   }
 }

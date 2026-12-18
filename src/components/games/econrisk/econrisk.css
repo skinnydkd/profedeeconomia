@@ -88,8 +88,9 @@
 
 @media (max-width: 900px) {
   .er-body {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    /* minmax(0, 1fr): a wide map must scroll inside its wrapper, not stretch the page */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
   }
 }
 
@@ -219,7 +220,8 @@
   .er-panel {
     border-left: none;
     border-top: 1px solid var(--color-line, #E5D4BD);
-    order: -1;
+    /* Map first, panel below it */
+    order: 1;
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -862,4 +864,84 @@
 .er-serif {
   font-family: var(--font-serif, "Fraunces", Georgia, serif);
   font-variation-settings: "SOFT" 80, "WONK" 0;
+}
+
+/* =========================================================
+   Phones (<= 640px): readable, tappable map and a wrapping phase bar
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .er-map-area {
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* The map keeps a legible scale and pans horizontally inside its wrapper */
+  .er-map-wrap {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.25rem;
+  }
+
+  .er-map-svg {
+    width: 780px;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    flex-shrink: 0;
+  }
+
+  .er-terr-label {
+    font-size: 10px;
+  }
+
+  .er-continent-label {
+    font-size: 10px;
+  }
+
+  .er-panel {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  /* Instruction for the current phase goes first in the panel */
+  .er-phase-instruction {
+    order: -1;
+  }
+
+  /* Phase bar: stays reachable at the bottom and wraps inside the viewport */
+  .er-phasebar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 0.75rem 0.5rem;
+  }
+
+  .er-phasebar-phases {
+    width: 100%;
+  }
+
+  .er-phase-step {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 0.5rem 0.15rem;
+    font-size: 0.72rem;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .er-phase-dot {
+    display: none;
+  }
+
+  .er-next-btn {
+    width: 100%;
+    min-height: 44px;
+  }
 }

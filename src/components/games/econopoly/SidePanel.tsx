@@ -316,8 +316,15 @@ export function SidePanel({
         </div>
       </div>
 
-      {/* Action area */}
-      {renderAction()}
+      {/* Action area (a fixed bottom bar on phones, with a player/cash summary) */}
+      <div class="ep2-actionbar">
+        <div class="ep2-actionbar-sum">
+          <span style={{ color: currentPlayer.color }}>{currentPlayer.name}</span>
+          <span>{currentPlayer.cash} €</span>
+          <span class="where">{posLabel}</span>
+        </div>
+        {renderAction()}
+      </div>
 
       {/* Last event ticker */}
       {state.lastEvent && (
