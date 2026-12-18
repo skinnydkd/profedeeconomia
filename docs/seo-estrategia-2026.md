@@ -444,7 +444,8 @@ Queden sense regla `/stax` i `/rapid`, que no sé a quina pàgina nova correspon
 - 26/11: les 11 d'EDMN (01-03 i 05-12). ✅
 - 28/11: les 9 d'Eco 1r (02-08, 10 i 11) i FOPP 05. ✅ La quota ha saltat a la que feia 11 (Eco 1r 03 es va enviar dues vegades).
 - 16/12: FOPP 06-10 i EEAE 02-06. ✅ Totes continuaven «rastrejades sense indexar». La quota va saltar a la que feia 11.
-- Pendents (25): EEAE 07-10 · IPE I 01, 05-07 i 09 · IPE II 03-09 · Taller 01, 04 i 06-09 · GPE 01, 06 i 07.
+- 18/12: EEAE 07-10, IPE I 01, 05-07 i 09, i IPE II 03. ✅ La quota va saltar a IPE II 04.
+- Pendents (15): IPE II 04-09 · Taller 01, 04 i 06-09 · GPE 01, 06 i 07.
 
 **Pendent.** `/stax` i `/rapid` continuen sense destí.
 
