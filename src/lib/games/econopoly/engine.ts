@@ -551,8 +551,10 @@ export function endTurn(state: GameState, _rng: () => number = Math.random): Gam
 
     // Flip cycle every CYCLE_LENGTH rounds (after round 5, 10, 15, 20...)
     // Round 1-5: expansion, round 6-10: recession, round 11-15: expansion, etc.
-    // Flip when (round - 1) % CYCLE_LENGTH === 0 and round > 1
-    if (s.round > 1 && (s.round - 1) % CYCLE_LENGTH === 0) {
+    // Flip when (round - 1) % CYCLE_LENGTH === 0 and round > 1.
+    // No flip once the game is over: the final scoring below must use the cycle
+    // of the last played round, not one nobody played.
+    if (s.round > 1 && s.round <= TOTAL_ROUNDS && (s.round - 1) % CYCLE_LENGTH === 0) {
       s.cycle = s.cycle === 'expansion' ? 'recession' : 'expansion';
       s.log.push(`Ciclo económico: ${s.cycle === 'expansion' ? 'Expansión' : 'Recesión'}.`);
     }
