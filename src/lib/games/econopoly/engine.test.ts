@@ -294,6 +294,27 @@ describe('econopoly engine', () => {
     expect(s.cycle).toBe('recession');
   });
 
+  it('final scoring uses the cycle of the last played round, not the next one', () => {
+    const s = createInitialState(PLAYERS);
+    const propCell = CELLS.find((c) => c.kind === 'property')!;
+    s.properties[propCell.id] = { owner: 0, rdLevel: 0 } as never;
+    s.players[0].cash = 0;
+    s.round = TOTAL_ROUNDS;
+    s.turnsThisRound = 1; // second of two players: round wraps on this endTurn
+    s.current = 1;
+    s.phase = 'action';
+    s.cycle = 'recession';
+    const nwRec = netWorth(s, 0);
+    s.cycle = 'expansion';
+    const nwExp = netWorth(s, 0);
+    expect(nwExp).toBeGreaterThan(nwRec);
+    s.cycle = 'recession';
+    s.players[1].cash = (nwRec + nwExp) / 2; // beats p0 in recession, loses in expansion
+    const end = endTurn(s);
+    expect(end.round).toBe(TOTAL_ROUNDS + 1);
+    expect(end.winner).toBe(1);
+  });
+
   it('resolveCell on tax cell calls applyTax', () => {
     const s = createInitialState(PLAYERS);
     const taxCell = CELLS.find((c) => c.kind === 'tax')!;

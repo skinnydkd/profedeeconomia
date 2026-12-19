@@ -3,7 +3,8 @@
 // Patró: thin orchestrator, tots els transitions deleguen a funcions pures.
 
 import type * as Party from 'partykit/server';
-import { randomUUID } from 'node:crypto';
+import { isValidSecret } from '../../src/lib/games-multi/secret';
+import { publicIdFor } from '../../src/lib/games-multi/public-id';
 import {
   TIMER_QUESTION_S,
   TIMER_REVEAL_S,
@@ -32,6 +33,7 @@ import {
   type MatchState,
   type AnswerRecord,
 } from './state';
+import { parseClientMsg } from './messages';
 import { BANK_VERSION, bankLang, getPool, samplePool, shuffleOptions } from './questions';
 import type { ClientMsg, ServerMsg, StartMatchMsg } from '../../src/lib/games-multi/cajut/types';
 
@@ -47,9 +49,9 @@ export default class CajutServer implements Party.Server {
   pendingDisconnects = new Map<string, ReturnType<typeof setTimeout>>();
   timerEndsAt: number | null = null;
   /**
-   * Player ids the host kicked out of this room. PartySocket reconnects by itself
+   * Public ids the host kicked out of this room. PartySocket reconnects by itself
    * after a server-side close and re-sends `join`, so a kicked student was back
-   * within a second. The id comes from the client (sessionStorage), so a new tab
+   * within a second. The secret comes from the client (sessionStorage), so a new tab
    * still gets in: this stops the automatic return, not a determined student.
    */
   banned = new Set<string>();
@@ -60,11 +62,27 @@ export default class CajutServer implements Party.Server {
 
   onConnect(conn: Party.Connection, ctx: Party.ConnectionContext) {
     const url = new URL(ctx.request.url);
-    const playerId = url.searchParams.get('id') ?? conn.id ?? randomUUID();
+    // The client presents a private secret; everything else (state, broadcasts, kick)
+    // uses the public id derived from it, which is useless without the secret.
+    const secret = url.searchParams.get('secret');
+    if (!isValidSecret(secret)) {
+      this.sendError(conn, 'invalid-message');
+      conn.close();
+      return;
+    }
+    const playerId = publicIdFor(secret);
     const asHost = url.searchParams.get('asHost') === '1';
 
     if (this.banned.has(playerId)) {
       this.send(conn, { type: 'kicked' });
+      conn.close();
+      return;
+    }
+
+    if (asHost && this.state.hostId !== null && this.state.hostId !== playerId) {
+      // The room already has another host: say so, so the client opens a new code.
+      // It must never fall through to being a student (it used to join as "__host__").
+      this.sendError(conn, 'room-taken');
       conn.close();
       return;
     }
@@ -79,14 +97,7 @@ export default class CajutServer implements Party.Server {
       this.state = setPlayerConnection(this.state, playerId, true, Date.now());
     }
 
-    if (asHost) {
-      if (this.state.hostId === null || this.state.hostId === playerId) {
-        this.state = registerHost(this.state, playerId);
-      } else {
-        // Another host is already registered — demote this connection to non-host.
-        this.conns.set(conn.id, { playerId, isHost: false });
-      }
-    }
+    if (asHost) this.state = registerHost(this.state, playerId);
 
     this.send(conn, { type: 'hello', bankVersion: BANK_VERSION });
     this.sendPrivate(conn, playerId);
@@ -96,12 +107,12 @@ export default class CajutServer implements Party.Server {
   onMessage(message: string, conn: Party.Connection) {
     const meta = this.conns.get(conn.id);
     if (!meta) return;
-    let msg: ClientMsg;
-    try {
-      msg = JSON.parse(message) as ClientMsg;
-    } catch {
+    const parsed = parseClientMsg(message);
+    if (!parsed.ok) {
+      this.sendError(conn, parsed.reason);
       return;
     }
+    const msg: ClientMsg = parsed.msg;
     switch (msg.type) {
       case 'join':
         this.handleJoin(conn, meta, msg.nick);
@@ -141,20 +152,37 @@ export default class CajutServer implements Party.Server {
     const t = setTimeout(() => {
       this.pendingDisconnects.delete(meta.playerId);
       if (meta.isHost) {
+        // The host is gone for good: close the match and free the room code, so
+        // a new student gets "room not found" instead of waiting on nobody.
         this.doEnd();
-      } else {
+        this.state = registerHost(this.state, null);
+      } else if (this.state.phase === 'lobby') {
         this.state = removePlayer(this.state, meta.playerId);
         this.broadcastPublic();
       }
+      // Mid-match the player stays in the roster (disconnected) with their score.
     }, RECONNECT_WINDOW_MS);
     this.pendingDisconnects.set(meta.playerId, t);
     this.broadcastPublic();
   }
 
   private handleJoin(conn: Party.Connection, meta: ConnMeta, nick: string) {
-    if (meta.isHost) {
+    if (meta.isHost || meta.playerId === this.state.hostId) {
       // Host registrat a onConnect; no entra al roster
       this.broadcastPublic();
+      return;
+    }
+    if (this.state.players.has(meta.playerId)) {
+      // A reconnect (PartySocket re-sends `join` on every open), in any phase.
+      this.sendPrivate(conn, meta.playerId);
+      this.broadcastPublic();
+      return;
+    }
+    if (this.state.hostId === null) {
+      // Wrong room code: nobody is hosting here. Close, or the student waits for ever.
+      this.sendError(conn, 'room-not-found');
+      this.conns.delete(conn.id);
+      conn.close();
       return;
     }
     const r = addPlayer(this.state, meta.playerId, nick, Date.now());
@@ -239,6 +267,7 @@ export default class CajutServer implements Party.Server {
 
   private doEnd() {
     this.clearPhaseTimer();
+    this.timerEndsAt = null;
     this.state = endMatch(this.state);
     this.broadcastPublic();
     this.broadcastPrivates();
@@ -246,6 +275,7 @@ export default class CajutServer implements Party.Server {
 
   private doRestart() {
     this.clearPhaseTimer();
+    this.timerEndsAt = null;
     // Snapshot players + nicks BEFORE clearing state
     const previousPlayers = [...this.state.players.values()];
     this.state = createInitialState(this.state.roomCode);

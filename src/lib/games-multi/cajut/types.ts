@@ -17,7 +17,8 @@ export type {
 export interface CajutClientOptions {
   host: string;
   roomCode: string;
-  playerId: string;
+  /** The player's private token (see ../secret.ts); the server derives the public id from it. */
+  secret: string;
   asHost?: boolean;
 }
 
@@ -88,6 +89,8 @@ export type ErrorBroadcast = {
     | 'too-many'
     | 'match-started'
     | 'room-not-found'
+    | 'room-taken'
+    | 'invalid-message'
     | 'not-host'
     | 'wrong-phase'
     | 'wrong-question'

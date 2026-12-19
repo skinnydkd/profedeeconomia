@@ -106,10 +106,19 @@ describe('contrafactual', () => {
     s = jugarRonda(s, 'C'); // bot C
     s = jugarRonda(s, 'C'); // bot C
     expect(totales(s.historia).jugador).toBe(9);
-    // Traicionar siempre contra esas mismas jugadas del bot habría dado 15…
-    expect(contrafactual(s, 'D')).toBe(15);
-    // …pero el bot no habría cooperado tres veces: por eso es contrafactual.
+    // Traicionar siempre: el tit-for-tat coopera una vez (5) y luego castiga (1+1).
+    expect(contrafactual(s, 'D')).toBe(7);
     expect(contrafactual(s, 'C')).toBe(9);
+  });
+  it('re-simula al bot reactivo: siempre-C vs tit-for-tat en 10 rondas, siempre-D da 14', () => {
+    let s = crearMatrizState('dilema', 'tit-for-tat', 10);
+    for (let i = 0; i < 10; i++) s = jugarRonda(s, 'C');
+    expect(contrafactual(s, 'D')).toBe(14);
+  });
+  it('con el bot aleatorio reutiliza sus jugadas grabadas', () => {
+    let s = crearMatrizState('dilema', 'aleatoria', 3);
+    for (const r of [0.1, 0.9, 0.1]) s = jugarRonda(s, 'C', () => r); // C, D, C
+    expect(contrafactual(s, 'D')).toBe(5 + 1 + 5);
   });
 });
 
@@ -130,9 +139,15 @@ describe('pagosPoblacion', () => {
     const p = pagosPoblacion('dilema', 10, 20);
     expect(p.media).toBeCloseTo((p.cooperar + p.traicionar) / 2, 10);
   });
+  it('calcula el pago del desviado aunque nadie juegue esa jugada', () => {
+    expect(pagosPoblacion('dilema', 10, 10).traicionar).toBe(5);
+    expect(pagosPoblacion('cazaciervo', 10, 10).traicionar).toBe(3);
+    expect(pagosPoblacion('dilema', 0, 10).cooperar).toBe(0); // sucker vs todos traidores
+    expect(pagosPoblacion('cazaciervo', 0, 10).cooperar).toBe(0);
+  });
   it('no divide por cero con grupos vacíos o clases de una persona', () => {
     expect(pagosPoblacion('dilema', 0, 10).cooperar).toBe(0);
-    expect(pagosPoblacion('dilema', 10, 10).traicionar).toBe(0);
+    expect(pagosPoblacion('dilema', 10, 10).media).toBe(3);
     expect(pagosPoblacion('dilema', 1, 1)).toEqual({ cooperar: 0, traicionar: 0, media: 0 });
   });
 });

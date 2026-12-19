@@ -40,14 +40,6 @@ Secuencia 30/60/90 días; lo más urgente:
 - [ ] Resto (directorios autonómicos, siembra en comunidades, YouTube): ver el plan.
 - [ ] Cada perfil nuevo que crees (X/Bluesky, YouTube, Wikidata…) → **pásamelo para el `sameAs`**.
 
-## 🎮 Business Game online (Fase 1b)
-
-- [ ] Aplicar la migración **`supabase/migrations/20260606_init_business_game.sql`** en Supabase
-      Studio (crea las tablas `bg_*`).
-- [ ] Poner las **env vars de Supabase** (URL + claves) según **`docs/business-game-fase1b-setup.md`**.
-- [ ] Verificar el juego online una vez aplicada la migración. *(El motor y el prototipo local ya
-      funcionan.)*
-
 ## 📝 EBAU por comunidad (cuando tengas los PDFs)
 
 - [ ] Subir los exámenes/resoluciones reales a

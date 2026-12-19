@@ -27,7 +27,7 @@ export const COPY = {
   ca: {
     ultimoIntento: 'Últim intent',
     intentandoAdivinar: "L'impostor està intentant endevinar la paraula…",
-    eresImpostor: "Eres l'impostor",
+    eresImpostor: "Ets l'impostor",
     ultimaOportunidad: 'Última oportunitat!',
     hint: "Endevina la paraula que han descrit els ciutadans. Si l'encertes, guanyes punts igualment.",
     respuestaEnviada: 'Resposta enviada. Esperant el resultat…',

@@ -14,22 +14,15 @@ import './cajut.css';
 import { GameLocaleContext, useGameLocale } from '../locale-context';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locale';
 import { loadString, removeKey, saveString } from '@/lib/storage';
+import { getOrCreateSecret } from '../../../lib/games-multi/secret';
 
 interface Props { partykitHost: string; locale?: Locale; }
 
-const PLAYER_ID_KEY = 'pde:cajut:playerId';
+// Private token (never shown): the server derives the public player id from it, and a
+// reload of this tab keeps it, so the player gets their seat back. Storage may be
+// blocked by the browser: then it lasts for this page load.
+const SECRET_KEY = 'pde:cajut:secret';
 const NICK_KEY = 'pde:cajut:nick';
-
-// Storage may be blocked by the browser: then the id lasts for this page load.
-function getOrCreatePlayerId(): string | null {
-  if (typeof window === 'undefined') return null;
-  let id = loadString(PLAYER_ID_KEY, 'session');
-  if (!id) {
-    id = crypto.randomUUID();
-    saveString(PLAYER_ID_KEY, id, 'session');
-  }
-  return id;
-}
 
 export const COPY = {
   es: {
@@ -45,6 +38,7 @@ export const COPY = {
       'too-many': 'Esta sala ya tiene 40 jugadores.',
       'match-started': 'La partida ya ha comenzado. Espera la próxima.',
       'room-not-found': 'Este código de sala no existe.',
+      'invalid-message': 'El servidor no ha entendido la acción.',
     } as Record<string, string>,
   },
   ca: {
@@ -60,6 +54,7 @@ export const COPY = {
       'too-many': 'Esta sala ja té 40 jugadors.',
       'match-started': 'La partida ja ha començat. Espera la pròxima.',
       'room-not-found': 'Este codi de sala no existix.',
+      'invalid-message': "El servidor no ha entés l'acció.",
     } as Record<string, string>,
   },
 };
@@ -73,20 +68,21 @@ export default function PlayerApp({ partykitHost, locale = DEFAULT_LOCALE }: Pro
 }
 
 function PlayerAppInner({ partykitHost }: { partykitHost: string }) {
-  const [playerId, setPlayerId] = useState<string | null>(null);
+  const [secret, setSecret] = useState<string | null>(null);
   const [roomCode, setRoomCode] = useState<string | null>(null);
   const [nick, setNick] = useState<string | null>(null);
   const [client, setClient] = useState<CajutClient | null>(null);
   const [publicState, setPublicState] = useState<PublicState | null>(null);
   const [privateState, setPrivateState] = useState<PrivateState | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorReason, setErrorReason] = useState<string | null>(null);
   const [connIssue, setConnIssue] = useState(false);
   const [kicked, setKicked] = useState(false);
   const copy = COPY[useGameLocale()];
 
   // SSR-safe: all storage/URL reads deferred to useEffect
   useEffect(() => {
-    setPlayerId(getOrCreatePlayerId());
+    setSecret(getOrCreateSecret(SECRET_KEY, 'session'));
     const url = new URL(window.location.href);
     const code = url.searchParams.get('room');
     if (code) setRoomCode(code.toUpperCase());
@@ -94,24 +90,27 @@ function PlayerAppInner({ partykitHost }: { partykitHost: string }) {
     if (savedNick) setNick(savedNick);
   }, []);
 
-  // Create client only when playerId + roomCode + nick are all available
+  // Create client only when secret + roomCode + nick are all available
   useEffect(() => {
-    if (!playerId || !roomCode || !nick) return;
+    if (!secret || !roomCode || !nick) return;
     const c = createCajutClient({
       host: partykitHost,
       roomCode,
-      playerId,
+      secret,
       nick,
       onStatus: (s) => setConnIssue(s !== 'connected'),
     });
     c.on('public', (m) => setPublicState(m.state));
     c.on('private', (m) => setPrivateState(m.state));
-    c.on('error', (m) => setErrorMsg(reasonToMessage(m.reason, copy)));
+    c.on('error', (m) => {
+      setErrorReason(m.reason);
+      setErrorMsg(reasonToMessage(m.reason, copy));
+    });
     // The client stops reconnecting by itself; rejoining with this id is refused.
     c.on('kicked', () => setKicked(true));
     setClient(c);
     return () => c.close();
-  }, [playerId, roomCode, nick, partykitHost, copy]);
+  }, [secret, roomCode, nick, partykitHost, copy]);
 
   // --- Routing ---
 
@@ -154,8 +153,16 @@ function PlayerAppInner({ partykitHost }: { partykitHost: string }) {
         <button
           onClick={() => {
             setErrorMsg(null);
-            setNick(null);
-            removeKey(NICK_KEY);
+            if (errorReason === 'room-not-found') {
+              // Wrong code: ask for the code again (the nick is fine).
+              const url = new URL(window.location.href);
+              url.searchParams.delete('room');
+              window.history.replaceState({}, '', url.toString());
+              setRoomCode(null);
+            } else {
+              setNick(null);
+              removeKey(NICK_KEY);
+            }
           }}
           style={{
             marginTop: 16,

@@ -40,6 +40,8 @@ export const COPY = {
     } as Record<Phase, { label: string; sub: string }>,
     ronda: (r: number, total: number) => `Ronda ${r} / ${total}`,
     eliminado: 'Eliminado',
+    empate: 'Empate',
+    nadieEliminado: 'Nadie eliminado',
     eraImpostor: 'Era el impostor',
     eraCiudadano: 'Era ciudadano',
     laPalabraEra: 'La palabra era: ',
@@ -57,6 +59,7 @@ export const COPY = {
       voting: (cast: number, alive: number) => `${cast} votos emitidos de ${alive} jugadores vivos`,
       revealImpostor: (name: string) => `${name} era el impostor`,
       revealCitizen: (name: string) => `${name} era ciudadano`,
+      revealTie: 'Empate: nadie queda eliminado',
       guess: 'El impostor tiene 30 segundos para adivinar la palabra',
     },
   },
@@ -87,6 +90,8 @@ export const COPY = {
     } as Record<Phase, { label: string; sub: string }>,
     ronda: (r: number, total: number) => `Ronda ${r} / ${total}`,
     eliminado: 'Eliminat',
+    empate: 'Empat',
+    nadieEliminado: 'Ningú eliminat',
     eraImpostor: "Era l'impostor",
     eraCiudadano: 'Era ciutadà',
     laPalabraEra: 'La paraula era: ',
@@ -104,6 +109,7 @@ export const COPY = {
       voting: (cast: number, alive: number) => `${cast} vots emesos de ${alive} jugadors vius`,
       revealImpostor: (name: string) => `${name} era l'impostor`,
       revealCitizen: (name: string) => `${name} era ciutadà`,
+      revealTie: 'Empat: ningú queda eliminat',
       guess: "L'impostor té 30 segons per a endevinar la paraula",
     },
   },
@@ -183,7 +189,9 @@ export function HostGame({ publicState, privateState: _privateState, onAdvancePh
       ? lastReveal.wasImpostor
         ? c.footer.revealImpostor(players.find((p) => p.id === lastReveal.eliminatedId)?.name ?? '')
         : c.footer.revealCitizen(players.find((p) => p.id === lastReveal.eliminatedId)?.name ?? '')
-      : '',
+      : publicState.voteTie
+        ? c.footer.revealTie
+        : '',
     guess: c.footer.guess,
   };
 
@@ -216,6 +224,13 @@ export function HostGame({ publicState, privateState: _privateState, onAdvancePh
           </div>
         );
       })()}
+
+      {phase === 'reveal' && publicState.voteTie && (
+        <div class="ins-reveal-box">
+          <div class="lab">{c.empate}</div>
+          <div class="name serif">{c.nadieEliminado}</div>
+        </div>
+      )}
 
       {/* Speaker spotlight (discussion / show_word / guess) */}
       {(phase === 'discussion' || phase === 'show_word' || phase === 'guess') && currentSpeaker && (

@@ -137,12 +137,26 @@ export function tasaCooperacion(historia: Ronda[]): Totales {
 }
 
 /**
- * What the player would have scored had they played the same move every round,
- * facing the same bot moves. Used in the debrief to answer "would defecting all
- * the way have been better?" without hand-waving.
+ * What the player would have scored had they played the same move every round.
+ * Reactive bots are re-simulated against that constant strategy, since their
+ * moves depend on what the player did. The random bot ignores the player, so its
+ * recorded moves are reused (same luck, fair comparison).
  */
 export function contrafactual(state: MatrizState, jugada: Move): number {
-  return state.historia.reduce((s, r) => s + payoffFor(state.juego, jugada, r.bot), 0);
+  if (state.bot === 'aleatoria') {
+    return state.historia.reduce((s, r) => s + payoffFor(state.juego, jugada, r.bot), 0);
+  }
+  let historia: Ronda[] = [];
+  let total = 0;
+  for (let i = 0; i < state.historia.length; i++) {
+    const bot = BOTS[state.bot](historia, Math.random);
+    total += payoffFor(state.juego, jugada, bot);
+    historia = [
+      ...historia,
+      { jugador: jugada, bot, puntosJugador: 0, puntosBot: 0 },
+    ];
+  }
+  return total;
 }
 
 /**
@@ -158,8 +172,14 @@ export function pagosPoblacion(
   if (total <= 1) return { cooperar: 0, traicionar: 0, media: 0 };
   const c = Math.max(0, Math.min(total, Math.round(cooperadores)));
   const d = total - c;
-  // A cooperator meets one of the other total-1 students at random.
-  const pC = c > 0 ? ((c - 1) * payoffFor(juego, 'C', 'C') + d * payoffFor(juego, 'C', 'D')) / (total - 1) : 0;
-  const pD = d > 0 ? (c * payoffFor(juego, 'D', 'C') + (d - 1) * payoffFor(juego, 'D', 'D')) / (total - 1) : 0;
+  // A student meets one of the other total-1 at random. Payoffs are computed for
+  // a hypothetical deviator even when nobody currently plays that move.
+  const othersC = (own: Move) => (own === 'C' ? Math.max(c - 1, 0) : Math.min(c, total - 1));
+  const vs = (own: Move) => {
+    const oc = othersC(own);
+    return (oc * payoffFor(juego, own, 'C') + (total - 1 - oc) * payoffFor(juego, own, 'D')) / (total - 1);
+  };
+  const pC = vs('C');
+  const pD = vs('D');
   return { cooperar: pC, traicionar: pD, media: (c * pC + d * pD) / total };
 }

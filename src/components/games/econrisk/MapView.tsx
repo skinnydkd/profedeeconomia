@@ -157,6 +157,8 @@ export function MapView({ state, selectedId, onSelect }: Props) {
                   opacity="0.75"
                 />
               )}
+              {/* Invisible, larger hit area so a fingertip can hit the node */}
+              <circle cx={t.x} cy={t.y} r={20} fill="transparent" />
               {/* Main node circle */}
               <circle
                 cx={t.x} cy={t.y} r={16}

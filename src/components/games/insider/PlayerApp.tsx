@@ -16,23 +16,19 @@ import './insider.css';
 import { GameLocaleContext, useGameLocale } from '../locale-context';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locale';
 import { loadString, saveString } from '@/lib/storage';
+import { getOrCreateSecret } from '../../../lib/games-multi/secret';
+import type { InsiderErrorReason } from '@/lib/games-multi/insider/types';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
-function getOrCreatePlayerId(): string {
-  // Use sessionStorage (tab-scoped) so each tab gets its own id.
-  // Prevents id collision when host and player tabs share the same browser.
-  // If the browser blocks storage, the id lasts for this page load.
-  const key = 'pde:multi:playerId';
-  let id = loadString(key, 'session');
-  if (!id) {
-    id = crypto.randomUUID();
-    saveString(key, id, 'session');
-  }
-  return id;
-}
+// Private token, never shown: the server derives the public player id from it.
+// sessionStorage (tab-scoped) so each tab is its own player and a reload keeps the seat.
+const SECRET_KEY = 'pde:multi:secret';
+
+/** Errors that mean this student did not get in: the lobby behind them would be a lie. */
+const JOIN_REFUSED = new Set<string>(['name-taken', 'room-full', 'game-in-progress', 'invalid-name']);
 
 function getSearchParam(key: string): string | null {
   if (typeof window === 'undefined') return null;
@@ -61,22 +57,54 @@ export const COPY = {
     reconectando: 'Reconectando…',
     sala: (code: string) => `Sala ${code}`,
     conectando: 'Conectando…',
-    // Server error codes a student can meet; others are shown as they come.
+    cerrar: 'Cerrar aviso',
+    volver: 'Volver a entrar',
+    errorGenerico: 'Ha ocurrido un error.',
+    // One entry per code the server sends (INSIDER_ERROR_REASONS).
     errors: {
-      'room-full': 'Esta sala ya tiene 40 jugadores.',
-      'invalid-name': 'El nombre debe tener entre 1 y 20 caracteres.',
       'invalid-message': 'El servidor no ha entendido la acción.',
-    } as Record<string, string>,
+      'invalid-name': 'El nombre debe tener entre 1 y 20 caracteres.',
+      'name-taken': 'Ya hay un jugador con ese alias. Elige otro.',
+      'room-full': 'Esta sala ya tiene 40 jugadores.',
+      'game-in-progress': 'La partida ya ha empezado. Espera a la siguiente.',
+      'not-host': 'Solo el profesor puede hacer eso.',
+      'game-already-started': 'La partida ya está en marcha.',
+      'not-enough-players': 'Hacen falta al menos 4 jugadores.',
+      'cannot-advance': 'No se puede avanzar en esta fase.',
+      'not-voting-phase': 'Ahora no se puede votar.',
+      'dead-cannot-vote': 'Los jugadores eliminados no pueden votar.',
+      'already-voted': 'Ya has votado.',
+      'invalid-target': 'No puedes votar a ese jugador.',
+      'not-guess-phase': 'Ahora no se puede adivinar la palabra.',
+      'no-pending-guess': 'No hay ningún intento pendiente.',
+      'not-the-guesser': 'Solo el impostor eliminado puede adivinar.',
+    } as Record<InsiderErrorReason, string>,
   },
   ca: {
     reconectando: 'Reconnectant…',
     sala: (code: string) => `Sala ${code}`,
     conectando: 'Connectant…',
+    cerrar: "Tanca l'avís",
+    volver: 'Torna a entrar',
+    errorGenerico: "S'ha produït un error.",
     errors: {
-      'room-full': 'Esta sala ja té 40 jugadors.',
-      'invalid-name': 'El nom ha de tindre entre 1 i 20 caràcters.',
       'invalid-message': "El servidor no ha entés l'acció.",
-    } as Record<string, string>,
+      'invalid-name': 'El nom ha de tindre entre 1 i 20 caràcters.',
+      'name-taken': 'Ja hi ha un jugador amb eixe àlies. Tria un altre.',
+      'room-full': 'Esta sala ja té 40 jugadors.',
+      'game-in-progress': 'La partida ja ha començat. Espera la pròxima.',
+      'not-host': 'Només el professor pot fer això.',
+      'game-already-started': 'La partida ja està en marxa.',
+      'not-enough-players': 'Calen almenys 4 jugadors.',
+      'cannot-advance': 'No es pot avançar en esta fase.',
+      'not-voting-phase': 'Ara no es pot votar.',
+      'dead-cannot-vote': 'Els jugadors eliminats no poden votar.',
+      'already-voted': 'Ja has votat.',
+      'invalid-target': 'No pots votar per eixe jugador.',
+      'not-guess-phase': 'Ara no es pot endevinar la paraula.',
+      'no-pending-guess': 'No hi ha cap intent pendent.',
+      'not-the-guesser': "Només l'impostor eliminat pot endevinar.",
+    } as Record<InsiderErrorReason, string>,
   },
 };
 
@@ -99,7 +127,10 @@ function PlayerAppInner({ partykitHost }: { partykitHost: string }) {
   const [connected, setConnected] = useState(false);
   const [roomCode, setRoomCode] = useState<string | null>(null);
   const [playerName, setPlayerName] = useState<string>('');
+  // A passing notice (already voted, not your turn...): dismissible, gone with the next state.
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  // The server refused this student (alias taken, room full, game running): no lobby for them.
+  const [refusedMsg, setRefusedMsg] = useState<string | null>(null);
   const clientRef = useRef<ReturnType<typeof createInsiderClient> | null>(null);
 
   useEffect(() => {
@@ -120,21 +151,32 @@ function PlayerAppInner({ partykitHost }: { partykitHost: string }) {
     // Persist name for reconnects
     storePlayerName(name);
 
-    const playerId = getOrCreatePlayerId();
+    const secret = getOrCreateSecret(SECRET_KEY, 'session');
     const host = partykitHost || import.meta.env.PUBLIC_PARTYKIT_HOST || '127.0.0.1:1999';
 
     const client = createInsiderClient({
       host,
       roomCode: code,
-      playerId,
+      secret,
       name,
       asHost: false,
     });
     clientRef.current = client;
 
-    const unsubPublic = client.on('public', (msg) => setPublicState(msg.state));
+    const unsubPublic = client.on('public', (msg) => {
+      setPublicState(msg.state);
+      setErrorMsg(null);
+    });
     const unsubPrivate = client.on('private', (msg) => setPrivateState(msg.state));
-    const unsubError = client.on('error', (msg) => setErrorMsg(c.errors[msg.reason] ?? msg.reason));
+    const unsubError = client.on('error', (msg) => {
+      const text = c.errors[msg.reason] ?? c.errorGenerico;
+      if (JOIN_REFUSED.has(msg.reason)) {
+        setRefusedMsg(text);
+        client.close(); // PartySocket would otherwise rejoin, and be refused, for ever
+      } else {
+        setErrorMsg(text);
+      }
+    });
 
     const socket = client.socket;
     const handleOpen = () => setConnected(true);
@@ -161,6 +203,14 @@ function PlayerAppInner({ partykitHost }: { partykitHost: string }) {
     window.location.href = url.toString();
   };
 
+  // Refused at the door: forget the alias so the join form comes back
+  const handleBackToJoin = () => {
+    storePlayerName('');
+    const url = new URL(window.location.href);
+    url.searchParams.delete('name');
+    window.location.href = url.toString();
+  };
+
   // Vote handler
   const handleVote = (targetId: string) => {
     clientRef.current?.send({ type: 'vote', targetId });
@@ -182,6 +232,19 @@ function PlayerAppInner({ partykitHost }: { partykitHost: string }) {
     );
   }
 
+  if (refusedMsg) {
+    return (
+      <div class="ins">
+        <div class="ins-player-wrap">
+          <div class="ins-join">
+            <p class="sub">{refusedMsg}</p>
+            <button type="button" class="ins-btn" onClick={handleBackToJoin}>{c.volver}</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const phase = publicState?.phase ?? 'lobby';
   const myId = privateState?.myId ?? '';
 
@@ -196,6 +259,14 @@ function PlayerAppInner({ partykitHost }: { partykitHost: string }) {
       {errorMsg && (
         <div class="ins-reconnecting" style="background:var(--color-terra-soft);border-color:var(--color-terra);">
           {errorMsg}
+          <button
+            type="button"
+            onClick={() => setErrorMsg(null)}
+            aria-label={c.cerrar}
+            style="margin-left:12px;background:none;border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;"
+          >
+            ×
+          </button>
         </div>
       )}
 

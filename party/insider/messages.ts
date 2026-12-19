@@ -39,11 +39,11 @@ export function parseClientMsg(raw: string): ParseResult {
 
   switch (data.type) {
     case 'join': {
-      if (!isPlayerId(data.playerId)) return INVALID;
+      // No playerId: who the connection is comes from its secret, not from what it claims.
       if (data.asHost !== undefined && typeof data.asHost !== 'boolean') return INVALID;
       const name = cleanPlayerName(data.name);
       if (name === null) return { ok: false, reason: 'invalid-name' };
-      const msg: ClientMsg = { type: 'join', name, playerId: data.playerId };
+      const msg: ClientMsg = { type: 'join', name };
       if (data.asHost !== undefined) msg.asHost = data.asHost;
       return { ok: true, msg };
     }

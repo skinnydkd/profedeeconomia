@@ -23,6 +23,8 @@ export interface PublicState {
   votesCast: number;
   lastReveal: { eliminatedId: string; wasImpostor: boolean } | null;
   lastGuess: { guess: string; correct: boolean } | null;
+  /** The vote ended in a tie: nobody was eliminated (lastReveal is null). */
+  voteTie: boolean;
   word: string | null;              // revealed to everyone at finished or after reveal
   finalRanking: { id: string; name: string; score: number }[] | null;
 }
@@ -37,14 +39,39 @@ export interface PrivateState {
 }
 
 export type ClientMsg =
-  | { type: 'join'; name: string; playerId: string; asHost?: boolean }
+  | { type: 'join'; name: string; asHost?: boolean }
   | { type: 'startGame'; totalRounds: number; impostorCountOverride?: number }
   | { type: 'advancePhase' }                    // host force-advance (e.g., skip timer)
   | { type: 'vote'; targetId: string }
   | { type: 'guess'; word: string }
   | { type: 'restart' };
 
+/**
+ * Every error the server can send. Codes, not sentences: the clients map each one
+ * to Spanish and Valencian (src/components/games/insider/errors.test.ts checks it).
+ */
+export const INSIDER_ERROR_REASONS = [
+  'invalid-message',
+  'invalid-name',
+  'name-taken',
+  'room-full',
+  'game-in-progress',
+  'not-host',
+  'game-already-started',
+  'not-enough-players',
+  'cannot-advance',
+  'not-voting-phase',
+  'dead-cannot-vote',
+  'already-voted',
+  'invalid-target',
+  'not-guess-phase',
+  'no-pending-guess',
+  'not-the-guesser',
+] as const;
+
+export type InsiderErrorReason = (typeof INSIDER_ERROR_REASONS)[number];
+
 export type ServerMsg =
   | { type: 'public'; state: PublicState }
   | { type: 'private'; state: PrivateState }
-  | { type: 'error'; reason: string };
+  | { type: 'error'; reason: InsiderErrorReason };
