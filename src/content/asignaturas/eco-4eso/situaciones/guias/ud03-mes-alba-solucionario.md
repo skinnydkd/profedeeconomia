@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-mes-alba
-title: "Solucionario — «El mes de Alba» (apertura de la UD3)"
+title: "Solucionario: «El mes de Alba» (apertura de la UD3)"
 tipo: solucionario
 lang: es
 estado: publicado
@@ -9,7 +9,7 @@ estado: publicado
 
 **Economía y Emprendimiento · 4.º de ESO · Unidad 3 · Planificación financiera**
 
-Hoja del alumnado: `ud03-mes-alba.pdf` — 2 caras, una sesión, individual y
+Hoja del alumnado: `ud03-mes-alba.pdf`: 2 caras, una sesión, individual y
 en silencio. Pensada para una sesión de trabajo autónomo: no hace falta explicar nada antes y
 no hace falta ordenador.
 
@@ -40,11 +40,11 @@ meses.
 | 11 | Compra dentro de un juego del móvil | 10,00 | **V** |
 | 12 | Dinero apartado para ahorrar | 0,00 | **A** |
 
-**Los dos que generan discusión** —y conviene dejar que la generen:
+**Los dos que generan discusión** (conviene dejar que se discutan):
 
 - **El 8 (el dinero de la abuela).** Es un ingreso, sí, pero **no se repite**. Si Alba hace cuentas
   para los meses que vienen, no puede contar con él. Es la primera vez que aparece la diferencia entre
-  ingreso ordinario y extraordinario, y es gratis introducirla aquí.
+  ingreso ordinario y extraordinario, y es un buen momento para introducirla.
 - **El 7 (las zapatillas).** Habrá quien la ponga como fija porque «la ropa hace falta». Variable:
   no es cada mes y la cantidad la decide ella.
 
@@ -116,17 +116,17 @@ respuesta excelente: podría repartirlo en dos meses de 20 €. Dásela por buen
 dejar de apartar los 40 € del concierto, o ganar más.
 
 **c)** Motivos que valen: no tiene los 120 € ahora y lo quiere ya; prefiere no quedarse sin ahorro de
-reserva; le parece que 33 € «no se notan» tanto como 120 de golpe. La última es la interesante: es
-exactamente el motivo por el que se venden las cosas a plazos, y enlaza con la UD4.
+reserva; le parece que 33 € «no se notan» tanto como 120 de golpe. La última es la más interesante, porque
+es el motivo por el que se venden las cosas a plazos, y enlaza con la UD4.
 
-**Aquí no se ha explicado nada de interés ni de TAE**, y no hace falta: la gracia es que vean que pagar poco
+**Aquí no se ha explicado nada de interés ni de TAE**, y no hace falta: se trata de que vean que pagar poco
 a poco **cuesta dinero** antes de ponerle nombre. El nombre ya llega en la unidad 4.
 
 ## 6 · Su mes
 
 **No se puntúa, no se recoge y no se lee en voz alta.** Es información privada y además hay
 alumnado con situaciones familiares muy diferentes; la ficha ya lo dice y conviene decirlo también en voz
-alta antes de empezar. Gana cuando se hace en silencio y no se comenta.
+alta antes de empezar. Funciona mejor si se hace en silencio y no se comenta.
 
 Lo único que interesa saber es **si lo han hecho**, para la libreta y el trabajo diario.
 
@@ -143,4 +143,4 @@ Lo único que interesa saber es **si lo han hecho**, para la libreta y el trabaj
 | Margen | 2 |
 
 Quien acabe antes tiene el extra de la caja final: separar los gastos que se pueden aplazar de los que
-no, escrito al dorso. Es voluntario y no puntúa, pero es exactamente la idea que abre la sesión siguiente.
+no, escrito al dorso. Es voluntario y no puntúa, pero es la idea que abre la sesión siguiente.

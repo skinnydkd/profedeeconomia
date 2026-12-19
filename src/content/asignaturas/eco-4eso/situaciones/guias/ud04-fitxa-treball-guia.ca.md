@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud04-fitxa-treball
-title: "Guia i solucionari — «Salut financera: la fitxa de la unitat»"
+title: "Guia i solucionari: «Salut financera: la fitxa de la unitat»"
 tipo: guia
 lang: ca
 estado: publicado
@@ -11,7 +11,7 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud04-fitxa-treball-guia.ca"
 **UD4 · Salut financera** · 4t ESO · criteris 4.2, 6.2 i 6.3 · 2 cares (1 full) · individual, ~45 min.
 Fitxa: `ud04-fitxa-treball.pdf`. **Esta guia no es reparteix.**
 
-Recorre els quatre apartats del llibre de text (sistema financer, inversions, deutes, contracte d'assegurança).
+Recorre els quatre blocs de la unitat (sistema financer, inversions, deutes i contracte d'assegurança).
 Totes les dades són **il·lustratives i inventades**. Reutilitza els conceptes de «Promeses de diners» (intro) i de
 «El primer sou d'Aina» (lectura).
 
@@ -52,7 +52,7 @@ repartir els diners en productes diferents perquè una pèrdua no ho arrase.
 | B) Banc (12 × 52) | 624 € | 24 € | 4 % |
 | C) Botiga (10 × 66) | 660 € | 60 € | 10 % |
 
-**10.** Sense diners, la B és la més barata (4 %); la C triplica el cost (10 %). Si poden esperar i estalviar, la
+**10.** Sense diners, la B és la més barata (4 %); la C costa més del doble (10 %). Si poden esperar i estalviar, la
 A no costa res. Comparar **abans de signar**, mirant el total i la TAE, no la quota.
 
 **11.** 250 + 180 + 120 = **550 €**; 550 ÷ 1.200 = **45,8 %**, per damunt d'un terç (400 €): **risc de sobreendeutament**.

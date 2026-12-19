@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-pressupost-personal
-title: "Guia — «El meu pressupost dels pròxims dotze mesos»"
+title: "Guia: «El meu pressupost dels pròxims dotze mesos»"
 tipo: guia
 lang: ca
 estado: publicado
@@ -10,7 +10,7 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud03-pressupost-personal-guia.ca"
 
 **Economia i Emprenedoria · 4t d'ESO · Unitat 3 · producte de la situació d'aprenentatge**
 
-Dossier de l'alumnat: `ud03-pressupost-personal.pdf` — 3 cares,
+Dossier de l'alumnat: `ud03-pressupost-personal.pdf`: 3 cares,
 set passos i un annex. És la **tasca competencial de la unitat 3**, amb una rúbrica de realisme,
 correcció del càlcul i coherència.
 
@@ -40,7 +40,7 @@ fer-lo amb xifres inventades però coherents, i es puntua igual**.
 És deliberat, i convé que ho repetisques en veu alta. Ací hi ha alumnat amb situacions familiars
 molt diferents, i un pressupost real és informació sensible: hi apareix el que entra a casa.
 Posar-ho per escrit en un treball que es recull i es puntua no és inofensiu. La competència que
-s'avalua —saber construir un pressupost que se sostinga— es demostra igual de bé amb xifres
+s'avalua (saber construir un pressupost que se sostinga) es demostra igual de bé amb xifres
 versemblants inventades, perquè el que es mira és la **coherència interna**, no si la paga és de
 30 o de 50 €.
 
@@ -65,7 +65,7 @@ amb orientació si cal, no al full.
 
 ## Com puntuar sense perdre la vesprada
 
-Mira primer **tres caselles** i tindràs el 80 % de la nota:
+Mira primer **tres caselles**, que donen la major part de la nota:
 
 1. El **saldo del pas 3**: si és negatiu i no hi ha l'explicació de l'ajust, el pressupost no se
    sosté.
@@ -73,7 +73,7 @@ Mira primer **tres caselles** i tindràs el 80 % de la nota:
    pas 4. Si no hi arriba i no ho ha vist, falla la coherència.
 3. Les **despeses variables** del pas 2 contra l'annex: és el criteri de realisme.
 
-La resta —sumes i percentatges— es comprova en diagonal.
+La resta (sumes i percentatges) es comprova en diagonal.
 
 | Criteri | Punts |
 |---|---|
@@ -88,7 +88,7 @@ La resta —sumes i percentatges— es comprova en diagonal.
 Per a qui acabe abans o per a un grup que vaja sobrat, tres ampliacions que no demanen material
 nou:
 
-- **Canviar-li el sou.** «Et pugen la paga un 20 %: on va eixe diner?» Si tot se'n va a despeses
+- **Canviar-li el sou.** «Et pugen la paga un 20 %: on van eixos diners?» Si tot se'n va a despeses
   variables, es demostra sol per què la gent no estalvia més quan guanya més.
 - **Posar-hi inflació.** «Tot puja un 3 % al llarg de l'any: recalcula l'última columna.» Lliga
   amb la UD4.
@@ -99,10 +99,10 @@ nou:
 
 | | |
 |---|---|
-| Abans | El mes de l'Alba — el cas guiat, amb els números posats |
-| Abans | El full del vídeo — què és el diner i per a què servix |
+| Abans | El mes de l'Alba: el cas guiat, amb els números posats |
+| Abans | El full del vídeo: què és el diner i per a què servix |
 | **Ací** | El pressupost propi: el mateix que l'Alba, però sense xarxa |
 | Després | UD4: el cost real d'ajornar un pagament, i què fer amb l'estalvi |
 
-L'ordre no és casual: l'Alba els dona el model resolt i este dossier els demana fer-lo sols. Qui
-haja entés el pas 3 de l'Alba —el saldo negatiu i el retall— té este dossier mig fet.
+L'Alba els dona el model resolt i este dossier els demana fer-lo sols. Qui haja entés el pas 3 de
+l'Alba (el saldo negatiu i el retall) té este dossier mig fet.

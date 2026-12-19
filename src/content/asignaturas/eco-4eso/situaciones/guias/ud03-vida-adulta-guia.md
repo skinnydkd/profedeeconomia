@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-vida-adulta
-title: "Guía — «Monta tu vida»"
+title: "Guía: «Monta tu vida»"
 tipo: guia
 lang: es
 estado: publicado
@@ -10,7 +10,7 @@ estado: publicado
 **Economía y Emprendimiento · 4.º de ESO · Unidad 3 · segunda parte del presupuesto**
 
 
-Hoja del alumnado: `ud03-vida-adulta.pdf` — una hoja, anverso y reverso.
+Hoja del alumnado: `ud03-vida-adulta.pdf`: una hoja, anverso y reverso.
 La **hoja de precios ocupa la mitad de arriba de la primera cara**; el resto es el trabajo.
 Va después del dossier del presupuesto propio y se puntúa dentro de la misma tarea.
 
@@ -50,7 +50,7 @@ Son plausibles para una zona de poblaciones medianas y pequeñas de la costa, no
 suministros se mueven deprisa y un número que les suene falso desactiva el ejercicio.
 
 Cinco minutos antes de repartirlo: mira un portal de anuncios de alquiler de **tu pueblo** y de
-la **capital de provincia** esa semana y ajusta las cuatro horquillas de alquiler. Gana muchísimo, porque
+la **capital de provincia** esa semana y ajusta las cuatro horquillas de alquiler. Merece la pena, porque
 reconocen los pisos.
 
 Los sueldos son netos, de jornada completa salvo el primero, y están por encima del salario mínimo.
@@ -58,7 +58,7 @@ Si el SMI o el convenio han cambiado, súbelos.
 
 ## Las horquillas son a propósito
 
-Casi todos los precios van en horquilla —«250 – 300 €»— y la hoja les pide que elijan un número y
+Casi todos los precios van en horquilla («250 – 300 €») y la hoja les pide que elijan un número y
 que **justifiquen por qué ese**. Es la parte que separa a quien ha pensado de quien ha copiado: elegir
 siempre el número bajo sin motivo es lo primero que tienes que cuestionar en voz alta.
 
@@ -96,8 +96,8 @@ El caso más interesante es el **verde falso**: saldo positivo porque han puesto
 de ahorro. La hoja ya se lo avisa en la caja, pero vale la pena buscar uno y leerlo en voz
 alta.
 
-**4 · Cómo lo mejoras.** Las tres palancas —ingresar más, gastar menos, cambiar una decisión
-grande— son el núcleo del aprendizaje. Dos cosas que exigir:
+**4 · Cómo lo mejoras.** Las tres palancas (ingresar más, gastar menos, cambiar una decisión
+grande) son el núcleo del aprendizaje. Dos cosas que exigir:
 
 - Que diga **qué partida y cuánto**, no «gastar menos».
 - Que rellene la columna **«a qué renuncio»**. Es el coste de oportunidad de la UD1 aplicado a su
@@ -106,8 +106,8 @@ grande— son el núcleo del aprendizaje. Dos cosas que exigir:
 La tabla «antes / después» es la prueba de que la mejora es real: si el saldo no se mueve, la propuesta
 era un deseo.
 
-**5a y 5b · Los imprevistos.** Quien no tenga ahorro se quedará sin respuesta en la 5a, y esa es
-la respuesta. En la 5b, si el alquiler sube y el sueldo no, **se pierde poder adquisitivo** aunque el
+**5a y 5b · Los imprevistos.** Quien no tenga ahorro se quedará sin respuesta en la 5a, y eso ya es
+una respuesta. En la 5b, si el alquiler sube y el sueldo no, **se pierde poder adquisitivo** aunque el
 número del sueldo sea el mismo: es la puerta de la UD4.
 
 **5c · El primer día.** Fianza + mes adelantado + altas + muebles. Con un alquiler de 550 € son cerca
@@ -122,7 +122,7 @@ demostrarlo con números y con el semáforo.
 
 Entra dentro de la tarea del presupuesto, con los mismos criterios: realismo, corrección del cálculo,
 coherencia, decisiones justificadas y presentación. Si la quieres puntuar aparte, el reparto
-natural es **4 puntos el apartado 2** —la lista completa y realista—, **2 puntos el 3**, **2 puntos
+natural es **4 puntos el apartado 2** (la lista completa y realista), **2 puntos el 3**, **2 puntos
 el 4** y **2 puntos el 5**.
 
 ## Cuidado con el tono

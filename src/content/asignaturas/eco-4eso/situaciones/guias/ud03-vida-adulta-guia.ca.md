@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-vida-adulta
-title: "Guia — «Munta la teua vida»"
+title: "Guia: «Munta la teua vida»"
 tipo: guia
 lang: ca
 estado: publicado
@@ -10,7 +10,7 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud03-vida-adulta-guia.ca"
 
 **Economia i Emprenedoria · 4t d'ESO · Unitat 3 · segona part del pressupost**
 
-Full de l'alumnat: `ud03-vida-adulta.pdf` — un full, davant i darrere.
+Full de l'alumnat: `ud03-vida-adulta.pdf`: un full, davant i darrere.
 El **full de preus ocupa la meitat de dalt de la primera cara**; la resta és el treball.
 Va després del dossier del pressupost propi i es puntua dins de la mateixa tasca.
 
@@ -50,7 +50,7 @@ Són plausibles per a una zona de poblacions mitjanes i xicotetes de la costa, n
 subministraments es mouen de pressa i un número que els sone fals desactiva l'exercici.
 
 Cinc minuts abans de repartir-lo: mira un portal d'anuncis de lloguer del **teu poble** i de
-la **capital de província** eixa setmana i ajusta les quatre forquetes de lloguer. Guanya moltíssim, perquè
+la **capital de província** eixa setmana i ajusta les quatre forquetes de lloguer. Val la pena, perquè
 reconeixen els pisos.
 
 Els sous són nets, de jornada completa llevat del primer, i estan per damunt del salari mínim.
@@ -58,7 +58,7 @@ Si el SMI o el conveni han canviat, puja'ls.
 
 ## Les forquetes són a posta
 
-Quasi tots els preus van en forqueta —«250 – 300 €»— i el full els demana que trien un número i
+Quasi tots els preus van en forqueta («250 – 300 €») i el full els demana que trien un número i
 que **justifiquen per què eixe**. És la part que separa qui ha pensat de qui ha copiat: triar
 sempre el número baix sense motiu és el primer que has de qüestionar en veu alta.
 
@@ -96,8 +96,8 @@ El cas més interessant és el **verd fals**: saldo positiu perquè han posat ze
 d'estalvi. El full ja els ho avisa a la caixa, però val la pena buscar-ne un i llegir-lo en veu
 alta.
 
-**4 · Com la millories.** Les tres palanques —ingressar més, gastar menys, canviar una decisió
-gran— són el nucli de l'aprenentatge. Dues coses a exigir:
+**4 · Com la millores.** Les tres palanques (ingressar més, gastar menys, canviar una decisió
+gran) són el nucli de l'aprenentatge. Dues coses a exigir:
 
 - Que diga **quina partida i quant**, no «gastar menys».
 - Que òmpliga la columna **«a què renuncie»**. És el cost d'oportunitat de la UD1 aplicat a la
@@ -106,8 +106,8 @@ gran— són el nucli de l'aprenentatge. Dues coses a exigir:
 La taula «abans / després» és la prova que la millora és real: si el saldo no es mou, la proposta
 era un desig.
 
-**5a i 5b · Els imprevistos.** Qui no tinga estalvi es quedarà sense resposta a la 5a, i eixa és
-la resposta. A la 5b, si el lloguer puja i el sou no, **es perd poder adquisitiu** encara que el
+**5a i 5b · Els imprevistos.** Qui no tinga estalvi es quedarà sense resposta a la 5a, i això ja és
+una resposta. A la 5b, si el lloguer puja i el sou no, **es perd poder adquisitiu** encara que el
 número del sou siga el mateix: és la porta de la UD4.
 
 **5c · El primer dia.** Fiança + mes avançat + altes + mobles. Amb un lloguer de 550 € són prop
@@ -122,7 +122,7 @@ demostrar-ho amb números i amb el semàfor.
 
 Entra dins de la tasca del pressupost, amb els mateixos criteris: realisme, correcció del càlcul,
 coherència, decisions justificades i presentació. Si la vols puntuar a banda, el repartiment
-natural és **4 punts l'apartat 2** —la llista completa i realista—, **2 punts el 3**, **2 punts
+natural és **4 punts l'apartat 2** (la llista completa i realista), **2 punts el 3**, **2 punts
 el 4** i **2 punts el 5**.
 
 ## Compte amb el to

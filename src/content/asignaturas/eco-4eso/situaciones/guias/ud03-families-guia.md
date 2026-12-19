@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-families
-title: "Guía — «Cuatro familias, cuatro presupuestos»"
+title: "Guía: «Cuatro familias, cuatro presupuestos»"
 tipo: guia
 lang: es
 estado: publicado
@@ -9,7 +9,7 @@ estado: publicado
 
 **Economía y Emprendimiento · 4.º de ESO · Unidad 3 · hacer y analizar un presupuesto**
 
-Hoja del alumnado: `ud03-families.pdf` — **una hoja, anverso y reverso**: dos familias por cara.
+Hoja del alumnado: `ud03-families.pdf`: **una hoja, anverso y reverso**, con dos familias por cara.
 Se puede repartir **una familia por equipo** o hacerlas todas. Sustituye a la hoja «Monta tu vida» (`ud03-vida-adulta`), que se
 queda en la carpeta pero ya no se reparte.
 
@@ -41,7 +41,7 @@ diagnóstico y tres consejos con cifras. En la hoja no hay ninguna tabla: la lib
 
 Todos los números salen del mismo código que la hoja, de modo que no se pueden descuadrar.
 
-### 1 · Familia Soler — ingresos 2.200 €
+### 1 · Familia Soler: ingresos 2.200 €
 
 | Tipo | € | Partidas |
 |---|---|---|
@@ -53,12 +53,12 @@ Gastos **2.518** · saldo **−318 (−14,5 %)** · fijos **55,9 %** de los ingr
 
 **Diagnóstico:** déficit. Los fijos pasan de la mitad, y solo la hipoteca y la letra del coche
 (870 €) ya son el 40 % de lo que ingresan. El ahorro de 300 € no dura ni un mes.
-**Pista didáctica:** si recortan **todos** los secundarios (453 €) quedan en +135 € y sin nada de
-ocio. Eso no es un plan. Un buen consejo combina: recortar una parte de los S (cenas a la mitad,
+**Pista didáctica:** si recortan **todos** los secundarios (453 €), quedan en +135 € y sin nada de
+ocio, y eso no es un plan realista. Un buen consejo combina: recortar una parte de los S (cenas a la mitad,
 una sola plataforma…), **subir ingresos** (Marta pasa a jornada completa) y mirar los **F**
 (renegociar luz o internet). Comida, salud y escuela no se tocan.
 
-### 2 · Familia Ferrer — ingresos 2.700 €
+### 2 · Familia Ferrer: ingresos 2.700 €
 
 | Tipo | € | Partidas |
 |---|---|---|
@@ -69,11 +69,11 @@ una sola plataforma…), **subir ingresos** (Marta pasa a jornada completa) y mi
 Gastos **2.055** · saldo **+645 (+23,9 %)** · fijos **38,5 %** · ahorro **1,17 meses**.
 
 **Diagnóstico:** superávit sano (los fijos están por debajo de la mitad y ahorran casi el 24 %),
-**pero el fondo de emergencia solo cubre mes y medio**, cuando la referencia es tres. Faltan
+**pero el fondo de emergencia solo cubre poco más de un mes**, cuando la referencia es tres. Faltan
 ≈ 3.800 € (3 × 2.055 = 6.165 − 2.400), que se consiguen en **6 meses** ahorrando 645 €.
 Después: un objetivo (entrada de un piso, estudios de Aina) y una parte para gastar sin culpa.
 
-### 3 · Familia Cano — ingresos 1.550 € (1.300 de sueldo + 250 de pensión de alimentos)
+### 3 · Familia Cano: ingresos 1.550 € (1.300 de sueldo + 250 de pensión de alimentos)
 
 | Tipo | € | Partidas |
 |---|---|---|
@@ -85,12 +85,12 @@ Gastos **1.590** · saldo **−40 (−2,6 %)** · fijos **49,5 %** · ahorro **0
 
 **Diagnóstico:** déficit pequeño, pero frágil: sin ahorro, con una deuda de 380 € en la tarjeta que
 creció **por el mismo −40 € de cada mes** (es el caso práctico de la tarjeta de crédito). Los
-fijos están justo en el límite de la mitad. **Lo que hay que conseguir que vean:** solo tiene 142 € de secundarios,
+fijos están justo en el límite de la mitad. **Hay que conseguir que vean que** solo tiene 142 € de secundarios,
 que ya son pocos, y no se pueden recortar los V. La solución no es gastar menos, es **ingresar
 más**: ayudas (beca de comedor, bono social de la luz, ayuda al alquiler), más horas o una
 segunda fuente de ingresos. Un consejo correcto y realista es **no tocar el comedor ni la farmacia**.
 
-### 4 · Vicente y Amparo — ingresos 1.670 € (1.150 + 520)
+### 4 · Vicente y Amparo: ingresos 1.670 € (1.150 + 520)
 
 | Tipo | € | Partidas |
 |---|---|---|
@@ -101,8 +101,8 @@ segunda fuente de ingresos. Un consejo correcto y realista es **no tocar el come
 Gastos **1.288** · saldo **+382 (+22,9 %)** · fijos **17,5 %** · ahorro **7,4 meses**.
 
 **Diagnóstico:** muy buena situación: casa pagada, fijos mínimos y 7 meses de ahorro. **Pero** la
-partida más grande de secundarios es una **ayuda a la hija (150 €)**, que es una decisión afectiva,
-no un gasto, y la farmacia (120 €) es la que más crece con la edad. Consejos válidos: mantener el
+partida más grande de secundarios es una **ayuda a la hija (150 €)**, que es una decisión afectiva
+más que un gasto de consumo, y la farmacia (120 €) es la que más crece con la edad. Consejos válidos: mantener el
 fondo para salud y reparaciones de la casa, hablar de **cuánto tiempo podrán seguir ayudando**, y
 estar atentos al fraude con pensionistas (no dar nunca los datos del banco).
 
@@ -116,7 +116,7 @@ estar atentos al fraude con pensionistas (no dar nunca los datos del banco).
 
 ## Dónde se atascan
 
-- **El IBI, el seguro del hogar y el IMSERSO son al año.** Tienen que dividir entre 12. Es el primer sitio donde
+- **El IBI, el seguro del hogar y el IMSERSO son al año.** Tienen que dividir entre 12. Es el error más frecuente:
   se dejan la partida o la ponen entera.
 - **Se dejan gastos del texto.** Hay que hacer que repasen el texto y marquen cada cifra a medida que la
   pasan. Una forma fácil es subrayar con tres colores (F, V, S).
@@ -127,7 +127,7 @@ estar atentos al fraude con pensionistas (no dar nunca los datos del banco).
 - **«Gastar menos» a secas.** Hace falta una partida y una cifra. Que los tres consejos **sumen** lo
   que falta.
 - **Las familias en superávit «no tienen problema».** La pregunta del fondo de emergencia (Ferrer) y
-  la de la hija (Vicente y Amparo) son la gracia.
+  la de la hija (Vicente y Amparo) son las que más hacen pensar.
 
 ## Puntuación
 

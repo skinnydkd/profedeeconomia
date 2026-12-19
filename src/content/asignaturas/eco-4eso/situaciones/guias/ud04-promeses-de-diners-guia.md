@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud04-promeses-de-diners
-title: "Guía — «Promesas de dinero»"
+title: "Guía: «Promesas de dinero»"
 tipo: guia
 lang: es
 estado: publicado
@@ -9,7 +9,7 @@ estado: publicado
 
 **UD4 · Salud financiera · sesión 1 (actividad introductoria)** · individual · 25 min + 10 de puesta en común
 
-Ficha del alumnado: `ud04-promeses-de-diners.pdf` — **2 caras (1 hoja a doble cara)**.
+Ficha del alumnado: `ud04-promeses-de-diners.pdf`: **2 caras (1 hoja a doble cara)**.
 
 > **No lo compartas con el alumnado.** Contiene el solucionario.
 
@@ -44,11 +44,11 @@ para cada bloque de la UD4: A y B (ahorro e inversión), C (fraude), D (deuda ca
 | C | 100 % **al mes** | 1.000 × 2¹² = **4.096.000 €** | +4.095.000 € |
 | D | — | devuelves 650 € por 500 € | **150 € de más = 30 %** en un mes |
 
-Lectura: la C es **imposible**: si fuera verdad, una cuenta de 48.000 seguidores haría millonaria
+La C es **imposible**: si fuera verdad, una cuenta de 48.000 seguidores haría millonaria
 a cualquier persona con 1.000 € en un año. Es el momento de decirlo en voz alta.
 
 **Para la D, reto opcional:** si se renueva cada mes, 1,30¹² ≈ 23,3 → el coste anual equivale a
-unos **2.200 % de TAE**. No hace falta que lo calculen; solo que intuyan que «150 € solo» no es poco.
+unos **2.200 % de TAE**. No hace falta que lo calculen; basta con que intuyan que «solo 150 €» no es poco.
 
 **Parte 3 · Gráfico.** Posiciones esperadas: **A** bajo-bajo, **B** medio-medio, **C** arriba a la izquierda
 (rentabilidad altísima, «cero riesgo»). La línea normal sube de abajo-izquierda a arriba-derecha; **C queda fuera**:

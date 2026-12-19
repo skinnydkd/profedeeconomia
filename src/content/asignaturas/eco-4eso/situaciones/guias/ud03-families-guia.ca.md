@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-families
-title: "Guia — «Quatre famílies, quatre pressupostos»"
+title: "Guia: «Quatre famílies, quatre pressupostos»"
 tipo: guia
 lang: ca
 estado: publicado
@@ -10,7 +10,7 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud03-families-guia.ca"
 
 **Economia i Emprenedoria · 4t d'ESO · Unitat 3 · fer i analitzar un pressupost**
 
-Full de l'alumnat: `ud03-families.pdf` — **un full, davant i darrere**: dues famílies per cara.
+Full de l'alumnat: `ud03-families.pdf`: **un full, davant i darrere**, amb dues famílies per cara.
 Es pot repartir **una família per equip** o fer-les totes. Substituïx el full «Munta la teua vida» (`ud03-vida-adulta`), que es
 queda a la carpeta però ja no es reparteix.
 
@@ -34,7 +34,7 @@ diagnosi i tres consells amb xifres. Al full no hi ha cap taula: la llibreta és
 | Família | Saldo | Què ensenya |
 |---|---|---|
 | **Soler** | **−318 €** | Dèficit estructural: les fixes passen de la meitat. No es resol només retallant oci |
-| **Ferrer** | **+645 €** | Superàvit, però amb un fons d'emergència de 1,2 mesos |
+| **Ferrer** | **+645 €** | Superàvit, però amb un fons d'emergència d'1,2 mesos |
 | **Cano** | **−40 €** | Monoparental. Dèficit petit, sense estalvi i ja amb un deute de 380 € a la targeta |
 | **Vicent i Amparo** | **+382 €** | Jubilats amb casa pagada i molt d'estalvi; la salut i l'ajuda a la filla pesen |
 
@@ -42,7 +42,7 @@ diagnosi i tres consells amb xifres. Al full no hi ha cap taula: la llibreta és
 
 Tots els números ixen del mateix codi que el full, de manera que no es poden desquadrar.
 
-### 1 · Família Soler — ingressos 2.200 €
+### 1 · Família Soler: ingressos 2.200 €
 
 | Tipus | € | Partides |
 |---|---|---|
@@ -54,12 +54,12 @@ Despeses **2.518** · saldo **−318 (−14,5 %)** · fixes **55,9 %** dels ingr
 
 **Diagnosi:** dèficit. Les fixes passen de la meitat, i només la hipoteca i la lletra del cotxe
 (870 €) ja són el 40 % del que ingressen. L'estalvi de 300 € no dura ni un mes.
-**Pista didàctica:** si retallen **totes** les secundàries (453 €) queden en +135 € i sense cap
-oci. Això no és un pla. Un bon consell combina: retallar una part de les S (sopars a la meitat,
+**Pista didàctica:** si retallen **totes** les secundàries (453 €), queden en +135 € i sense cap
+oci, i això no és un pla realista. Un bon consell combina: retallar una part de les S (sopars a la meitat,
 una sola plataforma…), **pujar ingressos** (Marta passa a jornada completa) i mirar les **F**
 (renegociar llum o internet). Menjar, salut i escola no es toquen.
 
-### 2 · Família Ferrer — ingressos 2.700 €
+### 2 · Família Ferrer: ingressos 2.700 €
 
 | Tipus | € | Partides |
 |---|---|---|
@@ -70,11 +70,11 @@ una sola plataforma…), **pujar ingressos** (Marta passa a jornada completa) i 
 Despeses **2.055** · saldo **+645 (+23,9 %)** · fixes **38,5 %** · estalvi **1,17 mesos**.
 
 **Diagnosi:** superàvit sa (les fixes estan per davall de la meitat i estalvien gairebé el 24 %),
-**però el fons d'emergència només cobreix mes i mig**, quan la referència és tres. Falten
+**però el fons d'emergència només cobrix poc més d'un mes**, quan la referència és tres. Falten
 ≈ 3.800 € (3 × 2.055 = 6.165 − 2.400), que s'aconseguixen en **6 mesos** estalviant 645 €.
 Després: un objectiu (entrada d'un pis, estudis d'Aina) i una part per a gastar sense culpa.
 
-### 3 · Família Cano — ingressos 1.550 € (1.300 de sou + 250 de pensió d'aliments)
+### 3 · Família Cano: ingressos 1.550 € (1.300 de sou + 250 de pensió d'aliments)
 
 | Tipus | € | Partides |
 |---|---|---|
@@ -86,12 +86,12 @@ Despeses **1.590** · saldo **−40 (−2,6 %)** · fixes **49,5 %** · estalvi 
 
 **Diagnosi:** dèficit petit, però fràgil: sense estalvi, amb un deute de 380 € a la targeta que
 va créixer **pel mateix −40 € de cada mes** (és el cas pràctic de la targeta de crèdit). Les
-fixes estan just al límit de la meitat. **El que cal que vegen:** només té 142 € de secundàries,
-que ja són poques, i no es poden retallar les V. La solució no és gastar menys, és **ingressar
+fixes estan just al límit de la meitat. **Cal que vegen que** només té 142 € de secundàries,
+que ja són poques, i que no es poden retallar les V. La solució no és gastar menys, és **ingressar
 més**: ajudes (beca de menjador, bo social de la llum, ajuda al lloguer), més hores o una
 segona font d'ingressos. Un consell correcte i realista és **no tocar el menjador ni la farmàcia**.
 
-### 4 · Vicent i Amparo — ingressos 1.670 € (1.150 + 520)
+### 4 · Vicent i Amparo: ingressos 1.670 € (1.150 + 520)
 
 | Tipus | € | Partides |
 |---|---|---|
@@ -102,8 +102,8 @@ segona font d'ingressos. Un consell correcte i realista és **no tocar el menjad
 Despeses **1.288** · saldo **+382 (+22,9 %)** · fixes **17,5 %** · estalvi **7,4 mesos**.
 
 **Diagnosi:** molt bona situació: casa pagada, fixes mínimes i 7 mesos d'estalvi. **Però** la
-partida més gran de secundàries és una **ajuda a la filla (150 €)**, que és una decisió afectiva,
-no un gasto, i la farmàcia (120 €) és la que més creix amb l'edat. Consells vàlids: mantindre el
+partida més gran de secundàries és una **ajuda a la filla (150 €)**, que és una decisió afectiva
+més que una despesa de consum, i la farmàcia (120 €) és la que més creix amb l'edat. Consells vàlids: mantindre el
 fons per a salut i reparacions de la casa, parlar de **quant temps podran seguir ajudant**, i
 estar atents al frau amb pensionistes (no donar mai les dades del banc).
 
@@ -117,8 +117,8 @@ estar atents al frau amb pensionistes (no donar mai les dades del banc).
 
 ## On s'encallen
 
-- **L'IBI, la llar i l'IMSERSO són a l'any.** Han de dividir entre 12. És el primer lloc on es
-  deixen la partida o la posen sencera.
+- **L'IBI, la llar i l'IMSERSO són a l'any.** Han de dividir entre 12. És l'error més freqüent:
+  es deixen la partida o la posen sencera.
 - **Es deixen despeses del text.** Cal que repassen el text i marquen cada xifra a mesura que la
   passen. Una forma fàcil és subratllar amb tres colors (F, V, S).
 - **El tipus de cada partida.** Dubtoses: roba (dels xiquets és V, «capricis» és S), futbol i
@@ -128,7 +128,7 @@ estar atents al frau amb pensionistes (no donar mai les dades del banc).
 - **«Gastar menys» a seques.** Cal una partida i una xifra. Que els tres consells **sumen** el
   que falta.
 - **Les famílies en superàvit «no tenen problema».** La pregunta del fons d'emergència (Ferrer) i
-  la de la filla (Vicent i Amparo) són la gràcia.
+  la de la filla (Vicent i Amparo) són les que més fan pensar.
 
 ## Puntuació
 

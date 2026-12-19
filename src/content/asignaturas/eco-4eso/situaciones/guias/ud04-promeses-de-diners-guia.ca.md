@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud04-promeses-de-diners
-title: "Guia del professor — «Promeses de diners»"
+title: "Guia del professor: «Promeses de diners»"
 tipo: guia
 lang: ca
 estado: publicado
@@ -10,7 +10,7 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud04-promeses-de-diners-guia.ca"
 
 **UD4 · Salut financera · sessió 1 (activitat introductòria)** · individual · 25 min + 10 de posada en comú
 
-Fitxa de l'alumnat: `ud04-promeses-de-diners.pdf` — **2 cares (1 full a doble cara)**.
+Fitxa de l'alumnat: `ud04-promeses-de-diners.pdf`: **2 cares (1 full a doble cara)**.
 
 > **No ho compartisques amb l'alumnat.** Conté el solucionari.
 
@@ -45,11 +45,11 @@ per a cada bloc d'UD4: A i B (estalvi i inversió), C (frau), D (deute car).
 | C | 100 % **al mes** | 1.000 × 2¹² = **4.096.000 €** | +4.095.000 € |
 | D | — | tornes 650 € per 500 € | **150 € de més = 30 %** en un mes |
 
-Lectura: la C és **impossible**: si fora veritat, un compte de 48.000 seguidors faria milionària
+La C és **impossible**: si fora veritat, un compte de 48.000 seguidors faria milionària
 qualsevol persona amb 1.000 € en un any. És el moment de dir-ho en veu alta.
 
 **Per a la D, repte opcional:** si es renova cada mes, 1,30¹² ≈ 23,3 → el cost anual equival a
-uns **2.200 % de TAE**. No cal que ho calculen; només que intueixen que «150 € només» no és poc.
+uns **2.200 % de TAE**. No cal que ho calculen; n'hi ha prou que intuïsquen que «només 150 €» no és poc.
 
 **Part 3 · Gràfic.** Posicions esperades: **A** baix-baix, **B** mitjà-mitjà, **C** dalt a l'esquerra
 (rendibilitat altíssima, «zero risc»). La línia normal puja de baix-esquerra a dalt-dreta; **C queda fora**:
@@ -65,8 +65,8 @@ frau, avisar famílies o la policia, **ningú regala diners per Bizum**. No val:
 
 ## Errors i matisos previsibles
 - **Confondre 2 % amb 2 €.** Si ho fan, el sentit del percentatge no està clar: tornar-hi amb un exemple.
-- **A i B «són el mateix»**: no ho són. A paga menys però el diner **no es pot perdre** (fins a 100.000 €) i
-  és **líquid**; B pot guanyar més però **pot perdre**. És la porta d'entrada a risc i liquiditat.
+- **A i B «són el mateix»**: no ho són. A paga menys però els diners **no es poden perdre** (fins a 100.000 €) i
+  són **líquids**; B pot guanyar més però **pot perdre**. És la porta d'entrada a risc i liquiditat.
 - **B vol dir «7 % cada any»**: és una mitjana històrica d'exemple, no una promesa.
 - Les dades són **il·lustratives**. No presentar-les com a rendibilitats reals.
 

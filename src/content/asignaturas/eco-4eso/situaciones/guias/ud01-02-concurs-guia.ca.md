@@ -20,7 +20,7 @@ Fitxer HTML autònom per a **projectar**. Doble clic i el navegador a pantalla c
 No necessita internet.
 
 1. **Marca els tipus de prova** que vols jugar. El comptador de baix diu quantes preguntes són i
-   quants minuts dura. Venen tres marcades per defecte (**uns 30 minuts**).
+   quants minuts dura. Venen tres marcades per defecte (**uns 32 minuts**).
 2. Tria **quants equips** (de 2 a 6) i polsa **Comença**.
 3. Llig la pregunta en veu alta. Els equips la contesten **al paper**, no la criden.
 4. **Espai** revela la resposta i el «per què».
@@ -31,6 +31,7 @@ No necessita internet.
 | `espai` o `→` | Revela la resposta; si ja està revelada, passa a la següent |
 | `←` | Torna a la pregunta anterior |
 | `1` – `6` | Suma un encert a eixe equip |
+| `Maj` + `1` – `6` | Lleva un punt a eixe equip |
 
 ## Els vuit tipus de prova
 
@@ -50,9 +51,9 @@ No necessita internet.
 **Tria per defecte: relleu + el dibuix + la subhasta**, uns 32 minuts. Cobrix el que més pesa a la
 prova escrita: record ràpid, la frontera dibuixada i les preguntes de desenvolupar.
 
-Si tens poc de temps, **relleu + intrús** són 14 minuts i ja remouen mitja unitat.
+Si tens poc de temps, **relleu + intrús** són 14 minuts i ja repassen mitja unitat.
 
-**Cap pregunta del concurs ix al control ni al simulacre.** Els temes sí; els ítems, no.
+**Cap pregunta del concurs ix al control ni al simulacre.** Els continguts sí, però les preguntes no.
 
 ## Les trampes que hi ha plantades
 
@@ -60,14 +61,14 @@ Són les que decidixen aprovats. Convé no passar de llarg quan hi caiguen.
 
 | Prova | On | El parany |
 |---|---|---|
-| 2 | Terra · treball · capital · **benefici** | El benefici no és un factor: és la **renda** de qui arrisca |
+| 2 | Terra · treball · capital · **benefici** | El benefici no és un factor, sinó la **renda** de qui arrisca |
 | 2 | El forn del forner / el pa que sopes | Mateix tipus d'objecte, dues categories. **El criteri és l'ús** |
 | 4 | Les 5 hores de dissabte | Només **la millor** alternativa, mai la suma de totes |
 | 4 | La farina del forn / la del rebost | El mateix: intermedi o de consum segons qui l'use |
 | 7 | «El cost d'oportunitat són 120 €» | Va en **unitats de l'altre bé**. És l'error que més es repetix |
 | 7 | «Ara fa més samarretes: ha crescut» | Moure's per la frontera **no és créixer** |
 | 7 | «L'oferta és el pa del taulell» | L'oferta és una **llista**, preu a preu; no és l'estoc |
-| 7 | «Un punt de dins és inassolible» | És **ineficient**. Dins s'hi està quan sobren recursos sense usar |
+| 7 | «Un punt de dins és inassolible» | És **ineficient**: s'hi està quan sobren recursos sense usar |
 
 ## Les sessions abans de la prova
 
@@ -81,9 +82,9 @@ El **simulacre** es dona en acabar la sessió 2 i el solucionari es reté fins a
 
 ## El repartiment d'equips
 
-A 4t l'equip que sempre perd desconnecta a la tercera pregunta. Dues coses que ho eviten:
+A 4t, l'equip que sempre perd desconnecta a la tercera pregunta. Per a evitar-ho:
 
-- **Equips barrejats, no els de sempre.** Val la pena fer-los tu amb la llista a la mà.
+- **Equips barrejats, no els de sempre.** Val la pena que els faces tu amb la llista a la mà.
 - **La subhasta i l'aposta reparteixen sort**: un equip que va darrere pot arriscar 3 punts o
   reclamar la subhasta prompte i capgirar-ho. Deixa'n alguna per al final.
 

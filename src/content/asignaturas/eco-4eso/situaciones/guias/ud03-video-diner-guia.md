@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-video-diner
-title: "Guía de la sesión — vídeo «Por qué el Dinero No Vale NADA»"
+title: "Guía de la sesión: vídeo «Por qué el Dinero No Vale NADA»"
 tipo: guia
 lang: es
 estado: publicado
@@ -15,7 +15,7 @@ estado: publicado
 | Duración | **25 min 50 s** |
 | Idioma | Castellano |
 | Publicado | 2020 · **el vídeo lleva promoción pagada**, declarada por YouTube en la ficha |
-| Hoja del alumnado | `ud03-video-diner.pdf` — 2 caras |
+| Hoja del alumnado | `ud03-video-diner.pdf` (2 caras) |
 
 > **No lo compartas con el alumnado.**
 
@@ -48,12 +48,12 @@ convenga. Las dos pausas que recomiendo:
 - **Es un buen vídeo y no es neutral.** Defiende que las criptomonedas podrían sustituir al dinero.
   La parte de historia del dinero es sólida y es la que sirve a la UD3; la última parte es una tesis
   discutible, y conviene decirlo en voz alta antes, no después.
-- **Lleva promoción pagada**, y eso lo declara el propio canal. No es nada malo ni escondido: es
-  exactamente por eso por lo que el apartado 6 lo trabaja. Un vídeo patrocinado sobre el tema del
-  patrocinador es un caso de manual, y lo tienes gratis.
-- **Tiene cinco años.** Desde 2020 han pasado cosas relevantes (caídas de exchanges, regulación
-  europea MiCA, el euro digital en preparación). Si alguien lo saca, perfecto; si no, ya lo saca
-  el apartado 6.
+- **Lleva promoción pagada**, y eso lo declara el propio canal. No es nada malo ni escondido, y por
+  eso el apartado 5 pide los dos lados. Un vídeo patrocinado sobre el tema del
+  patrocinador es un caso de manual.
+- **Es de 2020.** Desde entonces han pasado cosas relevantes (caídas de exchanges, regulación
+  europea MiCA, el euro digital en preparación). Si alguien lo saca, perfecto; si no, se puede decir al
+  corregir el apartado 5.
 - Si tienes el grupo muy disparado con el tema cripto, recuerda que **la unidad no va de eso**: va de
   qué es el dinero, para qué sirve y cómo se gestiona. Reconduce hacia el apartado 4.
 
@@ -110,7 +110,7 @@ cierre.
 
 ### 6 · El dinero que no se toca
 
-El recuento de la semana suele salir abrumadoramente digital, y ese es el punto: **casi todo el
+El recuento de la semana suele salir abrumadoramente digital: **casi todo el
 dinero que usan no existe en papel**.
 
 Qué se mueve cuando pagas con Bizum: no se mueve nada físico. El banco **le quita un número a tu cuenta
@@ -118,8 +118,8 @@ y se lo añade a la de la otra persona**. Tu dinero en el banco es una anotació
 que el banco te debe esa cantidad.
 
 Y si fuéramos todos a la vez a sacarlo en efectivo, **no habría para todos**, porque el banco no
-guarda todo el dinero en una caja: presta la mayor parte. Eso tiene nombre —pánico bancario— y tiene
-remedio —el Fondo de Garantía de Depósitos, que cubre hasta 100.000 € por titular y banco—, pero no
+guarda todo el dinero en una caja: presta la mayor parte. Eso tiene nombre (pánico bancario) y tiene
+remedio (el Fondo de Garantía de Depósitos, que cubre hasta 100.000 € por titular y banco), pero no
 hace falta dárselo ahora. Si sale en clase, dalo como adelanto de la sesión de las cuentas bancarias.
 
 Esta es la pregunta que enlaza el vídeo con la unidad de verdad: del dinero como idea al dinero
@@ -127,7 +127,7 @@ como cuenta.
 
 ### 7 · Lo que te llevas
 
-No tiene solución: se mira que esté hecho y que la tercera casilla —lo que no se ha entendido— **esté
+No tiene solución: se mira que esté hecho y que la tercera casilla (lo que no se ha entendido) **esté
 contestada de verdad**. Recoge esas y abre con ellas la sesión siguiente; es la mejor
 evaluación inicial de la unidad que tendrás.
 
@@ -140,7 +140,7 @@ sesión siguiente: el banco central, el BCE en nuestro caso.
 criptomoneda. Es la primera cosa del curso que les pide **argumentar por escrito**, y por eso la
 hoja lleva los cinco requisitos a la vista: la rúbrica la tienen delante mientras escriben.
 
-**La respuesta que buscas no es ninguna de las dos.** Da igual qué elijan; lo que se corrige es si
+**No hay una opción correcta.** Da igual qué elijan; lo que se corrige es si
 usan **las tres funciones del dinero como criterio**. Un texto excelente dice, con otras palabras,
 que la criptomoneda puede ser un depósito de valor atractivo pero es mal medio de pago y mala
 unidad de cuenta, y que para un dinero que necesitas en septiembre eso pesa mucho; y que con un

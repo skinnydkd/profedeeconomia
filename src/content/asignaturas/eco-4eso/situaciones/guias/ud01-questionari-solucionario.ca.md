@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud01-questionari
-title: "Solucionari — Qüestionari de la unitat 1"
+title: "Solucionari: qüestionari de la unitat 1"
 tipo: solucionario
 lang: ca
 estado: publicado
@@ -16,8 +16,9 @@ comportament.
 
 > **Compte amb la seqüència:** els agents econòmics i el flux circular es treballen a la SA 2 («D'on ix el que consumim»). Ací entren de manera anticipada. Si la prova escrita es fa amb eixa situació no hi ha problema; si el qüestionari es fa abans, cal haver-los explicat o llevar el bloc C (preguntes 9-11, 25 i 26).
 >
-> L'economia del comportament, l'anàlisi marginal i els incentius **no** estan al capítol 01 del llibre web:
-> provenen d'un qüestionari d'altres cursos.
+> L'economia del comportament, l'anàlisi marginal i els incentius **no** estan al capítol 1 del llibre web:
+> provenen d'un qüestionari d'altres cursos. (El capítol 3 sí que té un apartat breu, «El consumidor no
+> sempre és racional».)
 
 > **No ho compartisques amb l'alumnat.** Conté el solucionari.
 
@@ -34,7 +35,7 @@ E comportament 1,5 (17: 0,25 · 18: 0,75 · 19: 0,25 · 20: 0,25) · F test 10 �
 *Secundàries*: milloren el benestar però es pot viure sense (viatjar, un concert, roba de marca, videojocs).
 Són il·limitades **en conjunt** perquè quan en cobreixes unes n'apareixen de noves; com que els recursos són
 escassos, no es poden cobrir totes i **cal triar**. Aquest és el problema econòmic.
-*Error a caçar:* confondre «il·limitades» amb «la gent és capritxosa». És un tret del conjunt, no un judici.
+*Error a caçar:* confondre «il·limitades» amb «la gent és capritxosa». És un tret del conjunt, no un juí.
 
 **2** 1 *Likes* → **reconeixement** (estima). 2 Alarma → **seguretat**. 3 Investigadora → **autorealització**.
 4 Aigua després del partit → **fisiològica**. 5 Colla d'amics → **socials** (pertinença).
@@ -48,7 +49,7 @@ voltant d'això i sense ell no pots fer coses bàsiques (estudiar, fer tràmits,
 
 **4** No, en sentit estricte: sense mòbil **no corre perill la vida**, que és el que defineix una necessitat
 primària. Resposta excel·lent: matisa que la frontera es mou amb l'època (tindre'n un s'acosta a bàsic per a
-estudiar o fer tràmits), però que **un mòbil de darrera generació** és clarament secundària.
+estudiar o fer tràmits), però que **un mòbil de darrera generació** és clarament una necessitat secundària.
 *Error a caçar:* respondre amb opinió («jo no podria viure sense») en lloc de la definició, que és el que demana
 l'enunciat.
 

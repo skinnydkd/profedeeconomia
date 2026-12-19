@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-video-diner
-title: "Guia de la sessió — vídeo «Por qué el Dinero No Vale NADA»"
+title: "Guia de la sessió: vídeo «Por qué el Dinero No Vale NADA»"
 tipo: guia
 lang: ca
 estado: publicado
@@ -16,7 +16,7 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud03-video-diner-guia.ca"
 | Durada | **25 min 50 s** |
 | Idioma | Castellà (el full és en valencià) |
 | Publicat | 2020 · **el vídeo porta promoció pagada**, declarada per YouTube a la fitxa |
-| Full de l'alumnat | `ud03-video-diner.pdf` — 2 cares |
+| Full de l'alumnat | `ud03-video-diner.pdf` (2 cares) |
 
 > **No ho compartisques amb l'alumnat.**
 
@@ -47,16 +47,16 @@ convinga. Les dues pauses que recomane:
 ## El que has de saber del vídeo abans de posar-lo
 
 - **És un bon vídeo i no és neutral.** Defén que les criptomonedes podrien substituir el diner.
-  La part d'història del diner és sòlida i és la que serveix a la UD3; l'última part és una tesi
+  La part d'història del diner és sòlida i és la que servix per a la UD3; l'última part és una tesi
   discutible, i convé dir-ho en veu alta abans, no després.
-- **Porta promoció pagada**, i això ho declara el mateix canal. No és res dolent ni amagat: és
-  exactament per això que l'apartat 6 ho treballa. Un vídeo patrocinat sobre el tema del
-  patrocinador és un cas de manual, i el tens gratis.
-- **Té cinc anys.** Des del 2020 han passat coses rellevants (caigudes d'exchanges, regulació
-  europea MiCA, l'euro digital en preparació). Si algú ho treu, perfecte; si no, ja ho trau
-  l'apartat 6.
+- **Porta promoció pagada**, i això ho declara el mateix canal. No és res dolent ni amagat, i per
+  això l'apartat 5 demana els dos costats. Un vídeo patrocinat sobre el tema del patrocinador és un
+  cas de manual.
+- **És de 2020.** Des d'aleshores han passat coses rellevants (caigudes d'exchanges, regulació
+  europea MiCA, l'euro digital en preparació). Si algú ho trau, perfecte; si no, es pot dir en
+  corregir l'apartat 5.
 - Si tens el grup molt disparat amb el tema cripto, recorda que **la unitat no va d'això**: va de
-  què és el diner, per a què serveix i com es gestiona. Reconduïx cap a l'apartat 4.
+  què és el diner, per a què servix i com es gestiona. Reconduïx cap a l'apartat 4.
 
 ## Respostes
 
@@ -75,9 +75,9 @@ l'objectiu de la sessió està complit.
 
 ### 2 · Condicions
 
-Les cinc es compleixen. Exemples del que no les complix: **que dure** → un plàtan, el gel ·
+Les cinc es complixen. Exemples del que no les complix: **que dure** → un plàtan, el gel ·
 **divisible** → una vaca, un quadre · **transportable** → les pedres rai de Yap, un sac de gra ·
-**difícil de falsificar** → fulles d'arbre, conquilles on n'hi ha platja a prop · **acceptada per
+**difícil de falsificar** → fulles d'arbre, conquilles on hi ha platja a prop · **acceptada per
 tots** → una moneda d'un país en guerra, els punts d'una botiga que tanca.
 
 ### 3 · La idea
@@ -88,10 +88,10 @@ estat que el respatla.» Val qualsevol formulació que continga la **confiança 
 
 ### 4 · Les tres funcions
 
-Mitjà de pagament, unitat de compte i dipòsit de valor. Els exemples han de ser **seus i d'esta
+Mitjà de pagament, unitat de compte i depòsit de valor. Els exemples han de ser **seus i d'esta
 setmana**, no «comprar un cotxe».
 
-La que falla amb els preus disparats és el **dipòsit de valor**: els diners guardats cada mes
+La que falla amb els preus disparats és el **depòsit de valor**: els diners guardats cada mes
 compren menys. Les altres dues aguanten un temps més. És la porta d'entrada a la inflació, que
 tocaràs en la UD4; ací només cal que vegen que una de les tres es trenca abans que les altres.
 
@@ -101,7 +101,7 @@ tocaràs en la UD4; ací només cal que vegen que una de les tres es trenca aban
 necessiten intermediari; la quantitat de bitcoins està limitada per endavant; el registre és
 públic i no es pot manipular fàcilment.
 
-**Problemes que es queden:** el preu puja i baixa d'una manera que les fa mal **dipòsit de valor**
+**Problemes que es queden:** el preu puja i baixa d'una manera que les fa mal **depòsit de valor**
 i mala **unitat de compte**; si poca gent les accepta no són bon **mitjà de pagament**; el consum
 d'energia; si perds les claus, perds els diners i no hi ha ningú a qui reclamar.
 
@@ -111,16 +111,16 @@ tancament.
 
 ### 6 · El diner que no es toca
 
-El recompte de la setmana sol eixir aclaparadorament digital, i eixe és el punt: **quasi tot el
-diner que fan servir no existix en paper**.
+El recompte de la setmana sol eixir aclaparadorament digital: **quasi tot el diner que fan servir
+no existix en paper**.
 
 Què es mou quan pagues amb Bizum: no es mou res físic. El banc **li lleva un número al teu compte
 i l'afig al de l'altra persona**. El teu diner al banc és una anotació: un apunt comptable que diu
 que el banc et deu eixa quantitat.
 
 I si anàrem tots alhora a traure'l en efectiu, **no n'hi hauria per a tots**, perquè el banc no
-guarda tots els diners en una caixa: en presta la major part. Això té nom —pànic bancari— i té
-remei —el Fons de Garantia de Dipòsits, que cobrix fins a 100.000 € per titular i banc—, però no
+guarda tots els diners en una caixa: en presta la major part. Això té nom (pànic bancari) i té
+remei (el Fons de Garantia de Dipòsits, que cobrix fins a 100.000 € per titular i banc), però no
 cal donar-los-ho ara. Si ix a classe, dona'l com a avanç de la sessió dels comptes bancaris.
 
 Esta és la pregunta que enllaça el vídeo amb la unitat de veritat: del diner com a idea al diner
@@ -128,7 +128,7 @@ com a compte.
 
 ### 7 · El que et quedes
 
-No té solució: es mira que estiga fet i que la tercera casella —el que no s'ha entés— **estiga
+No té solució: es mira que estiga fet i que la tercera casella (el que no s'ha entés) **estiga
 contestada de veritat**. Arreplega eixes i obri amb elles la sessió següent; és la millor
 avaluació inicial de la unitat que tindràs.
 
@@ -141,9 +141,9 @@ sessió següent: el banc central, el BCE en el nostre cas.
 criptomoneda. És la primera cosa del curs que els demana **argumentar per escrit**, i per això el
 full porta els cinc requisits a la vista: la rúbrica la tenen davant mentre escriuen.
 
-**La resposta que busques no és cap de les dues.** Tant se val què trien; el que es corregix és si
+**No hi ha una opció correcta.** Tant se val què trien; el que es corregix és si
 usen **les tres funcions del diner com a criteri**. Un text excel·lent diu, amb altres paraules,
-que la criptomoneda pot ser un dipòsit de valor atractiu però és mal mitjà de pagament i mala
+que la criptomoneda pot ser un depòsit de valor atractiu però és mal mitjà de pagament i mala
 unitat de compte, i que per a uns diners que necessites al setembre això pesa molt; i que amb un
 horitzó de cinc anys la cosa canvia perquè estàs disposat a assumir que baixe.
 

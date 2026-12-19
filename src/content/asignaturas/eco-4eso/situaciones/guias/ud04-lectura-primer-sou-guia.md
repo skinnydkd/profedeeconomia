@@ -1,22 +1,22 @@
 ---
 asignatura: eco-4eso
 material: ud04-lectura-primer-sou
-title: "Guía — «El primer sueldo de Aina» (lectura autónoma)"
+title: "Guía: «El primer sueldo de Aina» (lectura autónoma)"
 tipo: guia
 lang: es
 estado: publicado
 ---
 
 **UD4 · Salud financiera** · actividad **sin profesor**, individual, ~40 min.
-Pensada para que el alumnado la haga **solo**, con cualquier persona de guardia en clase.
+Pensada para que el alumnado la haga **sin ayuda**, con cualquier persona de guardia en clase.
 
 | Archivo | Para quién | Cuándo |
 |---|---|---|
-| `ud04-lectura-primer-sou.pdf` — 2 caras | Alumnado | Al principio |
-| `ud04-lectura-primer-sou-SOLUCIONS.pdf` — 1 cara | Alumnado | **En los últimos 10 min** |
+| `ud04-lectura-primer-sou.pdf` (2 caras) | Alumnado | Al principio |
+| `ud04-lectura-primer-sou-SOLUCIONS.pdf` (1 cara) | Alumnado | **En los últimos 10 min** |
 
 ## Instrucciones para quien esté de guardia (no hace falta saber de economía)
-1. Repartir la ficha (1 por alumno, a doble cara). Solo hay que decirles: leer el texto dos veces (la segunda, subrayando las cifras), hacer las partes 2 a 6 en orden y con frases completas.
+1. Repartir la ficha (1 por alumno, a doble cara). Solo hay que decirles que lean el texto dos veces (la segunda, subrayando las cifras) y que hagan las partes 2 a 6 en orden y con frases completas.
 2. Silencio y trabajo individual. Calculadora permitida; móvil no.
 3. A los **30 minutos**, repartir la **hoja de soluciones** y decirles que se corrijan con otro color,
    sin borrar nada.

@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud04-fitxa-treball
-title: "Guía y solucionario — «Salud financiera: la ficha de la unidad»"
+title: "Guía y solucionario: «Salud financiera: la ficha de la unidad»"
 tipo: guia
 lang: es
 estado: publicado
@@ -10,7 +10,7 @@ estado: publicado
 **UD4 · Salud financiera** · 4.º ESO · criterios 4.2, 6.2 y 6.3 · 2 caras (1 hoja) · individual, ~45 min.
 Ficha: `ud04-fitxa-treball.pdf`. **Esta guía no se reparte.**
 
-Recorre los cuatro apartados del libro de texto (sistema financiero, inversiones, deudas, contrato de seguro).
+Recorre los cuatro bloques de la unidad (sistema financiero, inversiones, deudas y contrato de seguro).
 Todos los datos son **ilustrativos e inventados**. Reutiliza los conceptos de «Promesas de dinero» (intro) y de
 «El primer sueldo de Aina» (lectura).
 
@@ -51,7 +51,7 @@ repartir el dinero en productos distintos para que una pérdida no lo arrase.
 | B) Banco (12 × 52) | 624 € | 24 € | 4 % |
 | C) Tienda (10 × 66) | 660 € | 60 € | 10 % |
 
-**10.** Sin dinero, la B es la más barata (4 %); la C triplica el coste (10 %). Si pueden esperar y ahorrar, la
+**10.** Sin dinero, la B es la más barata (4 %); la C cuesta más del doble (10 %). Si pueden esperar y ahorrar, la
 A no cuesta nada. Comparar **antes de firmar**, mirando el total y la TAE, no la cuota.
 
 **11.** 250 + 180 + 120 = **550 €**; 550 ÷ 1.200 = **45,8 %**, por encima de un tercio (400 €): **riesgo de sobreendeudamiento**.

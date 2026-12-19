@@ -19,7 +19,7 @@ Archivo HTML autónomo para **proyectar**. Doble clic y el navegador a pantalla 
 No necesita internet.
 
 1. **Marca los tipos de prueba** que quieres jugar. El contador de abajo dice cuántas preguntas son y
-   cuántos minutos dura. Vienen tres marcadas por defecto (**unos 30 minutos**).
+   cuántos minutos dura. Vienen tres marcadas por defecto (**unos 32 minutos**).
 2. Elige **cuántos equipos** (de 2 a 6) y pulsa **Empezar**.
 3. Lee la pregunta en voz alta. Los equipos la contestan **en el papel**, no la gritan.
 4. **Espacio** revela la respuesta y el «por qué».
@@ -30,6 +30,7 @@ No necesita internet.
 | `espacio` o `→` | Revela la respuesta; si ya está revelada, pasa a la siguiente |
 | `←` | Vuelve a la pregunta anterior |
 | `1` – `6` | Suma un acierto a ese equipo |
+| `Mayús` + `1` – `6` | Quita un punto a ese equipo |
 
 ## Los ocho tipos de prueba
 
@@ -49,9 +50,9 @@ No necesita internet.
 **Selección por defecto: relevo + el dibujo + la subasta**, unos 32 minutos. Cubre lo que más pesa en la
 prueba escrita: recuerdo rápido, la frontera dibujada y las preguntas de desarrollar.
 
-Si tienes poco tiempo, **relevo + intruso** son 14 minutos y ya remueven media unidad.
+Si tienes poco tiempo, **relevo + intruso** son 14 minutos y ya repasan media unidad.
 
-**Ninguna pregunta del concurso sale en el control ni en el simulacro.** Los temas sí; los ítems, no.
+**Ninguna pregunta del concurso sale en el control ni en el simulacro.** Los contenidos sí, pero las preguntas no.
 
 ## Las trampas que hay plantadas
 
@@ -59,14 +60,14 @@ Son las que deciden aprobados. Conviene no pasar de largo cuando caigan.
 
 | Prueba | Dónde | La trampa |
 |---|---|---|
-| 2 | Tierra · trabajo · capital · **beneficio** | El beneficio no es un factor: es la **renta** de quien arriesga |
+| 2 | Tierra · trabajo · capital · **beneficio** | El beneficio no es un factor, sino la **renta** de quien arriesga |
 | 2 | El horno del panadero / el pan que cenas | Mismo tipo de objeto, dos categorías. **El criterio es el uso** |
 | 4 | Las 5 horas del sábado | Solo **la mejor** alternativa, nunca la suma de todas |
 | 4 | La harina del horno / la de la despensa | Lo mismo: intermedio o de consumo según quién lo use |
 | 7 | «El coste de oportunidad son 120 €» | Va en **unidades del otro bien**. Es el error que más se repite |
 | 7 | «Ahora hace más camisetas: ha crecido» | Moverse por la frontera **no es crecer** |
 | 7 | «La oferta es el pan del mostrador» | La oferta es una **lista**, precio a precio; no es el stock |
-| 7 | «Un punto de dentro es inalcanzable» | Es **ineficiente**. Dentro se está cuando sobran recursos sin usar |
+| 7 | «Un punto de dentro es inalcanzable» | Es **ineficiente**: se está dentro cuando sobran recursos sin usar |
 
 ## Las sesiones antes de la prueba
 
@@ -80,9 +81,9 @@ El **simulacro** se da al acabar la sesión 2 y el solucionario se retiene hasta
 
 ## El reparto de equipos
 
-En 4.º el equipo que siempre pierde desconecta en la tercera pregunta. Dos cosas que lo evitan:
+En 4.º el equipo que siempre pierde desconecta en la tercera pregunta. Para evitarlo:
 
-- **Equipos mezclados, no los de siempre.** Merece la pena hacerlos tú con la lista en la mano.
+- **Equipos mezclados, no los de siempre.** Merece la pena que los hagas tú con la lista en la mano.
 - **La subasta y la apuesta reparten suerte**: un equipo que va por detrás puede arriesgar 3 puntos o
   reclamar la subasta pronto y darle la vuelta. Deja alguna para el final.
 

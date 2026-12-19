@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-pressupost-personal
-title: "Guía — «Mi presupuesto de los próximos doce meses»"
+title: "Guía: «Mi presupuesto de los próximos doce meses»"
 tipo: guia
 lang: es
 estado: publicado
@@ -9,7 +9,7 @@ estado: publicado
 
 **Economía y Emprendimiento · 4.º de ESO · Unidad 3 · producto de la situación de aprendizaje**
 
-Dossier del alumnado: `ud03-pressupost-personal.pdf` — 3 caras,
+Dossier del alumnado: `ud03-pressupost-personal.pdf`: 3 caras,
 siete pasos y un anexo. Es la **tarea competencial de la unidad 3**, con una rúbrica de realismo,
 corrección del cálculo y coherencia.
 
@@ -39,7 +39,7 @@ hacerlo con cifras inventadas pero coherentes, y se puntúa igual**.
 Es deliberado, y conviene que lo repitas en voz alta. Aquí hay alumnado con situaciones familiares
 muy diferentes, y un presupuesto real es información sensible: aparece lo que entra en casa.
 Ponerlo por escrito en un trabajo que se recoge y se puntúa no es inofensivo. La competencia que
-se evalúa —saber construir un presupuesto que se sostenga— se demuestra igual de bien con cifras
+se evalúa (saber construir un presupuesto que se sostenga) se demuestra igual de bien con cifras
 verosímiles inventadas, porque lo que se mira es la **coherencia interna**, no si la paga es de
 30 o de 50 €.
 
@@ -64,7 +64,7 @@ con orientación si hace falta, no en la hoja.
 
 ## Cómo puntuar sin perder la tarde
 
-Mira primero **tres casillas** y tendrás el 80 % de la nota:
+Mira primero **tres casillas**, que dan la mayor parte de la nota:
 
 1. El **saldo del paso 3**: si es negativo y no hay la explicación del ajuste, el presupuesto no se
    sostiene.
@@ -72,7 +72,7 @@ Mira primero **tres casillas** y tendrás el 80 % de la nota:
    paso 4. Si no llega y no lo ha visto, falla la coherencia.
 3. Los **gastos variables** del paso 2 contra el anexo: es el criterio de realismo.
 
-El resto —sumas y porcentajes— se comprueba en diagonal.
+El resto (sumas y porcentajes) se comprueba en diagonal.
 
 | Criterio | Puntos |
 |---|---|
@@ -98,10 +98,10 @@ nuevo:
 
 | | |
 |---|---|
-| Antes | El mes de Alba — el caso guiado, con los números puestos |
-| Antes | La hoja del vídeo — qué es el dinero y para qué sirve |
+| Antes | El mes de Alba: el caso guiado, con los números puestos |
+| Antes | La hoja del vídeo: qué es el dinero y para qué sirve |
 | **Aquí** | El presupuesto propio: lo mismo que Alba, pero sin red |
 | Después | UD4: el coste real de aplazar un pago, y qué hacer con el ahorro |
 
-El orden no es casual: Alba les da el modelo resuelto y este dossier les pide hacerlo solos. Quien
-haya entendido el paso 3 de Alba —el saldo negativo y el recorte— tiene este dossier medio hecho.
+Alba les da el modelo resuelto y este dossier les pide hacerlo solos. Quien
+haya entendido el paso 3 de Alba (el saldo negativo y el recorte) tiene este dossier medio hecho.

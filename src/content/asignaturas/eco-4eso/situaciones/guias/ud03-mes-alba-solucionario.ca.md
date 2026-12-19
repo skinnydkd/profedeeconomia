@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud03-mes-alba
-title: "Solucionari — «El mes de l'Alba» (obertura de la UD3)"
+title: "Solucionari: «El mes de l'Alba» (obertura de la UD3)"
 tipo: solucionario
 lang: ca
 estado: publicado
@@ -10,7 +10,7 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud03-mes-alba-solucionario.ca"
 
 **Economia i Emprenedoria · 4t d'ESO · Unitat 3 · Planificació financera**
 
-Full de l'alumnat: `ud03-mes-alba.pdf` — 2 cares, una sessió, individual i
+Full de l'alumnat: `ud03-mes-alba.pdf`: 2 cares, una sessió, individual i
 en silenci. Pensat per a una sessió de treball autònom: no cal explicar res abans i
 no fa falta ordinador.
 
@@ -41,11 +41,11 @@ mesos.
 | 11 | Compra dins d'un joc del mòbil | 10,00 | **V** |
 | 12 | Diners apartats per a estalviar | 0,00 | **E** |
 
-**Els dos que generen discussió** —i convé deixar que la generen:
+**Els dos que generen discussió** (convé deixar que es discutisquen):
 
 - **El 8 (els diners de l'àvia).** És un ingrés, sí, però **no es repetix**. Si l'Alba fa comptes
   per als mesos que vénen, no pot comptar-hi. És la primera vegada que apareix la diferència entre
-  ingrés ordinari i extraordinari, i és gratis introduir-la ací.
+  ingrés ordinari i extraordinari, i és un bon moment per a introduir-la.
 - **El 7 (les sabatilles).** Hi haurà qui la pose com a fixa perquè «la roba fa falta». Variable:
   no és cada mes i la quantitat la decidix ella.
 
@@ -66,7 +66,7 @@ amb la UD4.
 ## 3 · El retall
 
 Ha de trobar **78 €**: 38 per a quadrar el mes i 40 per al concert. Això és dos terços de les
-despeses variables, així que **no ix sense tocar alguna cosa gran**. Eixe és el punt.
+despeses variables, així que **no ix sense tocar alguna cosa gran**, i això és el que es busca.
 
 Dues combinacions que funcionen, de les moltes possibles:
 
@@ -117,17 +117,17 @@ resposta excel·lent: podria repartir-lo en dos mesos de 20 €. Dona-li-la per 
 deixar de posar els 40 € del concert, o guanyar més.
 
 **c)** Motius que valen: no té els 120 € ara i el vol ja; prefereix no quedar-se sense estalvi de
-reserva; li sembla que 33 € «no es noten» tant com 120 de colp. L'última és la interessant: és
-exactament el motiu pel qual es venen les coses a terminis, i enllaça amb la UD4.
+reserva; li sembla que 33 € «no es noten» tant com 120 de colp. L'última és la més interessant, perquè
+és el motiu pel qual es venen les coses a terminis, i enllaça amb la UD4.
 
-**Ací no s'ha explicat res d'interés ni de TAE**, i no cal: la gràcia és que vegen que pagar a poc
+**Ací no s'ha explicat res d'interés ni de TAE**, i no cal: es tracta que vegen que pagar a poc
 a poc **costa diners** abans de posar-li nom. El nom ja arriba a la unitat 4.
 
 ## 6 · El seu mes
 
 **No es puntua, no es replega i no es llig en veu alta.** És informació privada i a més hi ha
 alumnat amb situacions familiars molt diferents; la fitxa ja ho diu i convé dir-ho també en veu
-alta abans de començar. Guanya quan es fa en silenci i no es comenta.
+alta abans de començar. Funciona millor si es fa en silenci i no es comenta.
 
 L'únic que interessa saber és **si l'han fet**, per a la llibreta i el treball diari.
 
@@ -144,4 +144,4 @@ L'únic que interessa saber és **si l'han fet**, per a la llibreta i el treball
 | Marge | 2 |
 
 Qui acabe abans té l'extra de la caixa final: separar les despeses que es poden ajornar de les que
-no, escrit al dors. És voluntari i no puntua, però és exactament la idea que obri la sessió següent.
+no, escrit al dors. És voluntari i no puntua, però és la idea que obri la sessió següent.
