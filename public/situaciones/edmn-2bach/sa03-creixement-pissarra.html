@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulo 3 · Turno en la pizarra · crecimiento de la empresa</title>
+<!--
+  EDMN · 2.º Bach. · Capítulo 3 · El crecimiento de la empresa
+  Para la pizarra digital: sale UNA persona por turno y clasifica 6 casos (interno/externo y tipo).
+  El resto de la clase escribe sus respuestas en el cuaderno y, al final, se corrige con el resumen.
+  El ranking se guarda SOLO en el navegador de este ordenador (localStorage). Ningún dato va a internet.
+  Usad ALIAS o iniciales: no escribáis nombres completos.
+  Los casos y las explicaciones son de redacción propia, con empresas inventadas.
+-->
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --ok:#1f6e6e; --ok-soft:#dbeded;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);overflow:hidden}
+main{height:100vh;padding:4.6vh 6vw 4vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:baseline;gap:2vw}
+.top h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-.02em;font-size:clamp(22px,4.6vh,42px)}
+.top .sp{margin-left:auto}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:clamp(11px,2vh,18px);color:var(--color-ink-mute);text-transform:lowercase}
+.brand b{color:var(--color-terra);font-weight:500}.brand i{color:var(--color-mustard);font-style:normal}
+.lnk{font:inherit;font-size:clamp(12px,2.2vh,20px);font-weight:600;color:var(--color-ink-soft);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--color-terra)}
+p,li{font-size:clamp(14px,2.7vh,26px);line-height:1.42}
+.mute{color:var(--color-ink-mute)}
+.view{display:none;flex:1;min-height:0;flex-direction:column;margin-top:3vh}
+.view.on{display:flex}
+.btn{font:inherit;font-size:clamp(14px,2.8vh,26px);font-weight:600;border-radius:6px;padding:1.6vh 2.2vw;cursor:pointer;border:2px solid var(--color-terra);background:var(--color-terra);color:#fff;transition:background .18s var(--ease-soft)}
+.btn:hover{background:var(--color-terra-deep);border-color:var(--color-terra-deep)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--color-terra-deep)}
+.btn.ghost:hover{background:var(--color-terra-soft)}
+
+/* inici */
+.setup{max-width:760px}
+.setup label{display:block;font-weight:600;font-size:clamp(13px,2.4vh,22px);margin:2.4vh 0 .8vh;color:var(--color-ink-soft)}
+.seg{display:flex;gap:1vw}
+.seg button{font:inherit;font-size:clamp(14px,2.8vh,26px);font-weight:600;flex:1;padding:1.6vh 1vw;border:2px solid var(--color-line);border-radius:6px;background:var(--color-paper);cursor:pointer}
+.seg button:hover{border-color:var(--color-terra)}
+.seg button.on{border-color:var(--color-terra);background:var(--color-terra-soft);color:var(--color-terra-deep)}
+input[type=text]{font:inherit;font-size:clamp(16px,3.2vh,30px);width:100%;padding:1.4vh 1vw;border:2px solid var(--color-line);border-radius:6px;background:var(--color-paper);color:var(--color-ink)}
+input[type=text]:focus{outline:3px solid var(--color-mustard);border-color:var(--color-terra)}
+.priv{margin-top:2.4vh;font-size:clamp(12px,2.1vh,19px);color:var(--color-ink-mute);max-width:60ch}
+.setup .btn{margin-top:3vh}
+
+/* torn */
+.bar{display:flex;align-items:center;gap:1.4vw;margin-bottom:2vh}
+.who{font-family:var(--font-serif);font-weight:600;font-size:clamp(18px,3.6vh,34px)}
+.pts{font-weight:700;font-size:clamp(14px,2.6vh,24px);color:var(--color-ink-soft)}
+.dots{display:flex;gap:.7vw;margin-left:auto}
+.dots i{width:2.4vh;height:2.4vh;border-radius:50%;border:2px solid var(--color-line);background:var(--color-paper);display:block}
+.dots i.cur{border-color:var(--color-terra)}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}
+.dots i.ko{background:var(--color-terra);border-color:var(--color-terra)}
+.case{background:var(--color-paper);border:1px solid var(--color-line);border-left:6px solid var(--color-mustard);border-radius:0 6px 6px 0;padding:3vh 2vw;
+  font-family:var(--font-serif);font-weight:500;font-size:clamp(20px,4.2vh,40px);line-height:1.3;margin-bottom:2.6vh}
+.case small{display:block;font-family:var(--font-sans);font-size:clamp(11px,2vh,18px);letter-spacing:.07em;text-transform:uppercase;color:var(--color-ink-mute);font-weight:600;margin-bottom:.8vh}
+.step{font-weight:600;font-size:clamp(13px,2.4vh,22px);color:var(--color-ink-mute);margin-bottom:1.2vh}
+.opts{display:grid;gap:1.4vh 1vw}
+.opt{font:inherit;font-size:clamp(14px,2.9vh,27px);font-weight:600;color:var(--color-ink);background:var(--color-paper);border:2px solid var(--color-line);border-radius:6px;padding:2.2vh 1vw;cursor:pointer;text-align:center;transition:all .18s var(--ease-soft)}
+.opt:hover{border-color:var(--color-terra);background:var(--color-terra-soft)}
+.opt.good{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--color-terra-soft);border-color:var(--color-terra);color:var(--color-terra-deep);text-decoration:line-through}
+.opt.off{opacity:.25;pointer-events:none}
+.opt[disabled]{pointer-events:none}
+.fb{margin-top:2vh;background:var(--color-bg-cream);border-radius:6px;padding:1.8vh 1.6vw;font-size:clamp(14px,2.6vh,24px);line-height:1.4;min-height:8vh}
+.fb b{color:var(--ok)}
+.foot{margin-top:auto;display:flex;align-items:center;gap:1.4vw;padding-top:1.6vh}
+.foot .sp{margin-left:auto}
+
+/* resum */
+.big{font-family:var(--font-serif);font-weight:500;font-size:clamp(28px,7vh,64px);letter-spacing:-.02em}
+.res{list-style:none;margin:2vh 0;display:grid;gap:.8vh;max-height:46vh;overflow:auto}
+.res li{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;padding:1vh 1vw;font-size:clamp(12px,2.2vh,20px);line-height:1.35;display:grid;grid-template-columns:2.2em 1fr;gap:.4vw}
+.res li b.m{font-weight:700}
+.res li.ok b.m{color:var(--ok)}.res li.ko b.m{color:var(--color-terra)}
+.res .ans{color:var(--color-ink-mute)}
+
+/* rànquing */
+.tabs{display:flex;gap:1vw;margin-bottom:2vh}
+.tabs button{font:inherit;font-weight:600;font-size:clamp(13px,2.5vh,22px);padding:1vh 1.6vw;border:2px solid var(--color-line);border-radius:6px;background:var(--color-paper);cursor:pointer}
+.tabs button.on{border-color:var(--color-terra);background:var(--color-terra-soft);color:var(--color-terra-deep)}
+table{border-collapse:collapse;width:100%;max-width:900px}
+th,td{border-bottom:1px solid var(--color-line);padding:1.1vh 1vw;text-align:left;font-size:clamp(14px,2.7vh,25px)}
+th{font-size:clamp(11px,1.9vh,17px);letter-spacing:.07em;text-transform:uppercase;color:var(--color-ink-mute)}
+td.n{font-family:var(--font-serif);font-weight:700;color:var(--color-terra-deep);width:2.4em}
+td.p{font-weight:700}
+tr.first td{background:var(--color-mustard-soft)}
+.empty{color:var(--color-ink-mute);margin-top:2vh}
+.acts{display:flex;gap:1vw;margin-top:2.4vh}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Un turno en la pizarra</h1>
+    <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+    <span class="sp"></span>
+    <button class="lnk" id="goRank">Ranking</button>
+  </div>
+
+  <!-- inicio -->
+  <section class="view on" id="v-setup">
+    <div class="setup">
+      <p class="mute">Sale una persona a la pizarra y resuelve <b>6 casos</b> de empresas. En cada caso dice si el crecimiento es <b>interno o externo</b> y de qué <b>tipo</b> es. El resto de la clase escribe las respuestas en el cuaderno y al final las corrige con el resumen.</p>
+      <label for="alias" style="margin-top:3vh">Alias o iniciales</label>
+      <input type="text" id="alias" maxlength="14" autocomplete="off" placeholder="p. ej. Tigre, MJ…">
+      <p class="priv">El ranking se guarda solo en este ordenador. Usa un alias, no el nombre completo.</p>
+      <button class="btn" id="start" disabled>Empezar</button>
+    </div>
+  </section>
+
+  <!-- turno -->
+  <section class="view" id="v-turn">
+    <div class="bar"><span class="who" id="who"></span><span class="pts" id="pts"></span><div class="dots" id="dots"></div></div>
+    <div class="case" id="case"></div>
+    <div class="step" id="step"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="foot">
+      <button class="btn ghost" id="help">Ayuda de la clase (−1)</button>
+      <button class="btn sp" id="next" style="display:none">Siguiente →</button>
+    </div>
+  </section>
+
+  <!-- resumen -->
+  <section class="view" id="v-end">
+    <div class="big" id="endTitle"></div>
+    <p class="mute">Resumen para corregiros en el cuaderno (1 punto por acertar «interno/externo» y 2 por el tipo):</p>
+    <ul class="res" id="res"></ul>
+    <div class="acts"><button class="btn" id="again">Siguiente persona</button><button class="btn ghost" id="seeRank">Ver el ranking</button></div>
+  </section>
+
+  <!-- ranking -->
+  <section class="view" id="v-rank">
+    <div id="rank"></div>
+    <div class="acts"><button class="btn" id="back">Volver</button><button class="btn ghost" id="csv">Exportar CSV</button><button class="btn ghost" id="wipe">Borrar el ranking</button></div>
+  </section>
+</main>
+
+<script>
+/* ---------- banco de casos ---------- */
+const INT=['Penetración de mercado','Desarr. de mercado','Desarr. de producto','Diversif. relacionada','Diversif. no relacionada','Vertical hacia delante','Vertical hacia atrás'];
+const EXT=['Fusión','Absorción','Participación (holding)','Integración vertical','Joint venture','Clúster','UTE','Cártel'];
+const BANK=[
+ {k:'Interno',ty:'Desarr. de producto',tx:'Bebidas Fontclara',c:'Lanza una versión sin azúcar de su refresco de limón, pensada para los clientes que ya le compran.',w:'Producto parecido en el mismo mercado: desarrollo de producto.'},
+ {k:'Interno',ty:'Desarr. de mercado',tx:'Súpers Marjalet',c:'Abre las primeras tiendas en Francia con dinero propio.',w:'El mismo negocio en un mercado nuevo: desarrollo de mercado.'},
+ {k:'Interno',ty:'Penetración de mercado',tx:'Una marca de helados',c:'Refuerza las campañas de publicidad en España para vender más helados a los clientes que ya tiene.',w:'Más ventas del mismo producto en el mismo mercado: penetración.'},
+ {k:'Interno',ty:'Diversif. relacionada',tx:'Un obrador de pasta fresca',c:'Empieza a hacer también salsas envasadas, con la misma cocina y los mismos clientes.',w:'Producto nuevo que tiene relación con el anterior: diversificación relacionada.'},
+ {k:'Interno',ty:'Diversif. no relacionada',tx:'Una cadena de peluquerías',c:'Empieza a gestionar residencias para personas mayores, un negocio que no tiene relación con el suyo.',w:'Ninguna relación con su actividad: diversificación no relacionada.'},
+ {k:'Interno',ty:'Vertical hacia atrás',tx:'Bicicletas Rodaire',c:'Monta una fábrica propia para hacer los cuadros de las bicicletas, que antes compraba a un proveedor.',w:'Asume una fase anterior (el suministro) con inversión propia: vertical hacia atrás.'},
+ {k:'Interno',ty:'Vertical hacia delante',tx:'Una marca de zapatos',c:'Abre tiendas propias en lugar de vender solo a través de tiendas multimarca.',w:'Asume la fase posterior, la venta: vertical hacia delante.'},
+ {k:'Interno',ty:'Vertical hacia delante',tx:'Un fabricante de colchones',c:'Abre tiendas propias para vender directamente al cliente.',w:'Controla la distribución: vertical hacia delante.'},
+ {k:'Interno',ty:'Desarr. de producto',tx:'Una marca de galletas',c:'Lanza una línea de galletas sin gluten para los clientes que ya le compran galletas.',w:'Producto parecido en el mismo mercado: desarrollo de producto.'},
+ {k:'Externo',ty:'Fusión',tx:'Conservas Roqueta y Salazones Mirador',c:'Las dos empresas se disuelven y nace una nueva, con nombre y junta directiva nuevos.',w:'De la unión nace una empresa nueva: fusión (integración horizontal).'},
+ {k:'Externo',ty:'Absorción',tx:'Banco Poniente',c:'Compra la Caja Rural Olivera, que deja de existir como entidad.',w:'Una compra a la otra, que desaparece: absorción (integración horizontal).'},
+ {k:'Externo',ty:'Absorción',tx:'Una cadena de farmacias',c:'Compra una cadena rival, que deja de existir como empresa.',w:'La adquirida desaparece: absorción.'},
+ {k:'Externo',ty:'Participación (holding)',tx:'Grupo Tecnoplà',c:'Tiene la mayoría de las acciones de tres empresas de software, que siguen funcionando con su marca.',w:'La matriz controla a las demás sin que desaparezcan: participación (holding).'},
+ {k:'Externo',ty:'Participación (holding)',tx:'Una sociedad matriz',c:'Posee la mayoría de las acciones de una editorial, una cadena de cafeterías y una empresa de energía solar.',w:'Una matriz controla empresas de sectores diversos: holding.'},
+ {k:'Externo',ty:'Integración vertical',tx:'Mermeladas Aurora',c:'Compra la finca de fruta que hasta ahora le vendía la materia prima.',w:'Controla a un proveedor: integración vertical hacia atrás.'},
+ {k:'Externo',ty:'Integración vertical',tx:'Cafeteras Brisa',c:'Un fabricante de cafeteras compra la cadena de tiendas de electrodomésticos que se las vendía.',w:'Controla la distribución: integración vertical hacia delante.'},
+ {k:'Externo',ty:'Joint venture',tx:'Voltia y Autos Marenys',c:'Fundan una empresa conjunta para fabricar baterías para furgonetas eléctricas.',w:'Las dos cooperan y cada una aporta lo que sabe hacer: joint venture.'},
+ {k:'Externo',ty:'Clúster',tx:'Una comarca del calzado',c:'Fabricantes de zapatos, curtidores de piel y talleres de maquinaria se agrupan en la misma zona y comparten un centro tecnológico.',w:'Concentración geográfica de empresas con un interés común: clúster.'},
+ {k:'Externo',ty:'UTE',tx:'Obra pública',c:'Dos empresas de reformas se agrupan solo para rehabilitar un edificio municipal y se disuelven cuando lo terminan.',w:'Un acuerdo para un proyecto concreto: UTE.'},
+ {k:'Externo',ty:'Cártel',tx:'Fabricantes de cartón',c:'Tres fabricantes pactan los precios y se reparten los clientes. La autoridad de competencia les pone una multa.',w:'Acuerdo para fijar precios y repartirse el mercado: cártel (ilegal).'}
+];
+const N=6, MAXP=N*3;
+const $=id=>document.getElementById(id);
+
+/* ---------- almacenamiento (solo este navegador) ---------- */
+const KEY=()=>'edmn_sa3_creixement_rank_v1';
+const MEM={}; // si el navegador bloquea localStorage, el ranking vive solo mientras la página esté abierta
+function load(){try{return JSON.parse(localStorage.getItem(KEY())||'[]')}catch(e){return MEM.r||[]}}
+function save(arr){try{localStorage.setItem(KEY(),JSON.stringify(arr))}catch(e){MEM.r=arr}}
+
+/* ---------- vistas ---------- */
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
+let turn=null, lastView='v-setup';
+
+/* inicio */
+$('alias').oninput=()=>{$('start').disabled=!$('alias').value.trim()};
+$('alias').onkeydown=e=>{if(e.key==='Enter'&&$('alias').value.trim())startTurn()};
+$('start').onclick=startTurn;
+
+function startTurn(){
+  const pool=[...BANK].sort(()=>Math.random()-.5);
+  // mezcla interno/externo: 3 + 3
+  const ints=pool.filter(c=>c.k==='Interno').slice(0,3), exts=pool.filter(c=>c.k==='Externo').slice(0,3);
+  turn={alias:$('alias').value.trim(),cases:[...ints,...exts].sort(()=>Math.random()-.5),i:0,pts:0,helpUsed:false,res:[]};
+  $('who').textContent=turn.alias;
+  show('v-turn'); drawCase();
+}
+
+function dots(){
+  $('dots').innerHTML=turn.cases.map((_,i)=>'<i class="'+(i===turn.i?'cur':'')+(turn.res[i]?(turn.res[i].pts>=3?' ok':' ko'):'')+'"></i>').join('');
+  $('pts').textContent=turn.pts+(turn.pts===1?' punto':' puntos');
+}
+
+let stage=0, got={k:false,t:false};
+function drawCase(){
+  const c=turn.cases[turn.i]; stage=1; got={k:false,t:false};
+  $('case').innerHTML='<small>'+c.tx+'</small>'+c.c;
+  $('fb').innerHTML=''; $('next').style.display='none'; $('help').style.display='none';
+  dots(); drawOpts();
+}
+function drawOpts(){
+  const c=turn.cases[turn.i], o=$('opts'); o.innerHTML='';
+  if(stage===1){
+    $('step').textContent='1 · ¿Es crecimiento interno o externo?';
+    o.style.gridTemplateColumns='repeat(2,1fr)';
+    ['Interno','Externo'].forEach(n=>mk(n,n===c.k,()=>{got.k=true;turn.pts+=1;},()=>{}));
+  }else{
+    $('step').textContent='2 · ¿De qué tipo?';
+    const list=c.k==='Interno'?INT:EXT; o.style.gridTemplateColumns='repeat(4,1fr)';
+    list.forEach(n=>mk(n,n===c.ty,()=>{got.t=true;turn.pts+=2;},()=>{}));
+    $('help').style.display=turn.helpUsed?'none':'inline-block';
+  }
+}
+function mk(name,right,onOk){
+  const b=document.createElement('button'); b.className='opt'; b.textContent=name;
+  b.onclick=()=>{
+    const all=[...$('opts').children];
+    all.forEach(x=>x.disabled=true);
+    if(right){b.classList.add('good');onOk();}
+    else{b.classList.add('bad');all.find(x=>x.textContent===(stage===1?turn.cases[turn.i].k:turn.cases[turn.i].ty)).classList.add('good');}
+    dots();
+    if(stage===1){setTimeout(()=>{stage=2;drawOpts();},right?500:1100);}
+    else finishCase(right);
+  };
+  $('opts').appendChild(b);
+}
+$('help').onclick=()=>{
+  if(turn.helpUsed||stage!==2)return;
+  turn.helpUsed=true; turn.pts=Math.max(0,turn.pts-1); $('help').style.display='none'; dots();
+  const c=turn.cases[turn.i], wrong=[...$('opts').children].filter(x=>x.textContent!==c.ty).sort(()=>Math.random()-.5);
+  wrong.slice(0,Math.floor(wrong.length/2)).forEach(x=>x.classList.add('off'));
+  $('fb').innerHTML='Ayuda de la clase: se ha desactivado la mitad de las opciones incorrectas.';
+};
+function finishCase(right){
+  const c=turn.cases[turn.i];
+  turn.res[turn.i]={c,k:got.k,t:got.t,pts:(got.k?1:0)+(got.t?2:0)};
+  dots(); $('help').style.display='none';
+  $('fb').innerHTML='<b>'+c.k+' · '+c.ty+'.</b> '+c.w;
+  const nx=$('next'); nx.style.display='inline-block';
+  nx.textContent=turn.i+1<N?'Siguiente caso →':'Ver el resumen →';
+  nx.onclick=()=>{ if(turn.i+1<N){turn.i++;drawCase();} else endTurn(); };
+}
+
+/* final y ranking */
+function endTurn(){
+  const rk=load();
+  rk.push({alias:turn.alias,pts:turn.pts,helps:turn.helpUsed?1:0,d:new Date().toISOString().slice(0,10)});
+  save(rk);
+  $('endTitle').textContent=turn.alias+': '+turn.pts+' de '+MAXP+' puntos';
+  $('res').innerHTML=turn.res.map((r,i)=>'<li class="'+(r.pts>=3?'ok':'ko')+'"><b class="m">'+(r.pts>=3?'✔':(r.pts>0?'~':'✘'))+'</b><span>'+r.c.c+' <span class="ans">→ '+r.c.k+' · '+r.c.ty+'</span></span></li>').join('');
+  show('v-end');
+}
+$('again').onclick=()=>{$('alias').value='';$('start').disabled=true;show('v-setup');$('alias').focus();};
+$('seeRank').onclick=openRank;
+
+function openRank(){
+  lastView=document.querySelector('.view.on').id==='v-rank'?lastView:document.querySelector('.view.on').id;
+  const rk=load().sort((a,b)=>b.pts-a.pts||a.helps-b.helps||a.d.localeCompare(b.d)).slice(0,10);
+  $('rank').innerHTML=rk.length?'<table><tr><th>#</th><th>Alias</th><th>Puntos</th><th>Ayudas</th><th>Fecha</th></tr>'
+    +rk.map((r,i)=>'<tr class="'+(i===0?'first':'')+'"><td class="n">'+(i+1)+'</td><td>'+r.alias.replace(/[<>&]/g,'')+'</td><td class="p">'+r.pts+'</td><td>'+r.helps+'</td><td>'+r.d+'</td></tr>').join('')+'</table>'
+    :'<p class="empty">Todavía no hay ningún turno.</p>';
+  show('v-rank');
+}
+$('goRank').onclick=openRank;
+$('back').onclick=()=>show(lastView==='v-rank'?'v-setup':lastView);
+$('wipe').onclick=()=>{if(confirm('¿Borrar el ranking? No se puede deshacer.')){save([]);openRank();}};
+$('csv').onclick=()=>{
+  const rk=load().sort((a,b)=>b.pts-a.pts);
+  const csv='alias,puntos,ayudas,fecha\n'+rk.map(r=>[r.alias.replace(/,/g,' '),r.pts,r.helps,r.d].join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='ranking-sa3-crecimiento.csv'; a.click();
+};
+</script>
+</body>
+</html>
