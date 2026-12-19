@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quan una empresa és una persona · persones físiques i jurídiques — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Quan una empresa és una persona · persones físiques i jurídiques · una sessió</h1>
+  <ol class="guide">
+    <li><strong>Per què.</strong> La programació situa esta SA en «personalitat física i personalitat jurídica». Fins ara hem vist les societats; falten la persona física i les persones jurídiques que no són empreses: associacions i fundacions.</li>
+    <li><strong>Primera part (diapos 2-8, 20').</strong> Què és ser persona, la capacitat jurídica i la d'obrar, i què pots fer segons l'edat. V/F a mà alçada.</li>
+    <li><strong>Segona part (diapos 9-16, 20').</strong> Les tres famílies de persones jurídiques, l'associació, la fundació, quan naix cadascuna i el Club d'Escacs Peó. V/F.</li>
+    <li><strong>Final (15').</strong> Fan l'activitat <code>activitat-persones</code>, o la deixes per a la sessió següent.</li>
+    <li><strong>Es copia només</strong> el que ix en groc i la taula final.</li>
+  </ol>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · persones físiques i jurídiques</p>
+  <h1>Qui és «persona» per al dret?</h1>
+  <div class="two">
+    <div class="side"><h2>Persona física</h2>
+      <p class="slogan">«Tu.»</p>
+      <p>Cada ésser humà, des que naix amb vida fins que mor.</p></div>
+    <div class="side b"><h2>Persona jurídica</h2>
+      <p class="slogan">«Una organització.»</p>
+      <p>Un grup o un patrimoni al qual el dret tracta com una persona: té <strong>nom</strong>, <strong>NIF</strong>, béns i deutes propis, firma contractes i pot anar a judici. Una SL, una associació, una fundació, l'Ajuntament.</p></div>
+  </div>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Persona</strong> = qui pot tindre drets i obligacions. N'hi ha de dos tipus: <strong>física</strong> (els éssers humans) i <strong>jurídica</strong> (les organitzacions).</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · quan comença i quan acaba</p>
+  <h1>De nàixer a morir</h1>
+  <ul class="steps">
+    <li><strong>Comença</strong> quan naixes viu i separat del cos de la teua mare. Des d'aquell moment ja eres persona.</li>
+    <li><strong>S'acaba</strong> amb la mort. El que tenies (casa, diners, deutes) passa als hereus (ho veurem quan estudiem l'herència).</li>
+    <li>Entremig, la llei et dona drets des del primer dia, encara que no els pugues fer servir tot sol.</li>
+  </ul>
+  <p class="punch">Un bebé de dos mesos pot heretar un pis. El que no pot és vendre'l.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · dues capacitats</p>
+  <h1>Tindre un dret no és poder fer-lo servir</h1>
+  <div class="two">
+    <div class="side"><h2>Capacitat jurídica</h2>
+      <p class="slogan">«Poder tindre.»</p>
+      <p>Ser propietari, heretar, tindre un compte, tindre deutes. La té <strong>tothom</strong>, des que naix.</p></div>
+    <div class="side b"><h2>Capacitat d'obrar</h2>
+      <p class="slogan">«Poder fer-ho tu sol.»</p>
+      <p>Comprar, vendre, firmar, amb validesa. És plena als <strong>18 anys</strong>. Abans, et representen els pares, llevat de les coses de la vida corrent de la teua edat.</p></div>
+  </div>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Capacitat jurídica</strong>: tindre drets (des que naixes). <strong>Capacitat d'obrar</strong>: fer-los servir tu sol (plena als 18).</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · per edats</p>
+  <h1>Què pots fer tu sol, i quan</h1>
+  <table class="t">
+    <tr><td>Sempre</td><td>Les compres de la vida corrent de la teua edat: un entrepà, una samarreta, el bus</td><td></td></tr>
+    <tr><td>14 anys</td><td>Fer testament. Crear una associació o fer-te'n soci, amb el permís dels pares per escrit</td><td></td></tr>
+    <tr><td>16 anys</td><td>Treballar, amb permís dels pares (de dia, sense hores extra). Emancipar-te, amb permís dels pares</td><td></td></tr>
+    <tr><td>18 anys</td><td>Majoria d'edat: votar, firmar qualsevol contracte, demanar un préstec, vendre un pis</td><td></td></tr>
+  </table>
+  <p class="note">Abans dels 18, el que no és de la vida corrent (un mòbil a terminis, vendre un pis) ho fan els pares en nom teu. Per a vendre un pis d'un menor cal, a més, el permís del jutge.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · un pas entremig</p>
+  <h1>L'emancipació</h1>
+  <ul class="steps">
+    <li>Des dels <strong>16 anys</strong>, amb el permís dels pares, et pots emancipar. També es considera emancipat qui viu pel seu compte amb el consentiment dels pares.</li>
+    <li>L'emancipat fa la seua vida <strong>com un major d'edat</strong>: lloga un pis, firma un contracte, gestiona el seu sou.</li>
+    <li><strong>Però</strong>, fins als 18, necessita els pares per a demanar un <strong>préstec</strong> o per a vendre un <strong>pis</strong>, un <strong>negoci</strong> o una cosa de <strong>molt de valor</strong>.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Més llibertat: decidixes la teua vida.</li></ul></div><div class="con"><b>En contra</b><ul><li>Les decisions grans encara no són només teues.</li></ul></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · comprova-ho · mà alçada</p>
+  <h1>Vertader o fals?</h1>
+  <ul class="vf"><li><b>1</b>Un bebé pot ser propietari d'un pis.</li><li><b>2</b>Amb 17 anys pots comprar-te una samarreta tu sol.</li><li><b>3</b>Amb 16 anys pots treballar sense dir-ho als pares.</li><li><b>4</b>Una persona emancipada de 17 anys pot demanar un préstec tota sola.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · comprova-ho · respostes</p>
+  <h1>Vertader o fals: per què</h1>
+  <ul class="vf"><li><b>V</b><span>Un bebé pot ser propietari d'un pis. <em style="color:var(--color-ink-soft)">Té capacitat jurídica des que naix. El pis el gestionen els pares.</em></span></li><li><b>V</b><span>Amb 17 anys pots comprar-te una samarreta tu sol. <em style="color:var(--color-ink-soft)">És una compra de la vida corrent de la teua edat.</em></span></li><li><b>F</b><span>Amb 16 anys pots treballar sense dir-ho als pares. <em style="color:var(--color-ink-soft)">Cal el seu permís, llevat que estigues emancipat.</em></span></li><li><b>F</b><span>Una persona emancipada de 17 anys pot demanar un préstec tota sola. <em style="color:var(--color-ink-soft)">Fins als 18 necessita el permís dels pares.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · tres famílies</p>
+  <h1>Per a què es crea cada una</h1>
+  <table class="g"><tr><th></th><th>Què és</th><th class="b">Exemple</th></tr>
+    <tr><td>Societat</td><td>Socis que posen diners per a <strong>guanyar diners</strong> i repartir-se'ls</td><td>Ressò, SL · Mercadona, SA</td></tr>
+    <tr><td>Associació</td><td>Persones que s'unixen per a una finalitat comuna, <strong>sense guanyar diners</strong></td><td>Un club, una falla, una ONG, l'AMPA</td></tr>
+    <tr><td>Fundació</td><td>Un <strong>patrimoni</strong> que algú dona per a una finalitat d'interès general. <strong>Sense socis</strong></td><td>Fundació «la Caixa», Fundació Josep Carreras</td></tr>
+  </table>
+  <p class="note">També són persones jurídiques les administracions: l'Ajuntament de Vilamar, la Generalitat, l'Estat.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · l'associació</p>
+  <h1>Com es munta una associació</h1>
+  <ul class="steps">
+    <li><strong>Qui:</strong> tres o més persones. Amb més de 14 anys, amb el permís dels pares per escrit.</li>
+    <li><strong>Papers:</strong> l'<strong>acta fundacional</strong> (qui sou i què voleu) i els <strong>estatuts</strong> (nom, finalitat, quotes, qui mana).</li>
+    <li><strong>Qui mana:</strong> l'<strong>assemblea</strong> de socis decidix les coses grans; la <strong>junta directiva</strong>, el dia a dia.</li>
+    <li><strong>Els diners que sobren</strong> no es reparteixen: es gasten en la finalitat.</li>
+    <li><strong>Existix des de l'acta.</strong> Inscriure-la al registre d'associacions la fa pública i protegix els socis.</li>
+  </ul>
+  <div class="copy"><b class="k">A la llibreta</b>Associació <strong>no inscrita</strong>: si deu diners i no en té, paguen els promotors amb els seus béns. <strong>Inscrita</strong>: paga només l'associació.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · la fundació</p>
+  <h1>Una fundació no té socis</h1>
+  <ul class="steps">
+    <li>Algú (una persona o una empresa) posa un <strong>patrimoni</strong>, d'almenys <strong>30.000 €</strong>, al servei d'una finalitat d'<strong>interès general</strong>: investigació, cultura, ajudar qui ho necessita.</li>
+    <li>La dirigix un <strong>patronat</strong>, que ha de complir la voluntat del fundador.</li>
+    <li>Naix quan s'inscriu al <strong>Registre de Fundacions</strong>.</li>
+    <li>Com l'associació, no reparteix beneficis: tot va a la finalitat.</li>
+  </ul>
+  <p class="punch">Associació = persones que s'unixen. Fundació = diners que algú dona.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · quan naix</p>
+  <h1>Des de quan existix cadascuna?</h1>
+  <table class="g"><tr><th></th><th>Naix…</th><th class="b">Abans, qui respon dels deutes?</th></tr>
+    <tr><td>Persona física</td><td>Quan naix viva</td><td>—</td></tr>
+    <tr><td>Associació</td><td>Quan es firma l'acta</td><td>Si no s'inscriu, també els promotors</td></tr>
+    <tr><td>Fundació</td><td>Quan s'inscriu al Registre de Fundacions</td><td>Qui actua en nom seu abans</td></tr>
+    <tr><td>SL o SA</td><td>Quan s'inscriu al Registre Mercantil</td><td>Qui firma en nom seu abans</td></tr>
+  </table>
+  <div class="copy"><b class="k">A la llibreta</b>Per a una associació, el registre <strong>la fa pública</strong>. Per a una societat o una fundació, el registre <strong>la fa nàixer</strong>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · un cas</p>
+  <h1>El Club d'Escacs Peó</h1>
+  <p class="big">Cinc amigues firmen l'acta del <strong>Club d'Escacs Peó</strong>, però <strong>no el registren</strong>. Compren taulers per <strong>600 €</strong> i el club només en té <strong>150</strong>.</p>
+  <div class="calc">El club existix? ............ Sí, des de l'acta<br>Falten ...................... 600 − 150 = <strong>450 €</strong><br>Qui els paga? ............... les cinc amigues, amb els seus béns</div>
+  <p class="punch">Si l'hagueren registrat, els 450 € no els pagarien elles.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · comprova-ho · mà alçada</p>
+  <h1>Vertader o fals?</h1>
+  <ul class="vf"><li><b>1</b>Una associació pot repartir els beneficis entre els socis.</li><li><b>2</b>Una fundació té socis que voten.</li><li><b>3</b>Una associació existix encara que no s'haja inscrit.</li><li><b>4</b>Una SL existix des que es firma davant del notari.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · comprova-ho · respostes</p>
+  <h1>Vertader o fals: per què</h1>
+  <ul class="vf"><li><b>F</b><span>Una associació pot repartir els beneficis entre els socis. <em style="color:var(--color-ink-soft)">El que sobra es gasta en la finalitat.</em></span></li><li><b>F</b><span>Una fundació té socis que voten. <em style="color:var(--color-ink-soft)">No té socis: la dirigix un patronat.</em></span></li><li><b>V</b><span>Una associació existix encara que no s'haja inscrit. <em style="color:var(--color-ink-soft)">Existix des de l'acta. La inscripció la fa pública.</em></span></li><li><b>F</b><span>Una SL existix des que es firma davant del notari. <em style="color:var(--color-ink-soft)">Naix quan s'inscriu al Registre Mercantil.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Tancament · a la llibreta</p>
+  <h1>Associació, fundació o societat</h1>
+  <table class="g"><tr><th></th><th>Associació</th><th>Fundació</th><th class="b">Societat (SL)</th></tr>
+    <tr><td>Per a què</td><td>Finalitat comuna</td><td>Interès general</td><td>Guanyar diners</td></tr>
+    <tr><td>Qui la forma</td><td>3 o més persones</td><td>Un fundador i un patrimoni</td><td>1 o més socis</td></tr>
+    <tr><td>Naix</td><td>Amb l'acta</td><td>Amb la inscripció</td><td>Amb la inscripció</td></tr>
+    <tr><td>El que sobra</td><td>Va a la finalitat</td><td>Va a la finalitat</td><td>Es reparteix entre els socis</td></tr>
+  </table>
+  <div class="copy"><b class="k">A la llibreta</b>Copia la taula.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Sessions 5-6 — La comunicació de la Nadia</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --measure-prose:66ch;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);
+  font-family:var(--font-sans);font-size:15px;line-height:1.55}
+.intro{max-width:760px;margin:28px auto 10px;padding:0 12px;
+  color:var(--color-ink-mute);font-size:14px}
+.intro h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:24px;color:var(--color-ink);margin:0 0 8px}
+.card{max-width:760px;margin:22px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:34px 40px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--cjd);font-weight:600;margin:0 0 6px}
+.card > h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:28px;line-height:1.15;margin:0 0 18px;color:var(--color-ink)}
+.band{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--cjd);
+  padding-bottom:10px;margin:0 0 20px;flex-wrap:wrap}
+.band .tag{font-family:var(--font-serif);font-weight:600;font-size:24px;
+  letter-spacing:-0.02em;color:var(--cjd-ink)}
+.band .who{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--color-ink-mute);font-weight:600}
+h2{font-family:var(--font-serif);font-weight:600;font-size:16px;letter-spacing:-0.02em;
+  margin:20px 0 7px;color:var(--color-ink)}
+p{margin:0 0 10px;max-width:var(--measure-prose)}
+.norma{background:var(--color-bg-cream);border-left:3px solid var(--color-mustard);
+  padding:12px 16px;border-radius:0 6px 6px 0;margin:0 0 18px}
+.norma p{margin:0}
+.llei{background:var(--color-bg);border:1px solid var(--color-line-soft);
+  border-radius:6px;padding:12px 16px;margin:0 0 10px}
+.llei .ref{font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:600;color:var(--cjd);margin:0 0 5px}
+.llei p{font-size:14.5px;color:var(--color-ink-soft);margin:0 0 6px;max-width:none}
+.llei p:last-child{margin-bottom:0}
+.llei .how{font-size:12.5px;color:var(--color-ink-mute)}
+.limit{background:var(--color-terra-soft);border:1px solid var(--color-terra);
+  border-radius:6px;padding:6px 18px 14px;margin:14px 0 0}
+.limit h2{color:var(--color-terra-deep);margin-top:12px}
+.limit p{margin:0 0 6px}
+.limit p:last-child{margin:0}
+.win{background:var(--cjd-soft);border:1px solid var(--cjd);border-radius:6px;
+  padding:6px 18px 14px;margin:14px 0 0}
+.win h2{margin-top:12px}
+.win p{margin:0 0 6px}
+.win p:last-child{margin:0}
+.rule{border-top:1px solid var(--color-line);margin:20px 0 0;padding:12px 0 0;
+  font-size:13.5px;color:var(--color-ink-mute)}
+.roles{list-style:none;padding:0;margin:0}
+.roles li{padding:6px 0;border-bottom:1px solid var(--color-line-soft)}
+.roles li:last-child{border-bottom:none}
+ol.q{margin:0 0 8px;padding-left:22px}
+ol.q li{margin:0 0 4px}
+.clock{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;align-items:baseline}
+.clock b{font-size:12.5px;margin-right:4px}
+.clock span{font-size:12.5px;background:var(--color-bg-soft);border-radius:4px;
+  padding:3px 10px;color:var(--color-ink-soft)}
+.dict p{font-size:14px}
+.blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--color-ink-mute);height:1em}
+.blank.long{min-width:320px}
+.who-line{display:flex;justify-content:flex-end;font-size:13px;color:var(--color-ink-mute);margin:-8px 0 12px}
+.who-line span{display:inline-block;width:260px;border-bottom:1px solid var(--color-ink-mute);margin-left:8px}
+table.obs{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 6px}
+table.obs th{text-align:left;font-weight:600;color:var(--color-ink-mute);font-size:12px;
+  letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-bottom:2px solid var(--color-line)}
+table.obs td{border-bottom:1px solid var(--color-line);padding:8px;height:52px;vertical-align:top}
+table.obs td:first-child{width:28%;font-weight:600}
+.vote{border:1px solid var(--color-line);border-radius:6px;padding:10px 14px;margin:0 0 8px}
+.vote p{margin:0 0 4px}
+.vote .box{display:inline-block;width:12px;height:12px;border:1.5px solid var(--color-ink-soft);
+  border-radius:2px;margin:0 4px 0 12px;vertical-align:-1px}
+.vote .ln{border-bottom:1px solid var(--color-ink-mute);height:24px}
+footer{max-width:760px;margin:0 auto 40px;padding:14px 12px 0;
+  font-size:12px;color:var(--color-ink-mute);display:flex;
+  justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-serif);font-weight:500}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@media (max-width:640px){.card{padding:22px 16px;margin:0}.blank,.blank.long{min-width:120px}}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .card{margin:0;border:none;border-radius:0;padding:0;max-width:none;
+    page-break-after:always;break-after:page;font-size:12.8px;line-height:1.36}
+  .card:last-of-type{page-break-after:auto;break-after:auto}
+  footer{display:none}
+  .card > h1{font-size:21px;margin:0 0 4px}
+  .band{padding-bottom:7px;margin:0 0 10px}
+  .band .tag{font-size:20px}
+  h2{font-size:14px;margin:11px 0 4px}
+  p{margin:0 0 6px}
+  .norma{padding:8px 13px;margin:0 0 8px}
+  .llei{padding:7px 12px;margin:0 0 6px}
+  .llei p{font-size:12.3px;margin:0 0 3px}
+  .llei .how{font-size:11.5px}
+  .limit,.win{padding:3px 13px 9px;margin:9px 0 0}
+  .limit h2,.win h2{margin-top:7px}
+  .limit p,.win p{margin:0 0 4px}
+  .rule{margin:10px 0 0;padding:7px 0 0;font-size:12px}
+  .roles li{padding:2px 0}
+  .clock{margin:3px 0 5px;gap:4px}
+  .clock span,.clock b{font-size:11px}
+  .clock span{padding:2px 7px}
+  .dict p{font-size:12.6px}
+  table.obs td{height:46px;padding:5px 8px}
+  .vote{padding:7px 12px;margin:0 0 6px}
+  .vote .ln{height:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="intro no-print">
+  <h1>La comunicació de la Nadia · targetes de la simulació</h1>
+  <p><strong>Una vista en dues sessions davant del Comitè dels Drets de l'Infant.</strong> La primera
+  pàgina és el cas i la rep tothom (també es pot projectar). Les tres següents són els rols amb
+  article i es repartixen per sorteig. L'última és el full dels membres del Comitè, que és la resta
+  de la classe, i s'entrega al final. Cap rol necessita buscar res: tot el que pot dir està imprés.</p>
+</div>
+
+<!-- ============ CASE SHEET ============ -->
+<section class="card case">
+  <p class="eyebrow">SA 2 · Fronteres de paper · sessions 5-6 · el cas, per a tothom</p>
+  <h1>La comunicació de la Nadia</h1>
+  <p><em>La Nadia és inventada. El Comitè, els articles i el procediment, no.</em></p>
+
+  <h2>Els fets</h2>
+  <p>Ja coneixes el cas: la Nadia té 17 anys, viu a Vilamar i cap estat la considera nacional seua.
+  Per a esta vista hi ha <strong>un fet nou</strong>:</p>
+  <div class="norma">
+    <p>Al març, la Nadia va demanar a Espanya que li reconeguera l'<strong>estatut d'apàtrida</strong>,
+    pel procediment del Reial decret 865/2001. <strong>Han passat set mesos i no li han contestat.</strong>
+    No ha anat als tribunals. Ara, en nom seu, s'ha enviat una <strong>comunicació contra Espanya</strong>
+    al Comitè dels Drets de l'Infant de l'ONU.</p>
+  </div>
+
+  <h2>El text que obri la porta</h2>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocol Facultatiu de la Convenció dels Drets de l'Infant · art. 5.1 · BOE-A-2014-966</p>
+    <p class="t">1. Las comunicaciones podrán ser presentadas por, o en nombre de, personas o grupos de personas sujetas a la jurisdicción de un Estado parte que afirmen ser víctimas de una violación por el Estado parte de cualquiera de los derechos enunciados en cualquiera de los siguientes instrumentos en que ese Estado sea parte: a) La Convención; […]</p></div>
+  <p>Espanya és part d'este Protocol des del 14-4-2014, i la Nadia viu sota jurisdicció espanyola:
+  per això el Comitè pot rebre la comunicació, i per això va contra Espanya. En el dossier podeu triar
+  una altra porta; ací fem esta perquè la Nadia és menor d'edat.</p>
+
+  <h2>Les dues preguntes de la vista</h2>
+  <ol class="q">
+    <li><strong>Admissibilitat</strong> (sessió 5). El Comitè s'ho pot mirar ja, o la Nadia ha d'acabar
+    primer el camí que té a Espanya? És l'art. 7.e del Protocol.</li>
+    <li><strong>El fons</strong> (sessió 6). Espanya ha fet efectiu l'art. 7 de la Convenció en el cas de la Nadia?</li>
+  </ol>
+  <p>El Comitè vota les dues al final. En la realitat, si la resposta a la primera és que no, ja no es
+  passa a la segona; ací es voten les dues per a practicar-les.</p>
+
+  <h2>Qui és qui</h2>
+  <ul class="roles">
+    <li><strong>Representació de la Nadia</strong>: presenta la comunicació i la defensa.</li>
+    <li><strong>Representació d'Espanya</strong>: respon per l'estat.</li>
+    <li><strong>Relatoria del Comitè</strong>: porta la vista i llig el dictamen. No opina.</li>
+    <li><strong>Membres del Comitè</strong>: la resta de la classe. Pregunten, apunten i voten.</li>
+  </ul>
+
+  <h2>Com va la vista</h2>
+  <div class="clock"><b>Sessió 5</b>
+    <span>0-20 repartiment i preparació</span><span>20-25 la relatoria obri</span>
+    <span>25-33 la Nadia: per què ara</span><span>33-41 Espanya: objeccions</span>
+    <span>41-50 preguntes del Comitè</span></div>
+  <div class="clock"><b>Sessió 6</b>
+    <span>0-8 la Nadia: el fons</span><span>8-16 Espanya: el fons</span><span>16-22 rèpliques</span>
+    <span>22-30 preguntes del Comitè</span><span>30-40 votació</span><span>40-45 dictamen</span>
+    <span>45-50 retorn</span></div>
+
+  <p class="rule"><strong>La regla bàsica:</strong> qualsevol part pot demanar
+  <strong>«article?»</strong> en qualsevol moment. Qui ha afirmat una cosa l'ha de trobar. Si no el
+  troba, l'afirmació decau.</p>
+  <p class="rule" style="border:none;padding-top:2px"><strong>En la realitat no hi ha vistes orals.</strong> El
+  Comitè només admet comunicacions per escrit (art. 7.b) i les examina en sessió privada
+  (art. 10.2). Ací ho fem de viva veu perquè es veja qui diu què. El resultat sí que és com el real:
+  un <strong>dictamen</strong>, no una sentència.</p>
+</section>
+
+<!-- ============ NADIA ============ -->
+<section class="card">
+  <div class="band"><span class="tag">Representació de la Nadia</span><span class="who">La comunicació de la Nadia · 1 de 4</span></div>
+  <h2>Què vols</h2>
+  <p><strong>Sessió 5:</strong> que el Comitè admeta la comunicació ara, sense esperar més.
+  <strong>Sessió 6:</strong> que diga que Espanya no ha fet efectiu l'art. 7 de la Convenció, i que li
+  recomane una cosa concreta: <strong>resoldre ja la sol·licitud d'estatut d'apàtrida</strong>. Amb
+  l'estatut, la Nadia tindria una targeta per a residir i treballar i un document de viatge: podria
+  anar al viatge de final de curs.</p>
+
+  <h2>Els teus articles</h2>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocol · art. 5.1 · la porta</p>
+    <p class="t">Las comunicaciones podrán ser presentadas por, o en nombre de, personas o grupos de personas sujetas a la jurisdicción de un Estado parte […]</p></div>
+  <div class="llei" data-src="cdn"><p class="ref">Convenció dels Drets de l'Infant · art. 1</p>
+    <p class="t">Para los efectos de la presente Convención, se entiende por niño todo ser humano menor de dieciocho años de edad, salvo que, en virtud de la ley que le sea aplicable, haya alcanzado antes la mayoría de edad.</p></div>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocol · art. 7.e · llig-lo fins al final</p>
+    <p class="t">[El Comité declarará inadmisible toda comunicación que:] Se presente sin que se hayan agotado todos los recursos internos disponibles, salvo que la tramitación de esos recursos se prolongue injustificadamente o que sea improbable que con ellos se logre una reparación efectiva;</p></div>
+  <div class="llei" data-src="cdn"><p class="ref">Convenció dels Drets de l'Infant · art. 7</p>
+    <p class="t">1. El niño será inscrito inmediatamente después de su nacimiento y tendrá derecho desde que nace a un nombre, a adquirir una nacionalidad y, en la medida de lo posible, a conocer a sus padres y a ser cuidado por ellos. 2. Los Estados Partes velarán por la aplicación de estos derechos de conformidad con su legislación nacional y las obligaciones que hayan contraído en virtud de los instrumentos internacionales pertinentes en esta esfera, sobre todo cuando el niño resultara de otro modo apátrida.</p></div>
+  <div class="llei" data-src="rd865"><p class="ref">Reial decret 865/2001 · art. 13.2 · el que demanes</p>
+    <p class="t">La autoridad competente expedirá, en su caso, la tarjeta acreditativa del reconocimiento de apátrida, que habilitará para residir en España y para desarrollar actividades laborales, profesionales y mercantiles, así como el documento de viaje […]</p></div>
+
+  <div class="win">
+    <h2>Com guanyes</h2>
+    <p><strong>Sessió 5.</strong> Espanya et dirà que no heu anat als tribunals. No ho negues, perquè és
+    veritat. La vostra carta és el «salvo» de l'art. 7.e. El mateix reglament espanyol diu que el
+    Ministre «resolverá en un plazo no superior a tres meses» (art. 11.1), i n'han passat set. La Nadia
+    té 17 anys, i cada mes d'espera és un mes més sense cap paper.</p>
+    <p><strong>Sessió 6.</strong> Llig l'art. 7.2 sencer, en veu alta, fins a «sobre todo cuando el niño
+    resultara de otro modo apátrida». És exactament el cas.</p>
+  </div>
+  <div class="limit">
+    <h2>El teu límit</h2>
+    <p>No demanes que la facen espanyola: cap article obliga Espanya a donar-li la nacionalitat, i el
+    Comitè no ho pot manar. No digues que el Comitè «condemnarà» Espanya. I davant d'este comitè només
+    valen els drets de la Convenció (art. 5.1.a). El Pacte també diu que tot infant té dret a adquirir
+    una nacionalitat (art. 24.3), però eixe el vigila un altre comitè.</p>
+  </div>
+  <p class="rule"><strong>«Article?»</strong> Qualsevol part te'l pot demanar en qualsevol moment.</p>
+</section>
+
+<!-- ============ SPAIN ============ -->
+<section class="card">
+  <div class="band"><span class="tag">Representació d'Espanya</span><span class="who">La comunicació de la Nadia · 2 de 4</span></div>
+  <h2>Què vols</h2>
+  <p><strong>Sessió 5:</strong> que el Comitè declare la comunicació <strong>inadmissible</strong>, perquè la
+  Nadia no ha acabat el camí que té a Espanya. <strong>Sessió 6:</strong> si el Comitè hi entra igualment,
+  que diga que Espanya no ha incomplit l'art. 7. Espanya té en la seua legislació un procediment per a
+  reconéixer els apàtrides, i la sol·licitud de la Nadia hi està dins.</p>
+
+  <h2>Els teus articles</h2>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocol · art. 7 · les teues objeccions</p>
+    <p class="t">El Comité declarará inadmisible toda comunicación que: […] d) Se refiera a una cuestión que ya haya sido examinada por el Comité o que haya sido o esté siendo examinada en virtud de otro procedimiento de investigación o arreglo internacional; e) Se presente sin que se hayan agotado todos los recursos internos disponibles, salvo que la tramitación de esos recursos se prolongue injustificadamente o que sea improbable que con ellos se logre una reparación efectiva;</p></div>
+  <div class="llei" data-src="rd865"><p class="ref">Reial decret 865/2001 · art. 11.1</p>
+    <p class="t">El Ministro del Interior resolverá en un plazo no superior a tres meses. Transcurrido dicho plazo sin que haya recaído resolución expresa sobre la petición de reconocimiento del estatuto de apátrida formulada, ésta podrá entenderse desestimada […]</p>
+    <p class="how">«Desestimada» vol dir que es pot tractar com un no. I un no de l'Administració es pot portar als tribunals.</p></div>
+  <div class="llei" data-src="rd865"><p class="ref">Reial decret 865/2001 · art. 1.1</p>
+    <p class="t">Se reconocerá el estatuto de apátrida conforme a lo dispuesto en la Convención sobre el Estatuto de los Apátridas, hecha en Nueva York el 28 de septiembre de 1954, a toda persona que no sea considerada como nacional suyo por ningún Estado, conforme a su legislación, y manifieste carecer de nacionalidad.</p></div>
+  <div class="llei" data-src="cdn"><p class="ref">Convenció dels Drets de l'Infant · art. 7.2</p>
+    <p class="t">Los Estados Partes velarán por la aplicación de estos derechos de conformidad con su legislación nacional […]</p></div>
+
+  <div class="win">
+    <h2>Com guanyes</h2>
+    <p><strong>Sessió 5.</strong> Una pregunta: <strong>«Heu anat als tribunals?»</strong> La resposta és
+    que no. Passats tres mesos sense resposta, la sol·licitud es pot entendre desestimada (art. 11.1), i
+    des d'eixe moment la Nadia podia anar als tribunals espanyols. No hi ha anat: art. 7.e. Pregunta
+    també si el mateix assumpte s'ha portat a un altre organisme internacional (art. 7.d). Si et diuen
+    que no, no hi insistisques.</p>
+    <p><strong>Sessió 6.</strong> Espanya no s'ha quedat parada: té un reglament que reconeix els
+    apàtrides (art. 1.1), i la Convenció remet a la «legislación nacional» (art. 7.2).</p>
+  </div>
+  <div class="limit">
+    <h2>El teu límit</h2>
+    <p>No pots negar que la Convenció obliga Espanya: és al BOE i, per l'art. 96.1 CE, és dret d'ací.
+    Tampoc que el Comitè pot rebre comunicacions contra Espanya (és part del Protocol des del 14-4-2014),
+    ni que la Nadia està sota jurisdicció espanyola. I els set mesos sense resposta no els pots
+    defendre com a correctes: el termini del reglament és de tres.</p>
+  </div>
+  <p class="rule"><strong>«Article?»</strong> Qualsevol part te'l pot demanar en qualsevol moment.</p>
+</section>
+
+<!-- ============ RAPPORTEUR ============ -->
+<section class="card">
+  <div class="band"><span class="tag">Relatoria del Comitè</span><span class="who">La comunicació de la Nadia · 3 de 4</span></div>
+  <h2>Què fas</h2>
+  <p>No defenses ningú i no votes. <strong>Portes la vista i escrius el dictamen.</strong> Obris cada
+  sessió, dones i lleves la paraula amb el rellotge i, com qualsevol, pots demanar «article?». Al final
+  llegixes en veu alta el dictamen, amb el resultat de la votació.</p>
+
+  <h2>Els teus articles</h2>
+  <div class="llei"><p class="ref">Com obris la sessió 5</p>
+    <p>«S'obri la vista de la comunicació presentada en nom de N. contra Espanya. El Comitè la pot rebre
+    per l'art. 5.1 del Tercer Protocol: la Nadia està sota jurisdicció espanyola i Espanya n'és part. Hui
+    es decidix si és admissible.»</p></div>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocol · art. 10.5 · què produïx el Comitè</p>
+    <p class="t">Tras examinar una comunicación, el Comité hará llegar sin dilación a las partes interesadas su dictamen sobre la comunicación, junto con sus eventuales recomendaciones.</p></div>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocol · art. 11.1 · què ha de fer Espanya</p>
+    <p class="t">El Estado parte dará la debida consideración al dictamen del Comité, así como a sus eventuales recomendaciones, y le enviará una respuesta por escrito que incluya información sobre las medidas que haya adoptado o tenga previsto adoptar a la luz del dictamen y las recomendaciones del Comité. El Estado parte presentará su respuesta a la mayor brevedad y dentro de un plazo de seis meses.</p></div>
+
+  <div class="win dict">
+    <h2>El dictamen que llegiràs</h2>
+    <p><strong>Dictamen del Comitè dels Drets de l'Infant.</strong> Comunicació presentada en nom de N. contra Espanya.</p>
+    <p><strong>1. Competència.</strong> El Comitè pot examinar esta comunicació per l'art. 5.1 del Tercer
+    Protocol, perquè <span class="blank long"></span>.</p>
+    <p><strong>2. Admissibilitat.</strong> Per ___ vots contra ___, la declara admissible / inadmissible
+    (art. 7.e), perquè <span class="blank long"></span>.</p>
+    <p><strong>3. Fons.</strong> Per ___ vots contra ___, considera que Espanya ha / no ha fet efectiu
+    l'art. 7 de la Convenció, perquè <span class="blank long"></span>.</p>
+    <p><strong>4. Recomanació.</strong> <span class="blank long"></span>.</p>
+    <p><strong>5.</strong> Espanya donarà «la debida consideración» a este dictamen i hi contestarà per
+    escrit en un termini de sis mesos (art. 11.1).</p>
+  </div>
+  <div class="limit">
+    <h2>El teu límit</h2>
+    <p>Dius <strong>«dictamen»</strong> i <strong>«recomana»</strong>. Mai «sentència», «condemna» ni «obliga».
+    Si algú de la sala ho diu, el corriges amb l'art. 11.1: Espanya l'ha de considerar i contestar, però
+    ningú no l'executa com una sentència.</p>
+  </div>
+  <p class="rule"><strong>«Article?»</strong> Qualsevol part te'l pot demanar en qualsevol moment.</p>
+</section>
+
+<!-- ============ COMMITTEE MEMBERS ============ -->
+<section class="card">
+  <div class="band"><span class="tag">Membres del Comitè</span><span class="who">La comunicació de la Nadia · 4 de 4</span></div>
+  <div class="who-line">Nom<span></span></div>
+  <h2>Qui eres</h2>
+  <p>Membre del Comitè dels Drets de l'Infant. No portes cap article assignat: tens el <strong>full
+  del cas</strong> i dues eines. La primera: quan algú afirme una cosa sense dir d'on ix, li dius
+  <strong>«article?»</strong>. La segona: en cada torn de preguntes pots fer-ne <strong>una</strong> a
+  qualsevol part. Escriu-la abans de dir-la.</p>
+
+  <h2>Mentres parlen, apunta</h2>
+  <table class="obs">
+    <thead><tr><th>Part</th><th>Quin article ha citat</th><th>Per a dir què</th></tr></thead>
+    <tbody>
+      <tr><td>Representació de la Nadia</td><td></td><td></td></tr>
+      <tr><td>Representació d'Espanya</td><td></td><td></td></tr>
+      <tr><td>Relatoria</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>El teu vot</h2>
+  <div class="vote">
+    <p><strong>1.</strong> La comunicació és admissible (art. 7.e)? <span class="box"></span>Sí <span class="box"></span>No</p>
+    <p>Per què, amb article:</p><div class="ln"></div><div class="ln"></div>
+  </div>
+  <div class="vote">
+    <p><strong>2.</strong> Espanya ha fet efectiu l'art. 7 de la Convenció? <span class="box"></span>Sí <span class="box"></span>No</p>
+    <p>Per què, amb article:</p><div class="ln"></div><div class="ln"></div>
+  </div>
+  <div class="vote">
+    <p><strong>3.</strong> Una recomanació concreta a Espanya:</p><div class="ln"></div>
+  </div>
+
+  <div class="limit">
+    <h2>Entrega este full al final</h2>
+    <p>Compta com a participació. Al retorn et preguntaré <strong>quina frase t'ha convençut i qui l'ha
+    dita</strong>, no què has votat.</p>
+  </div>
+  <p class="rule"><strong>«Article?»</strong> Qualsevol part te'l pot demanar en qualsevol moment.</p>
+</section>
+
+<footer>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+  <span>SA 2 · Fronteres de paper · sessions 5-6. Convenció dels Drets de l'Infant (BOE-A-1990-31312) · Tercer Protocol (BOE-A-2014-966) · RD 865/2001 (BOE-A-2001-14166).</span>
+</footer>
+
+</body>
+</html>

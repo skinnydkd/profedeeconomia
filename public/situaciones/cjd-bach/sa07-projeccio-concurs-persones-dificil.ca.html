@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quan una empresa és una persona · concurs difícil qui és persona — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm}
+.opts div{border:2px solid var(--cjd);border-radius:6px;background:var(--cjd-soft);padding:3mm 4mm;font-size:15pt;line-height:1.3}
+.opts div b{font-family:var(--font-serif);font-size:19pt;color:var(--cjd-ink);margin-right:3mm}
+.opts div.ok{background:var(--cjd);color:#fff;border-color:var(--cjd)}.opts div.ok b{color:#fff}
+.opts div.no{opacity:.35}
+.why{font-size:16pt;line-height:1.4;margin-top:5mm;border-left:4px solid var(--color-mustard);padding-left:4mm}
+.n{font-family:var(--font-serif);color:var(--color-terra-deep)}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Concurs difícil «Qui és persona?» · 40 min</h1>
+  <ol class="guide">
+    <li><strong>Per què esta versió.</strong> La primera es va encertar quasi tota: preguntes directes, 2-3 opcions. Esta porta <strong>quatre opcions</strong>, casos amb dates i xifres, i una ronda de «troba la falsa».</li>
+    <li><strong>Mecànica.</strong> Equips de 3 o 4, un full de llibreta per equip, <strong>només la lletra en gran</strong>. 30 segons per pregunta, a la de tres tots alcen el full. <strong>1 punt</strong> per encert.</li>
+    <li><strong>Punt extra.</strong> Abans de passar a la resposta, demana a un equip que ha encertat que explique <strong>per què</strong>: si ho fa bé, <strong>+1</strong>. Si un equip falla, qui ho explique correctament <strong>li pot robar el punt</strong>.</li>
+    <li><strong>Rondes.</strong> 1 · edat i capacitat · 2 · fes el compte · 3 · quan naix i qui respon · 4 · troba la falsa. 20 preguntes, cada una amb la resposta darrere.</li>
+    <li><strong>Repte final (10').</strong> Un cas de tres passos que apunten a la llibreta (diapos finals). L'equip que ho tinga tot, <strong>3 punts</strong>.</li>
+  </ol>
+  <p class="note">Les preguntes de «fes el compte» demanen paper de ratlles: que facen els números a la llibreta abans de triar. Les xifres del repte final: 3.000 + 2.280 = 5.280 €.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · concurs difícil</p>
+  <h1>Qui és persona? Versió difícil</h1>
+  <p class="q">Concurs per equips</p>
+  <ul class="steps">
+    <li>Equips de 3 o 4. Un full de llibreta amb el nom de l'equip.</li>
+    <li>Cada pregunta té <strong>quatre opcions</strong>: escriviu només la lletra, en gran. Teniu 30 segons.</li>
+    <li>A la de tres, tots alceu el full. <strong>1 punt</strong> per encert.</li>
+    <li>Si expliqueu bé el <strong>perquè</strong>, <strong>+1</strong>. I si un altre equip falla, vosaltres podeu robar-li el punt.</li>
+    <li>Compte: algunes preguntes demanen fer un <strong>compte</strong> abans de triar.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · concurs difícil</p>
+  <h1>Ronda 1 · Edat i capacitat</h1>
+  <p class="big">5 preguntes. Quatre opcions cada una.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 1</p>
+  <h1><span class="n">1.</span> Aina té <strong>17 anys</strong> i està <strong>emancipada</strong>. Vol demanar un préstec de 6.000 € per a un cotxe.</h1>
+  <div class="opts"><div><b>A</b>Sí, ella sola</div><div><b>B</b>Necessita el permís dels pares</div><div><b>C</b>No, ha d'esperar als 21 anys</div><div><b>D</b>No: els préstecs només els pot demanar un jutge</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 1 · resposta</p>
+  <h1><span class="n">1.</span> Aina té <strong>17 anys</strong> i està <strong>emancipada</strong>. Vol demanar un préstec de 6.000 € per a un cotxe.</h1>
+  <div class="opts"><div class="no"><b>A</b>Sí, ella sola</div><div class="ok"><b>B</b>Necessita el permís dels pares</div><div class="no"><b>C</b>No, ha d'esperar als 21 anys</div><div class="no"><b>D</b>No: els préstecs només els pot demanar un jutge</div></div>
+  <p class="why">Emancipada fa la seua vida com una major d'edat, però fins als 18 necessita els pares per a un préstec.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 2</p>
+  <h1><span class="n">2.</span> Ona té <strong>15 anys</strong> i ha heretat un pis. Qui el pot vendre?</h1>
+  <div class="opts"><div><b>A</b>Ella, perquè és la propietària</div><div><b>B</b>Ella, amb la firma dels pares</div><div><b>C</b>Els pares, amb el permís del jutge</div><div><b>D</b>Ningú: un menor no el pot vendre mai</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 2 · resposta</p>
+  <h1><span class="n">2.</span> Ona té <strong>15 anys</strong> i ha heretat un pis. Qui el pot vendre?</h1>
+  <div class="opts"><div class="no"><b>A</b>Ella, perquè és la propietària</div><div class="no"><b>B</b>Ella, amb la firma dels pares</div><div class="ok"><b>C</b>Els pares, amb el permís del jutge</div><div class="no"><b>D</b>Ningú: un menor no el pot vendre mai</div></div>
+  <p class="why">Ona és la propietària (capacitat jurídica), però per a vendre un pis d'un menor han d'actuar els pares i cal el permís del jutge.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 3</p>
+  <h1><span class="n">3.</span> Un bebé de dos mesos hereta una casa. Quina capacitat té?</h1>
+  <div class="opts"><div><b>A</b>La jurídica sí, la d'obrar no</div><div><b>B</b>Les dues</div><div><b>C</b>Cap de les dues fins als 18</div><div><b>D</b>La d'obrar sí, la jurídica no</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 3 · resposta</p>
+  <h1><span class="n">3.</span> Un bebé de dos mesos hereta una casa. Quina capacitat té?</h1>
+  <div class="opts"><div class="ok"><b>A</b>La jurídica sí, la d'obrar no</div><div class="no"><b>B</b>Les dues</div><div class="no"><b>C</b>Cap de les dues fins als 18</div><div class="no"><b>D</b>La d'obrar sí, la jurídica no</div></div>
+  <p class="why">Capacitat jurídica = poder tindre (des que naixes). Capacitat d'obrar = poder fer-ho tu sol (plena als 18).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 4</p>
+  <h1><span class="n">4.</span> Marc té <strong>14 anys</strong>. Vol fer testament i fer-se soci d'una associació de futbol.</h1>
+  <div class="opts"><div><b>A</b>Les dues coses, ell sol</div><div><b>B</b>El testament, ell sol; l'associació, amb el permís dels pares per escrit</div><div><b>C</b>L'associació, ell sol; el testament, amb permís</div><div><b>D</b>Cap de les dues fins als 18</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 4 · resposta</p>
+  <h1><span class="n">4.</span> Marc té <strong>14 anys</strong>. Vol fer testament i fer-se soci d'una associació de futbol.</h1>
+  <div class="opts"><div class="no"><b>A</b>Les dues coses, ell sol</div><div class="ok"><b>B</b>El testament, ell sol; l'associació, amb el permís dels pares per escrit</div><div class="no"><b>C</b>L'associació, ell sol; el testament, amb permís</div><div class="no"><b>D</b>Cap de les dues fins als 18</div></div>
+  <p class="why">Des dels 14 es pot fer testament. Per a fer-se soci d'una associació cal el permís dels pares per escrit.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 5</p>
+  <h1><span class="n">5.</span> Lucía té <strong>16 anys</strong> i vol treballar de nit en un bar. Els seus pares ho autoritzen.</h1>
+  <div class="opts"><div><b>A</b>Sí, amb el permís dels pares</div><div><b>B</b>No: ha d'esperar als 18</div><div><b>C</b>Sí, perquè ja té 16 anys</div><div><b>D</b>No: amb 16 només pot treballar de dia</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edat i capacitat · pregunta 5 · resposta</p>
+  <h1><span class="n">5.</span> Lucía té <strong>16 anys</strong> i vol treballar de nit en un bar. Els seus pares ho autoritzen.</h1>
+  <div class="opts"><div class="no"><b>A</b>Sí, amb el permís dels pares</div><div class="no"><b>B</b>No: ha d'esperar als 18</div><div class="no"><b>C</b>Sí, perquè ja té 16 anys</div><div class="ok"><b>D</b>No: amb 16 només pot treballar de dia</div></div>
+  <p class="why">Amb 16 anys es pot treballar amb permís dels pares, però de dia i sense hores extra.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · concurs difícil</p>
+  <h1>Ronda 2 · Fes el compte</h1>
+  <p class="big">5 preguntes. Quatre opcions cada una.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 1</p>
+  <h1><span class="n">1.</span> Marta és <strong>autònoma</strong>. La floristeria tanca debent 15.000 €, i el que queda a la botiga val 6.000 €. Quant paga de la seua butxaca?</h1>
+  <div class="opts"><div><b>A</b>0 €</div><div><b>B</b>6.000 €</div><div><b>C</b>9.000 €</div><div><b>D</b>15.000 €</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 1 · resposta</p>
+  <h1><span class="n">1.</span> Marta és <strong>autònoma</strong>. La floristeria tanca debent 15.000 €, i el que queda a la botiga val 6.000 €. Quant paga de la seua butxaca?</h1>
+  <div class="opts"><div class="no"><b>A</b>0 €</div><div class="no"><b>B</b>6.000 €</div><div class="ok"><b>C</b>9.000 €</div><div class="no"><b>D</b>15.000 €</div></div>
+  <p class="why">15.000 − 6.000 = 9.000 €. L'autònom respon amb tot el que té i tindrà.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 2</p>
+  <h1><span class="n">2.</span> Una <strong>SL amb 3.000 €</strong> de capital tanca debent 10.000 € a proveïdors (cap aval) i té 4.000 €. Quant paguen els socis?</h1>
+  <div class="opts"><div><b>A</b>0 €</div><div><b>B</b>3.000 €</div><div><b>C</b>6.000 €</div><div><b>D</b>10.000 €</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 2 · resposta</p>
+  <h1><span class="n">2.</span> Una <strong>SL amb 3.000 €</strong> de capital tanca debent 10.000 € a proveïdors (cap aval) i té 4.000 €. Quant paguen els socis?</h1>
+  <div class="opts"><div class="ok"><b>A</b>0 €</div><div class="no"><b>B</b>3.000 €</div><div class="no"><b>C</b>6.000 €</div><div class="no"><b>D</b>10.000 €</div></div>
+  <p class="why">Amb 3.000 € de capital o més, els socis no paguen els deutes. Els proveïdors perden els 6.000 € que falten.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 3</p>
+  <h1><span class="n">3.</span> Una <strong>SL amb 1 €</strong> de capital tanca i falten 5.000 € per a un proveïdor. Quant es queda sense cobrar?</h1>
+  <div class="opts"><div><b>A</b>0 €</div><div><b>B</b>2.001 €</div><div><b>C</b>2.999 €</div><div><b>D</b>5.000 €</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 3 · resposta</p>
+  <h1><span class="n">3.</span> Una <strong>SL amb 1 €</strong> de capital tanca i falten 5.000 € per a un proveïdor. Quant es queda sense cobrar?</h1>
+  <div class="opts"><div class="no"><b>A</b>0 €</div><div class="ok"><b>B</b>2.001 €</div><div class="no"><b>C</b>2.999 €</div><div class="no"><b>D</b>5.000 €</div></div>
+  <p class="why">Els socis paguen fins a 3.000 − 1 = 2.999 €. Dels 5.000 que falten, es perden 5.000 − 2.999 = 2.001 €.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 4</p>
+  <h1><span class="n">4.</span> Una SL tanca sense diners. El banc li havia deixat 5.000 € i <strong>Nil i Rita van avalar</strong> el préstec. Qui paga el banc?</h1>
+  <div class="opts"><div><b>A</b>La SL</div><div><b>B</b>Ningú: la SL és una persona distinta</div><div><b>C</b>El notari</div><div><b>D</b>Nil i Rita, per l'aval</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 4 · resposta</p>
+  <h1><span class="n">4.</span> Una SL tanca sense diners. El banc li havia deixat 5.000 € i <strong>Nil i Rita van avalar</strong> el préstec. Qui paga el banc?</h1>
+  <div class="opts"><div class="no"><b>A</b>La SL</div><div class="no"><b>B</b>Ningú: la SL és una persona distinta</div><div class="no"><b>C</b>El notari</div><div class="ok"><b>D</b>Nil i Rita, per l'aval</div></div>
+  <p class="why">Avalar és prometre que pagaràs tu si l'empresa no paga. Davant del banc, la SL no els protegix.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 5</p>
+  <h1><span class="n">5.</span> Una <strong>SL</strong> acaba l'any amb 40.000 € de benefici. Amb l'Impost sobre Societats al 25 %, quant paga d'impost?</h1>
+  <div class="opts"><div><b>A</b>4.000 €</div><div><b>B</b>10.000 €</div><div><b>C</b>25.000 €</div><div><b>D</b>40.000 €</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Fes el compte · pregunta 5 · resposta</p>
+  <h1><span class="n">5.</span> Una <strong>SL</strong> acaba l'any amb 40.000 € de benefici. Amb l'Impost sobre Societats al 25 %, quant paga d'impost?</h1>
+  <div class="opts"><div class="no"><b>A</b>4.000 €</div><div class="ok"><b>B</b>10.000 €</div><div class="no"><b>C</b>25.000 €</div><div class="no"><b>D</b>40.000 €</div></div>
+  <p class="why">40.000 × 25 % = 10.000 €. L'IS el paga la societat; si després reparteix el benefici, els socis paguen IRPF.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · concurs difícil</p>
+  <h1>Ronda 3 · Quan naix i qui respon</h1>
+  <p class="big">5 preguntes. Quatre opcions cada una.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 1</p>
+  <h1><span class="n">1.</span> <strong>Gelats Penyeta, SL</strong> firma l'escriptura el 2 de març i s'inscriu al Registre el 20 d'abril. El 10 de març, és persona jurídica?</h1>
+  <div class="opts"><div><b>A</b>Sí, des de l'escriptura</div><div><b>B</b>Depén del notari</div><div><b>C</b>Sí, des que té NIF</div><div><b>D</b>No, fins que s'inscriu</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 1 · resposta</p>
+  <h1><span class="n">1.</span> <strong>Gelats Penyeta, SL</strong> firma l'escriptura el 2 de març i s'inscriu al Registre el 20 d'abril. El 10 de març, és persona jurídica?</h1>
+  <div class="opts"><div class="no"><b>A</b>Sí, des de l'escriptura</div><div class="no"><b>B</b>Depén del notari</div><div class="no"><b>C</b>Sí, des que té NIF</div><div class="ok"><b>D</b>No, fins que s'inscriu</div></div>
+  <p class="why">Una SL naix quan s'inscriu al Registre Mercantil.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 2</p>
+  <h1><span class="n">2.</span> El 10 de març, l'administradora de Gelats Penyeta encarrega una màquina de 4.000 € i firma «Gelats Penyeta, SL». Qui respon?</h1>
+  <div class="opts"><div><b>A</b>Qui ha firmat</div><div><b>B</b>La SL</div><div><b>C</b>Ningú</div><div><b>D</b>El notari</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 2 · resposta</p>
+  <h1><span class="n">2.</span> El 10 de març, l'administradora de Gelats Penyeta encarrega una màquina de 4.000 € i firma «Gelats Penyeta, SL». Qui respon?</h1>
+  <div class="opts"><div class="ok"><b>A</b>Qui ha firmat</div><div class="no"><b>B</b>La SL</div><div class="no"><b>C</b>Ningú</div><div class="no"><b>D</b>El notari</div></div>
+  <p class="why">Abans de la inscripció, respon qui ha firmat.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 3</p>
+  <h1><span class="n">3.</span> Una <strong>associació</strong> firma l'acta l'1 d'octubre i no s'inscriu. El 15 d'octubre compra material per 500 € i no té diners. Qui paga?</h1>
+  <div class="opts"><div><b>A</b>Ningú</div><div><b>B</b>El registre</div><div><b>C</b>Els promotors, amb els seus béns</div><div><b>D</b>L'Ajuntament</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 3 · resposta</p>
+  <h1><span class="n">3.</span> Una <strong>associació</strong> firma l'acta l'1 d'octubre i no s'inscriu. El 15 d'octubre compra material per 500 € i no té diners. Qui paga?</h1>
+  <div class="opts"><div class="no"><b>A</b>Ningú</div><div class="no"><b>B</b>El registre</div><div class="ok"><b>C</b>Els promotors, amb els seus béns</div><div class="no"><b>D</b>L'Ajuntament</div></div>
+  <p class="why">Existix des de l'acta, però no inscrita: responen els promotors.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 4</p>
+  <h1><span class="n">4.</span> Una <strong>fundació</strong> s'inscriu el 15 de desembre. L'1 de desembre, un patró firma un contracte en nom seu. Què passa?</h1>
+  <div class="opts"><div><b>A</b>Existix i paga la fundació</div><div><b>B</b>No existix i el contracte no val</div><div><b>C</b>Existix i paguen els socis</div><div><b>D</b>No existix encara: respon qui ha actuat</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 4 · resposta</p>
+  <h1><span class="n">4.</span> Una <strong>fundació</strong> s'inscriu el 15 de desembre. L'1 de desembre, un patró firma un contracte en nom seu. Què passa?</h1>
+  <div class="opts"><div class="no"><b>A</b>Existix i paga la fundació</div><div class="no"><b>B</b>No existix i el contracte no val</div><div class="no"><b>C</b>Existix i paguen els socis</div><div class="ok"><b>D</b>No existix encara: respon qui ha actuat</div></div>
+  <p class="why">Una fundació naix quan s'inscriu. Abans, respon qui actua en nom seu. I no té socis.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 5</p>
+  <h1><span class="n">5.</span> Una associació acaba l'any amb 2.000 € de sobra. Què en fa?</h1>
+  <div class="opts"><div><b>A</b>Els gasta en la finalitat</div><div><b>B</b>Els reparteix entre els socis</div><div><b>C</b>Els dona a Hisenda</div><div><b>D</b>Se'ls queda el president</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Quan naix i qui respon · pregunta 5 · resposta</p>
+  <h1><span class="n">5.</span> Una associació acaba l'any amb 2.000 € de sobra. Què en fa?</h1>
+  <div class="opts"><div class="ok"><b>A</b>Els gasta en la finalitat</div><div class="no"><b>B</b>Els reparteix entre els socis</div><div class="no"><b>C</b>Els dona a Hisenda</div><div class="no"><b>D</b>Se'ls queda el president</div></div>
+  <p class="why">L'associació no té ànim de lucre: el que sobra es gasta en la finalitat.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · concurs difícil</p>
+  <h1>Ronda 4 · Troba la falsa</h1>
+  <p class="big">5 preguntes. Quatre opcions cada una.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 1</p>
+  <h1><span class="n">1.</span> Quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>Una fundació té socis que voten</div><div><b>B</b>Una associació existix des de l'acta</div><div><b>C</b>Un bebé pot heretar un pis</div><div><b>D</b>Una SL naix en inscriure's</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 1 · resposta</p>
+  <h1><span class="n">1.</span> Quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="ok"><b>A</b>Una fundació té socis que voten</div><div class="no"><b>B</b>Una associació existix des de l'acta</div><div class="no"><b>C</b>Un bebé pot heretar un pis</div><div class="no"><b>D</b>Una SL naix en inscriure's</div></div>
+  <p class="why">La fundació no té socis: és un patrimoni dirigit per un patronat.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 2</p>
+  <h1><span class="n">2.</span> Sobre una SL amb 1 € de capital, quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>Es pot crear així des de 2022</div><div><b>B</b>Si tanca amb deutes, els socis paguen fins a 3.000 € entre tots</div><div><b>C</b>Si han avalat un préstec, el banc els ho pot cobrar</div><div><b>D</b>Els socis no paguen mai res</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 2 · resposta</p>
+  <h1><span class="n">2.</span> Sobre una SL amb 1 € de capital, quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="no"><b>A</b>Es pot crear així des de 2022</div><div class="no"><b>B</b>Si tanca amb deutes, els socis paguen fins a 3.000 € entre tots</div><div class="no"><b>C</b>Si han avalat un préstec, el banc els ho pot cobrar</div><div class="ok"><b>D</b>Els socis no paguen mai res</div></div>
+  <p class="why">Si el capital és menor de 3.000 € i tanca amb deutes, els socis paguen la diferència. I l'aval és personal.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 3</p>
+  <h1><span class="n">3.</span> Sobre l'edat, quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>La capacitat d'obrar és plena als 18</div><div><b>B</b>Una emancipada de 17 pot vendre un pis sola</div><div><b>C</b>Amb 14 es pot fer testament</div><div><b>D</b>Amb 16 es pot treballar, amb permís</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 3 · resposta</p>
+  <h1><span class="n">3.</span> Sobre l'edat, quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="no"><b>A</b>La capacitat d'obrar és plena als 18</div><div class="ok"><b>B</b>Una emancipada de 17 pot vendre un pis sola</div><div class="no"><b>C</b>Amb 14 es pot fer testament</div><div class="no"><b>D</b>Amb 16 es pot treballar, amb permís</div></div>
+  <p class="why">Fins als 18 necessita els pares per a vendre un pis, també si està emancipada.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 4</p>
+  <h1><span class="n">4.</span> Sobre els impostos, quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>L'IRPF és progressiu</div><div><b>B</b>L'IS és un percentatge fix</div><div><b>C</b>L'autònom paga Impost sobre Societats</div><div><b>D</b>Si la SL reparteix beneficis, els socis paguen IRPF</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 4 · resposta</p>
+  <h1><span class="n">4.</span> Sobre els impostos, quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="no"><b>A</b>L'IRPF és progressiu</div><div class="no"><b>B</b>L'IS és un percentatge fix</div><div class="ok"><b>C</b>L'autònom paga Impost sobre Societats</div><div class="no"><b>D</b>Si la SL reparteix beneficis, els socis paguen IRPF</div></div>
+  <p class="why">L'autònom paga IRPF. L'IS el paguen les societats.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 5</p>
+  <h1><span class="n">5.</span> Sobre vendre la teua part, quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>Les accions d'una SA es venen lliurement</div><div><b>B</b>En una SL, vendre a un desconegut demana l'aprovació de la junta</div><div><b>C</b>L'autònom no té parts: traspassa el negoci</div><div><b>D</b>En una cooperativa, vens la teua part a qui vulgues</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Troba la falsa · pregunta 5 · resposta</p>
+  <h1><span class="n">5.</span> Sobre vendre la teua part, quina és la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="no"><b>A</b>Les accions d'una SA es venen lliurement</div><div class="no"><b>B</b>En una SL, vendre a un desconegut demana l'aprovació de la junta</div><div class="no"><b>C</b>L'autònom no té parts: traspassa el negoci</div><div class="ok"><b>D</b>En una cooperativa, vens la teua part a qui vulgues</div></div>
+  <p class="why">En una cooperativa el soci se'n va i recupera el que va posar: no ven la part.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · concurs difícil · repte final</p>
+  <h1>Ressò, SL, tanca: qui paga què?</h1>
+  <p class="big"><strong>Ressò, SL</strong> té <strong>1 €</strong> de capital. Tanca debent <strong>2.400 €</strong> a la proveïdora de llums i <strong>3.000 €</strong> al banc (préstec <strong>avalat</strong> per Nil i Rita). Només té <strong>120 €</strong>, que van a la proveïdora.</p>
+  <ul class="steps">
+    <li><strong>1.</strong> Quant falta pagar a la proveïdora? Quant en paguen els socis?</li>
+    <li><strong>2.</strong> Qui paga el banc, i per què?</li>
+    <li><strong>3.</strong> En total, quant paguen Nil i Rita de la seua butxaca?</li>
+  </ul>
+  <p class="punch">Cinc minuts a la llibreta. 3 punts si ho tenen tot.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · concurs difícil · repte final · resposta</p>
+  <h1>Ressò, SL, tanca: la resposta</h1>
+  <div class="calc">Proveïdora: 2.400 − 120 = <strong>2.280 €</strong> que falten<br>Els socis responen fins a 3.000 − 1 = 2.999 €: cap dins, <strong>paguen 2.280 €</strong><br>Banc: la SL no té res, i com que Nil i Rita van avalar, <strong>paguen 3.000 €</strong><br>Total: 2.280 + 3.000 = <strong>5.280 €</strong></div>
+  <p class="punch">La SL no els va protegir: de la proveïdora, per l'euro de capital; del banc, per l'aval.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · concurs difícil · tancament</p>
+  <h1>Què ens emportem</h1>
+  <div class="copy"><b class="k">A la llibreta</b>Fes el <strong>compte</strong> abans de triar. Una SL amb poc capital i amb avals no protegix tant com sembla. I una persona, una associació, una fundació i una societat <strong>naixen en moments distints</strong>: el que passa abans, ho paga qui ho firma.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Sessió 1 — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · abans de començar</p>
+  <h1>Fronteres de paper</h1>
+  <div class="intro2">
+    <div>
+      <h2>La pregunta</h2>
+      <p>Hi ha persones a qui <strong>cap estat</strong> no reconeix com a seues. No han fet res: simplement
+      no consten. <strong>A qui es queixen? I qui té poder per a fer-hi alguna cosa?</strong></p>
+      <h2>Les quatre preguntes de tot el curs</h2>
+      <ol>
+        <li>Quina norma s'aplica.</li>
+        <li>Qui la va dictar.</li>
+        <li>Quin dret protegix.</li>
+        <li>Què s'hi pot fer.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>On acabarem</h2>
+      <p>Un <strong>dossier de denúncia davant l'organisme internacional competent</strong>: quin dret
+      s'invoca, contra quin estat, davant de quin òrgan i què es demana. El fareu a classe, a les
+      sessions 7 i 8.</p>
+      <p class="flag"><strong>Des d'esta SA, compten.</strong> El debat de la sessió 4 (rúbrica R2) i la
+      simulació de les sessions 5-6 (rúbrica R3) ja puntuen, dins del 30 % de treball en grup.
+      A la SA1 eren d'assaig.</p>
+    </div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · sessió 1</p>
+  <h1>La Nadia té 17 anys i no existix en cap paper</h1>
+  <div class="prose">
+    <p>Va nàixer en un hospital. Ningú no va inscriure el naixement, perquè sos pares tampoc no tenien
+    papers i van tindre por d'entrar en una oficina. La família s'ha mudat dos vegades. Ara viu a Vilamar i ve
+    al mateix institut que tu.</p>
+    <p><strong>El que sí que té.</strong> Va a classe. Té amics. Té targeta de la biblioteca. Té una carpeta de
+    plàstic amb un certificat de l'hospital, escrit a mà, amb el seu nom mal escrit.</p>
+    <p><strong>El que no té.</strong> Passaport. DNI. NIE. Cap document de cap estat.</p>
+    <p><strong>El febrer passat va anar a demanar-los.</strong> L'estat on va nàixer li diu que, com que no consta la
+    inscripció, no li consta que siga nacional seua. L'estat d'on venien sos pares li diu que ella no
+    hi ha nascut ni hi ha viscut mai, i que no és nacional seua.</p>
+  </div>
+  <p class="punch">Els dos tenen raó segons la seua pròpia llei. I els dos li diuen que vaja a l'altre.</p>
+  <p class="note">La Nadia és un personatge inventat. La situació que viu, no.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · sessió 1</p>
+  <h1>Ara, en concret, això vol dir</h1>
+  <ul class="steps">
+    <li>No pot obrir un compte al banc a nom seu.</li>
+    <li>No pot signar un contracte de treball per a l'estiu.</li>
+    <li>No es pot traure el carnet de conduir.</li>
+    <li>I al maig la classe se'n va de viatge de final de curs. <strong>La Nadia no pot passar una frontera,
+    perquè no té cap document per a ensenyar.</strong> Es queda.</li>
+  </ul>
+  <p class="punch">Ella no ha fet res. Simplement no consta.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 1 · individual · 7 minuts</p>
+  <h1>Cinc línies</h1>
+  <p class="big"><strong>A qui creus que s'ha de queixar la Nadia?</strong> I per què.</p>
+  <ul class="steps">
+    <li>Al full del cas, davall de tot, amb el teu nom dalt.</li>
+    <li>Cinc línies. <strong>Sense mòbil i sense obrir cap text:</strong> el que penses ara mateix.</li>
+    <li>Plega el full i entrega'l. <strong>No es torna a obrir fins a la sessió 9.</strong></li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 1 · en parelles · 15 minuts</p>
+  <h1>Qui pot fer alguna cosa per la Nadia?</h1>
+  <div class="cols"><div>Pot obligar a resoldre-ho</div><div>Pot ajudar, però no obligar</div><div>No hi té res a vore</div></div>
+  <ul class="moments">
+    <li><b>1</b>L'estat on va nàixer</li>
+    <li><b>4</b>L'ONU</li>
+    <li><b>2</b>L'estat d'on venien sos pares</li>
+    <li><b>5</b>La Unió Europea</li>
+    <li><b>3</b>Espanya, on viu ara</li>
+    <li><b>6</b>El Tribunal Europeu de Drets Humans, a Estrasburg</li>
+  </ul>
+  <p class="note">A la llibreta, les tres columnes. Posa cada un dels sis en una, i al costat,
+  <strong>per què</strong>, en una línia. Sense mòbil. Si no us poseu d'acord, apunteu les dues opcions: també val.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 1 · tota la classe · 10 minuts</p>
+  <h1>On no coincidim</h1>
+  <p class="big">Diem <strong>només</strong> els casos en què les parelles han posat columnes diferents.</p>
+  <p class="big"><strong>Hui no es resol cap.</strong> Eixa llista és el que obrirem amb els textos a les
+  sessions 2 i 3, i el dossier que fareu a les sessions 7 i 8 dirà qui tenia raó.</p>
+  <p class="q5">La cinquena pregunta, pròpia d'esta SA: <strong>quin dels sistemes internacionals arriba de
+  veres al cas de la Nadia i quin no</strong>, i davant de quin organisme es pot presentar la denúncia.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 1 · apunts · a la llibreta · 5 minuts</p>
+  <h1>Apunts de la sessió 1</h1>
+  <ol class="ap">
+    <li><strong>SA2 · Fronteres de paper.</strong> Què passa quan cap estat no reconeix una persona com a nacional, i a qui es pot queixar.</li>
+    <li><strong>Nacionalitat:</strong> vincle jurídic entre una persona i un estat. Cada estat decidix, amb la seua pròpia llei, qui és nacional seu.</li>
+    <li><strong>Documents:</strong> el DNI és dels espanyols; el passaport servix per a viatjar; el NIE és el número d'identitat d'estranger. La Nadia no en té cap dels tres.</li>
+    <li><strong>La cinquena pregunta:</strong> quin sistema internacional arriba al cas i quin no.</li>
+    <li><strong>Classificació provisional:</strong> pot obligar · pot ajudar · no hi té res a vore. Els desacords es resolen a les sessions 2 i 3.</li>
+  </ol>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

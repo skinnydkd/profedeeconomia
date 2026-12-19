@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soluciones · personas físicas y jurídicas · Cuándo una empresa es una persona</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.sol{color:#2e6b3a;font-weight:600}
+.exp{border:1.5px solid var(--cjd);border-radius:6px;background:var(--cjd-soft);padding:2mm 4mm;margin:0 0 2mm;font-size:9.8pt;line-height:1.45}
+.exp p{margin:0 0 1mm}.exp p:last-child{margin:0}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:0 0 2mm}
+.two2 div{border:1.2px solid var(--color-line);border-radius:5px;background:var(--color-paper);padding:1.8mm 3mm;font-size:9.4pt;line-height:1.42}
+.two2 b.h{display:block;font-family:var(--font-serif);font-size:10.5pt;color:var(--cjd)}
+table.c{width:100%;border-collapse:collapse;font-size:9.3pt;margin:0 0 2mm;table-layout:fixed}
+table.c th,table.c td{border:1.2px solid var(--cjd);padding:1.1mm 1.8mm;text-align:left;vertical-align:middle}
+table.c th{background:var(--cjd);color:#fff;font-weight:600;line-height:1.25}
+table.c td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+table.c td.k{text-align:center;width:13%}
+table.c.tall td{height:17mm}
+table.c.cs td{height:8.6mm}
+.box{display:inline-block;width:3.4mm;height:3.4mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle}
+.fill{font-size:9.8pt;line-height:2.15}
+.lines div{height:6.8mm}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Cuándo una empresa es una persona · actividad</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Soluciones · Personas físicas y personas jurídicas</h1><h2 class="ex">1 · ¿Qué puedes hacer con 17 años? <span>lee y después contesta</span></h2><div class="exp"><p>Eres <b>persona</b> desde que naces con vida y lo eres hasta que mueres. Eso trae dos capacidades distintas:</p></div><div class="two2"><div><b class="h">Capacidad jurídica</b>Poder <b>tener</b> derechos y deudas: ser propietario, heredar, tener una cuenta. La tiene todo el mundo desde que nace, también un bebé.</div><div><b class="h">Capacidad de obrar</b>Poder <b>hacerlo tú solo</b>, con validez: comprar, vender, firmar. Es plena a los <b>18 años</b>. Antes, tus padres te representan, salvo en las cosas de la vida corriente propias de tu edad.</div></div><p class="en">Ona tiene <b>17 años</b> y vive con sus padres. Marca qué puede hacer.</p><table class="c cs"><tr><th style="width:61%">Ona quiere…</th><th class="k" style="font-size:8.2pt">Sí, sola</th><th class="k" style="font-size:8.2pt">Con permiso de sus padres</th><th class="k" style="font-size:8.2pt">No: lo hacen sus padres o debe esperar a los 18</th></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">a) Comprarse un bocadillo y una camiseta con su dinero.<br><span class="sol" style="font-weight:400;font-size:8.6pt">Cosas de la vida corriente propias de su edad.</span></td><td class="k"><span class=sol>✓</span></td><td class="k"></td><td class="k"></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">b) Ser propietaria del piso que le ha dejado su abuela.<br><span class="sol" style="font-weight:400;font-size:8.6pt">Puede ser titular de cualquier cosa desde que nace.</span></td><td class="k"><span class=sol>✓</span></td><td class="k"></td><td class="k"></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">c) Vender ese piso.<br><span class="sol" style="font-weight:400;font-size:8.6pt">La tienen que representar sus padres, y para un piso hace falta además permiso del juez.</span></td><td class="k"></td><td class="k"></td><td class="k"><span class=sol>✓</span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">d) Trabajar los fines de semana en un bar, de día.<br><span class="sol" style="font-weight:400;font-size:8.6pt">Con 16 años se puede trabajar con permiso de los padres. De noche, no.</span></td><td class="k"></td><td class="k"><span class=sol>✓</span></td><td class="k"></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">e) Hacer testamento.<br><span class="sol" style="font-weight:400;font-size:8.6pt">Se puede hacer testamento desde los 14 años.</span></td><td class="k"><span class=sol>✓</span></td><td class="k"></td><td class="k"></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">f) Votar en las elecciones.<br><span class="sol" style="font-weight:400;font-size:8.6pt">Hay que tener 18 años.</span></td><td class="k"></td><td class="k"></td><td class="k"><span class=sol>✓</span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">g) Comprar un móvil de 900 € a plazos.<br><span class="sol" style="font-weight:400;font-size:8.6pt">No es una compra de la vida corriente: la tienen que hacer los padres.</span></td><td class="k"></td><td class="k"></td><td class="k"><span class=sol>✓</span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">h) Hacerse socia de una asociación juvenil.<br><span class="sol" style="font-weight:400;font-size:8.6pt">Desde los 14 años, con el permiso por escrito de los padres.</span></td><td class="k"></td><td class="k"><span class=sol>✓</span></td><td class="k"></td></tr></table><h2 class="ex">2 · ¿Y si se emancipa? <span>un paso intermedio</span></h2><div class="exp"><p>Desde los <b>16 años</b>, con el permiso de tus padres, te puedes <b>emancipar</b>: por ejemplo, si vives por tu cuenta y trabajas. Entonces haces tu vida como un mayor de edad, <b>pero</b> hasta los 18 todavía necesitas a tus padres para pedir un préstamo o para vender un piso, un negocio o algo de mucho valor.</p></div><p class="en">Ona se emancipa a los 17, alquila una habitación y trabaja. Ahora quiere <b>alquilar un piso</b> y <b>pedir un préstamo de 6.000 € para un coche</b>. ¿Qué puede hacer sola y qué no? ¿Por qué?</p><p class="en sol">Puede alquilar el piso sola: emancipada, hace su vida como una mayor de edad. El préstamo, no: hasta los 18 necesita el permiso de sus padres.</p><p class="en">¿Por qué crees que la ley deja a los menores hacer cosas pequeñas, pero no las grandes?</p><p class="en sol">Para protegerlos: si se equivocan en una compra pequeña, el daño es pequeño. Un préstamo o la venta de un piso los puede arruinar.</p><div class="foot"><span>Cuándo una empresa es una persona · personas físicas y jurídicas · 1/2</span><span>Da la vuelta a la hoja →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">Cuándo una empresa es una persona · actividad</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h2 class="ex">3 · Montamos una asociación en el instituto <span>lee y después contesta</span></h2><div class="two2"><div><b class="h">Asociación</b><b>Tres o más</b> personas se unen para una finalidad <b>sin ganar dinero</b>: un club, una falla, una asociación de estudiantes, una ONG. Firman el <b>acta fundacional</b> y los <b>estatutos</b> (nombre, finalidad, cuotas, quién manda). Existe <b>desde el acta</b>. Inscribirla en el registro la hace pública y protege a los socios: <b>mientras no se inscribe, los promotores responden de las deudas con sus bienes</b>. Con más de 14 años la podéis crear con el permiso por escrito de vuestros padres.</div><div><b class="h">Fundación</b><b>No tiene socios.</b> Alguien (una persona o una empresa) aporta un <b>patrimonio</b>, de al menos 30.000 €, al servicio de una finalidad de <b>interés general</b>: investigación, cultura, ayuda a quien lo necesita. La dirige un <b>patronato</b>. Nace cuando se inscribe en el Registro de Fundaciones. Ejemplos: la Fundación «la Caixa» o la Fundación Josep Carreras.</div></div><p class="en">Con tu grupo, inventad una asociación para el instituto.</p><p class="en sol">Respuesta abierta. Comprobad que sean tres o más, que la finalidad no sea ganar dinero y que haya alguien que mande (junta directiva) y una asamblea de socios.</p><h2 class="ex">4 · ¿Asociación, fundación o SL? <span>completa la tabla</span></h2><table class="c tall"><tr><th style="width:12%"></th><th>¿Para qué?</th><th>¿Quién la crea?</th><th>¿Desde cuándo existe?</th><th>Si debe dinero, ¿quién paga?</th><th>¿Qué se hace con lo que sobra?</th></tr><tr><td>Asociación</td><td><span class=sol>Una finalidad común, sin ganar dinero</span></td><td><span class=sol>3 o más personas</span></td><td><span class=sol>Desde que firman el acta</span></td><td><span class=sol>La asociación. Si no se ha inscrito, también los promotores, con sus bienes</span></td><td><span class=sol>No se reparte: se gasta en la finalidad</span></td></tr><tr><td>Fundación</td><td><span class=sol>Una finalidad de interés general</span></td><td><span class=sol>Un fundador que aporta un patrimonio (mínimo 30.000 €)</span></td><td><span class=sol>Desde que se inscribe en el Registro de Fundaciones</span></td><td><span class=sol>La fundación, con su patrimonio</span></td><td><span class=sol>No se reparte: se gasta en la finalidad</span></td></tr><tr><td>SL</td><td><span class=sol>Ganar dinero</span></td><td><span class=sol>1 o más socios</span></td><td><span class=sol>Desde que se inscribe en el Registro Mercantil</span></td><td><span class=sol>La SL. Los socios pierden lo que han aportado</span></td><td><span class=sol>Se reparte entre los socios (dividendos)</span></td></tr></table><h2 class="ex">5 · El Club de Ajedrez Peón <span>¿quién paga?</span></h2><p class="en">Cinco amigas firman el acta del <b>Club de Ajedrez Peón</b> pero <b>no lo registran</b>. El club compra tableros por 600 € y solo tiene 150.</p><p class="en">a) ¿Existe el club?</p><p class="en sol">Sí: una asociación existe desde que se firma el acta.</p><p class="en">b) ¿Quién paga los 450 € que faltan?</p><p class="en sol">Las cinco amigas, con sus bienes, porque no lo han inscrito.</p><p class="en">c) ¿Qué les habría convenido hacer, y por qué?</p><p class="en sol">Inscribirlo en el registro de asociaciones: así, de las deudas responde el club y no ellas.</p><p class="rule" style="margin-top:2.5mm"><b>Palabras clave:</b> persona física ≠ persona jurídica · capacidad jurídica (tener) ≠ capacidad de obrar (hacerlo tú solo) · asociación (socios, sin ganar dinero) ≠ fundación (patrimonio, sin socios) ≠ sociedad (socios que quieren ganar dinero).</p><div class="foot"><span>Cuándo una empresa es una persona · personas físicas y jurídicas · 2/2</span><span></span></div></div>
+
+</body>
+</html>

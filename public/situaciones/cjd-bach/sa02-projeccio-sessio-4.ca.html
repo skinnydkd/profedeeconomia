@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Sessió 4 · debat — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Sessió 4 · el debat (55 min) · puntua, R2</h1>
+  <ol class="guide">
+    <li><strong>Format.</strong> Pregunta concreta (sí o no sobre la Nadia). Els arguments i les rèpliques <strong>ja estan escrits</strong>: l'alumnat els <strong>tria, els adapta i els diu</strong>. R2 avalua l'article, per què s'aplica a la Nadia i la resposta a l'altra part.</li>
+    <li><strong>Equips (3').</strong> Sorteig: meitat A (no) i meitat B (sí). Cada meitat fa <strong>4 equips de 3</strong>, un per ronda. Dins de l'equip, tres papers: <strong>argument</strong>, <strong>article</strong> i <strong>rèplica</strong>. Així cada alumne parla una vegada i el pots puntuar. Si sobra algú, equips de 4 i dos es repartixen la rèplica.</li>
+    <li><strong>Explicació (5').</strong> Diapos 3-6: la pregunta, les dues postures, com funciona i les frases per a parlar.</li>
+    <li><strong>Preparació (12').</strong> Diapos 7-10, una per ronda, <strong>2 minuts cadascuna</strong>: l'equip d'eixa ronda copia el seu argument, l'article i la rèplica. Els 4 minuts finals, cada equip ho passa a la plantilla (diapo 6) amb les seues paraules.</li>
+    <li><strong>Debat (18').</strong> Diapos 11-14. Cada ronda, 4 minuts: obri un equip (argument + article, 1'30"), contesta l'altre (1'30"), rèplica de cada equip (30" + 30").</li>
+    <li><strong>Tancament (7').</strong> Diapo 15: votació de veres (ara cadascú pot votar el que pensa) i el que diu el dret.</li>
+  </ol>
+  <p class="note"><strong>Avís R2:</strong> amb una intervenció per persona, l'exigència completa de la SA2 (DUDH 15, PIDCP 24.3, CDN 7, CE 10.2 i 96.1) la cobrix la <strong>ronda 2</strong>, no cada alumne. Per això, <strong>un 3 en Fonamentació</strong> és per a qui cita l'article de la seua ronda i diu què vol dir per a la Nadia (annex de <code>r2-debat.md</code>, revisat el 19-10-2026).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>R2 · la rúbrica, per a puntuar en directe</h1>
+  <table class="r">
+    <tr><th>Criteri</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><td>Fonamentació normativa ×2</td><td>No cita cap norma</td><td>Norma sense article, o l'article no diu el que afirma</td><td>Norma i article correctes, sense explicar per què s'apliquen</td><td>Norma i article, i per què s'apliquen a este cas</td></tr>
+    <tr><td>Estructura ×1</td><td>Opinió sense estructura</td><td>Afirmació sense suport</td><td>Afirmació amb suport, sense conclusió</td><td>Afirmació, suport normatiu i conclusió lligada al cas</td></tr>
+    <tr><td>Rèplica ×1</td><td>No respon</td><td>Repetix el seu argument</td><td>Respon de manera genèrica</td><td>Respon l'argument concret i el rebat amb norma</td></tr>
+    <tr><td>Respecte del rol ×1</td><td>Abandona la posició</td><td>La barreja amb l'opinió pròpia</td><td>La manté amb alguna fuga</td><td>La defensa amb rigor, la compartisca o no</td></tr>
+  </table>
+  <p class="note">Nota = (suma / 15) × 10. Qui només fa «argument» o «article» no té rèplica: se li posa la rèplica del seu equip. Font: <code>avaluacio/rubriques/r2-debat.md</code>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 2 · sessió 4 · el debat</p>
+  <h1>La pregunta de hui</h1>
+  <p class="q">«Espanya hauria de donar-li ja la nacionalitat espanyola a la Nadia?»</p>
+  <p class="big">Ja sabeu el camí normal: <strong>estatut d'apàtrida</strong> ara, i <strong>deu anys</strong> de residència legal per a demanar la nacionalitat (sessió 2).
+  Però el Codi civil té també una porta especial: la <strong>carta de naturalesa</strong>, que el Govern pot donar en casos excepcionals.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 4 · les dues postures</p>
+  <h1>Dues respostes, totes dues amb articles</h1>
+  <div class="two">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p class="slogan">«Que seguisca el camí que marca la llei.»</p>
+      <p style="font-size:17pt">Ara, l'estatut d'apàtrida. Després de deu anys, la nacionalitat. Com tothom.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p class="slogan">«Ja, per la via excepcional.»</p>
+      <p style="font-size:17pt">Carta de naturalesa ara: una menor sense cap país és un cas excepcional.</p></div>
+  </div>
+  <p class="note"><strong>La postura es tria per sorteig.</strong> Defensar una postura que no compartixes és el que fa un advocat, i també puntua.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 4 · com funciona</p>
+  <h1>4 rondes, 8 equips, 3 papers</h1>
+  <table class="t">
+    <tr><td>Ronda 1</td><td>Qui decidix qui és espanyol, i com?</td><td>4 min</td></tr>
+    <tr><td>Ronda 2</td><td>Què diuen els tractats que Espanya ha firmat?</td><td>4 min</td></tr>
+    <tr><td>Ronda 3</td><td>No hi ha una altra solució?</td><td>4 min</td></tr>
+    <tr><td>Ronda 4</td><td>I la Nadia, ara mateix?</td><td>4 min</td></tr>
+  </table>
+  <div class="roles">
+    <div><b>1 · Argument</b>Diu què pensa l'equip i per què.</div>
+    <div><b>2 · Article</b>Llig la frase de la llei en veu alta i diu <strong>què vol dir per a la Nadia</strong>.</div>
+    <div><b>3 · Rèplica</b>Respon el que acaba de dir l'altre equip.</div>
+  </div>
+  <p class="note">Cada equip prepara <strong>només la seua ronda</strong>. Els arguments ja els teniu escrits: els heu d'entendre i dir amb les vostres paraules.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 4 · les frases per a parlar · copieu-les</p>
+  <h1>Plantilles: ompliu els buits</h1>
+  <div class="frame"><h2>1 · Argument</h2>
+    Nosaltres pensem que <u></u> perquè <u></u>. Per tant, la Nadia <u></u>.</div>
+  <div class="frame"><h2>2 · Article</h2>
+    L'article <u></u> de <u></u> diu: «<u></u>». Això vol dir que la Nadia <u></u>.</div>
+  <div class="frame"><h2>3 · Rèplica</h2>
+    Heu dit que <u></u>. Però l'article <u></u> diu <u></u>. Per tant, <u></u>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Preparació · ronda 1 de 4 · 2 minuts per a copiar</p>
+  <h1>Ronda 1 · Qui decidix qui és espanyol, i com?</h1>
+  <div class="two rd">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p>La Constitució diu que la nacionalitat es dona <strong>segons la llei</strong>. I la llei, el Codi civil, demana <strong>deu anys de residència legal</strong>. La Nadia no els té. <strong>Per tant, encara no li toca.</strong></p>
+      <div class="cite"><small>Constitució · art. 11.1</small>La nacionalidad española se adquiere, se conserva y se pierde de acuerdo con lo establecido por la ley.</div><div class="cite"><small>Codi civil · art. 22.1 i 22.3</small>[…] se requiere que ésta haya durado diez años. […] la residencia habrá de ser legal […].</div>
+      <p class="reply"><b>Rèplica preparada.</b> Si diuen «carta de naturalesa»: l'article diu «<strong>discrecionalmente</strong>». És una opció del Govern, no un dret de la Nadia.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p>La mateixa llei té una porta per als casos especials: la <strong>carta de naturalesa</strong>. Una menor sense cap país és un cas excepcional. <strong>Per tant, Espanya pot fer-la espanyola ja.</strong></p>
+      <div class="cite"><small>Codi civil · art. 21.1</small>La nacionalidad española se adquiere por carta de naturaleza, otorgada discrecionalmente mediante Real Decreto, cuando en el interesado concurran <strong>circunstancias excepcionales</strong>.</div>
+      <p class="reply"><b>Rèplica preparada.</b> Si diuen «deu anys»: eixe és el camí normal. L'art. 21.1 existix <strong>justament</strong> per als casos que no hi caben.</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Preparació · ronda 2 de 4 · 2 minuts per a copiar</p>
+  <h1>Ronda 2 · Què diuen els tractats que Espanya ha firmat?</h1>
+  <div class="two rd">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p>Els tractats diuen que té dret a <strong>una</strong> nacionalitat, però cap diu <strong>quin estat</strong> ha de donar-li-la. I la Declaració Universal no és un tractat: a Espanya només servix per a interpretar. <strong>Per tant, no obliguen Espanya a donar-li la seua.</strong></p>
+      <div class="cite"><small>Declaració Universal · art. 15.1</small>Toda persona tiene derecho a una nacionalidad.</div><div class="cite"><small>Constitució · art. 10.2</small>Las normas relativas a los derechos fundamentales […] se interpretarán de conformidad con la Declaración Universal […].</div>
+      <p class="reply"><b>Rèplica preparada.</b> Si diuen «sobre todo cuando […] apátrida»: la mateixa frase diu «<strong>de conformidad con su legislación nacional</strong>». I la nostra llei diu deu anys.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p>El Pacte i la Convenció dels Drets de l'Infant diuen que tot infant té dret a <strong>adquirir</strong> una nacionalitat, «sobre todo» si no en té cap. Espanya els ha firmat, i són dret espanyol. <strong>Per tant, Espanya ha de fer alguna cosa ja.</strong></p>
+      <div class="cite"><small>Pacte Drets Civils i Polítics · art. 24.3</small>Todo niño tiene derecho a adquirir una nacionalidad.</div><div class="cite"><small>Convenció Drets de l'Infant · art. 7.2</small>Los Estados Partes velarán por […] estos derechos […] sobre todo cuando el niño resultara de otro modo apátrida.</div><div class="cite"><small>Constitució · art. 96.1</small>Los tratados internacionales […] publicados oficialmente en España, formarán parte del ordenamiento interno.</div>
+      <p class="reply"><b>Rèplica preparada.</b> Si diuen «cap diu quin estat»: l'art. 7.2 obliga «<strong>los Estados Partes</strong>», i Espanya n'és un. La Nadia viu ací, no a l'altre estat.</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Preparació · ronda 3 de 4 · 2 minuts per a copiar</p>
+  <h1>Ronda 3 · No hi ha una altra solució?</h1>
+  <div class="two rd">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p>Sí: l'<strong>estatut d'apàtrida</strong>. Espanya ja el reconeix, i li dona residència, treball, targeta i document de viatge. Ja no és invisible. <strong>Per tant, no cal fer-la espanyola ara.</strong></p>
+      <div class="cite"><small>Llei Orgànica 4/2000 · art. 34.1</small>El Ministro del Interior reconocerá la condición de apátrida […].</div><div class="cite"><small>Reial decret 865/2001 · art. 13.1</small>Los apátridas reconocidos tendrán derecho a residir en España y a desarrollar actividades laborales […].</div>
+      <p class="reply"><b>Rèplica preparada.</b> Si diuen «deu anys és massa»: això és criticar la llei. Si no ens agrada, <strong>es canvia al Parlament</strong>, però no ens la podem saltar.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p>L'estatut <strong>no és la nacionalitat</strong>: continua sense cap país. I per a demanar-la després ha d'esperar <strong>deu anys</strong>, quan als refugiats la llei en demana <strong>cinc</strong>. <strong>Per tant, l'estatut no resol el problema.</strong></p>
+      <div class="cite"><small>Codi civil · art. 22.1</small>[…] se requiere que ésta haya durado diez años. Serán suficientes cinco años para los que hayan obtenido la condición de refugiado […].</div>
+      <p class="reply"><b>Rèplica preparada.</b> Si diuen «ja té l'estatut»: l'art. 13 parla de <strong>residir i treballar</strong>. En cap lloc diu que siga espanyola.</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Preparació · ronda 4 de 4 · 2 minuts per a copiar</p>
+  <h1>Ronda 4 · I la Nadia, ara mateix?</h1>
+  <div class="two rd">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p>Mentrestant, la Nadia ja té drets: com a menor estrangera, té educació, sanitat i serveis socials <strong>igual que una menor espanyola</strong>. La seua vida no s'atura. <strong>Per tant, pot seguir el camí normal.</strong></p>
+      <div class="cite"><small>Llei Orgànica 1/1996, del menor · art. 10.3</small>Los menores extranjeros que se encuentren en España tienen derecho a la educación, asistencia sanitaria y servicios y prestaciones sociales básicas, en las mismas condiciones que los menores españoles. […]</div>
+      <p class="reply"><b>Rèplica preparada.</b> Si diuen «només té 17 anys»: ser menor li dona protecció ara mateix (art. 10.3). <strong>No</strong> li dona dret a una nacionalitat concreta.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p>Té <strong>17 anys</strong>. Per a la Convenció, encara és una xiqueta, i la Constitució li dona la protecció dels tractats. Quan complisca 18 anys, la Convenció ja no la protegirà. <strong>Per tant, cal actuar ja.</strong></p>
+      <div class="cite"><small>Convenció Drets de l'Infant · art. 1</small>[…] se entiende por niño todo ser humano menor de dieciocho años de edad […].</div><div class="cite"><small>Constitució · art. 39.4</small>Los niños gozarán de la protección prevista en los acuerdos internacionales que velan por sus derechos.</div>
+      <p class="reply"><b>Rèplica preparada.</b> Si diuen «ja té sanitat i escola»: això no és tindre un país. Sense nacionalitat continua sent apàtrida, i això és just el que la CDN 7.2 vol evitar «sobre todo».</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Debat · ronda 1 de 4 · en directe</p>
+  <h1>Ronda 1 · Qui decidix qui és espanyol, i com?</h1>
+  <ul class="live">
+    <li><span>Equip <strong>A</strong> · argument i article</span><span>1'30"</span></li>
+    <li><span>Equip <strong>B</strong> · argument i article</span><span>1'30"</span></li>
+    <li><span>Rèplica de l'equip <strong>A</strong></span><span>30"</span></li>
+    <li><span>Rèplica de l'equip <strong>B</strong></span><span>30"</span></li>
+  </ul>
+  <p class="note">Rèplica: «Heu dit que… Però l'article… diu… Per tant…». <strong>Sense article, no puntua.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Debat · ronda 2 de 4 · en directe</p>
+  <h1>Ronda 2 · Què diuen els tractats que Espanya ha firmat?</h1>
+  <ul class="live">
+    <li><span>Equip <strong>B</strong> · argument i article</span><span>1'30"</span></li>
+    <li><span>Equip <strong>A</strong> · argument i article</span><span>1'30"</span></li>
+    <li><span>Rèplica de l'equip <strong>B</strong></span><span>30"</span></li>
+    <li><span>Rèplica de l'equip <strong>A</strong></span><span>30"</span></li>
+  </ul>
+  <p class="note">Rèplica: «Heu dit que… Però l'article… diu… Per tant…». <strong>Sense article, no puntua.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Debat · ronda 3 de 4 · en directe</p>
+  <h1>Ronda 3 · No hi ha una altra solució?</h1>
+  <ul class="live">
+    <li><span>Equip <strong>A</strong> · argument i article</span><span>1'30"</span></li>
+    <li><span>Equip <strong>B</strong> · argument i article</span><span>1'30"</span></li>
+    <li><span>Rèplica de l'equip <strong>A</strong></span><span>30"</span></li>
+    <li><span>Rèplica de l'equip <strong>B</strong></span><span>30"</span></li>
+  </ul>
+  <p class="note">Rèplica: «Heu dit que… Però l'article… diu… Per tant…». <strong>Sense article, no puntua.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Debat · ronda 4 de 4 · en directe</p>
+  <h1>Ronda 4 · I la Nadia, ara mateix?</h1>
+  <ul class="live">
+    <li><span>Equip <strong>B</strong> · argument i article</span><span>1'30"</span></li>
+    <li><span>Equip <strong>A</strong> · argument i article</span><span>1'30"</span></li>
+    <li><span>Rèplica de l'equip <strong>B</strong></span><span>30"</span></li>
+    <li><span>Rèplica de l'equip <strong>A</strong></span><span>30"</span></li>
+  </ul>
+  <p class="note">Rèplica: «Heu dit que… Però l'article… diu… Per tant…». <strong>Sense article, no puntua.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 4 · tancament · 7 minuts</p>
+  <h1>Ara, el que penses de veres</h1>
+  <p class="q" style="font-size:24pt">«Espanya hauria de donar-li ja la nacionalitat espanyola a la Nadia?»</p>
+  <ul class="steps">
+    <li><strong>Votem</strong>, ja sense posició assignada. Mà alçada: A o B.</li>
+    <li><strong>Què diu el dret:</strong> les dues postures tenen articles. La llei dona un camí normal (estatut i deu anys) i una porta excepcional (carta de naturalesa) que <strong>depén del Govern</strong>. Si s'ha de canviar la llei, ja no és una pregunta jurídica: és <strong>política</strong>, i es decidix al Parlament.</li>
+  </ul>
+  <p class="q5"><strong>Tiquet d'eixida:</strong> quin argument de l'altra part t'ha costat més respondre, i quin article hauries usat?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

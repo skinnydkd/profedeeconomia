@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debate CB o SL · herramienta del profesor</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --ok:#2e6b3a; --ok-soft:#dcebdd;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);line-height:1.45}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:.8rem;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}.brand i{color:var(--color-mustard);font-style:normal}
+.kicker{font-size:.78rem;font-weight:600;color:var(--cjd);margin:0}
+.tabs{display:flex;gap:6px}
+.btn{border:1.5px solid var(--cjd);background:var(--cjd);color:#fff;border-radius:6px;padding:.5em 1.1em;font-weight:600;cursor:pointer;transition:background .15s var(--ease-soft),transform .1s var(--ease-soft)}
+.btn:hover{background:#3b2f73}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--color-paper);color:var(--cjd)}.btn.ghost:hover{background:var(--cjd-soft)}
+.btn.on{background:var(--color-mustard-soft);color:var(--color-ink);border-color:var(--color-mustard-deep)}
+.btn.sm{font-size:.8rem;padding:.3em .8em}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--color-mustard);outline-offset:2px}
+.card{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;padding:12px 14px}
+h1{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--cjd);margin:4px 0 8px}
+.lede{max-width:66ch;color:var(--color-ink-soft);margin:0 0 12px}
+textarea{width:100%;min-height:260px;border:1px solid var(--color-line);border-radius:6px;padding:.6em .8em;background:var(--color-paper);resize:vertical}
+.setup{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:14px;align-items:start}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.warn{color:var(--color-terra-deep);font-size:.9rem}
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.rcard h3{font-size:1.05rem;color:var(--cjd);margin-bottom:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tm{border:2px solid var(--cjd);background:var(--cjd-soft);border-radius:6px;padding:8px 10px;font-size:.88rem}
+.tm.b{border-color:var(--color-terra);background:var(--color-terra-soft)}
+.tm h4{margin:0 0 4px;font-family:var(--font-serif);font-size:.95rem}
+.tm div{display:flex;justify-content:space-between;gap:8px}
+.tm span.r{color:var(--color-ink-mute);font-size:.78rem}
+.tm .gone{text-decoration:line-through;opacity:.55}
+
+/* run */
+.run{display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}
+.rtabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.qline{font-family:var(--font-serif);font-size:clamp(1.3rem,2.6vw,1.9rem);margin:0 0 8px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 12px}
+.steps button{border:1px solid var(--color-line);background:var(--color-paper);border-radius:4px;padding:4px 2px;font-size:.7rem;cursor:pointer;color:var(--color-ink-mute)}
+.steps button.cur{background:var(--cjd);color:#fff;border-color:var(--cjd)}
+.steps button.done{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.now{border:3px solid var(--cjd);border-radius:8px;background:var(--color-paper);padding:16px 20px;text-align:center}
+.now.b{border-color:var(--color-terra)}
+.now .what{font-size:1rem;color:var(--color-ink-soft);margin:0}
+.now .who{font-family:var(--font-serif);font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:6px 0;color:var(--cjd)}
+.now.b .who{color:var(--color-terra-deep)}
+.time{font-family:var(--font-mono);font-size:clamp(3.4rem,10vw,7rem);line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.time.low{color:var(--color-terra-deep)}
+.time.zero{color:#fff;background:var(--color-terra);border-radius:8px}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.vote{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
+.vote input{width:4.2em;border:1.5px solid var(--cjd);border-radius:6px;padding:.3em .5em;font-size:1.3rem;text-align:center}
+.side h3{font-size:1.05rem;color:var(--cjd);margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+.side h3 small{font-family:var(--font-sans);font-weight:600;font-size:.78rem;color:var(--color-terra-deep)}
+.tr{list-style:none;margin:0;padding:0;font-size:.88rem}
+.tr li{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--color-line-soft);padding:3px 0}
+.tr li.abs .nm{text-decoration:line-through;opacity:.5}
+.tr li.pend .nm{color:var(--color-terra-deep);font-weight:600}
+.chip{border:1px solid var(--color-line);background:var(--color-paper);border-radius:10px;font-size:.7rem;padding:0 7px;cursor:pointer;color:var(--color-ink-mute);min-width:3.4em}
+.chip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.sum td,.sum th{border:1px solid var(--color-line);padding:4px 8px;text-align:left;font-size:.9rem}
+.sum{border-collapse:collapse;width:100%;background:var(--color-paper)}
+.sum th{background:var(--cjd);color:#fff}
+.note{font-size:.82rem;color:var(--color-ink-mute)}
+@media (max-width:900px){.setup,.run{grid-template-columns:1fr}.pair{grid-template-columns:1fr}}
+@media print{.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top noprint">
+    <div><p class="kicker">Cuándo una empresa es una persona · el debate · herramienta del profesor</p></div>
+    <div class="tabs">
+      <button class="btn ghost" data-view="setup">1 · Sorteo</button>
+      <button class="btn ghost" data-view="run">2 · Debate</button>
+      <button class="btn ghost" data-view="sum">3 · Resumen</button>
+    </div>
+    <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+  </div>
+  <main id="app"></main>
+</div>
+<script>
+'use strict';
+const KEY = 'debat-cb-sl-v1';
+const QS = ['¿Cuánto cuesta empezar?', '¿Y si va mal?', '¿Papeleo e impuestos?', 'Clientes y socios'];
+const FIRST = ['A', 'B', 'A', 'B'];            // who opens each round (same as the slides)
+const SIDE = { A: 'CB', B: 'SL' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const empty = () => ({ view: 'setup', names: [], absent: {}, teams: [], round: 0, phase: 0, spoken: {}, asked: {}, card: {}, drawn: {}, votes: [{}, {}, {}, {}], fin: { cb: 0, sl: 0 } });
+let S = empty();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(empty(), JSON.parse(raw)); } catch (e) { /* storage blocked: work without it */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
+
+// ---------- model
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const nm = i => S.names[i];
+// team k: round k%4, side A (CB) if k<4 else B (SL)
+const teamOf = (round, side) => S.teams[round + (side === 'B' ? 4 : 0)] || [];
+const present = t => t.filter(i => !S.absent[i]);
+function roles(t) {                      // p1 = argument + dada, p2 = rèplica, p3 = dada (if 3 people)
+  const p = present(t);
+  return { arg: p.length ? [p[0]].concat(p[2] !== undefined ? [p[2]] : []) : [], rep: p.length ? [p[1] !== undefined ? p[1] : p[0]] : [] };
+}
+function phases(r) {
+  const f = FIRST[r], s = f === 'A' ? 'B' : 'A';
+  const T = x => teamOf(r, x);
+  return [
+    { k: 'arg', side: f, label: `Abre ${f} · ${SIDE[f]} · argumento y dato`, secs: 75, ids: roles(T(f)).arg },
+    { k: 'arg', side: s, label: `Responde ${s} · ${SIDE[s]} · argumento y dato`, secs: 75, ids: roles(T(s)).arg },
+    { k: 'rep', side: s, label: `Réplica de ${s} · ${SIDE[s]}`, secs: 45, ids: roles(T(s)).rep },
+    { k: 'rep', side: f, label: `Réplica de ${f} · ${SIDE[f]}`, secs: 45, ids: roles(T(f)).rep },
+    { k: 'q', q: 0, label: 'Pregunta del público 1', secs: 75, ids: [] },
+    { k: 'q', q: 1, label: 'Pregunta del público 2', secs: 75, ids: [] },
+    { k: 'vote', label: 'Voto de la ronda', secs: 60, ids: [] }
+  ];
+}
+function draw(r, q) {                   // random member of the public, not yet asked, not in this round
+  const key = r + '-' + q;
+  const inRound = new Set([].concat(teamOf(r, 'A'), teamOf(r, 'B')));
+  const ok = i => !S.absent[i] && !inRound.has(i);
+  let pool = S.names.map((_, i) => i).filter(i => ok(i) && !S.asked[i]);
+  if (!pool.length) pool = S.names.map((_, i) => i).filter(ok);
+  S.drawn[key] = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+}
+function doDraw() {
+  const names = document.getElementById('names').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const msg = document.getElementById('msg');
+  if (names.length < 8 || names.length > 24) { msg.textContent = 'Hacen falta entre 8 y 24 nombres (ahora hay ' + names.length + ').'; return; }
+  const order = shuffle(names.map((_, i) => i));
+  S = Object.assign(empty(), { view: 'setup', names });
+  S.teams = Array.from({ length: 8 }, () => []);
+  order.forEach((idx, j) => S.teams[j % 8].push(idx));
+  save(); render();
+}
+
+// ---------- timer
+let left = 0, running = false, tick = null, last = 0;
+function setPhase() { left = phases(S.round)[S.phase].secs; running = false; clearInterval(tick); }
+function beep() { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(); o.frequency.value = 880; o.connect(c.destination); o.start(); setTimeout(() => { o.stop(); c.close(); }, 450); } catch (e) { /* no audio */ } }
+function toggle() {
+  if (running) { running = false; clearInterval(tick); } else if (left > 0) {
+    running = true; last = Date.now();
+    tick = setInterval(() => { const n = Date.now(); left = Math.max(0, left - (n - last) / 1000); last = n; if (left <= 0) { running = false; clearInterval(tick); beep(); } paintTime(); }, 200);
+  }
+  render();
+}
+function paintTime() {
+  const el = document.getElementById('time'); if (!el) return;
+  const s = Math.ceil(left); el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  el.className = 'time' + (left <= 0 ? ' zero' : left <= 10 ? ' low' : '');
+}
+function go(r, p) {
+  const prev = phases(S.round)[S.phase];
+  if (r === S.round && p === S.phase + 1) {          // moving forward one step marks the speaker as done
+    prev.ids.forEach(i => { S.spoken[i] = true; });
+    if (prev.k === 'q' && S.drawn[S.round + '-' + prev.q] != null) S.asked[S.drawn[S.round + '-' + prev.q]] = true;
+  }
+  S.round = r; S.phase = p; setPhase();
+  const ph = phases(r)[p]; if (ph.k === 'q' && S.drawn[r + '-' + ph.q] == null) draw(r, ph.q);
+  save(); render();
+}
+function next() {
+  const ph = S.phase;
+  if (ph < 6) go(S.round, ph + 1);
+  else if (S.round < 3) go(S.round + 1, 0);
+}
+
+// ---------- views
+function team(r, side) {
+  const t = teamOf(r, side), ro = roles(t), cls = side === 'B' ? ' b' : '';
+  const line = (i, role) => `<div><span class="${S.absent[i] ? 'gone' : ''}">${esc(nm(i))}</span><span class="r">${role}</span></div>`;
+  const role = i => ro.arg.includes(i) ? (ro.arg.length > 1 && i === ro.arg[1] ? 'dato' : 'argumento y dato') : ro.rep.includes(i) ? 'réplica' : '';
+  return `<div class="tm${cls}"><h4>${side} · ${SIDE[side]}</h4>${t.map(i => line(i, S.absent[i] ? 'ausente' : role(i) || (ro.rep[0] === ro.arg[0] ? '' : ''))).join('')}</div>`;
+}
+function vSetup() {
+  const has = S.teams.length;
+  let h = `<h1>El sorteo</h1><div class="setup"><div class="card noprint"><b>Nombres, uno por línea</b>
+    <textarea id="names" placeholder="Un nombre por línea (8 a 24)">${esc(S.names.join('\n'))}</textarea>
+    <div class="row"><button class="btn" id="go">${has ? 'Sortea de nuevo' : 'Sortea'}</button><button class="btn ghost" id="clr">Borrar todo</button></div>
+    <p class="warn" id="msg"></p><p class="note">Los nombres solo se guardan en este navegador, no en el repositorio.</p></div><div>`;
+  if (!has) h += '<p class="lede">Escribe los nombres y sortea: se forman 8 equipos (4 CB y 4 SL), uno por ronda y postura. Con 16 alumnos, 8 parejas: <b>persona 1</b> hace el argumento y el dato, <b>persona 2</b> la réplica. Con 17 o más, la tercera persona hace el dato; con menos de 16, alguien hace los dos papeles.</p>';
+  else h += '<p class="lede">Cada uno anota en la ficha la <b>postura</b>, la <b>ronda</b> y el <b>papel</b>. <button class="btn ghost sm noprint" onclick="print()">Imprimir</button></p><div class="rounds">' +
+    [0, 1, 2, 3].map(r => `<div class="card rcard"><h3>Ronda ${r + 1} · ${QS[r]} <small class="note">abre ${FIRST[r]}</small></h3><div class="pair">${team(r, 'A')}${team(r, 'B')}</div></div>`).join('') + '</div>';
+  return h + '</div></div>';
+}
+function tracker() {
+  const rows = S.names.map((n, i) => `<li class="${S.absent[i] ? 'abs' : !S.spoken[i] ? 'pend' : ''}"><span class="nm">${esc(n)}</span>
+    <button class="chip ${S.spoken[i] ? 'on' : ''}" data-t="spoken" data-i="${i}" title="Ha hablado">hablado</button>
+    <button class="chip ${S.card[i] ? 'on' : ''}" data-t="card" data-i="${i}" title="Tarjeta de juez entregada">tarjeta</button>
+    <button class="chip ${S.absent[i] ? 'on' : ''}" data-t="absent" data-i="${i}" title="Ausente">falta</button></li>`).join('');
+  const miss = S.names.filter((_, i) => !S.absent[i] && !S.spoken[i]).length;
+  return `<div class="card side"><h3>Participación <small>${miss ? 'faltan por hablar: ' + miss : 'todos han hablado'}</small></h3><ul class="tr">${rows}</ul>
+    <p class="note">«Hablado» se marca al pasar a la fase siguiente. «Falta»: la pareja hace los dos papeles.</p></div>`;
+}
+function vRun() {
+  if (!S.teams.length) return '<h1>Primero hay que sortear</h1><p class="lede">Ve a «1 · Sorteo».</p>';
+  const r = S.round, ps = phases(r), p = ps[S.phase];
+  let main = `<div class="rtabs noprint">${[0, 1, 2, 3].map(i => `<button class="btn ${i === r ? '' : 'ghost'} sm" data-r="${i}">Ronda ${i + 1}</button>`).join('')}</div>
+    <p class="qline">Ronda ${r + 1} · ${QS[r]}</p>
+    <div class="steps">${ps.map((x, i) => `<button class="${i === S.phase ? 'cur' : i < S.phase ? 'done' : ''}" data-p="${i}">${i + 1}</button>`).join('')}</div>`;
+  let who = '';
+  if (p.k === 'arg' || p.k === 'rep') who = p.ids.length ? p.ids.map(i => esc(nm(i))).join(' + ') : 'Equipo sin nadie presente';
+  else if (p.k === 'q') { const d = S.drawn[r + '-' + p.q]; who = d == null ? 'Nadie disponible' : esc(nm(d)); }
+  else who = 'Tarjetas de juez';
+  const sideCls = p.side === 'B' ? ' b' : '';
+  main += `<div class="now${sideCls}"><p class="what">${p.label}</p><div class="who">${who}</div><div class="time" id="time"></div>
+    <div class="ctl noprint"><button class="btn" id="tg">${running ? 'Pausa' : left <= 0 ? '¡Tiempo!' : 'Inicia'}</button>
+    <button class="btn ghost" id="rs">Reiniciar el tiempo</button>
+    ${p.k === 'q' ? '<button class="btn ghost" id="dw">Otro nombre</button>' : ''}
+    <button class="btn" id="nx" ${S.phase === 6 && r === 3 ? 'disabled' : ''}>${S.phase === 6 ? 'Siguiente ronda →' : 'Siguiente fase →'}</button></div>
+    ${p.k === 'vote' ? `<div class="vote">A · CB <input type="number" min="0" id="va" value="${S.votes[r].a ?? ''}"> B · SL <input type="number" min="0" id="vb" value="${S.votes[r].b ?? ''}"></div>` : ''}</div>
+    <div class="pair" style="margin-top:12px">${team(r, 'A')}${team(r, 'B')}</div>`;
+  return `<div class="run"><div>${main}</div>${tracker()}</div>`;
+}
+function vSum() {
+  if (!S.teams.length) return '<h1>Primero hay que sortear</h1>';
+  const win = r => { const v = S.votes[r]; if (v.a == null || v.b == null) return '—'; return v.a > v.b ? 'A · CB' : v.b > v.a ? 'B · SL' : 'empate'; };
+  return `<h1>Resumen</h1><table class="sum"><tr><th>Ronda</th><th>Votos A · CB</th><th>Votos B · SL</th><th>Gana</th></tr>
+    ${S.votes.map((v, r) => `<tr><td>${r + 1} · ${QS[r]}</td><td>${v.a ?? '—'}</td><td>${v.b ?? '—'}</td><td>${win(r)}</td></tr>`).join('')}</table>
+    <h3 style="margin:16px 0 6px">Voto libre final</h3><div class="vote" style="justify-content:flex-start">CB <input type="number" min="0" id="fcb" value="${S.fin.cb}"> SL <input type="number" min="0" id="fsl" value="${S.fin.sl}"></div>
+    <h3 style="margin:16px 0 6px">Participación</h3><table class="sum"><tr><th>Nombre</th><th>Ha hablado</th><th>Ha hecho pregunta</th><th>Tarjeta entregada</th></tr>
+    ${S.names.map((n, i) => `<tr><td>${esc(n)}${S.absent[i] ? ' (falta)' : ''}</td><td>${S.spoken[i] ? '✓' : '—'}</td><td>${S.asked[i] ? '✓' : '—'}</td><td>${S.card[i] ? '✓' : '—'}</td></tr>`).join('')}</table>`;
+}
+function render() {
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === S.view));
+  document.getElementById('app').innerHTML = S.view === 'setup' ? vSetup() : S.view === 'run' ? vRun() : vSum();
+  paintTime(); wire();
+}
+function wire() {
+  const $ = id => document.getElementById(id);
+  if ($('go')) $('go').onclick = doDraw;
+  if ($('clr')) $('clr').onclick = () => { if (confirm('¿Borrar el sorteo y todo lo que se ha apuntado?')) { S = empty(); save(); render(); } };
+  if ($('tg')) $('tg').onclick = toggle;
+  if ($('rs')) $('rs').onclick = () => { setPhase(); render(); };
+  if ($('nx')) $('nx').onclick = next;
+  if ($('dw')) $('dw').onclick = () => { draw(S.round, phases(S.round)[S.phase].q); save(); render(); };
+  document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => go(+b.dataset.r, 0));
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => go(S.round, +b.dataset.p));
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const i = +b.dataset.i, t = b.dataset.t; const o = t === 'absent' ? S.absent : t === 'card' ? S.card : S.spoken; o[i] = !o[i]; save(); render(); });
+  [['va', 'a'], ['vb', 'b']].forEach(([id, k]) => { if ($(id)) $(id).oninput = e => { S.votes[S.round][k] = e.target.value === '' ? null : +e.target.value; save(); }; });
+  [['fcb', 'cb'], ['fsl', 'sl']].forEach(([id, k]) => { if ($(id)) $(id).oninput = e => { S.fin[k] = +e.target.value || 0; save(); }; });
+}
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { S.view = b.dataset.view; save(); render(); });
+document.addEventListener('keydown', e => {
+  if (S.view !== 'run' || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') next();
+});
+if (S.teams.length) setPhase();
+render();
+</script>
+</body>
+</html>

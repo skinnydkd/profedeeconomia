@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El sistema electoral · CJD 1r BAT</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.page{padding:7mm 11mm 5mm}
+h1{font-size:14pt;margin:0 0 1.5mm}
+.who{grid-template-columns:1.6fr 1fr 1fr;font-size:10pt;margin:0 0 1.5mm}
+h2.ex{font-size:11pt;margin:2.2mm 0 1mm}
+p.t,li{font-size:9.4pt;line-height:1.4;margin:0 0 1.2mm}
+ol{margin:0 0 1.2mm;padding-left:5mm}
+table.g{width:100%;border-collapse:collapse;font-size:9.4pt;table-layout:fixed;margin:0 0 1.5mm}
+table.g th,table.g td{border:1.1px solid var(--cjd);padding:.8mm 1.8mm;text-align:center;height:7mm}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g td.h{background:var(--cjd-soft);color:var(--cjd);font-weight:600;text-align:left}
+.box{display:block}
+.law{border-left:4px solid var(--color-mustard);background:#f5e5bc;padding:1.6mm 4mm;font-size:9.2pt;line-height:1.45;margin:0 0 1.5mm}
+.lines div{height:6mm}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Cultura Jurídica i Democràtica · 1r BAT · el sistema electoral · sessió 1</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>De vots a escons</h1><div class="who"><div><b>Nom:</b></div><div><b>Grup:</b></div><div><b>Data:</b></div></div><div class="law"><b>Congrés dels Diputats:</b> 350 diputats (LOREG, art. 162). La circumscripció és la <b>província</b> i el repartiment, proporcional (CE, art. 68). Cada província té un mínim de 2; Ceuta i Melilla, 1; la resta es repartix segons la població. El 2023, Cantàbria en va triar 5, Soria 2 i Madrid 37.</div><h2 class="ex">Com es repartix (LOREG, art. 163)</h2><ol><li>Fora les llistes amb menys del <b>3 %</b> dels vots vàlids de la província (els vots en blanc són vàlids).</li><li>Els vots de cada llista es dividixen entre 1, 2, 3...</li><li>Els escons van als <b>quocients més grans</b>, un per un, fins a repartir-los tots. Açò és la llei d'Hondt.</li></ol><h2 class="ex">1 · La província de Vallfonda tria 5 diputats</h2><p class="t">Vots vàlids: <b>100.000</b> (inclosos 1.000 en blanc).</p><table class="g"><tr><th style="width:18%">Partit</th><th>Taronja</th><th>Mar</th><th>Camp</th><th>Riu</th><th>Far</th></tr><tr><td class="h">Vots</td><td>38.000</td><td>31.000</td><td>17.000</td><td>11.000</td><td>2.000</td></tr><tr><td class="h">% dels vots</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">Passa el 3 %?</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">Vots ÷ 1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">Vots ÷ 2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">Vots ÷ 3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h"><b>Escons</b></td><td></td><td></td><td></td><td></td><td></td></tr></table><p class="t">Encercla els 5 quocients més grans i numera'ls per ordre.</p><h2 class="ex">2 · Pensa-ho</h2><p class="t"><b>a)</b> Quants vots li costa cada escó a cada partit? Qui ix millor parat?</p><div class="lines"><div></div><div></div><div></div></div><p class="t"><b>b)</b> Riu té l'11 % dels vots. Quants escons té? Et sembla just? Per què?</p><div class="lines"><div></div><div></div><div></div><div></div></div><div class="foot"><span>Sistema electoral · 1/2</span><span>Gira el full a la sessió següent →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">Cultura Jurídica i Democràtica · 1r BAT · el sistema electoral · sessió 2</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>I si canviem les regles?</h1><h2 class="ex">3 · Els mateixos vots, 10 escons (regla del 3 % i d'Hondt)</h2><table class="g"><tr><th style="width:18%">Partit</th><th>Taronja</th><th>Mar</th><th>Camp</th><th>Riu</th><th>Far</th></tr><tr><td class="h">Vots ÷ 1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">Vots ÷ 2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">Vots ÷ 3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">Vots ÷ 4</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h"><b>Escons</b></td><td></td><td></td><td></td><td></td><td></td></tr></table><h2 class="ex">4 · Compara tres sistemes</h2><table class="g"><tr><th style="width:30%">Escons</th><th>Taronja</th><th>Mar</th><th>Camp</th><th>Riu</th><th>Far</th></tr><tr><td class="h">% dels vots</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">A · 5 escons (cara 1)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">B · 10 escons</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="h">C · 5 escons: el primer s'ho emporta tot</td><td></td><td></td><td></td><td></td><td></td></tr></table><p class="t"><b>a)</b> Què passa amb els partits menuts quan la província tria més diputats? Pensa en Soria i Madrid.</p><div class="lines"><div></div><div></div><div></div></div><p class="t"><b>b)</b> Quin avantatge i quin problema té el sistema C?</p><div class="lines"><div></div><div></div><div></div></div><h2 class="ex">5 · La teua proposta</h2><p class="t">Canviaries el sistema electoral? Tria <b>una</b> mesura (la barrera, la província, el mínim de 2 diputats o la fórmula). Explica a qui beneficia, a qui perjudica i si cal reformar la llei o també la Constitució (mira els articles de la cara 1). 10 línies.</p><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>Sistema electoral · 2/2</span><span></span></div></div>
+
+</body>
+</html>

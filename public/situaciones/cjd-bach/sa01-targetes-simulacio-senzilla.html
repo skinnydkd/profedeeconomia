@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA1 · Sesiones 5-6 — El pleno de Vinalgorfa, versión sencilla</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --measure-prose:66ch;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);
+  font-family:var(--font-sans);font-size:15px;line-height:1.55}
+.intro{max-width:760px;margin:28px auto 10px;padding:0 12px;
+  color:var(--color-ink-mute);font-size:14px}
+.intro h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:24px;color:var(--color-ink);margin:0 0 8px}
+.card{max-width:760px;margin:22px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:34px 40px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--cjd);font-weight:600;margin:0 0 6px}
+.card > h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:28px;line-height:1.15;margin:0 0 18px;color:var(--color-ink)}
+.band{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--cjd);
+  padding-bottom:10px;margin:0 0 20px;flex-wrap:wrap}
+.band .tag{font-family:var(--font-serif);font-weight:600;font-size:24px;
+  letter-spacing:-0.02em;color:var(--cjd-ink)}
+.band .who{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--color-ink-mute);font-weight:600}
+h2{font-family:var(--font-serif);font-weight:600;font-size:16px;letter-spacing:-0.02em;
+  margin:20px 0 7px;color:var(--color-ink)}
+p{margin:0 0 10px;max-width:var(--measure-prose)}
+.norma{background:var(--color-bg-cream);border-left:3px solid var(--color-mustard);
+  padding:12px 16px;border-radius:0 6px 6px 0;margin:0 0 18px}
+.norma p{margin:0}
+.llei{background:var(--color-bg);border:1px solid var(--color-line-soft);
+  border-radius:6px;padding:14px 18px;margin:0 0 12px}
+.llei .ref{font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:600;color:var(--cjd);margin:0 0 6px}
+.llei p{font-size:14.5px;color:var(--color-ink-soft);margin:0 0 8px}
+.llei p:last-child{margin-bottom:0}
+.limit{background:var(--color-terra-soft);border:1px solid var(--color-terra);
+  border-radius:6px;padding:6px 18px 16px;margin:18px 0 0}
+.limit h2{color:var(--color-terra-deep);margin-top:14px}
+.limit p{margin:0}
+.rule{border-top:1px solid var(--color-line);margin:22px 0 0;padding:14px 0 0;
+  font-size:13.5px;color:var(--color-ink-mute)}
+.src{font-size:12.5px;color:var(--color-ink-mute);word-break:break-all}
+.roles{list-style:none;padding:0;margin:0}
+.roles li{padding:7px 0;border-bottom:1px solid var(--color-line-soft)}
+.roles li:last-child{border-bottom:none}
+footer{max-width:760px;margin:0 auto 40px;padding:14px 12px 0;
+  font-size:12px;color:var(--color-ink-mute);display:flex;
+  justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-serif);font-weight:500}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+.clock{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.clock span{font-size:12.5px;background:var(--color-bg-soft);border-radius:4px;
+  padding:3px 10px;color:var(--color-ink-soft)}
+@page{size:A4;margin:14mm}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .card{margin:0;border:none;border-radius:0;padding:0;max-width:none;
+    page-break-after:always;break-after:page}
+  footer{display:none}
+  /* The shared case sheet must fit one A4 page */
+  .card.case{font-size:12.4px;line-height:1.33}
+  .card.case p{margin:0 0 6px}
+  .card.case > h1{font-size:21px;margin:0 0 6px}
+  .card.case h2{margin:8px 0 3px}
+  .card.case .norma{padding:8px 14px;margin:0 0 10px}
+  .card.case .llei{padding:8px 14px;margin:0 0 7px}
+  .card.case .llei p{font-size:13.5px}
+  .card.case .roles li{padding:3px 0}
+  .card.case .rule{margin:12px 0 0;padding:8px 0 0}
+  .card.case .clock{margin:6px 0 10px;gap:4px}
+  .card.case .clock span{font-size:11px;padding:2px 8px}
+}
+</style>
+</head>
+<body>
+
+<div class="intro no-print">
+  <h1>El pleno de Vinalgorfa · versión sencilla</h1>
+  <p><strong>Tres partes con texto y el pleno entero.</strong> La primera página es el caso y la recibe
+  todo el mundo (se puede proyectar); las tres siguientes son los roles con artículo, que se reparten por
+  sorteo; la última es para el resto de la clase. Ningún rol necesita buscar nada: todo lo que puede
+  decir está impreso. Cabe en <strong>una sesión de 50 minutos</strong>.</p>
+</div>
+
+<section class="card case">
+  <p class="eyebrow">SA 1 · El Derecho invisible · sesiones 5-6 · el caso, para todos · versión sencilla</p>
+  <h1>El pleno de Vinalgorfa</h1>
+  <p><em>Vinalgorfa es un municipio inventado.</em></p>
+
+  <h2>Los hechos</h2>
+  <p>El patio del IES de Vinalgorfa tiene una pista polideportiva al aire libre. Desde hace años, un
+  convenio con el ayuntamiento la deja abierta a los vecinos por la tarde y los fines de semana. Los carteles
+  de «prohibido fumar» siguen puestos a las 19:00 y un grupo de usuarios se ha quejado. La alcaldía
+  lleva al pleno una <strong>Ordenanza municipal de uso de las instalaciones deportivas al aire
+  libre</strong>, con este artículo:</p>
+
+  <div class="norma">
+    <p><strong>Art. 12.</strong> En las instalaciones deportivas municipales al aire libre,
+    incluidos los espacios escolares de uso público fuera del horario lectivo, <strong>se permite fumar</strong>
+    en las zonas señalizadas a tal efecto.</p>
+  </div>
+
+  <h2>El texto que decide la sesión</h2>
+  <p>Art. <strong>7 de la Ley 28/2005</strong>, de medidas sanitarias frente al tabaquismo
+  (redacción de la <strong>Ley 42/2010</strong>). Tres trozos, y hay que leer los tres:</p>
+
+  <div class="llei">
+    <p class="ref">Ley 28/2005, art. 7, encabezamiento</p>
+    <p>Se prohíbe fumar, <strong>además de en aquellos lugares o espacios definidos en la normativa
+    de las Comunidades Autónomas</strong>, en: […]</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Ley 28/2005, art. 7.d</p>
+    <p>Centros docentes y formativos, <strong>salvo</strong> en los espacios al aire libre de los
+    centros universitarios y de los exclusivamente dedicados a la formación de adultos, siempre que
+    no sean accesos inmediatos a los edificios o aceras circundantes.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Ley 28/2005, art. 7.e</p>
+    <p>Instalaciones deportivas y lugares donde se desarrollen espectáculos públicos,
+    <strong>siempre que no sean al aire libre</strong>.</p>
+  </div>
+  <p class="src">Texto consolidado: https://www.boe.es/buscar/act.php?id=BOE-A-2005-21261</p>
+
+  <h2>Quién es quién</h2>
+  <ul class="roles">
+    <li><strong>Alcaldía</strong>: lleva la ordenanza al pleno y la defiende.</li>
+    <li><strong>Dirección del instituto</strong>: comparece a petición propia y se opone.</li>
+    <li><strong>Secretaría del ayuntamiento</strong>: informa sobre la legalidad antes de la votación.</li>
+    <li><strong>El pleno</strong>: el resto de la clase. Escucha, pregunta y vota.</li>
+  </ul>
+
+  <h2>Cómo va la sesión</h2>
+  <div class="clock">
+    <span>0-10 reparto y lectura</span><span>10-15 la alcaldía presenta</span>
+    <span>15-20 el instituto responde</span><span>20-26 preguntas del pleno</span>
+    <span>26-31 informe de la secretaría</span><span>31-39 turno abierto</span>
+    <span>39-43 votación</span><span>43-50 devolución</span>
+  </div>
+
+  <p class="rule"><strong>La regla que no se negocia:</strong> cualquier parte puede pedir
+  <strong>«¿artículo?»</strong> en cualquier momento. Quien ha afirmado algo tiene que encontrar el artículo. Si no lo
+  encuentra, la afirmación decae.</p>
+  <p class="rule" style="border:none;padding-top:4px"><strong>El pleno vota al final, y el voto no es
+  la respuesta.</strong> Lo que se tiene que haber dicho, con el artículo en la mano, es en qué dirección se puede
+  mover una ordenanza y en cuál no.</p>
+</section>
+
+<section class="card">
+  <div class="band"><span class="tag">Alcaldía</span><span class="who">El pleno de Vinalgorfa · versión sencilla · 1 de 4</span></div>
+  <h2>Qué quieres</h2>
+  <p>Que el pleno apruebe el art. 12. El argumento que llevas es que <strong>fuera del horario lectivo la
+  pista no funciona como centro docente</strong>, sino como instalación deportiva municipal al
+  aire libre.</p>
+  <h2>Tus artículos</h2>
+  <div class="llei">
+    <p class="ref">Ley 28/2005, art. 7.e</p>
+    <p>Instalaciones deportivas y lugares donde se desarrollen espectáculos públicos, <strong>siempre que no sean al aire libre</strong>.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Código Civil, art. 3.1</p>
+    <p>Las normas se interpretarán según <strong>el sentido propio de sus palabras</strong>, en relación con el contexto […], atendiendo fundamentalmente al espíritu y finalidad de aquellas.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Ley 28/2005, art. 7.s</p>
+    <p>Cualquier otro lugar en el que, por mandato de esta Ley o de otra norma <strong>o por decisión de su titular</strong>, se prohíba fumar.</p>
+  </div>
+  <div class="limit">
+    <h2>Tu límite</h2>
+    <p>Puedes discutir <strong>qué quiere decir «centro docente»</strong>. No puedes decir que una ley estatal
+    no se aplica a tu municipio: esa frase te tumba el pleno entero.</p>
+  </div>
+  <p class="rule"><strong>«¿Artículo?»</strong> Cualquier parte te lo puede pedir en cualquier momento.</p>
+</section>
+
+<section class="card">
+  <div class="band"><span class="tag">Dirección del instituto</span><span class="who">El pleno de Vinalgorfa · versión sencilla · 2 de 4</span></div>
+  <h2>Qué quieres</h2>
+  <p>Que el pleno no apruebe el art. 12. Tú solo tienes que defender una cosa: <strong>que un instituto es
+  un centro docente a las 19:00 igual que a las 9:00</strong>. El edificio no cambia de naturaleza
+  cuando suena el timbre.</p>
+  <h2>Tu artículo: léelo hasta el final</h2>
+  <div class="llei">
+    <p class="ref">Ley 28/2005, art. 7.d</p>
+    <p><strong>Centros docentes y formativos</strong>, salvo en los espacios al aire libre de los centros <strong>universitarios</strong> y de los <strong>exclusivamente dedicados a la formación de adultos</strong>, siempre que no sean accesos inmediatos a los edificios o aceras circundantes.</p>
+  </div>
+  <div class="limit">
+    <h2>Cómo ganas</h2>
+    <p>Con dos frases. La primera: la letra d) habla de <strong>centros</strong>, no de horarios ni
+    de usos. La segunda: la excepción que hay <strong>ya está escrita y es corta</strong>
+    (universitarios y formación de adultos), es decir, el legislador ya pensó en los espacios al aire
+    libre de los centros docentes y decidió para cuáles valía.</p>
+  </div>
+  <p class="rule"><strong>«¿Artículo?»</strong> Cualquier parte te lo puede pedir en cualquier momento.</p>
+</section>
+
+<section class="card">
+  <div class="band"><span class="tag">Secretaría del ayuntamiento</span><span class="who">El pleno de Vinalgorfa · versión sencilla · 3 de 4</span></div>
+  <h2>Qué haces</h2>
+  <p>No opinas ni votas: <strong>informas</strong>. Cuando te den la palabra, dices si el art. 12 se
+  puede aprobar o no, y con qué artículo. En cada ayuntamiento hay alguien cuyo oficio es
+  decir «esto no se puede»: hoy eres tú.</p>
+  <h2>Tus artículos</h2>
+  <div class="llei">
+    <p class="ref">Código Civil, art. 1.2</p>
+    <p>Carecerán de validez las disposiciones que contradigan otra de <strong>rango superior</strong>.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Constitución, art. 9.1</p>
+    <p>Los ciudadanos y <strong>los poderes públicos</strong> están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
+  </div>
+  <div class="limit">
+    <h2>Las dos frases que tienes que decir</h2>
+    <p>Una ordenanza es un <strong>reglamento</strong>; la Ley 28/2005 es una <strong>ley</strong>.
+    Si una contradice a la otra, la de abajo <strong>no vale</strong>, y no hace falta que nadie la
+    derogue para que no valga (art. 1.2 CC). Y si alguien dice «pero lo ha votado el pleno»: también
+    <strong>los poderes públicos</strong> están sometidos al ordenamiento (art. 9.1 CE). Un pleno no hace
+    válido lo que no lo es.</p>
+  </div>
+  <p class="rule"><strong>«¿Artículo?»</strong> Cualquier parte te lo puede pedir en cualquier momento.</p>
+</section>
+
+<section class="card">
+  <div class="band"><span class="tag">El pleno</span><span class="who">El pleno de Vinalgorfa · versión sencilla · 4 de 4</span></div>
+  <h2>Quién eres</h2>
+  <p>Concejal o concejala del ayuntamiento de Vinalgorfa. No llevas ningún artículo asignado: tienes la
+  <strong>hoja del caso</strong>, que trae los tres trozos del art. 7, y tienes dos herramientas.</p>
+
+  <h2>Tus dos herramientas</h2>
+  <div class="llei">
+    <p class="ref">Primera: pedir el artículo</p>
+    <p>Cuando alguien afirme algo y no diga de dónde sale, le dices <strong>«¿artículo?»</strong>. Si no lo
+    encuentra, esa afirmación <strong>decae</strong> y ya no se puede volver a usar.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Segunda: una pregunta</p>
+    <p>En el turno de preguntas puedes hacer <strong>una</strong> a cualquier parte. Piénsala mientras
+    hablan y escríbela antes de decirla.</p>
+  </div>
+
+  <div class="limit">
+    <h2>Antes de votar, apúntalo</h2>
+    <p><strong>Qué frase de la ley</strong> te ha convencido, y <strong>quién la ha dicho</strong>. En la
+    devolución te preguntaré eso, no lo que has votado. Si has votado que sí porque te lo han pedido los
+    vecinos, escríbelo también: es una razón, pero no es un artículo.</p>
+  </div>
+  <p class="rule"><strong>«¿Artículo?»</strong> Cualquier parte te lo puede pedir en cualquier momento.</p>
+</section>
+
+<footer>
+  <span>SA 1 · El Derecho invisible · sesiones 5-6 · versión sencilla</span>
+  <span>Ley 28/2005 (BOE-A-2005-21261) · Código Civil (BOE-A-1889-4763) · Constitución (BOE-A-1978-31229).</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concurso: ¿quién es persona?</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --ok:#2e6b3a; --ok-soft:#dcebdd;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --measure-prose:66ch; --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);line-height:1.45;min-height:100vh}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 16px 28px}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:.8rem;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}.brand i{color:var(--color-mustard);font-style:normal}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.kicker{font-size:.78rem;font-weight:600;color:var(--cjd);margin:0}
+.btn{border:1.5px solid var(--cjd);background:var(--cjd);color:#fff;border-radius:6px;padding:.55em 1.1em;font-weight:600;cursor:pointer;transition:background .15s var(--ease-soft),transform .1s var(--ease-soft)}
+.btn:hover{background:#3b2f73}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--color-paper);color:var(--cjd)}.btn.ghost:hover{background:var(--cjd-soft)}
+.btn.big{font-size:1.1rem;padding:.7em 1.6em}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--color-mustard);outline-offset:2px}
+.card{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px}
+
+/* setup */
+.setup h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--cjd);margin:6px 0 4px}
+.lede{max-width:var(--measure-prose);color:var(--color-ink-soft);margin:0 0 14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px;padding:0;list-style:none}
+.rules li{background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:10px 12px;font-size:.92rem}
+.rules b{display:block;font-family:var(--font-serif);color:var(--cjd);margin-bottom:2px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.team{padding:12px}
+.team .n{font-family:var(--font-serif);font-size:.85rem;color:var(--color-ink-mute);display:flex;justify-content:space-between;align-items:center}
+.team input{width:100%;border:1px solid var(--color-line);border-radius:4px;padding:.4em .6em;background:var(--color-bg);margin-top:6px}
+.team input.tn{font-family:var(--font-serif);font-weight:600;font-size:1.05rem;border-color:var(--cjd)}
+.team .rm{border:0;background:none;color:var(--color-terra-deep);cursor:pointer;font-size:.8rem;text-decoration:underline}
+.setup .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.warn{color:var(--color-terra-deep);font-size:.9rem}
+
+/* game */
+.progress{height:6px;background:var(--color-line-soft);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.progress i{display:block;height:100%;background:var(--cjd);transition:width .3s var(--ease-soft)}
+.q{font-family:var(--font-serif);font-weight:500;font-size:clamp(1.4rem,3.2vw,2.3rem);line-height:1.22;letter-spacing:-0.02em;margin:0 0 14px;max-width:34em}
+.q strong{color:var(--cjd);font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--cjd);background:var(--cjd-soft);border-radius:6px;padding:12px 14px;font-size:clamp(1rem,1.9vw,1.35rem);line-height:1.3}
+.opt b{font-family:var(--font-serif);font-size:1.5em;line-height:1;color:var(--cjd)}
+.opt.ok{background:var(--cjd);color:#fff}.opt.ok b{color:#fff}
+.opt.no{opacity:.4}
+.why{margin:12px 0 0;border-left:4px solid var(--color-mustard);background:var(--color-mustard-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-size:clamp(1rem,1.7vw,1.2rem);max-width:60em}
+.steps{margin:0 0 8px;padding-left:1.3em;font-size:clamp(1rem,1.9vw,1.3rem)}
+.calc{font-family:var(--font-mono);font-size:clamp(.95rem,1.6vw,1.15rem);background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:10px 14px;line-height:1.7}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.timer{font-family:var(--font-mono);font-size:1.4rem;min-width:4.2em;font-weight:600}
+.timer.low{color:var(--color-terra-deep)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+.tc{padding:10px 12px;border:1.5px solid var(--color-line);display:flex;flex-direction:column;gap:6px}
+.tc .nm{font-family:var(--font-serif);font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
+.tc .sc{font-family:var(--font-serif);font-size:1.5rem;color:var(--cjd);line-height:1}
+.tc .sp{font-size:.88rem;color:var(--color-ink-soft)}
+.tc .sp b{color:var(--color-ink)}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg button{flex:1;min-width:84px;border:1.5px solid var(--color-line);background:var(--color-bg);border-radius:6px;padding:.4em .5em;cursor:pointer;font-weight:600;font-size:.85rem;transition:background .15s var(--ease-soft)}
+.tg button:hover{background:var(--cjd-soft)}
+.tg button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.tg button.ex[aria-pressed=true]{background:var(--color-mustard-deep);border-color:var(--color-mustard-deep)}
+.tc.won{border-color:var(--ok);background:var(--ok-soft)}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.actions .sp1{flex:1}
+.hint{font-size:.8rem;color:var(--color-ink-mute)}
+
+/* final */
+.final h1{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--cjd);margin:6px 0 14px}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:12px;align-items:center;padding:12px 16px}
+.rank .pos{font-family:var(--font-serif);font-size:2rem;color:var(--color-terra-deep);line-height:1}
+.rank .who b{font-family:var(--font-serif);font-size:1.3rem;display:block}
+.rank .who span{color:var(--color-ink-soft);font-size:.92rem}
+.rank .pts{font-family:var(--font-serif);font-size:2rem;color:var(--cjd)}
+.rank li.first{border-color:var(--color-mustard);background:var(--color-mustard-soft)}
+@media (max-width:640px){.opts{grid-template-columns:1fr}html{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const QUESTIONS = [{"round": "Ronda 1 · Edad y capacidad", "n": 1, "q": "Aina tiene <strong>17 años</strong> y está <strong>emancipada</strong>. Quiere pedir un préstamo de 6.000 € para un coche.", "opts": ["Sí, ella sola", "Necesita el permiso de los padres", "No, tiene que esperar a los 21 años", "No: los préstamos solo los puede pedir un juez"], "ok": 1, "why": "Emancipada, vive como una persona mayor de edad, pero hasta los 18 necesita a sus padres para un préstamo."}, {"round": "Ronda 1 · Edad y capacidad", "n": 2, "q": "Ona tiene <strong>15 años</strong> y ha heredado un piso. ¿Quién lo puede vender?", "opts": ["Ella, porque es la propietaria", "Ella, con la firma de los padres", "Los padres, con permiso del juez", "Nadie: un menor no lo puede vender nunca"], "ok": 2, "why": "Ona es la propietaria (capacidad jurídica), pero para vender el piso de un menor tienen que actuar los padres y hace falta permiso del juez."}, {"round": "Ronda 1 · Edad y capacidad", "n": 3, "q": "Un bebé de dos meses hereda una casa. ¿Qué capacidad tiene?", "opts": ["La jurídica sí, la de obrar no", "Las dos", "Ninguna de las dos hasta los 18", "La de obrar sí, la jurídica no"], "ok": 0, "why": "Capacidad jurídica = poder tener (desde que naces). Capacidad de obrar = poder hacerlo tú solo (plena a los 18)."}, {"round": "Ronda 1 · Edad y capacidad", "n": 4, "q": "Marc tiene <strong>14 años</strong>. Quiere hacer testamento y hacerse socio de una asociación de fútbol.", "opts": ["Las dos cosas, él solo", "El testamento, él solo; la asociación, con el permiso de los padres por escrito", "La asociación, él solo; el testamento, con permiso", "Ninguna de las dos hasta los 18"], "ok": 1, "why": "Desde los 14 se puede hacer testamento. Para hacerse socio de una asociación hace falta el permiso de los padres por escrito."}, {"round": "Ronda 1 · Edad y capacidad", "n": 5, "q": "Lucía tiene <strong>16 años</strong> y quiere trabajar de noche en un bar. Sus padres lo autorizan.", "opts": ["Sí, con el permiso de los padres", "No: tiene que esperar a los 18", "Sí, porque ya tiene 16 años", "No: con 16 solo puede trabajar de día"], "ok": 3, "why": "Con 16 años se puede trabajar con permiso de los padres, pero de día y sin horas extra."}, {"round": "Ronda 2 · Haz la cuenta", "n": 1, "q": "Marta es <strong>autónoma</strong>. La floristería cierra debiendo 15.000 €, y lo que queda en la tienda vale 6.000 €. ¿Cuánto paga de su bolsillo?", "opts": ["0 €", "6.000 €", "9.000 €", "15.000 €"], "ok": 2, "why": "15.000 − 6.000 = 9.000 €. El autónomo responde con todo lo que tiene y tendrá."}, {"round": "Ronda 2 · Haz la cuenta", "n": 2, "q": "Una <strong>SL con 3.000 €</strong> de capital cierra debiendo 10.000 € a proveedores (ningún aval) y tiene 4.000 €. ¿Cuánto pagan los socios?", "opts": ["0 €", "3.000 €", "6.000 €", "10.000 €"], "ok": 0, "why": "Con 3.000 € de capital o más, los socios no pagan las deudas. Los proveedores pierden los 6.000 € que faltan."}, {"round": "Ronda 2 · Haz la cuenta", "n": 3, "q": "Una <strong>SL con 1 €</strong> de capital cierra y faltan 5.000 € para un proveedor. ¿Cuánto se queda sin cobrar?", "opts": ["0 €", "2.001 €", "2.999 €", "5.000 €"], "ok": 1, "why": "Los socios pagan hasta 3.000 − 1 = 2.999 €. De los 5.000 que faltan, se pierden 5.000 − 2.999 = 2.001 €."}, {"round": "Ronda 2 · Haz la cuenta", "n": 4, "q": "Una SL cierra sin dinero. El banco le había prestado 5.000 € y <strong>Nil y Rita avalaron</strong> el préstamo. ¿Quién paga al banco?", "opts": ["La SL", "Nadie: la SL es una persona distinta", "El notario", "Nil y Rita, por el aval"], "ok": 3, "why": "Avalar es prometer que pagarás tú si la empresa no paga. Ante el banco, la SL no los protege."}, {"round": "Ronda 2 · Haz la cuenta", "n": 5, "q": "Una <strong>SL</strong> termina el año con 40.000 € de beneficio. Con el Impuesto sobre Sociedades al 25 %, ¿cuánto paga de impuesto?", "opts": ["4.000 €", "10.000 €", "25.000 €", "40.000 €"], "ok": 1, "why": "40.000 × 25 % = 10.000 €. El IS lo paga la sociedad; si después reparte el beneficio, los socios pagan IRPF."}, {"round": "Ronda 3 · Cuándo nace y quién responde", "n": 1, "q": "<strong>Helados Penyeta, SL</strong> firma la escritura el 2 de marzo y se inscribe en el Registro el 20 de abril. El 10 de marzo, ¿es persona jurídica?", "opts": ["Sí, desde la escritura", "Depende del notario", "Sí, desde que tiene NIF", "No, hasta que se inscribe"], "ok": 3, "why": "Una SL nace cuando se inscribe en el Registro Mercantil."}, {"round": "Ronda 3 · Cuándo nace y quién responde", "n": 2, "q": "El 10 de marzo, la administradora de Helados Penyeta encarga una máquina de 4.000 € y firma «Helados Penyeta, SL». ¿Quién responde?", "opts": ["Quien ha firmado", "La SL", "Nadie", "El notario"], "ok": 0, "why": "Antes de la inscripción, responde quien ha firmado."}, {"round": "Ronda 3 · Cuándo nace y quién responde", "n": 3, "q": "Una <strong>asociación</strong> firma el acta el 1 de octubre y no se inscribe. El 15 de octubre compra material por 500 € y no tiene dinero. ¿Quién paga?", "opts": ["Nadie", "El registro", "Los promotores, con sus bienes", "El Ayuntamiento"], "ok": 2, "why": "Existe desde el acta, pero no está inscrita: responden los promotores."}, {"round": "Ronda 3 · Cuándo nace y quién responde", "n": 4, "q": "Una <strong>fundación</strong> se inscribe el 15 de diciembre. El 1 de diciembre, un patrono firma un contrato en su nombre. ¿Qué pasa?", "opts": ["Existe y paga la fundación", "No existe y el contrato no vale", "Existe y pagan los socios", "Aún no existe: responde quien ha actuado"], "ok": 3, "why": "Una fundación nace cuando se inscribe. Antes, responde quien actúa en su nombre. Y no tiene socios."}, {"round": "Ronda 3 · Cuándo nace y quién responde", "n": 5, "q": "Una asociación termina el año con 2.000 € de sobra. ¿Qué hace con ellos?", "opts": ["Los gasta en su finalidad", "Los reparte entre los socios", "Se los da a Hacienda", "Se los queda el presidente"], "ok": 0, "why": "La asociación no tiene ánimo de lucro: lo que sobra se gasta en la finalidad."}, {"round": "Ronda 4 · Encuentra la falsa", "n": 1, "q": "¿Cuál es la <strong>FALSA</strong>?", "opts": ["Una fundación tiene socios que votan", "Una asociación existe desde el acta", "Un bebé puede heredar un piso", "Una SL nace al inscribirse"], "ok": 0, "why": "La fundación no tiene socios: es un patrimonio dirigido por un patronato."}, {"round": "Ronda 4 · Encuentra la falsa", "n": 2, "q": "Sobre una SL con 1 € de capital, ¿cuál es la <strong>FALSA</strong>?", "opts": ["Se puede crear así desde 2022", "Si cierra con deudas, los socios pagan hasta 3.000 € entre todos", "Si han avalado un préstamo, el banco se lo puede cobrar", "Los socios nunca pagan nada"], "ok": 3, "why": "Si el capital es menor de 3.000 € y cierra con deudas, los socios pagan la diferencia. Y el aval es personal."}, {"round": "Ronda 4 · Encuentra la falsa", "n": 3, "q": "Sobre la edad, ¿cuál es la <strong>FALSA</strong>?", "opts": ["La capacidad de obrar es plena a los 18", "Una emancipada de 17 puede vender un piso sola", "Con 14 se puede hacer testamento", "Con 16 se puede trabajar, con permiso"], "ok": 1, "why": "Hasta los 18 necesita a los padres para vender un piso, también si está emancipada."}, {"round": "Ronda 4 · Encuentra la falsa", "n": 4, "q": "Sobre los impuestos, ¿cuál es la <strong>FALSA</strong>?", "opts": ["El IRPF es progresivo", "El IS es un porcentaje fijo", "El autónomo paga Impuesto sobre Sociedades", "Si la SL reparte beneficios, los socios pagan IRPF"], "ok": 2, "why": "El autónomo paga IRPF. El IS lo pagan las sociedades."}, {"round": "Ronda 4 · Encuentra la falsa", "n": 5, "q": "Sobre vender tu parte, ¿cuál es la <strong>FALSA</strong>?", "opts": ["Las acciones de una SA se venden libremente", "En una SL, vender a un desconocido requiere la aprobación de la junta", "El autónomo no tiene partes: traspasa el negocio", "En una cooperativa, vendes tu parte a quien quieras"], "ok": 3, "why": "En una cooperativa el socio se va y recupera lo que puso: no vende su parte."}, {"round": "Reto final", "final": true, "n": 1, "q": "<strong>Ressò, SL</strong> tiene <strong>1 €</strong> de capital. Cierra debiendo <strong>2.400 €</strong> a la proveedora de luz y <strong>3.000 €</strong> al banco (préstamo <strong>avalado</strong> por Nil y Rita). Solo tiene <strong>120 €</strong>, que van a la proveedora.", "steps": ["¿Cuánto falta por pagar a la proveedora? ¿Cuánto pagan los socios?", "¿Quién paga al banco, y por qué?", "En total, ¿cuánto pagan Nil y Rita de su bolsillo?"], "answer": "Proveedora: 2.400 − 120 = <strong>2.280 €</strong> que faltan<br>Los socios responden hasta 3.000 − 1 = 2.999 €: pagan <strong>2.280 €</strong><br>Banco: como Nil y Rita avalaron, pagan <strong>3.000 €</strong><br>Total: 2.280 + 3.000 = <strong>5.280 €</strong>", "why": "La SL no los protegió: ante la proveedora, por el euro de capital; ante el banco, por el aval. 1 punto por cada paso bien hecho."}];
+const MAX_TEAMS = 8, KEY = 'concurs-persones-v2';
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BRAND = '<span class="brand"><b>p</b><i>.</i>profedeeconomia</span>';
+
+let S = {view: 'setup', teams: Array.from({length: 6}, () => ({name: '', members: ['', '', '']})), idx: 0, revealed: false, awards: {}};
+let timer = {left: 30, id: null};
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) { const p = JSON.parse(r); if (p && p.teams) S = p; } } catch (e) {}
+}
+const label = (t, i) => t.name.trim() || 'Equipo ' + (i + 1);
+const member = (t, k) => t.members[k % 3].trim() || 'Miembro ' + ((k % 3) + 1);
+function award(qi, ti) { return (S.awards[qi] && S.awards[qi][ti]) || {ok: 0, ex: 0, pts: 0}; }
+function points(ti) {
+  let tot = 0;
+  QUESTIONS.forEach((q, qi) => { const a = award(qi, ti); tot += q.final ? a.pts : a.ok + a.ex; });
+  return tot;
+}
+function setAward(qi, ti, patch) {
+  S.awards[qi] = S.awards[qi] || {};
+  S.awards[qi][ti] = Object.assign(award(qi, ti), patch);
+  save(); render();
+}
+
+/* ---------- setup ---------- */
+function renderSetup() {
+  const ready = S.teams.filter(t => t.name.trim()).length;
+  $app.innerHTML = `<div class="setup">
+    <div class="top"><p class="kicker">Cuándo una empresa es una persona · concurso por equipos</p>${BRAND}</div>
+    <h1>¿Quién es persona?</h1>
+    <p class="lede">Equipos de 3. Escribid el nombre del equipo y el de los tres miembros. En cada pregunta responde un miembro distinto, por turnos, para que participéis todos.</p>
+    <ul class="rules">
+      <li><b>1 punto por acierto</b>Escribid la letra en una hoja del cuaderno y levantadla todos a la vez.</li>
+      <li><b>+1 si lo explicáis</b>El equipo que ha acertado explica el porqué. También puede ganar el punto un equipo que ha fallado si lo explica bien.</li>
+      <li><b>Reto final</b>Hasta 3 puntos por el caso de Ressò, SL.</li>
+    </ul>
+    <div class="teams" id="teams"></div>
+    <div class="row">
+      <button class="btn ghost" id="add" ${S.teams.length >= MAX_TEAMS ? 'disabled' : ''}>+ Añadir un equipo</button>
+      <button class="btn big" id="go" ${ready < 2 ? 'disabled' : ''}>Empezar el concurso</button>
+      ${ready < 2 ? '<span class="warn">Pon nombre al menos a dos equipos.</span>' : ''}
+    </div></div>`;
+  const box = document.getElementById('teams');
+  S.teams.forEach((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'card team';
+    d.innerHTML = `<div class="n"><span>Equipo ${i + 1}</span>${S.teams.length > 2 ? '<button class="rm" data-i="' + i + '">quitar</button>' : ''}</div>
+      <input class="tn" placeholder="Nombre del equipo" value="${esc(t.name)}" data-t="${i}" aria-label="Nombre del equipo ${i + 1}">
+      ${[0, 1, 2].map(k => `<input placeholder="Miembro ${k + 1}" value="${esc(t.members[k])}" data-t="${i}" data-m="${k}" aria-label="Miembro ${k + 1} del equipo ${i + 1}">`).join('')}`;
+    box.appendChild(d);
+  });
+  box.addEventListener('input', e => {
+    const el = e.target, i = +el.dataset.t;
+    if (el.dataset.m !== undefined) S.teams[i].members[+el.dataset.m] = el.value; else S.teams[i].name = el.value;
+    save();
+    const ok = S.teams.filter(t => t.name.trim()).length >= 2;
+    document.getElementById('go').disabled = !ok;
+  });
+  box.addEventListener('click', e => {
+    if (e.target.classList.contains('rm')) { S.teams.splice(+e.target.dataset.i, 1); save(); render(); }
+  });
+  document.getElementById('add').onclick = () => { S.teams.push({name: '', members: ['', '', '']}); save(); render(); };
+  document.getElementById('go').onclick = () => {
+    S.teams = S.teams.filter(t => t.name.trim());
+    S.view = 'game'; S.idx = 0; S.revealed = false; S.awards = {}; save(); render();
+  };
+}
+
+/* ---------- game ---------- */
+function stopTimer() { if (timer.id) clearInterval(timer.id); timer = {left: 30, id: null}; }
+function startTimer() {
+  stopTimer();
+  timer.id = setInterval(() => {
+    timer.left--;
+    const el = document.getElementById('timer');
+    if (el) { el.textContent = timer.left > 0 ? '0:' + String(timer.left).padStart(2, '0') : '¡Tiempo!'; el.classList.toggle('low', timer.left <= 5); }
+    if (timer.left <= 0) { clearInterval(timer.id); timer.id = null; }
+  }, 1000);
+  const el = document.getElementById('timer'); if (el) el.textContent = '0:30';
+}
+
+function strip(q, qi) {
+  return '<div class="strip">' + S.teams.map((t, ti) => {
+    const a = award(qi, ti);
+    const won = S.revealed && (q.final ? a.pts > 0 : a.ok + a.ex > 0);
+    let body;
+    if (!S.revealed) {
+      body = `<div class="sp">${q.final ? 'Todo el equipo, <b>junto</b>' : 'Responde: <b>' + esc(member(t, qi)) + '</b>'}</div>`;
+    } else if (q.final) {
+      body = '<div class="tg" role="group" aria-label="Puntos de ' + esc(label(t, ti)) + '">' +
+        [0, 1, 2, 3].map(p => `<button data-act="pts" data-t="${ti}" data-p="${p}" aria-pressed="${a.pts === p}">${p}</button>`).join('') + '</div>';
+    } else {
+      body = '<div class="tg">' +
+        `<button data-act="ok" data-t="${ti}" aria-pressed="${!!a.ok}">Acierto +1</button>` +
+        `<button class="ex" data-act="ex" data-t="${ti}" aria-pressed="${!!a.ex}">Explica +1</button></div>`;
+    }
+    return `<div class="card tc${won ? ' won' : ''}"><div class="nm"><span>${esc(label(t, ti))}</span><span class="sc">${points(ti)}</span></div>${body}</div>`;
+  }).join('') + '</div>';
+}
+
+function renderGame() {
+  const q = QUESTIONS[S.idx], n = QUESTIONS.length, last = S.idx === n - 1;
+  let main = '';
+  if (q.final) {
+    main = `<h2 class="q">${q.q}</h2><ol class="steps">${q.steps.map(s => '<li>' + s + '</li>').join('')}</ol>` +
+      (S.revealed ? `<div class="calc">${q.answer}</div><p class="why">${q.why}</p>` : '');
+  } else {
+    main = `<h2 class="q">${q.q}</h2><div class="opts">` + q.opts.map((o, i) =>
+      `<div class="opt${S.revealed ? (i === q.ok ? ' ok' : ' no') : ''}"><b>${'ABCD'[i]}</b><span>${o}</span></div>`).join('') + '</div>' +
+      (S.revealed ? `<p class="why">${q.why}</p>` : '');
+  }
+  $app.innerHTML = `<div class="top"><p class="kicker">${esc(q.round)} · ${q.final ? 'reto final' : 'pregunta ' + q.n + ' de 5'}</p>${BRAND}</div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${S.idx + 1}"><i style="width:${((S.idx + 1) / n) * 100}%"></i></div>
+    ${main}
+    ${S.revealed ? '' : `<div class="bar"><button class="btn ghost" id="tm">${q.final ? 'Cuenta 5 minutos en la pizarra' : 'Cuenta 30 segundos'}</button><span class="timer" id="timer" aria-live="off">${q.final ? '' : '0:30'}</span></div>`}
+    ${strip(q, S.idx)}
+    <div class="actions">
+      <button class="btn ghost" id="prev" ${S.idx === 0 && !S.revealed ? 'disabled' : ''}>← Atrás</button>
+      <span class="sp1 hint">Espacio o Intro: ${S.revealed ? 'siguiente' : 'muestra la respuesta'} · T: temporizador</span>
+      ${S.revealed
+        ? `<button class="btn big" id="next">${last ? 'Mostrar el resultado' : 'Siguiente →'}</button>`
+        : '<button class="btn big" id="show">Mostrar la respuesta</button>'}
+    </div>`;
+  const $ = id => document.getElementById(id);
+  if ($('tm')) $('tm').onclick = () => { if (q.final) { stopTimer(); timer.left = 300; } startTimer(); };
+  if ($('show')) $('show').onclick = reveal;
+  if ($('next')) $('next').onclick = next;
+  $('prev').onclick = prev;
+  $app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const ti = +b.dataset.t, qi = S.idx, a = award(qi, ti);
+    if (b.dataset.act === 'ok') setAward(qi, ti, {ok: a.ok ? 0 : 1});
+    else if (b.dataset.act === 'ex') setAward(qi, ti, {ex: a.ex ? 0 : 1});
+    else setAward(qi, ti, {pts: +b.dataset.p});
+  });
+}
+function reveal() { stopTimer(); S.revealed = true; save(); render(); }
+function next() { stopTimer(); if (S.idx === QUESTIONS.length - 1) S.view = 'final'; else { S.idx++; S.revealed = false; } save(); render(); }
+function prev() { stopTimer(); if (S.revealed) S.revealed = false; else if (S.idx > 0) { S.idx--; S.revealed = true; } save(); render(); }
+
+/* ---------- final ---------- */
+function renderFinal() {
+  const rows = S.teams.map((t, i) => ({t, i, p: points(i)})).sort((a, b) => b.p - a.p);
+  let pos = 0, prevP = null;
+  const items = rows.map((r, k) => { if (r.p !== prevP) { pos = k + 1; prevP = r.p; } return {...r, pos}; });
+  $app.innerHTML = `<div class="final"><div class="top"><p class="kicker">Cuándo una empresa es una persona · concurso por equipos</p>${BRAND}</div>
+    <h1>Resultado final</h1>
+    <ol class="rank">${items.map(r => `<li class="card${r.pos === 1 ? ' first' : ''}"><span class="pos">${r.pos}</span>
+      <span class="who"><b>${esc(label(r.t, r.i))}</b><span>${[0, 1, 2].map(k => esc(member(r.t, k))).join(' · ')}</span></span>
+      <span class="pts">${r.p}</span></li>`).join('')}</ol>
+    <div class="actions"><button class="btn ghost" id="back">← Volver a las preguntas</button><span class="sp1"></span>
+      <button class="btn ghost" id="again">Nuevo concurso, mismos equipos</button><button class="btn" id="reset">Equipos nuevos</button></div></div>`;
+  document.getElementById('back').onclick = () => { S.view = 'game'; S.idx = QUESTIONS.length - 1; S.revealed = true; save(); render(); };
+  document.getElementById('again').onclick = () => { S.view = 'game'; S.idx = 0; S.revealed = false; S.awards = {}; save(); render(); };
+  document.getElementById('reset').onclick = () => { if (confirm('¿Seguro? Se borran los equipos y los puntos.')) { S = {view: 'setup', teams: Array.from({length: 6}, () => ({name: '', members: ['', '', '']})), idx: 0, revealed: false, awards: {}}; save(); render(); } };
+}
+
+function render() { S.view === 'game' ? renderGame() : S.view === 'final' ? renderFinal() : renderSetup(); }
+
+document.addEventListener('keydown', e => {
+  if (S.view !== 'game' || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 'Enter' || e.key === ' ') { if (document.activeElement.tagName === 'BUTTON') return; e.preventDefault(); S.revealed ? next() : reveal(); }
+  else if (e.key === 'ArrowRight') { S.revealed ? next() : reveal(); }
+  else if (e.key === 'ArrowLeft') prev();
+  else if (e.key === 't' || e.key === 'T') { const b = document.getElementById('tm'); if (b) b.click(); }
+});
+load(); render();
+</script>
+</body>
+</html>

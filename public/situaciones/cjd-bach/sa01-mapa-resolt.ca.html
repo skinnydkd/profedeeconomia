@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA1 · Sessions 7-8 — El mapa, exemple fet</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);
+  font-size:12.5px;line-height:1.4}
+.intro{max-width:1080px;margin:26px auto 8px;padding:0 16px;color:var(--color-ink-mute)}
+.intro h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:24px;
+  color:var(--color-ink);margin:0 0 6px}
+.sheet{max-width:1080px;margin:18px auto;background:var(--color-paper);border:1px solid var(--color-line);
+  border-radius:6px;padding:22px 26px}
+.band{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--cjd);
+  padding-bottom:6px;margin:0 0 8px;flex-wrap:wrap}
+.band .tag{font-family:var(--font-serif);font-weight:600;font-size:21px;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.band .who{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink-mute);font-weight:600}
+.band .name{margin-left:auto;font-size:12px;color:var(--color-ink-mute)}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--color-line);padding:3px 6px;vertical-align:top;text-align:left}
+th{font-family:var(--font-serif);font-weight:600;font-size:11.5px;letter-spacing:-0.01em;
+  color:var(--cjd-ink);background:var(--cjd-soft)}
+th small{font-family:var(--font-sans);font-weight:400;color:var(--color-ink-mute);font-size:10px}
+/* filled in by hand: same handwriting face as the worked row of the student sheet */
+td{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--font-sans);color:#26407a;
+  font-size:10.4px;line-height:1.3}
+td .why{display:block;color:var(--color-ink-soft)}
+td .t{display:block;font-weight:700}
+.map .c1{width:19%}.map .c2{width:51%}.map .c3{width:13%}.map .c4{width:17%}
+/* rank bands down the side, so the ordering is visible at a glance */
+.map tr.lo td:first-child{border-left:4px solid var(--cjd)}
+.map tr.ll td:first-child{border-left:4px solid #8a7fc0}
+.map tr.rg td:first-child{border-left:4px solid var(--cjd-soft)}
+.map tr.in td:first-child{border-left:4px solid var(--color-line)}
+.fr{margin-top:7px}
+.fr .c1{width:30%}.fr .c2{width:45%}.fr .c3{width:25%}
+.fr caption{caption-side:top;text-align:left;font-family:var(--font-serif);font-weight:600;font-size:13px;
+  color:var(--cjd-ink);padding:0 0 3px}
+.note{margin:6px 0 0;font-size:10.6px;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:11px}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+footer{max-width:1080px;margin:0 auto 40px;padding:10px 16px 0;font-size:12px;color:var(--color-ink-mute)}
+@page{size:A4 landscape;margin:10mm 12mm}
+@media print{
+  body{background:#fff}
+  .no-print,footer{display:none!important}
+  .sheet{margin:0;border:none;border-radius:0;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<div class="intro no-print">
+  <h1>El mapa · exemple fet</h1>
+  <p>La segona cara de <code>fitxa-mapa-alumnat</code>, omplida com l'hauria d'omplir un alumne de 4 a R1.
+  Una sola cara A4 apaïsada. <strong>Dona totes les respostes del dia d'Aitana:</strong> per a corregir i
+  per a la sessió 9, no per a projectar abans de l'entrega. Mentre fan el mapa ja tenen la fila d'exemple
+  de la primera cara, que no toca cap acte.</p>
+</div>
+
+<section class="sheet">
+  <div class="band">
+    <span class="tag">El meu mapa</span>
+    <span class="who">exemple fet · els sis actes d'Aitana + tres de la llista · ordenats pel rang</span>
+    <span class="name">Nom i grup: <em>exemple</em></span>
+  </div>
+
+  <table class="map">
+    <tr>
+      <th class="c1">Acte del dia</th>
+      <th class="c2">Norma que l'empara, i per què <small>· nom complet, article, referència</small></th>
+      <th class="c3">Rang</th>
+      <th class="c4">Qui la va dictar</th>
+    </tr>
+    <tr class="lo">
+      <td>11:30 · Penja al grup la foto d'un company adormit</td>
+      <td><span class="t">Llei Orgànica 1/1982, del dret a l'honor, a la intimitat i a la pròpia imatge, art. 7.5 · BOE-A-1982-11196</span>
+        <span class="why">Publicar la imatge d'una persona és una intromissió en el seu dret. Ell no ho sap, així que no ha consentit. La llei protegix el dret a la pròpia imatge de l'art. 18.1 CE.</span></td>
+      <td>Llei orgànica</td>
+      <td>Corts Generals</td>
+    </tr>
+    <tr class="lo">
+      <td>Situació 4 · Obrir-me un compte en una xarxa social</td>
+      <td><span class="t">Llei Orgànica 3/2018, de Protecció de Dades Personals i garantia dels drets digitals, art. 7.1 · BOE-A-2018-16673</span>
+        <span class="why">Tinc més de catorze anys: puc consentir jo mateixa que tracten les meues dades.</span></td>
+      <td>Llei orgànica</td>
+      <td>Corts Generals</td>
+    </tr>
+    <tr class="ll">
+      <td>8:05 · Compra un croissant i una aigua. «IVA inclòs»</td>
+      <td><span class="t">Codi Civil, art. 1445 · BOE-A-1889-4763 · i Llei 37/1992, de l'Impost sobre el Valor Afegit, art. 4.Uno · BOE-A-1992-28740</span>
+        <span class="why">És una compravenda: el forn li dona el croissant i ella paga un preu cert. I porta IVA perquè qui ven és un empresari, en la seua activitat.</span></td>
+      <td>Llei</td>
+      <td>CC: el Govern (1889), per encàrrec de les Corts · IVA: Corts Generals</td>
+    </tr>
+    <tr class="ll">
+      <td>7:55 · Puja al bus i passa la targeta</td>
+      <td><span class="t">Codi Civil, arts. 1254 i 1091 · BOE-A-1889-4763</span>
+        <span class="why">Passar la targeta és consentir: hi ha contracte encara que no signe res (1254), i obliga ella i l'empresa com una llei (1091). El contracte obliga, però no és font del dret.</span></td>
+      <td>Llei</td>
+      <td>El Govern (1889), per encàrrec de les Corts</td>
+    </tr>
+    <tr class="ll">
+      <td>18:30 · Torna a una amiga els 10 € d'ahir</td>
+      <td><span class="t">Codi Civil, art. 1753 · BOE-A-1889-4763</span>
+        <span class="why">Qui rep diners en préstec ha de tornar-ne «otro tanto». No importa que no firmaren res: el contracte existix quan les dues consenten (1254).</span></td>
+      <td>Llei</td>
+      <td>El Govern (1889), per encàrrec de les Corts</td>
+    </tr>
+    <tr class="ll">
+      <td>Situació 2 · Treballar el juliol en una gelateria, amb setze anys</td>
+      <td><span class="t">Reial decret legislatiu 2/2015, text refós de la Llei de l'Estatut dels Treballadors, art. 6.1 i 6.2 · BOE-A-2015-11430</span>
+        <span class="why">La prohibició és per als menors de setze: amb setze, sí que pot. Però de nit, no (6.2).</span></td>
+      <td>Rang de llei (decret legislatiu)</td>
+      <td>El Govern</td>
+    </tr>
+    <tr class="rg">
+      <td>Situació 3 · Renovar el DNI</td>
+      <td><span class="t">Reial decret 1553/2005, que regula l'expedició del DNI, art. 2.1 · BOE-A-2005-21163</span>
+        <span class="why">Tinc més de catorze anys i visc a Espanya: tindre'l és obligatori.</span></td>
+      <td>Reglament</td>
+      <td>El Govern</td>
+    </tr>
+    <tr class="rg">
+      <td>8:15 · Té Cultura Jurídica a 1r, i eixes hores</td>
+      <td><span class="t">Decret 108/2022, del Consell, d'ordenació i currículum de Batxillerat, art. 1.1 · DOGV núm. 9404</span>
+        <span class="why">El decret fixa el currículum del batxillerat valencià: quines matèries hi ha a 1r i quantes hores. Concreta el que diu la LOE (art. 32.1).</span></td>
+      <td>Reglament autonòmic</td>
+      <td>El Consell de la Generalitat</td>
+    </tr>
+    <tr class="in">
+      <td>8:15 · Les normes del centre, a l'entrada</td>
+      <td><span class="t">Normes d'organització i funcionament del centre</span>
+        <span class="why">Les aprova el consell escolar perquè la LOE li ho encarrega (art. 127.a). Obliguen encara que ningú de la classe les haja votades. És la que la toca més de prop, i la de rang més baix.</span></td>
+      <td>Norma interna del centre</td>
+      <td>El consell escolar</td>
+    </tr>
+  </table>
+
+  <table class="fr">
+    <caption>Açò no ho regula cap norma jurídica</caption>
+    <tr><th class="c1">Acte</th><th class="c2">A què obeïx <small>· norma social, moral, regla de casa, decisió pròpia…</small></th><th class="c3">Qui la posa</th></tr>
+    <tr><td>7:40 · A taula no hi ha mòbil</td><td>A una regla de casa. Obliga Aitana, però no és dret.</td><td>Sa mare</td></tr>
+    <tr><td>17:45 · Un home se salta la cua</td><td>A una norma social: respectar el torn. Qui no la complix rep mirades, no una sanció.</td><td>La gent, l'entorn</td></tr>
+    <tr><td>20:00 · Fora qui envie àudios de més d'un minut</td><td>A una norma votada, 24 a 2. Però cap autoritat pública no la fa complir: votar-la no la fa jurídica.</td><td>Els membres del grup</td></tr>
+  </table>
+
+  <p class="note">Per al professorat · també són bones per a la franja: <strong>7:10</strong> el despertador i <strong>21:15</strong>
+  la pizza (decisió pròpia), <strong>14:30</strong> la iaia (cortesia) i les situacions <strong>9</strong> i <strong>10</strong>.
+  Si han triat altres situacions de la llista, la clau és a <code>professor.md</code>. Les franges de color de l'esquerra marquen el rang:
+  llei orgànica, llei, reglament, norma interna.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<footer>SA 1 · El Dret invisible · sessions 7-8 · el mapa, exemple fet. Totes les normes i articles ixen del banc de normes.</footer>
+
+</body>
+</html>

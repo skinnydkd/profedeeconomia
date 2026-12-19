@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Apunts — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Same frame as the SA1 decks. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+.eyebrow .read{color:var(--color-mustard-deep)}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.ap{margin:0;padding-left:7mm;font-size:15pt;line-height:1.42}
+.ap li{margin:0 0 3.5mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.ap small{display:block;font-size:13pt;color:var(--color-ink-soft)}
+.ap.tight{font-size:14pt;line-height:1.38}
+.ap.tight li{margin:0 0 2.6mm}
+.lead{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.42}
+.intro{margin:0 0 4mm;font-size:13.5pt;line-height:1.4;color:var(--color-ink-soft)}
+.key{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4}
+table.tipus{width:100%;border-collapse:collapse;font-size:13.5pt;line-height:1.35}
+.tipus th{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;color:var(--cjd-ink);
+  background:var(--cjd-soft);text-align:left;padding:2mm 3mm;border:1px solid var(--color-line)}
+.tipus td{padding:2mm 3mm;border:1px solid var(--color-line);vertical-align:top}
+.tipus td:first-child{font-weight:600;color:var(--color-ink-mute);width:36mm;font-size:12pt}
+.llei{background:var(--color-bg);border:1px solid var(--color-line);border-left:3px solid var(--cjd);
+  border-radius:0 6px 6px 0;padding:3mm 5mm;margin:0 0 3mm}
+.llei .ref{font-size:10pt;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--cjd);margin:0 0 1.2mm}
+.llei p{margin:0;font-size:14pt;line-height:1.38;color:var(--color-ink)}
+.llei p.gloss{font-size:12.5pt;color:var(--color-ink-soft);margin-top:1.5mm}
+.llei.sm p{font-size:12.3pt;line-height:1.34}
+.llei.sm p.gloss{font-size:11pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm}
+/* one system per slide: text, door, organ, what it produces */
+.sys{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:0 0 4mm}
+.sys div{border:1px solid var(--color-line);border-top:3px solid var(--cjd);border-radius:0 0 6px 6px;padding:2.5mm 3.5mm}
+.sys h3{margin:0 0 1.5mm;font-size:10pt;letter-spacing:.06em;text-transform:uppercase;color:var(--cjd);font-weight:600}
+.sys p{margin:0 0 1.5mm;font-size:13pt;line-height:1.35}
+.sys small{display:block;font-size:11.5pt;color:var(--color-ink-soft);line-height:1.3}
+.circles{display:flex;justify-content:center;align-items:center;margin:1mm 0 3mm}
+.circles span{width:52mm;height:52mm;border-radius:50%;border:2px solid var(--cjd);background:rgba(224,220,240,.55);
+  display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-serif);
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);margin:0 -7mm;padding:0 9mm}
+/* timeline: one card per date, two rows */
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:3mm}
+.tl div{border:1px solid var(--color-line);border-top:3px solid var(--cjd);border-radius:0 0 6px 6px;padding:2mm 2.5mm}
+.tl div.es{border-top-color:var(--color-terra)}
+.tl b{display:block;font-family:var(--font-serif);font-weight:600;font-size:15pt;color:var(--cjd-ink)}
+.tl div.es b{color:var(--color-terra-deep)}
+.tl span{display:block;font-size:10.8pt;line-height:1.3;color:var(--color-ink)}
+/* glossary */
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin:0}
+.gl p{margin:0 0 2.4mm;font-size:12.6pt;line-height:1.34}
+.gl b{color:var(--cjd-ink)}
+table.art{width:100%;border-collapse:collapse;font-size:11.2pt;line-height:1.25}
+.art th{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;letter-spacing:-0.02em;color:var(--cjd-ink);
+  background:var(--cjd-soft);text-align:left;padding:1.2mm 3mm;border:1px solid var(--color-line)}
+.art td{padding:0.9mm 3mm;border:1px solid var(--color-line);vertical-align:top}
+.art td:nth-child(2){font-weight:600;color:var(--cjd);white-space:nowrap}
+.art td:first-child{width:92mm}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 1/19 · <span class="read">per a llegir</span> · 3 minuts</p>
+  <h1>De què va esta situació d'aprenentatge</h1>
+  <div class="two">
+    <div>
+      <p class="lead"><strong>El cas.</strong> La Nadia té 17 anys i viu a Vilamar. Ningú no va inscriure el seu
+      naixement, i cap estat no la considera nacional seua: ni el país on va nàixer ni el dels seus pares. No té DNI,
+      ni passaport, ni NIE. No pot obrir un compte, firmar un contracte ni passar una frontera.</p>
+      <p class="lead"><strong>La pregunta.</strong> A qui es pot queixar, dins i fora d'Espanya? Per quina porta, i
+      què li poden donar?</p>
+    </div>
+    <ol class="ap tight">
+      <li>Què és la nacionalitat, i com es queda algú sense cap</li>
+      <li>Els drets humans i els textos que en parlen</li>
+      <li>Com entren eixos textos a Espanya</li>
+      <li>La porta: davant de qui es pot queixar una persona</li>
+      <li>Els tres sistemes: ONU, Consell d'Europa i Unió Europea</li>
+      <li>Què ha de dir el dossier</li>
+    </ol>
+  </div>
+  <p class="key">Al bloc 1 miràvem la piràmide de normes d'Espanya. Al bloc 2 mirem <strong>les normes que venen de
+  fora</strong>: qui les fa, com entren a Espanya i què hi pot fer una persona.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 2/19 · a la llibreta · 6 minuts</p>
+  <h1>Què és la nacionalitat, i per a què servix</h1>
+  <ol class="ap tight">
+    <li><strong>Nacionalitat:</strong> el vincle jurídic entre una persona i un estat. Cada estat decidix, amb la
+      seua pròpia llei, qui és nacional seu.</li>
+    <li><strong>Què et dona:</strong> el document d'identitat i el passaport; el dret a viure al país i a tornar-hi;
+      votar en les eleccions generals; i que el teu estat t'atenga a l'estranger, en un consolat o una ambaixada.</li>
+    <li><strong>Nacionalitat no és residència.</strong> Pots viure anys en un país sense ser-ne nacional. Qui és
+      estranger i viu a Espanya té un NIE, però continua sent nacional del seu estat.</li>
+  </ol>
+  <p class="key">La filòsofa Hannah Arendt, que va viure anys sense nacionalitat, ho va anomenar <strong>«el dret a
+  tindre drets»</strong>. Sense nacionalitat, els altres drets són molt més difícils de fer valdre.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 3/19 · a la llibreta · 6 minuts</p>
+  <h1>Com es dona la nacionalitat, i com es queda algú sense cap</h1>
+  <ol class="ap tight">
+    <li><strong>Dos criteris clàssics.</strong> <em>Ius soli</em>, «dret del sòl»: és nacional qui naix al territori.
+      <em>Ius sanguinis</em>, «dret de la sang»: és nacional qui és fill de nacionals. Cada estat els combina a la
+      seua manera.</li>
+    <li><strong>Les lleis de dos estats no tenen per què encaixar.</strong> Si l'estat A només dona la nacionalitat
+      als fills de nacionals, i l'estat B només a qui naix al seu territori, un xiquet nascut a A de pares de B no
+      és nacional de cap dels dos.</li>
+    <li><strong>Altres camins:</strong> un naixement que no s'inscriu, i després no es pot provar res; un estat que
+      retira la nacionalitat a un grup de persones; un estat que es dividix o desapareix.</li>
+  </ol>
+  <p class="key">En el cas de la Nadia se'n donen dos: un naixement que ningú no va inscriure i dues lleis que no encaixen. Cap dels
+  dos estats no ha incomplit la seua llei, però entre totes dues <strong>ella queda fora</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 4/19 · a la llibreta · 5 minuts</p>
+  <h1>Apàtrida, refugiat i estatut</h1>
+  <ol class="ap tight">
+    <li><strong>Apàtrida:</strong> «toda persona que no sea considerada como nacional suyo por ningún Estado, conforme a
+      su legislación».
+      <small>Convenció sobre l'Estatut dels Apàtrides (Nova York, 1954), art. 1.1. El Reial decret 865/2001, art. 1.1, en copia la definició.</small></li>
+    <li><strong>Apàtrida no és refugiat.</strong> Refugiat és qui fuig d'una persecució; apàtrida és qui cap estat no
+      considera nacional seu. Poden coincidir, però són dos estatuts distints, amb procediments distints.</li>
+    <li><strong>L'estatut d'apàtrida no és una nacionalitat.</strong> Reconeix la situació i dona papers per a residir
+      i treballar a Espanya, i un document de viatge. No et fa nacional de cap estat.</li>
+  </ol>
+  <p class="key">Espanya té un procediment per a reconéixer l'estatut d'apàtrida. El veurem quan parlem de <strong>la
+  primera porta</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 5/19 · a la llibreta · 5 minuts</p>
+  <h1>Els drets humans</h1>
+  <ol class="ap tight">
+    <li><strong>Què són:</strong> els drets que té tota persona pel sol fet de ser-ho. Són <strong>universals</strong>
+      (de tothom), <strong>inalienables</strong> (no es poden cedir ni s'hi pot renunciar) i
+      <strong>indivisibles</strong> (no se'n poden triar uns i deixar els altres).</li>
+    <li><strong>Per què després de 1945.</strong> La Segona Guerra Mundial i l'Holocaust. Abans, alguns estats havien
+      llevat la nacionalitat a grups sencers (l'Alemanya nazi, als jueus), i el 1945 hi havia milions de persones
+      desplaçades i sense papers.</li>
+    <li><strong>La resposta:</strong> el 1945 naix l'ONU, i el 1948 la seua Assemblea General aprova la
+      <strong>Declaració Universal dels Drets Humans</strong>, la primera llista de drets pensada per a tota la humanitat.</li>
+  </ol>
+  <p class="key">L'art. 15 de la Declaració posa la nacionalitat entre els drets humans: <strong>«Toda persona tiene
+  derecho a una nacionalidad.»</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 6/19 · a la llibreta · 6 minuts</p>
+  <h1>Declaració i tractat</h1>
+  <table class="tipus">
+    <tr><th></th><th>Declaració</th><th>Tractat</th></tr>
+    <tr><td>Què és</td><td>Un text que aprova una organització internacional. <strong>No es ratifica.</strong></td><td>Un acord escrit entre estats. <strong>Obliga qui el ratifica</strong> o s'hi adherix.</td></tr>
+    <tr><td>Exemple</td><td>Declaració Universal dels Drets Humans: resolució de l'Assemblea General de l'ONU, 10 de desembre de 1948</td><td>Pacte Internacional de Drets Civils i Polítics (1966) · Convenció dels Drets de l'Infant (1989) · Conveni Europeu de Drets Humans (1950)</td></tr>
+    <tr><td>Al BOE</td><td>No s'hi publica com a norma</td><td>Sí: el text castellà del BOE és el que obliga a Espanya</td></tr>
+    <tr><td>Com entra a Espanya</td><td>Per l'<strong>art. 10.2 CE</strong>: com a guia per a interpretar els drets</td><td>Per l'<strong>art. 96.1 CE</strong>: com a part de l'ordenament</td></tr>
+  </table>
+  <p class="key"><strong>Protocol:</strong> un tractat que en completa un altre. Té la seua pròpia firma i la seua pròpia data
+  d'entrada en vigor. Un estat pot ser part del tractat i <strong>no</strong> del protocol.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 7/19 · <span class="read">per a llegir: els tens al banc de textos</span> · 5 minuts</p>
+  <h1>Què diuen els textos sobre la nacionalitat</h1>
+  <div class="two">
+    <div>
+      <div class="llei sm" data-src="dudh">
+        <p class="ref">Declaració Universal (1948) · art. 15</p>
+        <p class="t">1. Toda persona tiene derecho a una nacionalidad. 2. A nadie se privará arbitrariamente de su nacionalidad ni del derecho a cambiar de nacionalidad.</p>
+        <p class="gloss">Declaració: entra per l'art. 10.2 CE.</p>
+      </div>
+      <div class="llei sm" data-src="pidcp">
+        <p class="ref">Pacte de Drets Civils i Polítics (1966) · art. 24</p>
+        <p class="t">2. Todo niño será inscrito inmediatamente después de su nacimiento y deberá tener un nombre. 3. Todo niño tiene derecho a adquirir una nacionalidad.</p>
+        <p class="gloss">Tractat, al BOE des de 1977: entra per l'art. 96.1 CE.</p>
+      </div>
+    </div>
+    <div class="llei sm" data-src="cdn">
+      <p class="ref">Convenció dels Drets de l'Infant (1989) · art. 7</p>
+      <p class="t">1. El niño será inscrito inmediatamente después de su nacimiento y tendrá derecho desde que nace a un nombre, a adquirir una nacionalidad y, en la medida de lo posible, a conocer a sus padres y a ser cuidado por ellos. 2. Los Estados Partes velarán por la aplicación de estos derechos de conformidad con su legislación nacional y las obligaciones que hayan contraído en virtud de los instrumentos internacionales pertinentes en esta esfera, sobre todo cuando el niño resultara de otro modo apátrida.</p>
+      <p class="gloss">Tractat: entra per l'art. 96.1 CE. «Niño» és tot menor de 18 anys (art. 1).</p>
+    </div>
+  </div>
+  <p class="key">Llig-los a poc a poc, paraula per paraula: <strong>el debat de la sessió 4 ix d'estes frases</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 8/19 · a la llibreta · 5 minuts</p>
+  <h1>Les dues frontisses: com arriba tot això a Espanya</h1>
+  <div class="llei">
+    <p class="ref">Constitució espanyola · art. 96.1</p>
+    <p>«Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno.»</p>
+    <p class="gloss">Els tractats publicats al BOE són dret espanyol, i un jutjat d'ací els pot aplicar.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Constitució espanyola · art. 10.2</p>
+    <p>«Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.»</p>
+    <p class="gloss">Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats.</p>
+  </div>
+  <p class="key">I la Constitució ja nomena els apàtrides: l'<strong>art. 13.4</strong> diu que la llei establirà com poden gaudir del dret d'asil.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 9/19 · a la llibreta · 6 minuts</p>
+  <h1>El dret és en un text; la porta, en un altre</h1>
+  <ol class="ap tight">
+    <li><strong>Reconéixer un dret no és donar una manera de reclamar-lo.</strong> Un text diu quin dret tens; un
+      altre, si n'hi ha, diu davant de qui et pots queixar si te'l neguen.
+      <small>Exemple: el Pacte diu que tot infant té dret a adquirir una nacionalitat (art. 24.3), però no diu davant
+      de qui te'n pots queixar. Això ho diu un altre tractat, el Protocol Facultatiu del Pacte.</small></li>
+    <li><strong>Sense porta no hi ha queixa individual.</strong> Si un estat no ha acceptat la porta, l'òrgan no pot
+      ni mirar-se l'escrit.</li>
+    <li><strong>Les condicions de la porta</strong>, tal com les escriuen els textos:
+      <small>· la persona ha d'estar <strong>sota la jurisdicció</strong> de l'estat contra qui es queixa;<br>
+      · primer s'han d'<strong>esgotar els recursos interns</strong>: els de l'estat, amb els seus tribunals, llevat que
+      s'allarguen sense justificació o no puguen reparar res;<br>
+      · <strong>una porta, no totes</strong>: el mateix assumpte no es pot portar alhora a dos procediments internacionals.</small></li>
+  </ol>
+  <p class="key">Cap organisme internacional no és la primera porta. <strong>La primera és sempre la de l'estat.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 10/19 · a la llibreta · 5 minuts</p>
+  <h1>La primera porta: l'estatut d'apàtrida a Espanya</h1>
+  <ol class="ap tight">
+    <li><strong>Qui el demana:</strong> la persona interessada, o l'Administració d'ofici si en té notícia. Sempre cal
+      que la persona manifeste que no té nacionalitat.<small>Reial decret 865/2001, art. 2</small></li>
+    <li><strong>Qui el tramita i qui resol:</strong> el tramita l'Oficina d'Asil i Refugi, i el resol el Ministre de
+      l'Interior, en <strong>tres mesos</strong> com a màxim.<small>Arts. 10 i 11.1</small></li>
+    <li><strong>Si no contesta:</strong> passats els tres mesos, la sol·licitud es pot entendre
+      <strong>desestimada</strong>, és a dir, com un no. I un no de l'Administració es pot portar als
+      <strong>tribunals</strong> espanyols.<small>Art. 11.1</small></li>
+    <li><strong>Si diu que sí:</strong> una targeta per a residir i treballar a Espanya i un document de
+      viatge.<small>Art. 13.2</small></li>
+  </ol>
+  <p class="key">Estos són els <strong>recursos interns</strong>: el procediment i, si cal, els tribunals d'Espanya.
+  Només després s'obri la porta internacional.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 11/19 · a la llibreta · 5 minuts</p>
+  <h1>L'ONU i els seus comitès</h1>
+  <p class="intro">L'<strong>Organització de les Nacions Unides</strong> naix el 1945, amb la Carta de San Francisco.
+  Hui en formen part 193 estats; Espanya, des de 1955.</p>
+  <ol class="ap tight">
+    <li><strong>Cada tractat, el seu comitè.</strong> El Pacte crea el <strong>Comitè de Drets Humans</strong>, de
+      divuit membres (art. 28). La Convenció dels Drets de l'Infant crea el <strong>Comitè dels Drets de
+      l'Infant</strong> (art. 43).</li>
+    <li><strong>No són jutges.</strong> Són experts en drets humans que actuen «a título personal» (Pacte, art. 28.3):
+      no representen el seu país.</li>
+    <li><strong>Què fan:</strong> examinen els <strong>informes</strong> que cada estat ha de presentar cada cert temps
+      (Pacte, art. 40; Convenció, art. 44). I, si l'estat ha acceptat la porta, reben <strong>comunicacions</strong>:
+      escrits de persones que diuen que l'estat els ha vulnerat un dret del tractat.</li>
+  </ol>
+  <p class="key">Sense porta, el comitè només escolta l'estat. Amb la porta, també pot escoltar una persona.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 12/19 · a la llibreta · 5 minuts</p>
+  <h1>Sistema 1 · Nacions Unides (ONU)</h1>
+  <div class="sys">
+    <div><h3>Els textos</h3><p>Declaració Universal (1948)</p><p>Pacte de Drets Civils i Polítics (1966)</p><p>Convenció dels Drets de l'Infant (1989)</p></div>
+    <div><h3>La porta</h3><p>Protocol Facultatiu del Pacte</p><small>Espanya hi és des del 25-4-1985</small><p style="margin-top:2mm">Tercer Protocol de la Convenció dels Drets de l'Infant</p><small>Espanya hi és des del 14-4-2014</small></div>
+    <div><h3>Qui decidix</h3><p>Comitè de Drets Humans</p><p>Comitè dels Drets de l'Infant</p><small>Són comitès d'experts, no tribunals</small></div>
+    <div><h3>Què produïx</h3><p>Un <strong>dictamen</strong>, amb recomanacions</p><small>Tercer Protocol, art. 10.5. L'estat ha de contestar en sis mesos (art. 11.1)</small></div>
+  </div>
+  <p class="key">A més, la <strong>Convenció sobre l'Estatut dels Apàtrides (1954)</strong>: definix qui és apàtrida, però
+  no crea cap comitè. Les controvèrsies són <strong>entre estats</strong>, davant del Tribunal Internacional de Justícia (art. 34).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 13/19 · a la llibreta · 5 minuts</p>
+  <h1>Sistema 2 · Consell d'Europa</h1>
+  <p class="intro">El <strong>Consell d'Europa</strong> naix el 1949 per a protegir els drets humans, la democràcia i
+  l'estat de dret a Europa. Té la seu a Estrasburg i en formen part 46 estats; Espanya, des de 1977.</p>
+  <div class="sys">
+    <div><h3>El text</h3><p>Conveni Europeu de Drets Humans</p><small>Roma, 1950 · Espanya el ratifica el 1979</small></div>
+    <div><h3>La porta</h3><p>La <strong>demanda individual</strong>, art. 34</p><small>En la redacció del Protocol núm. 11 (1994)</small></div>
+    <div><h3>Qui decidix</h3><p>El <strong>Tribunal Europeu de Drets Humans</strong>, a Estrasburg</p><small>Art. 19</small></div>
+    <div><h3>Què produïx</h3><p>Una <strong>sentència</strong>. Els estats es comprometen a acatar-la</p><small>Art. 46.1. El Comitè de Ministres en vigila el compliment (46.2)</small></div>
+  </div>
+  <p class="key"><strong>El Consell d'Europa no és la Unió Europea.</strong> És una altra organització, amb més estats, i el
+  seu tribunal no és el de la UE. Compte: la pàgina del Conveni al BOE encara porta la redacció de 1979.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 14/19 · a la llibreta · 5 minuts</p>
+  <h1>Sistema 3 · Unió Europea</h1>
+  <p class="intro">La <strong>Unió Europea</strong> la formen 27 estats; Espanya hi entra el 1986. A diferència de l'ONU i
+  del Consell d'Europa, fa lleis pròpies que obliguen els estats membres. És ciutadà de la Unió qui té la nacionalitat
+  d'un estat membre (art. 20 del Tractat de Funcionament de la UE).</p>
+  <div class="sys">
+    <div><h3>El text</h3><p>Carta dels Drets Fonamentals de la UE</p><small>Proclamada el 2000, obliga des de 2009. Al DOUE, versió de 2012</small></div>
+    <div><h3>El dret a reclamar</h3><p>Tutela judicial efectiva, art. 47</p><small>Dels drets «garantizados por el Derecho de la Unión»</small></div>
+    <div><h3>Qui decidix</h3><p>Els jutges de cada estat i el Tribunal de Justícia de la UE, a Luxemburg</p></div>
+    <div><h3>A qui obliga</h3><p>A la UE i als estats <strong>només quan apliquen dret de la Unió</strong></p><small>Art. 51.1</small></div>
+  </div>
+  <p class="key">L'<strong>art. 51.2</strong> ho completa: la Carta no amplia el que pot fer la Unió. Abans de fer servir la Carta,
+  la pregunta és sempre la mateixa: <strong>això és matèria de la Unió?</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 15/19 · a la llibreta · 4 minuts</p>
+  <h1>Dictamen o sentència · tres cercles, no una piràmide</h1>
+  <div class="two">
+    <ol class="ap tight">
+      <li><strong>Un comitè emet un dictamen</strong>, amb recomanacions. L'estat respon i el dictamen pesa, però darrere
+        no hi ha ningú que l'execute. <strong>Un comitè no «condemna».</strong></li>
+      <li><strong>Un tribunal dicta una sentència</strong>, que l'estat s'ha compromés a acatar.</li>
+      <li><strong>Cap sistema està per damunt dels altres.</strong> Cada un té els seus estats, els seus drets i el seu
+        òrgan. Un mateix fet pot encaixar en dos, en un o en cap.</li>
+    </ol>
+    <div class="circles"><span>ONU</span><span>Consell d'Europa</span><span>Unió Europea</span></div>
+  </div>
+  <p class="key">Quan tries un sistema, tries on presentes la queixa. Al dossier també has de dir <strong>per què descartes els altres dos</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 16/19 · <span class="read">per a llegir</span> · 3 minuts</p>
+  <h1>Una línia del temps</h1>
+  <div class="tl">
+    <div><b>1945</b><span>Naix l'ONU</span></div>
+    <div><b>1948</b><span>Declaració Universal dels Drets Humans</span></div>
+    <div><b>1949</b><span>Naix el Consell d'Europa</span></div>
+    <div><b>1950</b><span>Conveni Europeu de Drets Humans</span></div>
+    <div><b>1954</b><span>Convenció sobre l'Estatut dels Apàtrides</span></div>
+    <div><b>1966</b><span>Pacte de Drets Civils i Polítics i el seu Protocol Facultatiu</span></div>
+    <div class="es"><b>1978</b><span>Constitució espanyola</span></div>
+    <div class="es"><b>1979</b><span>Espanya ratifica el Conveni Europeu</span></div>
+    <div class="es"><b>1985</b><span>Espanya accepta el Protocol del Pacte</span></div>
+    <div class="es"><b>1986</b><span>Espanya entra a les Comunitats Europees, hui la UE</span></div>
+    <div><b>1989</b><span>Convenció dels Drets de l'Infant</span></div>
+    <div class="es"><b>2001</b><span>Reial decret 865/2001: l'estatut d'apàtrida a Espanya</span></div>
+    <div><b>2009</b><span>La Carta de Drets Fonamentals de la UE passa a obligar</span></div>
+    <div class="es"><b>2014</b><span>Espanya accepta el Tercer Protocol de la Convenció</span></div>
+  </div>
+  <p class="key">En morat, el que passa al món i a Europa; en roig, el que fa Espanya. Els textos de 1945-1954 ixen
+  de la postguerra. <strong>Espanya s'hi va sumant a partir de la Transició</strong>: el Pacte, el 1977; el Conveni Europeu, el 1979.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 17/19 · a la llibreta · 6 minuts</p>
+  <h1>Paraules clau</h1>
+  <div class="gl">
+    <div>
+      <p><b>Ratificar / adherir-se:</b> el pas amb què un estat accepta quedar obligat per un tractat. S'hi adherix qui
+      no l'havia firmat abans.</p>
+      <p><b>Protocol:</b> un tractat que en completa un altre.</p>
+      <p><b>BOE / DOUE:</b> el diari oficial d'Espanya / el de la Unió Europea.</p>
+      <p><b>Jurisdicció:</b> estar sota el poder d'un estat. Normalment, per viure al seu territori.</p>
+      <p><b>Recursos interns:</b> les vies de l'estat, l'Administració i els tribunals, que cal haver provat abans
+      d'anar fora.</p>
+    </div>
+    <div>
+      <p><b>Comunicació:</b> l'escrit d'una persona a un comitè de l'ONU. Davant d'un tribunal, com el d'Estrasburg,
+      es diu <b>demanda</b>.</p>
+      <p><b>Admissibilitat:</b> comprovar si l'escrit complix les condicions per a ser examinat, abans de mirar el fons.</p>
+      <p><b>Dictamen:</b> el que emet un comitè. Recomana; no condemna.</p>
+      <p><b>Sentència:</b> el que dicta un tribunal. L'estat s'ha compromés a acatar-la.</p>
+      <p><b>Estatut d'apàtrida:</b> el reconeixement oficial que una persona no té cap nacionalitat. Dona papers, no
+      nacionalitat.</p>
+    </div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 18/19 · <span class="read">per a llegir</span> · 3 minuts</p>
+  <h1>Què ha de dir el dossier</h1>
+  <div class="two">
+    <ol class="ap tight">
+      <li><strong>Qui denuncia i contra qui.</strong> La persona afectada i l'estat demandat.</li>
+      <li><strong>Els fets.</strong> En ordre, amb dates i sense adjectius.</li>
+      <li><strong>Els drets vulnerats.</strong> Un per línia, amb la norma i l'article.</li>
+      <li><strong>La taula dels tres sistemes.</strong> Què s'invoca, fins on arriba i si servix per al cas.</li>
+    </ol>
+    <ol class="ap tight" start="5">
+      <li><strong>A qui s'adreça, i per què no als altres dos.</strong> Amb l'article a la mà.</li>
+      <li><strong>Què es demana.</strong> Una petició concreta, no un desig.</li>
+      <li><strong>Què cal haver fet abans.</strong> Quina és la primera porta, i on ho has llegit.</li>
+    </ol>
+  </div>
+  <p class="key">Es redacta a classe, a les sessions 7 i 8, amb els textos davant. <strong>Cada afirmació, amb el seu
+  article.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteres de paper · apunts 19/19 · per a tindre a mà</p>
+  <h1>Els articles del bloc</h1>
+  <table class="art">
+    <tr><th>Norma</th><th>Art.</th><th>De què parla</th></tr>
+    <tr><td>Constitució espanyola</td><td>96.1 · 10.2 · 13.4</td><td>Els tractats, dret intern · interpretar els drets · els apàtrides i l'asil</td></tr>
+    <tr><td>Declaració Universal dels Drets Humans</td><td>15</td><td>Dret a una nacionalitat</td></tr>
+    <tr><td>Pacte Internacional de Drets Civils i Polítics</td><td>24 · 28 · 40</td><td>L'infant: inscripció, nom i nacionalitat · el Comitè · els informes</td></tr>
+    <tr><td>Convenció sobre els Drets de l'Infant</td><td>1 · 7 · 8.1 · 43</td><td>Qui és infant · inscripció i nacionalitat · la identitat · el Comitè</td></tr>
+    <tr><td>Convenció sobre l'Estatut dels Apàtrides</td><td>1.1 · 34</td><td>Qui és apàtrida · controvèrsies entre estats</td></tr>
+    <tr><td>Protocol Facultatiu del Pacte</td><td>1 · 2 · 5.2</td><td>La porta del Comitè · recursos interns · una porta, no totes</td></tr>
+    <tr><td>Tercer Protocol de la Convenció de l'Infant</td><td>5.1 · 7 · 10.5 · 11.1</td><td>La porta del Comitè · quan no s'admet · el dictamen · la resposta de l'estat</td></tr>
+    <tr><td>Conveni Europeu de Drets Humans</td><td>8.1 · 13 · 14 · 34</td><td>Vida privada · recurs efectiu · no discriminació · demanda individual</td></tr>
+    <tr><td>Carta dels Drets Fonamentals de la UE</td><td>47 · 51</td><td>Tutela judicial · a qui obliga la Carta</td></tr>
+    <tr><td>Reial decret 865/2001</td><td>1.1 · 11.1 · 13.2</td><td>L'estatut d'apàtrida · el termini i el silenci · què dona</td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

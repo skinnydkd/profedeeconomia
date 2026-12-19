@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuándo una empresa es una persona · la simulación «Montamos la empresa» — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+.acta{width:100%;border-collapse:collapse;font-size:15pt}.acta th,.acta td{border:2px solid var(--cjd);padding:3mm 4mm;text-align:left}.acta th{background:var(--cjd);color:#fff}.acta td{height:15mm}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>Simulación «Montamos la empresa» · dos sesiones · puntúa, R3</h1>
+  <ol class="guide">
+    <li><strong>Sesión 1, preparación (55').</strong> Grupos de 3-4. Cada grupo elige una idea (diapositiva 4), rellena la <strong>ficha de la empresa</strong> (página 1) y prepara la presentación con el guion (página 2). El profesor pasa por las mesas y revisa la forma y los números.</li>
+    <li><strong>Sesión 2, el banco (55').</strong> Cada grupo presenta 3 minutos y responde 2 minutos de preguntas. El profesor hace de <strong>director del banco</strong>. El resto de grupos hacen de <strong>comité de crédito</strong> con la <strong>hoja del banco</strong> y votan: concedido, concedido con aval o denegado.</li>
+    <li><strong>Cierre (5').</strong> Recuento (diapositiva 11) y la pregunta final (diapositiva 12).</li>
+  </ol>
+  <p class="note"><strong>R3 en esta SA.</strong> «Fundamentación del rol» se puntúa con la <strong>regla de la forma elegida, dicha con palabras sencillas, y un número</strong>: quién pierde qué si va mal. «Fidelidad al rol»: el grupo defiende su proyecto sin prometer lo que la forma no da (por ejemplo, «con la SL no perdemos nada» cuando han avalado el préstamo). Adaptación de <code>r3-simulacio.md</code> para esta SA.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>R3 adaptada · para puntuar en directo</h1>
+  <table class="r">
+    <tr><th>Criterio</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><td>Fundamentación ×2</td><td>No sabe decir por qué ha elegido la forma</td><td>Una razón que no es cierta</td><td>Una razón cierta, sin números</td><td>La regla de la forma y quién pierde qué, con un número</td></tr>
+    <tr><td>Fidelidad al rol ×1</td><td>No defiende el proyecto</td><td>Promete lo que la forma no da</td><td>Defiende el proyecto con algún error</td><td>Defiende el proyecto y conoce sus riesgos</td></tr>
+    <tr><td>Procedimiento ×1</td><td>No respeta el orden ni el tiempo</td><td>Necesita que le guíen todo el rato</td><td>Sigue el guion con alguna ayuda</td><td>Hace su parte sin ayuda y a tiempo</td></tr>
+    <tr><td>Lenguaje ×1</td><td>Coloquial</td><td>Mezcla registros</td><td>Adecuado, con alguna confusión</td><td>Preciso: socio, capital, administrador, aval</td></tr>
+  </table>
+  <p class="note">Nota = (suma / 15) × 10. Quien hace de comité también puntúa en «Procedimiento» por la hoja del banco.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación</p>
+  <h1>Hoy sois emprendedores</h1>
+  <ul class="steps">
+    <li><strong>1 · Elegid una idea</strong> de negocio (diapositiva siguiente).</li>
+    <li><strong>2 · Rellenad la ficha</strong> de vuestra empresa: nombre, forma, socios, dinero y qué pasa si va mal.</li>
+    <li><strong>3 · Preparad la presentación</strong> de 3 minutos con el guion.</li>
+    <li><strong>Mañana</strong> iréis al banco a pedir un préstamo. El banco decide si os lo da.</li>
+  </ul>
+  <p class="punch">Al banco no le importa si la idea es divertida. Quiere saber si le devolveréis el dinero, y quién pagará si no.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · paso 1</p>
+  <h1>Ideas de negocio y lo que cuesta empezar</h1>
+  <ul class="ideas"><li>Food truck de helados en el paseo marítimo<span>25.000 €</span></li><li>Tienda en línea de camisetas estampadas<span>2.000 €</span></li><li>Academia de refuerzo para la ESO<span>4.000 €</span></li><li>Alquiler de bicicletas eléctricas para turistas<span>15.000 €</span></li><li>Cafetería junto al instituto<span>30.000 €</span></li><li>Taller de reparación de móviles<span>5.000 €</span></li><li>Huerto ecológico con cestas a domicilio, con 6 socios<span>10.000 €</span></li><li>Una idea vuestra, con el visto bueno del profesor<span>?</span></li></ul>
+  <p class="note">Las cifras son aproximadas. Podéis cambiarlas si las justificáis.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · paso 2</p>
+  <h1>La ficha de la empresa</h1>
+  <table class="t">
+    <tr><td>Nombre y forma</td><td>Con la forma al final: «Ressò, SL»</td><td></td></tr>
+    <tr><td>Qué hacemos</td><td>Una frase: qué vendemos y a quién</td><td></td></tr>
+    <tr><td>Socios</td><td>Quiénes sois y qué pone cada uno: dinero, trabajo o las dos cosas</td><td></td></tr>
+    <tr><td>Dinero</td><td>Cuánto cuesta empezar, cuánto ponéis y cuánto pedís al banco</td><td></td></tr>
+    <tr><td>Por qué esta forma</td><td>Dos razones de negocio</td><td></td></tr>
+    <tr><td>Quién manda</td><td>Quién vota y cómo, y quién lleva el día a día</td><td></td></tr>
+    <tr><td>Si va mal</td><td>Quién pierde qué, con números</td><td></td></tr>
+    <tr><td>Si un socio se va</td><td>Qué pasa</td><td></td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · un ejemplo</p>
+  <h1>La ficha de Ressò, SL</h1>
+  <table class="g" style="font-size:12.5pt">
+    <tr><td>Nombre y forma</td><td>Ressò, SL</td></tr>
+    <tr><td>Qué hacemos</td><td>Alquiler y montaje de sonido e iluminación para fiestas, bodas y fallas de la comarca</td></tr>
+    <tr><td>Socios</td><td>Nil pone 2.000 € y Rita 1.000 €. Trabajan los dos</td></tr>
+    <tr><td>Dinero</td><td>El equipo cuesta 6.000 €. Ponen 3.000 € de capital. Piden 3.000 € al banco, a tres años</td></tr>
+    <tr><td>Por qué una SL</td><td>Rita tiene un coche y un sueldo: no quieren jugárselos. Y los ayuntamientos contratan con más facilidad a una empresa</td></tr>
+    <tr><td>Quién manda</td><td>Votos según el capital: Nil 2/3, Rita 1/3. Administradora: Rita</td></tr>
+    <tr><td>Si va mal</td><td>Pierden los 3.000 € que han puesto. Si avalan el préstamo, también lo que quede por devolver</td></tr>
+    <tr><td>Si uno se va</td><td>Vende las participaciones. El otro tiene preferencia para comprarlas</td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · paso 3</p>
+  <h1>La presentación: 3 minutos, un trozo cada uno</h1>
+  <div class="roles" style="grid-template-columns:repeat(4,1fr)">
+    <div><b>Socio 1</b>El negocio: qué hacemos, para quién, y por qué funcionará.</div>
+    <div><b>Socio 2</b>La forma: cuál hemos elegido y dos razones.</div>
+    <div><b>Socio 3</b>El dinero: qué pone cada uno, qué pedimos y cómo lo devolveremos.</div>
+    <div><b>Socio 4</b>Si va mal: quién pierde qué. Si sois tres, lo dice el socio 3.</div>
+  </div>
+  <p class="big">Después, <strong>2 minutos de preguntas</strong> del banco. Responde quien sepa la respuesta.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · el banco</p>
+  <h1>Las preguntas que hace el banco</h1>
+  <ul class="steps">
+    <li>¿Cuánto dinero ponéis <strong>vosotros</strong>?</li>
+    <li>¿Por qué esta forma y no otra?</li>
+    <li>Si cerráis con deudas, ¿<strong>quién paga</strong>? ¿Y cuánto?</li>
+    <li>¿Avalaríais el préstamo con vuestros bienes?</li>
+    <li>¿Quién manda si no os ponéis de acuerdo?</li>
+    <li>¿Qué pasa si uno de vosotros se va?</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · el banco</p>
+  <h1>El banco decide</h1>
+  <table class="g"><tr><th>Decisión</th><th>Cuándo</th><th class="b">Qué significa para los socios</th></tr>
+    <tr><td>Concedido</td><td>El proyecto es claro, ponen dinero y la forma tiene sentido</td><td>Si va mal, pierden lo que han puesto</td></tr>
+    <tr><td>Concedido con aval</td><td>El proyecto convence, pero la sociedad no tiene bienes</td><td class="no">Si la sociedad no paga el préstamo, lo pagan ellos</td></tr>
+    <tr><td>Denegado</td><td>No saben decir quién paga, o la forma no encaja con el negocio</td><td>Tienen que volver a pensarlo</td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · orden</p>
+  <h1>Hoy en el banco: 6 minutos por grupo</h1>
+  <table class="t">
+    <tr><td>Presentación</td><td>Los socios, con el guion</td><td>3'</td></tr>
+    <tr><td>Preguntas</td><td>El director del banco y un grupo del comité</td><td>2'</td></tr>
+    <tr><td>Voto</td><td>Cada grupo del comité marca su hoja</td><td>1'</td></tr>
+  </table>
+  <p class="note">Mientras un grupo presenta, el resto hace de <strong>comité de crédito</strong>: escucha, apunta y vota.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · recuento</p>
+  <h1>Qué ha decidido el banco</h1>
+  <table class="acta"><tr><th>Grupo y negocio</th><th>Forma</th><th>Préstamo</th><th>Decisión</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
+  <p class="note">El profesor lo rellena en la pizarra. Si hace falta, una segunda tanda de filas.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la simulación · cierre</p>
+  <h1>Qué hemos aprendido</h1>
+  <ul class="steps">
+    <li>¿Qué forma ha elegido la mayoría? ¿Por qué?</li>
+    <li>¿A quién ha pedido aval el banco? ¿Qué tenían en común esos proyectos?</li>
+    <li>¿Algún grupo ha cambiado de opinión después de las preguntas?</li>
+  </ul>
+  <div class="copy"><b class="k">En el cuaderno</b>La forma jurídica es una <strong>decisión de negocio</strong>: depende del riesgo, del dinero y de cuántos socios sois. Y el banco mira <strong>quién pagará si va mal</strong>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

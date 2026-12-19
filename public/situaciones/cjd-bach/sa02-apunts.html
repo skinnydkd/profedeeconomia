@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Apuntes — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Same frame as the SA1 decks. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+.eyebrow .read{color:var(--color-mustard-deep)}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.ap{margin:0;padding-left:7mm;font-size:15pt;line-height:1.42}
+.ap li{margin:0 0 3.5mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.ap small{display:block;font-size:13pt;color:var(--color-ink-soft)}
+.ap.tight{font-size:14pt;line-height:1.38}
+.ap.tight li{margin:0 0 2.6mm}
+.lead{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.42}
+.intro{margin:0 0 4mm;font-size:13.5pt;line-height:1.4;color:var(--color-ink-soft)}
+.key{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4}
+table.tipus{width:100%;border-collapse:collapse;font-size:13.5pt;line-height:1.35}
+.tipus th{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;color:var(--cjd-ink);
+  background:var(--cjd-soft);text-align:left;padding:2mm 3mm;border:1px solid var(--color-line)}
+.tipus td{padding:2mm 3mm;border:1px solid var(--color-line);vertical-align:top}
+.tipus td:first-child{font-weight:600;color:var(--color-ink-mute);width:36mm;font-size:12pt}
+.llei{background:var(--color-bg);border:1px solid var(--color-line);border-left:3px solid var(--cjd);
+  border-radius:0 6px 6px 0;padding:3mm 5mm;margin:0 0 3mm}
+.llei .ref{font-size:10pt;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--cjd);margin:0 0 1.2mm}
+.llei p{margin:0;font-size:14pt;line-height:1.38;color:var(--color-ink)}
+.llei p.gloss{font-size:12.5pt;color:var(--color-ink-soft);margin-top:1.5mm}
+.llei.sm p{font-size:12.3pt;line-height:1.34}
+.llei.sm p.gloss{font-size:11pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm}
+/* one system per slide: text, door, organ, what it produces */
+.sys{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:0 0 4mm}
+.sys div{border:1px solid var(--color-line);border-top:3px solid var(--cjd);border-radius:0 0 6px 6px;padding:2.5mm 3.5mm}
+.sys h3{margin:0 0 1.5mm;font-size:10pt;letter-spacing:.06em;text-transform:uppercase;color:var(--cjd);font-weight:600}
+.sys p{margin:0 0 1.5mm;font-size:13pt;line-height:1.35}
+.sys small{display:block;font-size:11.5pt;color:var(--color-ink-soft);line-height:1.3}
+.circles{display:flex;justify-content:center;align-items:center;margin:1mm 0 3mm}
+.circles span{width:52mm;height:52mm;border-radius:50%;border:2px solid var(--cjd);background:rgba(224,220,240,.55);
+  display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-serif);
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);margin:0 -7mm;padding:0 9mm}
+/* timeline: one card per date, two rows */
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:3mm}
+.tl div{border:1px solid var(--color-line);border-top:3px solid var(--cjd);border-radius:0 0 6px 6px;padding:2mm 2.5mm}
+.tl div.es{border-top-color:var(--color-terra)}
+.tl b{display:block;font-family:var(--font-serif);font-weight:600;font-size:15pt;color:var(--cjd-ink)}
+.tl div.es b{color:var(--color-terra-deep)}
+.tl span{display:block;font-size:10.8pt;line-height:1.3;color:var(--color-ink)}
+/* glossary */
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin:0}
+.gl p{margin:0 0 2.4mm;font-size:12.6pt;line-height:1.34}
+.gl b{color:var(--cjd-ink)}
+table.art{width:100%;border-collapse:collapse;font-size:11.2pt;line-height:1.25}
+.art th{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;letter-spacing:-0.02em;color:var(--cjd-ink);
+  background:var(--cjd-soft);text-align:left;padding:1.2mm 3mm;border:1px solid var(--color-line)}
+.art td{padding:0.9mm 3mm;border:1px solid var(--color-line);vertical-align:top}
+.art td:nth-child(2){font-weight:600;color:var(--cjd);white-space:nowrap}
+.art td:first-child{width:92mm}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 1/19 · <span class="read">para leer</span> · 3 minutos</p>
+  <h1>De qué va esta situación de aprendizaje</h1>
+  <div class="two">
+    <div>
+      <p class="lead"><strong>El caso.</strong> Nadia tiene 17 años y vive en Vilamar. Nadie inscribió su
+      nacimiento, y ningún estado la considera nacional suya: ni el país donde nació ni el de sus padres. No tiene DNI,
+      ni pasaporte, ni NIE. No puede abrir una cuenta, firmar un contrato ni cruzar una frontera.</p>
+      <p class="lead"><strong>La pregunta.</strong> ¿Ante quién puede quejarse, dentro y fuera de España? ¿Por qué puerta, y
+      qué le pueden dar?</p>
+    </div>
+    <ol class="ap tight">
+      <li>Qué es la nacionalidad y cómo se queda alguien sin ninguna</li>
+      <li>Los derechos humanos y los textos que hablan de ellos</li>
+      <li>Cómo entran esos textos en España</li>
+      <li>La puerta: ante quién puede quejarse una persona</li>
+      <li>Los tres sistemas: ONU, Consejo de Europa y Unión Europea</li>
+      <li>Qué debe decir el dosier</li>
+    </ol>
+  </div>
+  <p class="key">En el bloque 1 mirábamos la pirámide de normas de España. En el bloque 2 miramos <strong>las normas que vienen de
+  fuera</strong>: quién las hace, cómo entran en España y qué puede hacer una persona con ellas.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 2/19 · en el cuaderno · 6 minutos</p>
+  <h1>Qué es la nacionalidad y para qué sirve</h1>
+  <ol class="ap tight">
+    <li><strong>Nacionalidad:</strong> el vínculo jurídico entre una persona y un estado. Cada estado decide, con su
+      propia ley, quién es nacional suyo.</li>
+    <li><strong>Qué te da:</strong> el documento de identidad y el pasaporte; el derecho a vivir en el país y a volver a él;
+      votar en las elecciones generales; y que tu estado te atienda en el extranjero, en un consulado o una embajada.</li>
+    <li><strong>Nacionalidad no es residencia.</strong> Puedes vivir años en un país sin ser nacional. Quien es
+      extranjero y vive en España tiene un NIE, pero sigue siendo nacional de su estado.</li>
+  </ol>
+  <p class="key">La filósofa Hannah Arendt, que vivió años sin nacionalidad, lo llamó <strong>«el derecho a tener
+  derechos»</strong>. Sin nacionalidad, los demás derechos son mucho más difíciles de hacer valer.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 3/19 · en el cuaderno · 6 minutos</p>
+  <h1>Cómo se da la nacionalidad y cómo se queda alguien sin ninguna</h1>
+  <ol class="ap tight">
+    <li><strong>Dos criterios clásicos.</strong> <em>Ius soli</em>, «derecho del suelo»: es nacional quien nace en el territorio.
+      <em>Ius sanguinis</em>, «derecho de la sangre»: es nacional quien es hijo de nacionales. Cada estado los combina a su
+      manera.</li>
+    <li><strong>Las leyes de dos estados no tienen por qué encajar.</strong> Si el estado A solo da la nacionalidad
+      a los hijos de nacionales, y el estado B solo a quien nace en su territorio, un niño nacido en A de padres de B no
+      es nacional de ninguno de los dos.</li>
+    <li><strong>Otros caminos:</strong> un nacimiento que no se inscribe y luego no se puede probar nada; un estado que
+      retira la nacionalidad a un grupo de personas; un estado que se divide o desaparece.</li>
+  </ol>
+  <p class="key">En el caso de Nadia se dan dos: un nacimiento que nadie inscribió y dos leyes que no encajan. Ninguno de los
+  dos estados ha incumplido su ley, pero entre las dos <strong>ella queda fuera</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 4/19 · en el cuaderno · 5 minutos</p>
+  <h1>Apátrida, refugiado y estatuto</h1>
+  <ol class="ap tight">
+    <li><strong>Apátrida:</strong> «toda persona que no sea considerada como nacional suyo por ningún Estado, conforme a
+      su legislación».
+      <small>Convención sobre el Estatuto de los Apátridas (Nueva York, 1954), art. 1.1. El Real Decreto 865/2001, art. 1.1, copia la definición.</small></li>
+    <li><strong>Apátrida no es refugiado.</strong> Refugiado es quien huye de una persecución; apátrida es quien ningún estado
+      considera nacional suyo. Pueden coincidir, pero son dos estatutos distintos, con procedimientos distintos.</li>
+    <li><strong>El estatuto de apátrida no es una nacionalidad.</strong> Reconoce la situación y da papeles para residir
+      y trabajar en España, y un documento de viaje. No te hace nacional de ningún estado.</li>
+  </ol>
+  <p class="key">España tiene un procedimiento para reconocer el estatuto de apátrida. Lo veremos cuando hablemos de <strong>la
+  primera puerta</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 5/19 · en el cuaderno · 5 minutos</p>
+  <h1>Los derechos humanos</h1>
+  <ol class="ap tight">
+    <li><strong>Qué son:</strong> los derechos que tiene toda persona por el mero hecho de serlo. Son <strong>universales</strong>
+      (de todos), <strong>inalienables</strong> (no se pueden ceder ni se puede renunciar a ellos) e
+      <strong>indivisibles</strong> (no se pueden elegir unos y dejar los otros).</li>
+    <li><strong>Por qué después de 1945.</strong> La Segunda Guerra Mundial y el Holocausto. Antes, algunos estados habían
+      quitado la nacionalidad a grupos enteros (la Alemania nazi, a los judíos), y en 1945 había millones de personas
+      desplazadas y sin papeles.</li>
+    <li><strong>La respuesta:</strong> en 1945 nace la ONU, y en 1948 su Asamblea General aprueba la
+      <strong>Declaración Universal de los Derechos Humanos</strong>, la primera lista de derechos pensada para toda la humanidad.</li>
+  </ol>
+  <p class="key">El art. 15 de la Declaración pone la nacionalidad entre los derechos humanos: <strong>«Toda persona tiene
+  derecho a una nacionalidad.»</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 6/19 · en el cuaderno · 6 minutos</p>
+  <h1>Declaración y tratado</h1>
+  <table class="tipus">
+    <tr><th></th><th>Declaración</th><th>Tratado</th></tr>
+    <tr><td>Qué es</td><td>Un texto que aprueba una organización internacional. <strong>No se ratifica.</strong></td><td>Un acuerdo escrito entre estados. <strong>Obliga a quien lo ratifica</strong> o se adhiere a él.</td></tr>
+    <tr><td>Ejemplo</td><td>Declaración Universal de los Derechos Humanos: resolución de la Asamblea General de la ONU, 10 de diciembre de 1948</td><td>Pacto Internacional de Derechos Civiles y Políticos (1966) · Convención sobre los Derechos del Niño (1989) · Convenio Europeo de Derechos Humanos (1950)</td></tr>
+    <tr><td>En el BOE</td><td>No se publica como norma</td><td>Sí: el texto castellano del BOE es el que obliga en España</td></tr>
+    <tr><td>Cómo entra en España</td><td>Por el <strong>art. 10.2 CE</strong>: como guía para interpretar los derechos</td><td>Por el <strong>art. 96.1 CE</strong>: como parte del ordenamiento</td></tr>
+  </table>
+  <p class="key"><strong>Protocolo:</strong> un tratado que completa otro. Tiene su propia firma y su propia fecha
+  de entrada en vigor. Un estado puede ser parte del tratado y <strong>no</strong> del protocolo.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 7/19 · <span class="read">para leer: los tienes en el banco de textos</span> · 5 minutos</p>
+  <h1>Qué dicen los textos sobre la nacionalidad</h1>
+  <div class="two">
+    <div>
+      <div class="llei sm" data-src="dudh">
+        <p class="ref">Declaración Universal (1948) · art. 15</p>
+        <p class="t">1. Toda persona tiene derecho a una nacionalidad. 2. A nadie se privará arbitrariamente de su nacionalidad ni del derecho a cambiar de nacionalidad.</p>
+        <p class="gloss">Declaración: entra por el art. 10.2 CE.</p>
+      </div>
+      <div class="llei sm" data-src="pidcp">
+        <p class="ref">Pacto de Derechos Civiles y Políticos (1966) · art. 24</p>
+        <p class="t">2. Todo niño será inscrito inmediatamente después de su nacimiento y deberá tener un nombre. 3. Todo niño tiene derecho a adquirir una nacionalidad.</p>
+        <p class="gloss">Tratado, en el BOE desde 1977: entra por el art. 96.1 CE.</p>
+      </div>
+    </div>
+    <div class="llei sm" data-src="cdn">
+      <p class="ref">Convención sobre los Derechos del Niño (1989) · art. 7</p>
+      <p class="t">1. El niño será inscrito inmediatamente después de su nacimiento y tendrá derecho desde que nace a un nombre, a adquirir una nacionalidad y, en la medida de lo posible, a conocer a sus padres y a ser cuidado por ellos. 2. Los Estados Partes velarán por la aplicación de estos derechos de conformidad con su legislación nacional y las obligaciones que hayan contraído en virtud de los instrumentos internacionales pertinentes en esta esfera, sobre todo cuando el niño resultara de otro modo apátrida.</p>
+      <p class="gloss">Tratado: entra por el art. 96.1 CE. «Niño» es todo menor de 18 años (art. 1).</p>
+    </div>
+  </div>
+  <p class="key">Léelos despacio, palabra por palabra: <strong>el debate de la sesión 4 sale de estas frases</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 8/19 · en el cuaderno · 5 minutos</p>
+  <h1>Las dos bisagras: cómo llega todo esto a España</h1>
+  <div class="llei">
+    <p class="ref">Constitución española · art. 96.1</p>
+    <p>«Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno.»</p>
+    <p class="gloss">Los tratados publicados en el BOE son derecho español, y un juzgado de aquí los puede aplicar.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Constitución española · art. 10.2</p>
+    <p>«Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.»</p>
+    <p class="gloss">Los derechos de la Constitución se leen a la luz de la Declaración y de los tratados.</p>
+  </div>
+  <p class="key">Y la Constitución ya nombra a los apátridas: el <strong>art. 13.4</strong> dice que la ley establecerá cómo pueden gozar del derecho de asilo.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 9/19 · en el cuaderno · 6 minutos</p>
+  <h1>El derecho está en un texto; la puerta, en otro</h1>
+  <ol class="ap tight">
+    <li><strong>Reconocer un derecho no es dar una manera de reclamarlo.</strong> Un texto dice qué derecho tienes; otro,
+      si lo hay, dice ante quién puedes quejarte si te lo niegan.
+      <small>Ejemplo: el Pacto dice que todo niño tiene derecho a adquirir una nacionalidad (art. 24.3), pero no dice ante
+      quién puedes quejarte. Eso lo dice otro tratado, el Protocolo Facultativo del Pacto.</small></li>
+    <li><strong>Sin puerta no hay queja individual.</strong> Si un estado no ha aceptado la puerta, el órgano ni
+      siquiera puede mirar el escrito.</li>
+    <li><strong>Las condiciones de la puerta</strong>, tal como las escriben los textos:
+      <small>· la persona tiene que estar <strong>bajo la jurisdicción</strong> del estado contra el que se queja;<br>
+      · primero hay que <strong>agotar los recursos internos</strong>: los del estado, con sus tribunales, salvo que
+      se prolonguen injustificadamente o no puedan reparar nada;<br>
+      · <strong>una puerta, no todas</strong>: el mismo asunto no se puede llevar a la vez a dos procedimientos internacionales.</small></li>
+  </ol>
+  <p class="key">Ningún organismo internacional es la primera puerta. <strong>La primera es siempre la del estado.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 10/19 · en el cuaderno · 5 minutos</p>
+  <h1>La primera puerta: el estatuto de apátrida en España</h1>
+  <ol class="ap tight">
+    <li><strong>Quién lo pide:</strong> la persona interesada, o la Administración de oficio si tiene noticia de ello. Siempre hace
+      falta que la persona manifieste que no tiene nacionalidad.<small>Real Decreto 865/2001, art. 2</small></li>
+    <li><strong>Quién lo tramita y quién resuelve:</strong> lo tramita la Oficina de Asilo y Refugio, y lo resuelve el ministro de
+      Interior, en <strong>tres meses</strong> como máximo.<small>Arts. 10 y 11.1</small></li>
+    <li><strong>Si no contesta:</strong> pasados los tres meses, la solicitud se puede entender
+      <strong>desestimada</strong>, es decir, como un no. Y un no de la Administración se puede llevar a los
+      <strong>tribunales</strong> españoles.<small>Art. 11.1</small></li>
+    <li><strong>Si dice que sí:</strong> una tarjeta para residir y trabajar en España y un documento de
+      viaje.<small>Art. 13.2</small></li>
+  </ol>
+  <p class="key">Estos son los <strong>recursos internos</strong>: el procedimiento y, si hace falta, los tribunales de España.
+  Solo después se abre la puerta internacional.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 11/19 · en el cuaderno · 5 minutos</p>
+  <h1>La ONU y sus comités</h1>
+  <p class="intro">La <strong>Organización de las Naciones Unidas</strong> nace en 1945, con la Carta de San Francisco.
+  Hoy forman parte de ella 193 estados; España, desde 1955.</p>
+  <ol class="ap tight">
+    <li><strong>Cada tratado, su comité.</strong> El Pacto crea el <strong>Comité de Derechos Humanos</strong>, de
+      dieciocho miembros (art. 28). La Convención sobre los Derechos del Niño crea el <strong>Comité de los Derechos del
+      Niño</strong> (art. 43).</li>
+    <li><strong>No son jueces.</strong> Son expertos en derechos humanos que actúan «a título personal» (Pacto, art. 28.3):
+      no representan a su país.</li>
+    <li><strong>Qué hacen:</strong> examinan los <strong>informes</strong> que cada estado tiene que presentar cada cierto tiempo
+      (Pacto, art. 40; Convención, art. 44). Y, si el estado ha aceptado la puerta, reciben <strong>comunicaciones</strong>:
+      escritos de personas que dicen que el estado les ha vulnerado un derecho del tratado.</li>
+  </ol>
+  <p class="key">Sin puerta, el comité solo escucha al estado. Con la puerta, también puede escuchar a una persona.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 12/19 · en el cuaderno · 5 minutos</p>
+  <h1>Sistema 1 · Naciones Unidas (ONU)</h1>
+  <div class="sys">
+    <div><h3>Los textos</h3><p>Declaración Universal (1948)</p><p>Pacto de Derechos Civiles y Políticos (1966)</p><p>Convención sobre los Derechos del Niño (1989)</p></div>
+    <div><h3>La puerta</h3><p>Protocolo Facultativo del Pacto</p><small>España forma parte desde el 25-4-1985</small><p style="margin-top:2mm">Tercer Protocolo de la Convención sobre los Derechos del Niño</p><small>España forma parte desde el 14-4-2014</small></div>
+    <div><h3>Quién decide</h3><p>Comité de Derechos Humanos</p><p>Comité de los Derechos del Niño</p><small>Son comités de expertos, no tribunales</small></div>
+    <div><h3>Qué produce</h3><p>Un <strong>dictamen</strong>, con recomendaciones</p><small>Tercer Protocolo, art. 10.5. El estado debe contestar en seis meses (art. 11.1)</small></div>
+  </div>
+  <p class="key">Además, la <strong>Convención sobre el Estatuto de los Apátridas (1954)</strong>: define quién es apátrida, pero
+  no crea ningún comité. Las controversias son <strong>entre estados</strong>, ante la Corte Internacional de Justicia (art. 34).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 13/19 · en el cuaderno · 5 minutos</p>
+  <h1>Sistema 2 · Consejo de Europa</h1>
+  <p class="intro">El <strong>Consejo de Europa</strong> nace en 1949 para proteger los derechos humanos, la democracia y
+  el estado de derecho en Europa. Tiene su sede en Estrasburgo y forman parte de él 46 estados; España, desde 1977.</p>
+  <div class="sys">
+    <div><h3>El texto</h3><p>Convenio Europeo de Derechos Humanos</p><small>Roma, 1950 · España lo ratifica en 1979</small></div>
+    <div><h3>La puerta</h3><p>La <strong>demanda individual</strong>, art. 34</p><small>En la redacción del Protocolo n.º 11 (1994)</small></div>
+    <div><h3>Quién decide</h3><p>El <strong>Tribunal Europeo de Derechos Humanos</strong>, en Estrasburgo</p><small>Art. 19</small></div>
+    <div><h3>Qué produce</h3><p>Una <strong>sentencia</strong>. Los estados se comprometen a acatarla</p><small>Art. 46.1. El Comité de Ministros vigila su cumplimiento (46.2)</small></div>
+  </div>
+  <p class="key"><strong>El Consejo de Europa no es la Unión Europea.</strong> Es otra organización, con más estados, y su
+  tribunal no es el de la UE. Ojo: la página del Convenio en el BOE todavía trae la redacción de 1979.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 14/19 · en el cuaderno · 5 minutos</p>
+  <h1>Sistema 3 · Unión Europea</h1>
+  <p class="intro">La <strong>Unión Europea</strong> la forman 27 estados; España entra en 1986. A diferencia de la ONU y
+  del Consejo de Europa, hace leyes propias que obligan a los estados miembros. Es ciudadano de la Unión quien tiene la nacionalidad
+  de un estado miembro (art. 20 del Tratado de Funcionamiento de la UE).</p>
+  <div class="sys">
+    <div><h3>El texto</h3><p>Carta de los Derechos Fundamentales de la UE</p><small>Proclamada en 2000, obliga desde 2009. En el DOUE, versión de 2012</small></div>
+    <div><h3>El derecho a reclamar</h3><p>Tutela judicial efectiva, art. 47</p><small>De los derechos «garantizados por el Derecho de la Unión»</small></div>
+    <div><h3>Quién decide</h3><p>Los jueces de cada estado y el Tribunal de Justicia de la UE, en Luxemburgo</p></div>
+    <div><h3>A quién obliga</h3><p>A la UE y a los estados <strong>solo cuando aplican derecho de la Unión</strong></p><small>Art. 51.1</small></div>
+  </div>
+  <p class="key">El <strong>art. 51.2</strong> lo completa: la Carta no amplía lo que puede hacer la Unión. Antes de usar la Carta,
+  la pregunta es siempre la misma: <strong>¿esto es materia de la Unión?</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 15/19 · en el cuaderno · 4 minutos</p>
+  <h1>Dictamen o sentencia · tres círculos, no una pirámide</h1>
+  <div class="two">
+    <ol class="ap tight">
+      <li><strong>Un comité emite un dictamen</strong>, con recomendaciones. El estado responde y el dictamen pesa, pero detrás
+        no hay nadie que lo ejecute. <strong>Un comité no «condena».</strong></li>
+      <li><strong>Un tribunal dicta una sentencia</strong>, que el estado se ha comprometido a acatar.</li>
+      <li><strong>Ningún sistema está por encima de los otros.</strong> Cada uno tiene sus estados, sus derechos y su
+        órgano. Un mismo hecho puede encajar en dos, en uno o en ninguno.</li>
+    </ol>
+    <div class="circles"><span>ONU</span><span>Consejo de Europa</span><span>Unión Europea</span></div>
+  </div>
+  <p class="key">Cuando eliges un sistema, eliges dónde presentas la queja. En el dosier también tienes que decir <strong>por qué descartas los otros dos</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 16/19 · <span class="read">para leer</span> · 3 minutos</p>
+  <h1>Una línea del tiempo</h1>
+  <div class="tl">
+    <div><b>1945</b><span>Nace la ONU</span></div>
+    <div><b>1948</b><span>Declaración Universal de los Derechos Humanos</span></div>
+    <div><b>1949</b><span>Nace el Consejo de Europa</span></div>
+    <div><b>1950</b><span>Convenio Europeo de Derechos Humanos</span></div>
+    <div><b>1954</b><span>Convención sobre el Estatuto de los Apátridas</span></div>
+    <div><b>1966</b><span>Pacto de Derechos Civiles y Políticos y su Protocolo Facultativo</span></div>
+    <div class="es"><b>1978</b><span>Constitución española</span></div>
+    <div class="es"><b>1979</b><span>España ratifica el Convenio Europeo</span></div>
+    <div class="es"><b>1985</b><span>España acepta el Protocolo del Pacto</span></div>
+    <div class="es"><b>1986</b><span>España entra en las Comunidades Europeas, hoy la UE</span></div>
+    <div><b>1989</b><span>Convención sobre los Derechos del Niño</span></div>
+    <div class="es"><b>2001</b><span>Real Decreto 865/2001: el estatuto de apátrida en España</span></div>
+    <div><b>2009</b><span>La Carta de Derechos Fundamentales de la UE pasa a obligar</span></div>
+    <div class="es"><b>2014</b><span>España acepta el Tercer Protocolo de la Convención</span></div>
+  </div>
+  <p class="key">En morado, lo que pasa en el mundo y en Europa; en rojo, lo que hace España. Los textos de 1945-1954 salen
+  de la posguerra. <strong>España se va sumando a partir de la Transición</strong>: el Pacto, en 1977; el Convenio Europeo, en 1979.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 17/19 · en el cuaderno · 6 minutos</p>
+  <h1>Palabras clave</h1>
+  <div class="gl">
+    <div>
+      <p><b>Ratificar / adherirse:</b> el paso con el que un estado acepta quedar obligado por un tratado. Se adhiere quien
+      no lo había firmado antes.</p>
+      <p><b>Protocolo:</b> un tratado que completa otro.</p>
+      <p><b>BOE / DOUE:</b> el diario oficial de España / el de la Unión Europea.</p>
+      <p><b>Jurisdicción:</b> estar bajo el poder de un estado. Normalmente, por vivir en su territorio.</p>
+      <p><b>Recursos internos:</b> las vías del estado, la Administración y los tribunales, que hay que haber probado antes
+      de ir fuera.</p>
+    </div>
+    <div>
+      <p><b>Comunicación:</b> el escrito de una persona a un comité de la ONU. Ante un tribunal, como el de Estrasburgo,
+      se llama <b>demanda</b>.</p>
+      <p><b>Admisibilidad:</b> comprobar si el escrito cumple las condiciones para ser examinado, antes de mirar el fondo.</p>
+      <p><b>Dictamen:</b> lo que emite un comité. Recomienda; no condena.</p>
+      <p><b>Sentencia:</b> lo que dicta un tribunal. El estado se ha comprometido a acatarla.</p>
+      <p><b>Estatuto de apátrida:</b> el reconocimiento oficial de que una persona no tiene ninguna nacionalidad. Da papeles, no
+      nacionalidad.</p>
+    </div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 18/19 · <span class="read">para leer</span> · 3 minutos</p>
+  <h1>Qué debe decir el dosier</h1>
+  <div class="two">
+    <ol class="ap tight">
+      <li><strong>Quién denuncia y contra quién.</strong> La persona afectada y el estado demandado.</li>
+      <li><strong>Los hechos.</strong> En orden, con fechas y sin adjetivos.</li>
+      <li><strong>Los derechos vulnerados.</strong> Uno por línea, con la norma y el artículo.</li>
+      <li><strong>La tabla de los tres sistemas.</strong> Qué se invoca, hasta dónde llega y si sirve para el caso.</li>
+    </ol>
+    <ol class="ap tight" start="5">
+      <li><strong>A quién se dirige, y por qué no a los otros dos.</strong> Con el artículo a mano.</li>
+      <li><strong>Qué se pide.</strong> Una petición concreta, no un deseo.</li>
+      <li><strong>Qué hay que haber hecho antes.</strong> Cuál es la primera puerta, y dónde lo has leído.</li>
+    </ol>
+  </div>
+  <p class="key">Se redacta en clase, en las sesiones 7 y 8, con los textos delante. <strong>Cada afirmación, con su
+  artículo.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <p class="eyebrow">SA 2 · Fronteras de papel · apuntes 19/19 · para tener a mano</p>
+  <h1>Los artículos del bloque</h1>
+  <table class="art">
+    <tr><th>Norma</th><th>Art.</th><th>De qué habla</th></tr>
+    <tr><td>Constitución española</td><td>96.1 · 10.2 · 13.4</td><td>Los tratados, derecho interno · interpretar los derechos · los apátridas y el asilo</td></tr>
+    <tr><td>Declaración Universal de los Derechos Humanos</td><td>15</td><td>Derecho a una nacionalidad</td></tr>
+    <tr><td>Pacto Internacional de Derechos Civiles y Políticos</td><td>24 · 28 · 40</td><td>El niño: inscripción, nombre y nacionalidad · el Comité · los informes</td></tr>
+    <tr><td>Convención sobre los Derechos del Niño</td><td>1 · 7 · 8.1 · 43</td><td>Quién es niño · inscripción y nacionalidad · la identidad · el Comité</td></tr>
+    <tr><td>Convención sobre el Estatuto de los Apátridas</td><td>1.1 · 34</td><td>Quién es apátrida · controversias entre estados</td></tr>
+    <tr><td>Protocolo Facultativo del Pacto</td><td>1 · 2 · 5.2</td><td>La puerta del Comité · recursos internos · una puerta, no todas</td></tr>
+    <tr><td>Tercer Protocolo de la Convención sobre los Derechos del Niño</td><td>5.1 · 7 · 10.5 · 11.1</td><td>La puerta del Comité · cuándo no se admite · el dictamen · la respuesta del estado</td></tr>
+    <tr><td>Convenio Europeo de Derechos Humanos</td><td>8.1 · 13 · 14 · 34</td><td>Vida privada · recurso efectivo · no discriminación · demanda individual</td></tr>
+    <tr><td>Carta de los Derechos Fundamentales de la UE</td><td>47 · 51</td><td>Tutela judicial · a quién obliga la Carta</td></tr>
+    <tr><td>Real Decreto 865/2001</td><td>1.1 · 11.1 · 13.2</td><td>El estatuto de apátrida · el plazo y el silencio · qué da</td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

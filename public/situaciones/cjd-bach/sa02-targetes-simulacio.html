@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Sesiones 5-6: La comunicación de Nadia</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --measure-prose:66ch;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);
+  font-family:var(--font-sans);font-size:15px;line-height:1.55}
+.intro{max-width:760px;margin:28px auto 10px;padding:0 12px;
+  color:var(--color-ink-mute);font-size:14px}
+.intro h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:24px;color:var(--color-ink);margin:0 0 8px}
+.card{max-width:760px;margin:22px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:34px 40px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--cjd);font-weight:600;margin:0 0 6px}
+.card > h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:28px;line-height:1.15;margin:0 0 18px;color:var(--color-ink)}
+.band{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--cjd);
+  padding-bottom:10px;margin:0 0 20px;flex-wrap:wrap}
+.band .tag{font-family:var(--font-serif);font-weight:600;font-size:24px;
+  letter-spacing:-0.02em;color:var(--cjd-ink)}
+.band .who{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--color-ink-mute);font-weight:600}
+h2{font-family:var(--font-serif);font-weight:600;font-size:16px;letter-spacing:-0.02em;
+  margin:20px 0 7px;color:var(--color-ink)}
+p{margin:0 0 10px;max-width:var(--measure-prose)}
+.norma{background:var(--color-bg-cream);border-left:3px solid var(--color-mustard);
+  padding:12px 16px;border-radius:0 6px 6px 0;margin:0 0 18px}
+.norma p{margin:0}
+.llei{background:var(--color-bg);border:1px solid var(--color-line-soft);
+  border-radius:6px;padding:12px 16px;margin:0 0 10px}
+.llei .ref{font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:600;color:var(--cjd);margin:0 0 5px}
+.llei p{font-size:14.5px;color:var(--color-ink-soft);margin:0 0 6px;max-width:none}
+.llei p:last-child{margin-bottom:0}
+.llei .how{font-size:12.5px;color:var(--color-ink-mute)}
+.limit{background:var(--color-terra-soft);border:1px solid var(--color-terra);
+  border-radius:6px;padding:6px 18px 14px;margin:14px 0 0}
+.limit h2{color:var(--color-terra-deep);margin-top:12px}
+.limit p{margin:0 0 6px}
+.limit p:last-child{margin:0}
+.win{background:var(--cjd-soft);border:1px solid var(--cjd);border-radius:6px;
+  padding:6px 18px 14px;margin:14px 0 0}
+.win h2{margin-top:12px}
+.win p{margin:0 0 6px}
+.win p:last-child{margin:0}
+.rule{border-top:1px solid var(--color-line);margin:20px 0 0;padding:12px 0 0;
+  font-size:13.5px;color:var(--color-ink-mute)}
+.roles{list-style:none;padding:0;margin:0}
+.roles li{padding:6px 0;border-bottom:1px solid var(--color-line-soft)}
+.roles li:last-child{border-bottom:none}
+ol.q{margin:0 0 8px;padding-left:22px}
+ol.q li{margin:0 0 4px}
+.clock{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;align-items:baseline}
+.clock b{font-size:12.5px;margin-right:4px}
+.clock span{font-size:12.5px;background:var(--color-bg-soft);border-radius:4px;
+  padding:3px 10px;color:var(--color-ink-soft)}
+.dict p{font-size:14px}
+.blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--color-ink-mute);height:1em}
+.blank.long{min-width:320px}
+.who-line{display:flex;justify-content:flex-end;font-size:13px;color:var(--color-ink-mute);margin:-8px 0 12px}
+.who-line span{display:inline-block;width:260px;border-bottom:1px solid var(--color-ink-mute);margin-left:8px}
+table.obs{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 6px}
+table.obs th{text-align:left;font-weight:600;color:var(--color-ink-mute);font-size:12px;
+  letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-bottom:2px solid var(--color-line)}
+table.obs td{border-bottom:1px solid var(--color-line);padding:8px;height:52px;vertical-align:top}
+table.obs td:first-child{width:28%;font-weight:600}
+.vote{border:1px solid var(--color-line);border-radius:6px;padding:10px 14px;margin:0 0 8px}
+.vote p{margin:0 0 4px}
+.vote .box{display:inline-block;width:12px;height:12px;border:1.5px solid var(--color-ink-soft);
+  border-radius:2px;margin:0 4px 0 12px;vertical-align:-1px}
+.vote .ln{border-bottom:1px solid var(--color-ink-mute);height:24px}
+footer{max-width:760px;margin:0 auto 40px;padding:14px 12px 0;
+  font-size:12px;color:var(--color-ink-mute);display:flex;
+  justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-serif);font-weight:500}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@media (max-width:640px){.card{padding:22px 16px;margin:0}.blank,.blank.long{min-width:120px}}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .card{margin:0;border:none;border-radius:0;padding:0;max-width:none;
+    page-break-after:always;break-after:page;font-size:12.8px;line-height:1.36}
+  .card:last-of-type{page-break-after:auto;break-after:auto}
+  footer{display:none}
+  .card > h1{font-size:21px;margin:0 0 4px}
+  .band{padding-bottom:7px;margin:0 0 10px}
+  .band .tag{font-size:20px}
+  h2{font-size:14px;margin:11px 0 4px}
+  p{margin:0 0 6px}
+  .norma{padding:8px 13px;margin:0 0 8px}
+  .llei{padding:7px 12px;margin:0 0 6px}
+  .llei p{font-size:12.3px;margin:0 0 3px}
+  .llei .how{font-size:11.5px}
+  .limit,.win{padding:3px 13px 9px;margin:9px 0 0}
+  .limit h2,.win h2{margin-top:7px}
+  .limit p,.win p{margin:0 0 4px}
+  .rule{margin:10px 0 0;padding:7px 0 0;font-size:12px}
+  .roles li{padding:2px 0}
+  .clock{margin:3px 0 5px;gap:4px}
+  .clock span,.clock b{font-size:11px}
+  .clock span{padding:2px 7px}
+  .dict p{font-size:12.6px}
+  table.obs td{height:46px;padding:5px 8px}
+  .vote{padding:7px 12px;margin:0 0 6px}
+  .vote .ln{height:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="intro no-print">
+  <h1>La comunicación de Nadia · tarjetas de la simulación</h1>
+  <p><strong>Una vista en dos sesiones ante el Comité de los Derechos del Niño.</strong> La primera
+  página es el caso y la recibe todo el mundo (también se puede proyectar). Las tres siguientes son los roles con
+  artículos y se reparten por sorteo. La última es la hoja de los miembros del Comité, que son el resto
+  de la clase, y se entrega al final. Ningún rol necesita buscar nada: todo lo que puede decir está impreso.</p>
+</div>
+
+<!-- ============ CASE SHEET ============ -->
+<section class="card case">
+  <p class="eyebrow">SA 2 · Fronteras de papel · sesiones 5-6 · el caso, para todos</p>
+  <h1>La comunicación de Nadia</h1>
+  <p><em>Nadia es inventada. El Comité, los artículos y el procedimiento, no.</em></p>
+
+  <h2>Los hechos</h2>
+  <p>Ya conocéis el caso: Nadia tiene 17 años, vive en Vilamar y ningún Estado la considera nacional suya.
+  Para esta vista hay <strong>un hecho nuevo</strong>:</p>
+  <div class="norma">
+    <p>En marzo, Nadia pidió a España que le reconociera el <strong>estatuto de apátrida</strong>,
+    por el procedimiento del Real Decreto 865/2001. <strong>Han pasado siete meses y no le han contestado.</strong>
+    No ha acudido a los tribunales. Ahora, en su nombre, se ha enviado una <strong>comunicación contra España</strong>
+    al Comité de los Derechos del Niño de la ONU.</p>
+  </div>
+
+  <h2>El texto que abre la puerta</h2>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocolo Facultativo de la Convención sobre los Derechos del Niño · art. 5.1 · BOE-A-2014-966</p>
+    <p class="t">1. Las comunicaciones podrán ser presentadas por, o en nombre de, personas o grupos de personas sujetas a la jurisdicción de un Estado parte que afirmen ser víctimas de una violación por el Estado parte de cualquiera de los derechos enunciados en cualquiera de los siguientes instrumentos en que ese Estado sea parte: a) La Convención; […]</p></div>
+  <p>España es parte de este Protocolo desde el 14-4-2014, y Nadia vive bajo jurisdicción española:
+  por eso el Comité puede recibir la comunicación, y por eso va contra España. En el dossier podéis elegir
+  otra puerta; aquí hacemos esta porque Nadia es menor de edad.</p>
+
+  <h2>Las dos preguntas de la vista</h2>
+  <ol class="q">
+    <li><strong>Admisibilidad</strong> (sesión 5). ¿Puede el Comité examinarla ya, o Nadia tiene que terminar
+    primero el camino que tiene en España? Es el art. 7.e del Protocolo.</li>
+    <li><strong>El fondo</strong> (sesión 6). ¿Ha hecho efectivo España el art. 7 de la Convención en el caso de Nadia?</li>
+  </ol>
+  <p>El Comité vota las dos al final. En la realidad, si la respuesta a la primera es que no, ya no se
+  pasa a la segunda; aquí se votan las dos para practicarlas.</p>
+
+  <h2>Quién es quién</h2>
+  <ul class="roles">
+    <li><strong>Representación de Nadia</strong>: presenta la comunicación y la defiende.</li>
+    <li><strong>Representación de España</strong>: responde por el Estado.</li>
+    <li><strong>Relatoría del Comité</strong>: dirige la vista y lee el dictamen. No opina.</li>
+    <li><strong>Miembros del Comité</strong>: el resto de la clase. Preguntan, apuntan y votan.</li>
+  </ul>
+
+  <h2>Cómo va la vista</h2>
+  <div class="clock"><b>Sesión 5</b>
+    <span>0-20 reparto y preparación</span><span>20-25 la relatoría abre</span>
+    <span>25-33 Nadia: por qué ahora</span><span>33-41 España: objeciones</span>
+    <span>41-50 preguntas del Comité</span></div>
+  <div class="clock"><b>Sesión 6</b>
+    <span>0-8 Nadia: el fondo</span><span>8-16 España: el fondo</span><span>16-22 réplicas</span>
+    <span>22-30 preguntas del Comité</span><span>30-40 votación</span><span>40-45 dictamen</span>
+    <span>45-50 vuelta a la calma</span></div>
+
+  <p class="rule"><strong>La regla básica:</strong> cualquier parte puede pedir
+  <strong>«¿artículo?»</strong> en cualquier momento. Quien ha afirmado algo tiene que encontrarlo. Si no lo
+  encuentra, la afirmación cae.</p>
+  <p class="rule" style="border:none;padding-top:2px"><strong>En la realidad no hay vistas orales.</strong> El
+  Comité solo admite comunicaciones por escrito (art. 7.b) y las examina en sesión privada
+  (art. 10.2). Aquí lo hacemos de viva voz para que se vea quién dice qué. El resultado sí es como el real:
+  un <strong>dictamen</strong>, no una sentencia.</p>
+</section>
+
+<!-- ============ NADIA ============ -->
+<section class="card">
+  <div class="band"><span class="tag">Representación de Nadia</span><span class="who">La comunicación de Nadia · 1 de 4</span></div>
+  <h2>Qué quieres</h2>
+  <p><strong>Sesión 5:</strong> que el Comité admita la comunicación ahora, sin esperar más.
+  <strong>Sesión 6:</strong> que diga que España no ha hecho efectivo el art. 7 de la Convención, y que le
+  recomiende algo concreto: <strong>resolver ya la solicitud de estatuto de apátrida</strong>. Con
+  el estatuto, Nadia tendría una tarjeta para residir y trabajar y un documento de viaje: podría
+  ir al viaje de fin de curso.</p>
+
+  <h2>Tus artículos</h2>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocolo · art. 5.1 · la puerta</p>
+    <p class="t">Las comunicaciones podrán ser presentadas por, o en nombre de, personas o grupos de personas sujetas a la jurisdicción de un Estado parte […]</p></div>
+  <div class="llei" data-src="cdn"><p class="ref">Convención sobre los Derechos del Niño · art. 1</p>
+    <p class="t">Para los efectos de la presente Convención, se entiende por niño todo ser humano menor de dieciocho años de edad, salvo que, en virtud de la ley que le sea aplicable, haya alcanzado antes la mayoría de edad.</p></div>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocolo · art. 7.e · léelo hasta el final</p>
+    <p class="t">[El Comité declarará inadmisible toda comunicación que:] Se presente sin que se hayan agotado todos los recursos internos disponibles, salvo que la tramitación de esos recursos se prolongue injustificadamente o que sea improbable que con ellos se logre una reparación efectiva;</p></div>
+  <div class="llei" data-src="cdn"><p class="ref">Convención sobre los Derechos del Niño · art. 7</p>
+    <p class="t">1. El niño será inscrito inmediatamente después de su nacimiento y tendrá derecho desde que nace a un nombre, a adquirir una nacionalidad y, en la medida de lo posible, a conocer a sus padres y a ser cuidado por ellos. 2. Los Estados Partes velarán por la aplicación de estos derechos de conformidad con su legislación nacional y las obligaciones que hayan contraído en virtud de los instrumentos internacionales pertinentes en esta esfera, sobre todo cuando el niño resultara de otro modo apátrida.</p></div>
+  <div class="llei" data-src="rd865"><p class="ref">Real Decreto 865/2001 · art. 13.2 · lo que pides</p>
+    <p class="t">La autoridad competente expedirá, en su caso, la tarjeta acreditativa del reconocimiento de apátrida, que habilitará para residir en España y para desarrollar actividades laborales, profesionales y mercantiles, así como el documento de viaje […]</p></div>
+
+  <div class="win">
+    <h2>Cómo ganas</h2>
+    <p><strong>Sesión 5.</strong> España te dirá que no habéis acudido a los tribunales. No lo niegues, porque es
+    verdad. Vuestra carta es el «salvo» del art. 7.e. El propio reglamento español dice que el
+    ministro «resolverá en un plazo no superior a tres meses» (art. 11.1), y han pasado siete. Nadia
+    tiene 17 años, y cada mes de espera es un mes más sin ningún papel.</p>
+    <p><strong>Sesión 6.</strong> Lee el art. 7.2 entero, en voz alta, hasta «sobre todo cuando el niño
+    resultara de otro modo apátrida». Es exactamente el caso.</p>
+  </div>
+  <div class="limit">
+    <h2>Tu límite</h2>
+    <p>No pidas que la hagan española: ningún artículo obliga a España a darle la nacionalidad, y el
+    Comité no lo puede ordenar. No digas que el Comité «condenará» a España. Y ante este comité solo
+    valen los derechos de la Convención (art. 5.1.a). El Pacto también dice que todo niño tiene derecho a adquirir
+    una nacionalidad (art. 24.3), pero ese lo vigila otro comité.</p>
+  </div>
+  <p class="rule"><strong>«¿Artículo?»</strong> Cualquier parte te lo puede pedir en cualquier momento.</p>
+</section>
+
+<!-- ============ SPAIN ============ -->
+<section class="card">
+  <div class="band"><span class="tag">Representación de España</span><span class="who">La comunicación de Nadia · 2 de 4</span></div>
+  <h2>Qué quieres</h2>
+  <p><strong>Sesión 5:</strong> que el Comité declare la comunicación <strong>inadmisible</strong>, porque
+  Nadia no ha terminado el camino que tiene en España. <strong>Sesión 6:</strong> si el Comité entra igualmente,
+  que diga que España no ha incumplido el art. 7. España tiene en su legislación un procedimiento para
+  reconocer a los apátridas, y la solicitud de Nadia está dentro de él.</p>
+
+  <h2>Tus artículos</h2>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocolo · art. 7 · tus objeciones</p>
+    <p class="t">El Comité declarará inadmisible toda comunicación que: […] d) Se refiera a una cuestión que ya haya sido examinada por el Comité o que haya sido o esté siendo examinada en virtud de otro procedimiento de investigación o arreglo internacional; e) Se presente sin que se hayan agotado todos los recursos internos disponibles, salvo que la tramitación de esos recursos se prolongue injustificadamente o que sea improbable que con ellos se logre una reparación efectiva;</p></div>
+  <div class="llei" data-src="rd865"><p class="ref">Real Decreto 865/2001 · art. 11.1</p>
+    <p class="t">El Ministro del Interior resolverá en un plazo no superior a tres meses. Transcurrido dicho plazo sin que haya recaído resolución expresa sobre la petición de reconocimiento del estatuto de apátrida formulada, ésta podrá entenderse desestimada […]</p>
+    <p class="how">«Desestimada» quiere decir que se puede tratar como un no. Y un no de la Administración se puede llevar a los tribunales.</p></div>
+  <div class="llei" data-src="rd865"><p class="ref">Real Decreto 865/2001 · art. 1.1</p>
+    <p class="t">Se reconocerá el estatuto de apátrida conforme a lo dispuesto en la Convención sobre el Estatuto de los Apátridas, hecha en Nueva York el 28 de septiembre de 1954, a toda persona que no sea considerada como nacional suyo por ningún Estado, conforme a su legislación, y manifieste carecer de nacionalidad.</p></div>
+  <div class="llei" data-src="cdn"><p class="ref">Convención sobre los Derechos del Niño · art. 7.2</p>
+    <p class="t">Los Estados Partes velarán por la aplicación de estos derechos de conformidad con su legislación nacional […]</p></div>
+
+  <div class="win">
+    <h2>Cómo ganas</h2>
+    <p><strong>Sesión 5.</strong> Una pregunta: <strong>«¿Habéis acudido a los tribunales?»</strong> La respuesta es
+    que no. Pasados tres meses sin respuesta, la solicitud se puede entender desestimada (art. 11.1), y
+    desde ese momento Nadia podía acudir a los tribunales españoles. No lo ha hecho: art. 7.e. Pregunta
+    también si el mismo asunto se ha llevado a otro organismo internacional (art. 7.d). Si te dicen
+    que no, no insistas.</p>
+    <p><strong>Sesión 6.</strong> España no se ha quedado parada: tiene un reglamento que reconoce a los
+    apátridas (art. 1.1), y la Convención remite a la «legislación nacional» (art. 7.2).</p>
+  </div>
+  <div class="limit">
+    <h2>Tu límite</h2>
+    <p>No puedes negar que la Convención obliga a España: está en el BOE y, por el art. 96.1 CE, es derecho de aquí.
+    Tampoco que el Comité puede recibir comunicaciones contra España (es parte del Protocolo desde el 14-4-2014),
+    ni que Nadia está bajo jurisdicción española. Y los siete meses sin respuesta no los puedes
+    defender como correctos: el plazo del reglamento es de tres.</p>
+  </div>
+  <p class="rule"><strong>«¿Artículo?»</strong> Cualquier parte te lo puede pedir en cualquier momento.</p>
+</section>
+
+<!-- ============ RAPPORTEUR ============ -->
+<section class="card">
+  <div class="band"><span class="tag">Relatoría del Comité</span><span class="who">La comunicación de Nadia · 3 de 4</span></div>
+  <h2>Qué haces</h2>
+  <p>No defiendes a nadie y no votas. <strong>Diriges la vista y escribes el dictamen.</strong> Abres cada
+  sesión, das y quitas la palabra con el reloj y, como cualquiera, puedes pedir «¿artículo?». Al final
+  lees en voz alta el dictamen, con el resultado de la votación.</p>
+
+  <h2>Tus artículos</h2>
+  <div class="llei"><p class="ref">Cómo abres la sesión 5</p>
+    <p>«Se abre la vista de la comunicación presentada en nombre de N. contra España. El Comité puede recibirla
+    por el art. 5.1 del Tercer Protocolo: Nadia está bajo jurisdicción española y España es parte. Hoy
+    se decide si es admisible.»</p></div>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocolo · art. 10.5 · qué produce el Comité</p>
+    <p class="t">Tras examinar una comunicación, el Comité hará llegar sin dilación a las partes interesadas su dictamen sobre la comunicación, junto con sus eventuales recomendaciones.</p></div>
+  <div class="llei" data-src="p3_cdn"><p class="ref">Tercer Protocolo · art. 11.1 · qué tiene que hacer España</p>
+    <p class="t">El Estado parte dará la debida consideración al dictamen del Comité, así como a sus eventuales recomendaciones, y le enviará una respuesta por escrito que incluya información sobre las medidas que haya adoptado o tenga previsto adoptar a la luz del dictamen y las recomendaciones del Comité. El Estado parte presentará su respuesta a la mayor brevedad y dentro de un plazo de seis meses.</p></div>
+
+  <div class="win dict">
+    <h2>El dictamen que leerás</h2>
+    <p><strong>Dictamen del Comité de los Derechos del Niño.</strong> Comunicación presentada en nombre de N. contra España.</p>
+    <p><strong>1. Competencia.</strong> El Comité puede examinar esta comunicación por el art. 5.1 del Tercer
+    Protocolo, porque <span class="blank long"></span>.</p>
+    <p><strong>2. Admisibilidad.</strong> Por ___ votos contra ___, la declara admisible / inadmisible
+    (art. 7.e), porque <span class="blank long"></span>.</p>
+    <p><strong>3. Fondo.</strong> Por ___ votos contra ___, considera que España ha / no ha hecho efectivo
+    el art. 7 de la Convención, porque <span class="blank long"></span>.</p>
+    <p><strong>4. Recomendación.</strong> <span class="blank long"></span>.</p>
+    <p><strong>5.</strong> España dará «la debida consideración» a este dictamen y responderá
+    por escrito en un plazo de seis meses (art. 11.1).</p>
+  </div>
+  <div class="limit">
+    <h2>Tu límite</h2>
+    <p>Dices <strong>«dictamen»</strong> y <strong>«recomienda»</strong>. Nunca «sentencia», «condena» ni «obliga».
+    Si alguien de la sala lo dice, lo corriges con el art. 11.1: España lo tiene que considerar y contestar, pero
+    nadie lo ejecuta como una sentencia.</p>
+  </div>
+  <p class="rule"><strong>«¿Artículo?»</strong> Cualquier parte te lo puede pedir en cualquier momento.</p>
+</section>
+
+<!-- ============ COMMITTEE MEMBERS ============ -->
+<section class="card">
+  <div class="band"><span class="tag">Miembros del Comité</span><span class="who">La comunicación de Nadia · 4 de 4</span></div>
+  <div class="who-line">Nombre<span></span></div>
+  <h2>Quién eres</h2>
+  <p>Miembro del Comité de los Derechos del Niño. No llevas ningún artículo asignado: tienes la <strong>hoja
+  del caso</strong> y dos herramientas. La primera: cuando alguien afirme algo sin decir de dónde sale, le dices
+  <strong>«¿artículo?»</strong>. La segunda: en cada turno de preguntas puedes hacer <strong>una</strong> a
+  cualquier parte. Escríbela antes de decirla.</p>
+
+  <h2>Mientras hablan, apunta</h2>
+  <table class="obs">
+    <thead><tr><th>Parte</th><th>Qué artículo ha citado</th><th>Para decir qué</th></tr></thead>
+    <tbody>
+      <tr><td>Representación de Nadia</td><td></td><td></td></tr>
+      <tr><td>Representación de España</td><td></td><td></td></tr>
+      <tr><td>Relatoría</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tu voto</h2>
+  <div class="vote">
+    <p><strong>1.</strong> ¿Es admisible la comunicación (art. 7.e)? <span class="box"></span>Sí <span class="box"></span>No</p>
+    <p>Por qué, con artículo:</p><div class="ln"></div><div class="ln"></div>
+  </div>
+  <div class="vote">
+    <p><strong>2.</strong> ¿Ha hecho efectivo España el art. 7 de la Convención? <span class="box"></span>Sí <span class="box"></span>No</p>
+    <p>Por qué, con artículo:</p><div class="ln"></div><div class="ln"></div>
+  </div>
+  <div class="vote">
+    <p><strong>3.</strong> Una recomendación concreta a España:</p><div class="ln"></div>
+  </div>
+
+  <div class="limit">
+    <h2>Entrega esta hoja al final</h2>
+    <p>Cuenta como participación. En la vuelta a la calma te preguntaré <strong>qué frase te ha convencido y quién la
+    ha dicho</strong>, no qué has votado.</p>
+  </div>
+  <p class="rule"><strong>«¿Artículo?»</strong> Cualquier parte te lo puede pedir en cualquier momento.</p>
+</section>
+
+<footer>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+  <span>SA 2 · Fronteras de papel · sesiones 5-6. Convención sobre los Derechos del Niño (BOE-A-1990-31312) · Tercer Protocolo (BOE-A-2014-966) · RD 865/2001 (BOE-A-2001-14166).</span>
+</footer>
+
+</body>
+</html>

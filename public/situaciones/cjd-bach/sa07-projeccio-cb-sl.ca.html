@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quan una empresa és una persona · CB i SL, i preparació del debat — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:3mm}
+.pair div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 5mm;background:var(--cjd-soft);font-size:15pt;line-height:1.4}
+.pair div b{display:block;font-family:var(--font-serif);font-size:19pt;color:var(--cjd-ink);margin-bottom:1mm}
+.pair div.b{border-color:var(--color-terra);background:var(--color-terra-soft)}.pair div.b b{color:var(--color-terra-deep)}
+.pair ul{margin:1mm 0 0;padding-left:5mm}.pair li{margin:0 0 1mm}
+.myth{list-style:none;margin:0;padding:0}
+.myth li{border-bottom:1px solid var(--color-line);padding:2mm 0;font-size:14.5pt;line-height:1.35}
+.myth li b{color:var(--color-terra-deep)}
+.big2{font-size:21pt;line-height:1.45;margin:0 0 3mm}
+table.g.sm{font-size:15pt}
+table.g.sm td{padding:2mm 3mm}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Sessió de preparació · explicar CB i SL i preparar el debat (55 min) · 16 alumnes</h1>
+  <ol class="guide">
+    <li><strong>Sorteig (5').</strong> Obri <code>debat-eina.html</code>, escriu els 16 noms i sorteja. Surten <strong>8 parelles</strong> (4 CB i 4 SL), una per cada postura de cada ronda. Projecta-ho: cadascú anota a la fitxa individual la postura, la ronda i el paper. Si són 15 o 17, l'eina fa un equip de 1 o de 3.</li>
+    <li><strong>Explicació (13').</strong> Diapos 3-11. Repartix la <strong>fitxa de característiques</strong> (una per parella, a doble cara).</li>
+    <li><strong>Vertader o fals (4').</strong> Diapos 12-13, a la llibreta.</li>
+    <li><strong>Preparació individual (10').</strong> Diapos 14-20. Cadascú escriu el <strong>seu paper</strong> a la fitxa, amb les seues paraules.</li>
+    <li><strong>Entrenament (8').</strong> Cada parella diu els seus papers en veu alta.</li>
+    <li><strong>Prova de pas (10').</strong> Passes per les 8 parelles; cada persona et diu el seu paper en 30 segons i <strong>signes la fitxa</strong>. Qui espera escriu la seua <strong>pregunta per a l'altre bàndol</strong> (diapo 21). Qui no té la signatura no ix: repassa el paper i després hi tornes.</li>
+    <li><strong>Marge (5').</strong> Recull les preguntes o deixa que les guarden.</li>
+  </ol>
+  <p class="note"><strong>Perquè ningú es puga amagar:</strong> el paper és individual i públic (surt al sorteig), la signatura és personal, i demà cadascú <strong>parla una vegada i fa de jutge la resta del temps</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · demà, el debat</p>
+  <h1>Hui preparem el debat de demà</h1>
+  <ul class="steps">
+    <li><strong>Entenem les dues formes</strong>: què és una CB i què és una SL, amb números.</li>
+    <li><strong>Ens toca una postura i un paper</strong>, per sorteig. Defensar el que no compartixes també puntua.</li>
+    <li><strong>Escrivim el nostre text amb les nostres paraules</strong> i li'l diem al professor: 30 segons, i signa.</li>
+    <li><strong>Escrivim una pregunta</strong> per a l'altre bàndol. Demà es sortegen i les fa qui les ha escrites.</li>
+  </ul>
+  <p class="punch">Demà tothom parla una vegada, i tothom és jutge cada ronda.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el cas</p>
+  <h1>Ressò: el negoci de Nil i Rita</h1>
+  <p class="big2">Nil i Rita volen muntar <strong>Ressò</strong>: equip de so i música per a festes, bodes i comissions de Vilamar.</p>
+  <ul class="steps">
+    <li>Nil hi posa <strong>2.000 €</strong> i Rita, <strong>1.000 €</strong>. El banc en deixaria <strong>3.000 €</strong>.</li>
+    <li>Rita té un cotxe pagat i un sou de mitja jornada. Nil, només estalvis.</li>
+    <li>Han de triar: <strong>autònoms en una comunitat de béns (CB)</strong>, o una <strong>societat limitada (SL)</strong>.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · les dues formes</p>
+  <h1>La diferència de fons</h1>
+  <div class="pair">
+    <div><b>A · CB</b>Dues persones <strong>fan el negoci juntes</strong>. Legalment no hi ha una empresa a banda: <strong>hi ha Nil i Rita</strong>, units per un contracte.
+      <ul><li>Els deutes són <strong>seus</strong>.</li><li>Comença en dies, sense notari.</li></ul></div>
+    <div class="b"><b>B · SL</b>Nil i Rita creen una <strong>persona jurídica</strong>: una empresa que té nom, NIF i diners propis. <strong>El negoci és de la SL</strong>; ells en són socis.
+      <ul><li>Els deutes són <strong>de la SL</strong>.</li><li>Cal notari i Registre.</li></ul></div>
+  </div>
+  <p class="note">És el mateix que vam veure amb les persones: la SL <strong>naix</strong> quan s'inscriu i és una persona jurídica; la CB no.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · les dues formes · començar</p>
+  <h1>Per a començar</h1>
+  <table class="g sm"><tr><th style="width:18%"></th><th>A · Comunitat de béns (CB)</th><th class="b">B · Societat limitada (SL)</th></tr><tr><td>Què és</td><td>Dues o més persones que fan el negoci juntes. <strong>No és una persona nova</strong>: per a la llei, el negoci són elles.</td><td>Una <strong>empresa amb personalitat pròpia</strong>: nom, NIF i diners propis. El negoci és de la SL; Nil i Rita en són socis.</td></tr><tr><td>Quants socis</td><td>2 o més (<em>comuners</em>)</td><td>1 o més</td></tr><tr><td>Diners per a començar</td><td>Cap mínim: cadascú aporta el que té</td><td><strong>Capital mínim 1 €</strong> (abans, 3.000 €)</td></tr><tr><td>Papers per a començar</td><td>Contracte entre ells (millor per escrit), NIF, i cada comuner <strong>es dona d'alta com a autònom</strong>. Ni notari ni Registre.</td><td><strong>Notari + Registre Mercantil</strong> + NIF. L'empresa <strong>naix quan s'inscriu</strong>.</td></tr><tr><td>Temps i cost</td><td>Uns dies. Quasi res: la quota d'autònom.</td><td>Un parell de setmanes. Uns centenars d'euros, una vegada.</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · les dues formes · funcionar</p>
+  <h1>Per a funcionar</h1>
+  <table class="g sm"><tr><th style="width:18%"></th><th>A · Comunitat de béns (CB)</th><th class="b">B · Societat limitada (SL)</th></tr><tr><td>Qui mana</td><td>El que pacten al contracte; si no, mana qui té més part.</td><td>La <strong>junta de socis</strong> (cada u vota segons el que ha posat) i un/a <strong>administrador/a</strong> per al dia a dia.</td></tr><tr><td>Papers cada any</td><td>Com un autònom: factures i declaracions trimestrals d'IVA i IRPF.</td><td>Comptabilitat completa, <strong>comptes anuals al Registre Mercantil</strong>, gestoria cada mes.</td></tr><tr><td>Impostos</td><td>No paga Impost sobre Societats. El benefici es reparteix i <strong>cada comuner el declara a l'IRPF</strong>: puja amb el que guanya.</td><td>Paga <strong>Impost sobre Societats: en general el 25 %</strong> (menys, els primers anys). Si repartix dividends, els socis paguen IRPF per ells.</td></tr><tr><td>Si un soci se'n va</td><td>Cal liquidar els comptes i refer el contracte: és complicat.</td><td>Ven les seues <strong>participacions</strong> i l'empresa continua. Si les ven a un desconegut, la junta ho ha d'aprovar.</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · les dues formes · el risc</p>
+  <h1>Si va malament: qui paga?</h1>
+  <p class="big2">Ressò tanca debent <strong>1.500 €</strong> al proveïdor de llums i no té diners.</p>
+  <div class="pair">
+    <div><b>A · CB</b>El proveïdor pot reclamar els 1.500 € a <strong>Nil</strong> o a <strong>Rita</strong>, amb tot el que tinguen: estalvis, cotxe, sou.<br>Això és la <strong>responsabilitat il·limitada</strong>.</div>
+    <div class="b"><b>B · SL</b>El proveïdor només pot reclamar a <strong>Ressò, SL</strong>. Nil i Rita perden el que hi han posat (2.000 € i 1.000 €) <strong>i res més</strong>.<br>Això és la <strong>responsabilitat limitada</strong>.</div>
+  </div>
+  <p class="note">La SL protegix els béns personals dels socis. Però no en tots els casos: vegem les dues excepcions.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · les dues formes · el risc</p>
+  <h1>La SL no protegix del tot</h1>
+  <ul class="steps">
+    <li><strong>1 · L'aval.</strong> El banc sap que una SL nova no té béns. Sol demanar que <strong>Nil i Rita avalen</strong> el préstec: si Ressò no paga, paguen ells, amb els seus béns.</li>
+    <li><strong>2 · El capital menor de 3.000 €.</strong> Si el capital és d'1 € i la SL tanca amb deutes, els socis han de posar la diferència fins a 3.000 €: <strong>com a màxim 2.999 €</strong>.</li>
+  </ul>
+  <div class="calc">Ressò, SL, capital 1 €, tanca i falten 5.000 € al proveïdor.<br>Els socis paguen com a màxim 3.000 − 1 = <strong>2.999 €</strong>. Els altres 2.001 € no els cobra ningú.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · les dues formes · impostos</p>
+  <h1>Impostos: IRPF o Societats</h1>
+  <div class="pair">
+    <div><b>A · CB: IRPF</b>El benefici de Ressò es reparteix entre Nil i Rita, i <strong>cadascú el declara a la seua renda</strong>. L'IRPF és <strong>progressiu</strong>: com més guanyes, més puja el percentatge.</div>
+    <div class="b"><b>B · SL: Impost sobre Societats</b>La SL paga un <strong>percentatge fix</strong> del seu benefici: en general el 25 %, i menys els primers anys. Si després repartix <strong>dividends</strong>, els socis paguen IRPF per ells.</div>
+  </div>
+  <ul class="steps" style="margin-top:4mm">
+    <li><strong>Poc benefici:</strong> l'IRPF és baix, i la CB sol eixir més barata.</li>
+    <li><strong>Molt benefici:</strong> el percentatge fix de la SL compensa, sobretot si els diners es queden a l'empresa per a comprar equip.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · les dues formes · errors típics</p>
+  <h1>Cinc errors que sentirem demà</h1>
+  <ul class="myth">
+    <li><b>«Una CB és una societat com la SL.»</b> No: la CB no és una persona jurídica; la SL, sí.</li>
+    <li><b>«Amb una SL no pagues mai el deute.»</b> Sí que pots: l'aval i la regla dels 3.000 €.</li>
+    <li><b>«Una SL necessita 3.000 €.»</b> Des del 2022, 1 €. Però mentre el capital siga menor de 3.000 €, va la regla de l'excepció 2.</li>
+    <li><b>«Amb una SL ja no cal ser autònom.»</b> Normalment sí: els socis que treballen i manen a l'empresa paguen quota d'autònom també.</li>
+    <li><b>«La SL paga més impostos.»</b> Depén: amb poc benefici no sol eixir a compte; amb molt, sí.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · les dues formes · resum</p>
+  <h1>Quan una CB i quan una SL</h1>
+  <div class="pair">
+    <div><b>Una CB té sentit si…</b><ul><li>comences xicotet, amb pocs diners</li><li>el risc és baix i els deutes possibles, xicotets</li><li>vols provar el negoci abans de pagar notari</li><li>cap soci no té un patrimoni gran per protegir</li></ul></div>
+    <div class="b"><b>Una SL té sentit si…</b><ul><li>pots perdre molt si va malament</li><li>tractes amb ajuntaments, empreses o proveïdors grans</li><li>vols deixar clar qui ha posat què</li><li>penses créixer, o que entre algú nou</li></ul></div>
+  </div>
+  <p class="punch">La forma jurídica es tria pensant en qui perd què si va malament.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · comprovem</p>
+  <h1>Vertader o fals? <span style="font-size:14pt;color:var(--color-ink-mute)">· a la llibreta, V o F</span></h1>
+  <ul class="vf"><li><b>1</b>Una CB es pot fer sense notari.</li><li><b>2</b>Si Ressò és una CB i deu 1.500 €, el proveïdor pot reclamar-los a Nil.</li><li><b>3</b>Una SL només es pot fer amb 3.000 € de capital.</li><li><b>4</b>En una SL els socis perden com a màxim el que hi han posat, sense excepcions.</li><li><b>5</b>Una CB paga l'Impost sobre Societats.</li><li><b>6</b>Si un soci d'una SL se'n va, ven les seues participacions i l'empresa continua.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · comprovem · respostes</p>
+  <h1>Respostes</h1>
+  <ul class="vf"><li><b>V</b><span>Una CB es pot fer sense notari. <em style="color:var(--color-ink-soft)">Basta un contracte entre els comuners.</em></span></li><li><b>V</b><span>Si Ressò és una CB i deu 1.500 €, el proveïdor pot reclamar-los a Nil. <em style="color:var(--color-ink-soft)">Els comuners responen amb tots els seus béns.</em></span></li><li><b>F</b><span>Una SL només es pot fer amb 3.000 € de capital. <em style="color:var(--color-ink-soft)">Des del 2022 es pot amb 1 €.</em></span></li><li><b>F</b><span>En una SL els socis perden com a màxim el que hi han posat, sense excepcions. <em style="color:var(--color-ink-soft)">L'aval i la regla dels 3.000 € són excepcions.</em></span></li><li><b>F</b><span>Una CB paga l'Impost sobre Societats. <em style="color:var(--color-ink-soft)">No: tributen els comuners per IRPF.</em></span></li><li><b>V</b><span>Si un soci d'una SL se'n va, ven les seues participacions i l'empresa continua. <em style="color:var(--color-ink-soft)">Sí; si són per a un desconegut, la junta ho ha d'aprovar.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · ara et prepares</p>
+  <h1>El teu paper, pas a pas</h1>
+  <ul class="steps">
+    <li><strong>1 · Mira la teua ronda</strong> (les quatre diapos següents). Hi ha l'argument, la dada i la rèplica de la teua postura.</li>
+    <li><strong>2 · Escriu-ho a la fitxa amb les teues paraules.</strong> No copies: dues o tres frases que entengues.</li>
+    <li><strong>3 · Digues-ho en veu alta a la teua parella.</strong> Corregiu-vos.</li>
+    <li><strong>4 · Prova de pas:</strong> m'ho dius a mi en 30 segons i et signe. Si no ix, ho repasses i hi torne.</li>
+    <li><strong>5 · Escriu la teua pregunta</strong> per a l'altre bàndol.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · ara et prepares</p>
+  <h1>Qui fa què en cada parella</h1>
+  <div class="pair">
+    <div><b>Persona 1 · argument i dada</b>Obri la ronda i diu què pensa l'equip i per què, amb <strong>una dada o un exemple</strong> i què vol dir per a Nil i Rita. <strong>1'15"</strong></div>
+    <div class="b"><b>Persona 2 · rèplica</b>Escolta l'argument de l'altre equip i li respon amb <strong>una dada</strong>. <strong>45"</strong></div>
+  </div>
+  <p class="note">Si sou tres, la dada la diu la persona 3. Si algú falta, el seu company fa els dos papers.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · ara et prepares</p>
+  <h1>Com es diu</h1>
+  <div class="frame"><h2>Argument i dada</h2>Nosaltres pensem que <u></u> perquè <u></u>. La dada és que <u></u>. Per a Nil i Rita, això vol dir que <u></u>.</div>
+  <div class="frame"><h2>Rèplica</h2>Heu dit que <u></u>. Però <u></u>. Per tant, <u></u>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · preparació</p>
+  <h1>Quant costa començar? <span style="font-size:14pt;color:var(--color-ink-mute)">· Obri A</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Com a autònoms en una CB, Nil i Rita comencen <strong>demà</strong>: alta en línia, sense notari ni Registre. Cada euro que no gasten en papers el gasten en equip. <strong>Per tant</strong>, per a començar xicotet, la CB és millor.</p><div class="cite"><small>La dada</small>Alta d'autònom: un tràmit en línia, en un dia. El primer any, quota reduïda.</div><div class="reply"><b>Rèplica.</b> Si diuen «la SL es fa amb 1 €»: el capital és 1 €, però el notari, el Registre i la gestoria es paguen igual.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Una SL ja no demana 3.000 €: es pot fer <strong>des d'1 €</strong>. El notari i el Registre costen uns centenars d'euros, <strong>una vegada</strong>. Un sol estiu dolent pot costar-ne milers. <strong>Per tant</strong>, el cost de la SL és xicotet al costat del risc.</p><div class="cite"><small>La dada</small>Capital mínim de la SL: 1 € (abans, 3.000 €).</div><div class="reply"><b>Rèplica.</b> Si diuen «és més ràpid»: un parell de setmanes de diferència no importen si l'equip encara no ha arribat.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · preparació</p>
+  <h1>I si va malament? <span style="font-size:14pt;color:var(--color-ink-mute)">· Obri B</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>El banc no és ingenu: a una SL nova i sense béns li demanarà que <strong>Nil i Rita avalen</strong> el préstec. Si va malament, paguen igual. <strong>Per tant</strong>, la SL no els protegix del deute més gran.</p><div class="cite"><small>La dada</small>El préstec del banc (3.000 €) és la meitat de tot el que necessita Ressò.</div><div class="reply"><b>Rèplica.</b> Si diuen «la SL protegix»: només dels proveïdors. I si el capital és 1 €, els socis responen igualment fins a 3.000 €.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Si Ressò tanca debent <strong>1.500 €</strong> al proveïdor de llums, com a SL el proveïdor cobra <strong>de la societat</strong>. Rita no perd el cotxe ni el sou. En una CB, sí. <strong>Per tant</strong>, la SL protegix el que és seu.</p><div class="cite"><small>L'exemple</small>Una autònoma paga els deutes amb tot el que té i tindrà. Exemple: Marta i la floristeria, 6.000 €.</div><div class="reply"><b>Rèplica.</b> Si diuen «el banc demana aval»: només per al préstec. Els proveïdors, els lloguers de furgoneta i les avaries queden dins de la SL.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · preparació</p>
+  <h1>Papers i impostos? <span style="font-size:14pt;color:var(--color-ink-mute)">· Obri A</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Una SL ha de portar comptabilitat i presentar els comptes <strong>cada any</strong>: gestoria cada mes. I l'autònom que guanya poc paga poc IRPF. <strong>Per tant</strong>, el primer any la SL és més cara.</p><div class="cite"><small>La dada</small>L'IRPF és progressiu: amb pocs beneficis, el percentatge és baix.</div><div class="reply"><b>Rèplica.</b> Si diuen «la SL paga un % fix»: això només compensa quan es guanya molt. Ressò, el primer any, guanyarà poc.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Si Ressò va bé, l'IRPF de Nil i Rita <strong>puja</strong> amb el que guanyen. La SL paga un <strong>% fix</strong>, i menys els primers anys. I els diners que es queden a l'empresa per a comprar equip no passen per l'IRPF dels socis. <strong>Per tant</strong>, si creixen, la SL ix més barata.</p><div class="cite"><small>La dada</small>Impost sobre Societats: en general, el 25 %; les empreses noves, menys.</div><div class="reply"><b>Rèplica.</b> Si diuen «la gestoria costa»: molts autònoms també en paguen una.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · preparació</p>
+  <h1>Clients i socis <span style="font-size:14pt;color:var(--color-ink-mute)">· Obri B</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Per a una boda o una festa de carrer, el client mira <strong>el preu i que sone bé</strong>, no si posa SL. I en una CB, Nil i Rita també firmen un contracte que diu qui posa què. Si va bé, <strong>sempre poden passar a SL</strong> més avant. <strong>Per tant</strong>, que comencen xicotet.</p><div class="cite"><small>L'exemple</small>Molts negocis comencen com a autònoms i es fan SL quan creixen.</div><div class="reply"><b>Rèplica.</b> Si diuen «Nil té 2/3 dels vots»: justament. En una CB poden pactar que manen igual.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Un ajuntament o una comissió de festes contracta més tranquil amb una <strong>empresa amb nom i NIF propi</strong>. I a la SL queda clar qui ha posat què: <strong>Nil 2.000 i Rita 1.000</strong>. Si un se'n va, ven les participacions i Ressò continua. <strong>Per tant</strong>, la SL dona seguretat a clients i socis.</p><div class="cite"><small>La dada</small>En una SL, cada soci vota segons el que ha posat: Nil, 2/3; Rita, 1/3.</div><div class="reply"><b>Rèplica.</b> Si diuen «poden passar a SL després»: canviar costa papers i diners. Millor fer-ho bé des del principi.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · la pregunta</p>
+  <h1>Una pregunta per a l'altre bàndol</h1>
+  <p class="big2">Escriu-la a la fitxa, per a una ronda <strong>que no siga la teua</strong>. Demà es sortegen i la fa qui l'ha escrita.</p>
+  <ul class="steps">
+    <li><strong>Curta</strong> i amb una dada o un cas.</li>
+    <li>Que l'altre equip haja de contestar <strong>«qui paga»</strong>, <strong>«quant»</strong> o <strong>«què passa si…»</strong>.</li>
+  </ul>
+  <div class="calc">Exemple: «Si Ressò, SL tanca amb 5.000 € de deute i un capital d'1 €, quant han de pagar Nil i Rita?»</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · fins demà</p>
+  <h1>Per a demà</h1>
+  <div class="copy"><b class="k">A la llibreta</b>Demà: el debat. Porta la fitxa <strong>signada</strong>. Cadascú parla una vegada i és jutge a totes les rondes.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

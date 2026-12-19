@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quan una empresa és una persona · el debat — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Quan una empresa és una persona · el debat (55 min) · puntua, R2</h1>
+  <ol class="guide">
+    <li><strong>Equips (3').</strong> Per sorteig, meitat A (CB) i meitat B (SL). Cada meitat fa <strong>4 equips de 3</strong>, un per ronda. Cada equip té tres papers: <strong>argument</strong>, <strong>dada</strong> i <strong>rèplica</strong>.</li>
+    <li><strong>Explicació (5').</strong> Diapos 3-6.</li>
+    <li><strong>Preparació (12').</strong> Diapos 7-10, 2 minuts cadascuna. Després, cada equip ho passa a la fitxa amb les seues paraules.</li>
+    <li><strong>Debat (18').</strong> Diapos 11-14, 4 minuts per ronda: argument i dada (1'30"), l'altre equip (1'30"), rèpliques (30" + 30").</li>
+    <li><strong>Tancament (7').</strong> Diapo 15: vot lliure.</li>
+  </ol>
+  <p class="note"><strong>R2 en esta SA.</strong> «Fonamentació» es puntua amb <strong>la dada o l'exemple</strong> en lloc de l'article: un 3 és per a qui diu una dada correcta i què vol dir <strong>per a Nil i Rita</strong>. És una adaptació de <code>r2-debat.md</code> per a esta SA.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>R2 adaptada · per a puntuar en directe</h1>
+  <table class="r">
+    <tr><th>Criteri</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><td>Fonamentació ×2</td><td>Cap dada ni exemple</td><td>Dada errònia o que no ve al cas</td><td>Dada correcta, sense lligar-la a Ressò</td><td>Dada correcta i què vol dir per a Nil i Rita</td></tr>
+    <tr><td>Estructura ×1</td><td>Opinió sense estructura</td><td>Afirmació sense suport</td><td>Afirmació amb suport, sense conclusió</td><td>Afirmació, dada i «per tant» lligat al cas</td></tr>
+    <tr><td>Rèplica ×1</td><td>No respon</td><td>Repetix el seu argument</td><td>Respon de manera genèrica</td><td>Respon l'argument concret amb una dada</td></tr>
+    <tr><td>Respecte del rol ×1</td><td>Abandona la posició</td><td>La barreja amb l'opinió pròpia</td><td>La manté amb alguna fuga</td><td>La defensa bé, la compartisca o no</td></tr>
+  </table>
+  <p class="note">Nota = (suma / 15) × 10.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat</p>
+  <h1>La pregunta de hui</h1>
+  <p class="q">«Per a muntar Ressò: autònoms en una CB, o una SL?»</p>
+  <p class="big">Nil posa 2.000 €, Rita 1.000 € i el banc en deixa 3.000. Rita té un cotxe pagat i un sou de mitja jornada. Què els convé més?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · les dues postures</p>
+  <h1>Dues respostes, totes dues de negoci</h1>
+  <div class="two">
+    <div class="side"><h2><span class="tag">A</span>Una CB</h2>
+      <p class="slogan">«Comença xicotet, barat i ràpid.»</p>
+      <p style="font-size:17pt">Primer, que el negoci funcione. Si creix, ja faran la SL.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>Una SL</h2>
+      <p class="slogan">«Que el negoci no et coste el cotxe.»</p>
+      <p style="font-size:17pt">Si va malament, que perden el que hi han posat i prou.</p></div>
+  </div>
+  <p class="note"><strong>Et toca per sorteig.</strong> Defensar el que no compartixes també puntua.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · com funciona</p>
+  <h1>4 rondes, 8 equips, 3 papers</h1>
+  <table class="t"><tr><td>Ronda 1</td><td>Quant costa començar?</td><td>4 min</td></tr><tr><td>Ronda 2</td><td>I si va malament?</td><td>4 min</td></tr><tr><td>Ronda 3</td><td>Papers i impostos?</td><td>4 min</td></tr><tr><td>Ronda 4</td><td>Clients i socis</td><td>4 min</td></tr></table>
+  <div class="roles">
+    <div><b>1 · Argument</b>Diu què pensa l'equip i per què.</div>
+    <div><b>2 · Dada</b>Diu una dada o un exemple i <strong>què vol dir per a Nil i Rita</strong>.</div>
+    <div><b>3 · Rèplica</b>Respon el que acaba de dir l'altre equip.</div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · plantilles</p>
+  <h1>Com es diu</h1>
+  <div class="frame"><h2>Argument</h2>Nosaltres pensem que <u></u> perquè <u></u>. Per tant, <u></u>.</div>
+  <div class="frame"><h2>Dada</h2>La dada és que <u></u>. Per a Nil i Rita, això vol dir que <u></u>.</div>
+  <div class="frame"><h2>Rèplica</h2>Heu dit que <u></u>. Però <u></u>. Per tant, <u></u>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · preparació · copia el teu</p>
+  <h1>Quant costa començar? <span style="font-size:14pt;color:var(--color-ink-mute)">· Obri A</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Com a autònoms en una CB, Nil i Rita comencen <strong>demà</strong>: alta en línia, sense notari ni Registre. Cada euro que no gasten en papers el gasten en equip. <strong>Per tant</strong>, per a començar xicotet, la CB és millor.</p><div class="cite"><small>La dada</small>Alta d'autònom: un tràmit en línia, en un dia. El primer any, quota reduïda.</div><div class="reply"><b>Rèplica.</b> Si diuen «la SL es fa amb 1 €»: el capital és 1 €, però el notari, el Registre i la gestoria es paguen igual.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Una SL ja no demana 3.000 €: es pot fer <strong>des d'1 €</strong>. El notari i el Registre costen uns centenars d'euros, <strong>una vegada</strong>. Un sol estiu dolent pot costar-ne milers. <strong>Per tant</strong>, el cost de la SL és xicotet al costat del risc.</p><div class="cite"><small>La dada</small>Capital mínim de la SL: 1 € (abans, 3.000 €).</div><div class="reply"><b>Rèplica.</b> Si diuen «és més ràpid»: un parell de setmanes de diferència no importen si l'equip encara no ha arribat.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · preparació · copia el teu</p>
+  <h1>I si va malament? <span style="font-size:14pt;color:var(--color-ink-mute)">· Obri B</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>El banc no és ingenu: a una SL nova i sense béns li demanarà que <strong>Nil i Rita avalen</strong> el préstec. Si va malament, paguen igual. <strong>Per tant</strong>, la SL no els protegix del deute més gran.</p><div class="cite"><small>La dada</small>El préstec del banc (3.000 €) és la meitat de tot el que necessita Ressò.</div><div class="reply"><b>Rèplica.</b> Si diuen «la SL protegix»: només dels proveïdors. I si el capital és 1 €, els socis responen igualment fins a 3.000 €.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Si Ressò tanca debent <strong>1.500 €</strong> al proveïdor de llums, com a SL el proveïdor cobra <strong>de la societat</strong>. Rita no perd el cotxe ni el sou. En una CB, sí. <strong>Per tant</strong>, la SL protegix el que és seu.</p><div class="cite"><small>L'exemple</small>Una autònoma paga els deutes amb tot el que té i tindrà. Exemple: Marta i la floristeria, 6.000 €.</div><div class="reply"><b>Rèplica.</b> Si diuen «el banc demana aval»: només per al préstec. Els proveïdors, els lloguers de furgoneta i les avaries queden dins de la SL.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · preparació · copia el teu</p>
+  <h1>Papers i impostos? <span style="font-size:14pt;color:var(--color-ink-mute)">· Obri A</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Una SL ha de portar comptabilitat i presentar els comptes <strong>cada any</strong>: gestoria cada mes. I l'autònom que guanya poc paga poc IRPF. <strong>Per tant</strong>, el primer any la SL és més cara.</p><div class="cite"><small>La dada</small>L'IRPF és progressiu: amb pocs beneficis, el percentatge és baix.</div><div class="reply"><b>Rèplica.</b> Si diuen «la SL paga un % fix»: això només compensa quan es guanya molt. Ressò, el primer any, guanyarà poc.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Si Ressò va bé, l'IRPF de Nil i Rita <strong>puja</strong> amb el que guanyen. La SL paga un <strong>% fix</strong>, i menys els primers anys. I els diners que es queden a l'empresa per a comprar equip no passen per l'IRPF dels socis. <strong>Per tant</strong>, si creixen, la SL ix més barata.</p><div class="cite"><small>La dada</small>Impost sobre Societats: en general, el 25 %; les empreses noves, menys.</div><div class="reply"><b>Rèplica.</b> Si diuen «la gestoria costa»: molts autònoms també en paguen una.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · preparació · copia el teu</p>
+  <h1>Clients i socis <span style="font-size:14pt;color:var(--color-ink-mute)">· Obri B</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Per a una boda o una festa de carrer, el client mira <strong>el preu i que sone bé</strong>, no si posa SL. I en una CB, Nil i Rita també firmen un contracte que diu qui posa què. Si va bé, <strong>sempre poden passar a SL</strong> més avant. <strong>Per tant</strong>, que comencen xicotet.</p><div class="cite"><small>L'exemple</small>Molts negocis comencen com a autònoms i es fan SL quan creixen.</div><div class="reply"><b>Rèplica.</b> Si diuen «Nil té 2/3 dels vots»: justament. En una CB poden pactar que manen igual.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Un ajuntament o una comissió de festes contracta més tranquil amb una <strong>empresa amb nom i NIF propi</strong>. I a la SL queda clar qui ha posat què: <strong>Nil 2.000 i Rita 1.000</strong>. Si un se'n va, ven les participacions i Ressò continua. <strong>Per tant</strong>, la SL dona seguretat a clients i socis.</p><div class="cite"><small>La dada</small>En una SL, cada soci vota segons el que ha posat: Nil, 2/3; Rita, 1/3.</div><div class="reply"><b>Rèplica.</b> Si diuen «poden passar a SL després»: canviar costa papers i diners. Millor fer-ho bé des del principi.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · ronda 1 de 4</p>
+  <h1>Quant costa començar?</h1>
+  <p class="q">Ronda 1: Quant costa començar?</p>
+  <table class="t"><tr><td>Obri</td><td>Equip A 1: argument i dada</td><td>1'30"</td></tr>
+  <tr><td>Contesta</td><td>Equip B 1: argument i dada</td><td>1'30"</td></tr>
+  <tr><td>Rèpliques</td><td>Una de cada equip</td><td>30" + 30"</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · ronda 2 de 4</p>
+  <h1>I si va malament?</h1>
+  <p class="q">Ronda 2: I si va malament?</p>
+  <table class="t"><tr><td>Obri</td><td>Equip B 2: argument i dada</td><td>1'30"</td></tr>
+  <tr><td>Contesta</td><td>Equip A 2: argument i dada</td><td>1'30"</td></tr>
+  <tr><td>Rèpliques</td><td>Una de cada equip</td><td>30" + 30"</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · ronda 3 de 4</p>
+  <h1>Papers i impostos?</h1>
+  <p class="q">Ronda 3: Papers i impostos?</p>
+  <table class="t"><tr><td>Obri</td><td>Equip A 3: argument i dada</td><td>1'30"</td></tr>
+  <tr><td>Contesta</td><td>Equip B 3: argument i dada</td><td>1'30"</td></tr>
+  <tr><td>Rèpliques</td><td>Una de cada equip</td><td>30" + 30"</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · ronda 4 de 4</p>
+  <h1>Clients i socis</h1>
+  <p class="q">Ronda 4: Clients i socis</p>
+  <table class="t"><tr><td>Obri</td><td>Equip B 4: argument i dada</td><td>1'30"</td></tr>
+  <tr><td>Contesta</td><td>Equip A 4: argument i dada</td><td>1'30"</td></tr>
+  <tr><td>Rèpliques</td><td>Una de cada equip</td><td>30" + 30"</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · tancament</p>
+  <h1>I ara, tu què triaries?</h1>
+  <p class="big">Ara vota el que penses de veres, no el que t'ha tocat: <strong>CB</strong> o <strong>SL</strong>?</p>
+  <p class="big">No hi ha una resposta única. Depén de <strong>quant arrisquen</strong>, de <strong>quants diners</strong> mouen i de <strong>quant pensen créixer</strong>.</p>
+  <p class="punch">Un bon emprenedor no tria la forma per moda: la tria pensant en qui perd què si va malament.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

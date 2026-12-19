@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concurs Jury Duty · profedeeconomia</title>
+<style>
+:root{
+  --color-bg:#fbf6ec;--color-paper:#fff;--color-bg-soft:#f8e8d0;--color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18;--color-ink-soft:#5c4a3d;--color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd;--color-line-soft:#efe2cb;
+  --color-terra:#c44e2c;--color-terra-deep:#9c3a1c;--color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c;--color-mustard-deep:#835f20;--color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f;--cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --measure-prose:66ch;--ease-soft:cubic-bezier(.32,.72,.16,1);
+  --ok:#1f6e3a;--ok-soft:#dcefe2;
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--color-terra);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:1rem;white-space:nowrap}
+.brand b{color:var(--color-terra);font-weight:600}.brand i{color:var(--color-mustard);font-style:normal;font-weight:600}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1.4rem;border-bottom:1px solid var(--color-line);background:var(--color-paper)}
+header.top h1{font-size:1.25rem;color:var(--cjd)}
+.actions{display:flex;gap:.5rem}
+.btn{border:1px solid var(--color-line);background:var(--color-paper);border-radius:6px;padding:.4rem .9rem;font-weight:500;transition:background .2s var(--ease-soft),transform .1s var(--ease-soft),border-color .2s}
+.btn:hover{background:var(--cjd-soft);border-color:var(--cjd)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--cjd);color:#fff;border-color:var(--cjd)}
+.btn.pri:hover{background:#3a2d75}
+.btn.sm{padding:.2rem .6rem;font-size:.85rem}
+
+/* scoreboard */
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;padding:.8rem 1.4rem;background:var(--color-bg-cream);border-bottom:1px solid var(--color-line)}
+.team{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;padding:.5rem .8rem;position:relative;overflow:hidden}
+.team .nm{font-size:.85rem;color:var(--color-ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .nm b{color:var(--cjd);margin-right:.35rem}
+.team .pt{font-family:var(--font-serif);font-size:2.1rem;line-height:1.1;color:var(--cjd);font-weight:500}
+.team .pt small{font-family:var(--font-sans);font-size:.8rem;color:var(--color-ink-mute);margin-left:.3rem}
+.team .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--color-mustard);transition:width .5s var(--ease-soft)}
+.team.lead{border-color:var(--color-mustard);box-shadow:inset 0 0 0 1px var(--color-mustard)}
+
+/* tabs */
+nav.tabs{display:flex;gap:.3rem;padding:.7rem 1.4rem 0;flex-wrap:wrap}
+nav.tabs button{border:1px solid var(--color-line);border-bottom:0;background:var(--color-bg-soft);border-radius:6px 6px 0 0;padding:.45rem .9rem;font-size:.9rem;color:var(--color-ink-soft)}
+nav.tabs button[aria-selected=true]{background:var(--color-paper);color:var(--cjd);font-weight:600;border-color:var(--cjd);border-bottom:2px solid var(--color-paper);margin-bottom:-1px}
+nav.tabs .n{font-family:var(--font-serif);margin-right:.3rem}
+
+main{overflow-x:auto;margin:0 1.4rem 2rem;background:var(--color-paper);border:1px solid var(--color-line);border-radius:0 6px 6px 6px;padding:1.4rem 1.8rem;min-height:55vh}
+main h2{font-size:1.7rem;color:var(--cjd);margin-bottom:.2rem}
+.sub{color:var(--color-ink-soft);margin:0 0 1.2rem;max-width:var(--measure-prose)}
+.max{font-size:.85rem;color:var(--color-ink-mute)}
+
+/* item list */
+.item{border:1px solid var(--color-line);border-radius:6px;padding:.8rem 1rem;margin-bottom:.7rem;background:var(--color-paper)}
+.item.cur{border-color:var(--cjd);box-shadow:0 0 0 2px var(--cjd-soft)}
+.q{font-size:1.35rem;font-family:var(--font-serif);margin:0 0 .5rem;line-height:1.3}
+.q .no{color:var(--color-terra);margin-right:.5rem;font-weight:600}
+.ans{margin:.4rem 0;padding:.5rem .8rem;border-left:4px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:0 6px 6px 0;font-size:1rem}
+.ans b{color:var(--color-mustard-deep)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+.chip{border:1.5px solid var(--color-line);background:var(--color-paper);border-radius:6px;padding:.3rem .7rem;font-size:.9rem;min-width:4.6rem;transition:background .15s var(--ease-soft),border-color .15s}
+.chip:hover{border-color:var(--cjd)}
+.chip[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.grow{flex:1}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:.5rem 0 1rem;display:grid;gap:.4rem;max-width:40rem}
+.steps li{background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:.55rem .9rem;font-size:1.2rem}
+.steps li b{color:var(--cjd);font-family:var(--font-serif);margin-right:.6rem}
+.steps.ok li{background:var(--ok-soft);border-color:var(--ok)}
+
+/* tables */
+table.t{border-collapse:collapse;width:100%;font-size:.95rem}
+table.t th{background:var(--cjd);color:#fff;font-weight:500;text-align:left;padding:.45rem .7rem}
+table.t td{border-bottom:1px solid var(--color-line);padding:.45rem .7rem;vertical-align:middle}
+table.t td.num{text-align:center}
+table.t tr.tot td{font-weight:600;background:var(--cjd-soft)}
+select.sel,input.txt{border:1px solid var(--color-line);border-radius:6px;padding:.3rem .5rem;background:var(--color-paper)}
+input.txt{width:100%}
+.dis{background:var(--color-line-soft);color:var(--color-ink-mute);text-align:center}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:.8rem;border:1px solid var(--color-line);border-radius:6px;padding:.4rem .9rem;background:var(--color-bg-cream)}
+.timer .tm{font-family:var(--font-mono);font-size:2.2rem;min-width:4.4ch;text-align:center;color:var(--cjd)}
+.timer .tm.end{color:var(--color-terra-deep)}
+.tmwrap{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:.6rem 0 1rem}
+
+/* teams grid in round 3 and 6 */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem}
+.tc{border:1px solid var(--color-line);border-radius:6px;padding:.7rem .8rem}
+.tc.on{border-color:var(--cjd);box-shadow:0 0 0 2px var(--cjd-soft)}
+.tc h3{font-size:1.05rem;margin-bottom:.4rem}
+.tc .row{margin-top:.4rem}
+.side{display:inline-block;padding:.1rem .6rem;border-radius:6px;font-size:.85rem;font-weight:600;background:var(--color-terra-soft);color:var(--color-terra-deep)}
+.side.d{background:var(--cjd-soft);color:var(--cjd)}
+
+/* case facts */
+.facts{margin:.5rem 0 1rem;padding-left:1.2rem;font-size:1.05rem;max-width:var(--measure-prose)}
+.facts li{margin-bottom:.3rem}
+
+/* setup & final */
+.setup{max-width:36rem}
+.setup label{display:block;margin:.6rem 0 .15rem;font-size:.85rem;color:var(--color-ink-soft)}
+.rank{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem;max-width:44rem}
+.rank li{display:grid;grid-template-columns:3rem 1fr auto;gap:1rem;align-items:center;border:1px solid var(--color-line);border-radius:6px;padding:.7rem 1rem;position:relative;overflow:hidden}
+.rank .pos{font-family:var(--font-serif);font-size:2rem;color:var(--color-mustard-deep)}
+.rank .tn{font-size:1.3rem;font-family:var(--font-serif)}
+.rank .tp{font-family:var(--font-serif);font-size:2rem;color:var(--cjd)}
+.rank li.first{background:var(--color-mustard-soft);border-color:var(--color-mustard)}
+.note{font-size:.9rem;color:var(--color-ink-mute);max-width:var(--measure-prose)}
+.warn{background:var(--color-terra-soft);border-left:4px solid var(--color-terra);padding:.5rem .8rem;border-radius:0 6px 6px 0;margin:.8rem 0;max-width:var(--measure-prose);font-size:.95rem}
+
+@media (max-width:900px){
+  html{font-size:16px}
+  .score{grid-template-columns:repeat(3,1fr)}
+  header.top h1{font-size:1rem}
+  main{padding:1rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header .actions,nav.tabs,.btn{display:none}}
+
+.qlist{margin:.4rem 0 1rem;padding-left:1.6rem;font-family:var(--font-serif);font-size:1.25rem;line-height:1.35;max-width:60rem}
+.qlist li{margin-bottom:.4rem}
+.okc{background:var(--ok-soft);color:var(--ok)}.koc{background:var(--color-terra-soft);color:var(--color-terra-deep)}
+.chip.big{font-size:1.05rem;padding:.5rem 1.1rem;min-width:6rem}
+.txt.big{font-family:var(--font-mono);font-size:1.8rem;letter-spacing:.35em;text-transform:uppercase;max-width:22rem}
+.mback{position:fixed;inset:0;background:rgba(42,31,24,.88);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:2rem 1rem;z-index:10}
+.mbox{background:var(--color-paper);border-radius:6px;padding:1.4rem 1.8rem;max-width:56rem;width:100%}
+
+.q.big{font-size:2rem;margin:1rem 0 1.2rem;max-width:60rem}
+.dots{display:flex;gap:.35rem;flex-wrap:wrap}
+.dot{width:2.1rem;height:2.1rem;border-radius:6px;border:1.5px solid var(--color-line);background:var(--color-paper);font-size:.85rem}
+.dot.cur{border-color:var(--cjd);background:var(--cjd);color:#fff}
+.dot.ok:not(.cur){background:var(--ok-soft);border-color:var(--ok)}
+.arow{display:grid;grid-template-columns:9rem 1fr;gap:1rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--color-line-soft)}
+.an{color:var(--cjd);font-family:var(--font-serif);font-weight:500}
+.pill{display:inline-block;padding:.3rem .8rem;border-radius:6px;background:var(--color-bg-cream);font-size:.95rem}
+.btn:disabled{opacity:.4;cursor:default}
+
+.cbox{border:1px solid var(--color-line);border-radius:6px;padding:.5rem .9rem;margin:.6rem 0;background:var(--color-bg-cream);max-width:60rem}
+.cbox summary{cursor:pointer;font-weight:600;color:var(--cjd)}
+.rule{border-left:4px solid var(--cjd);background:var(--cjd-soft);border-radius:0 6px 6px 0;padding:.6rem .9rem;margin:.6rem 0 1rem;max-width:60rem;font-size:1.05rem}
+.dot.wide{width:auto;padding:0 .8rem}
+
+.holdbtn{user-select:none;-webkit-user-select:none;touch-action:none}
+.wordbox{min-height:6rem;margin:.4rem 0 1rem;border:2px dashed var(--color-line);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.6rem}
+.wordbox:empty::before{content:"La paraula només es veu mentre es manté premut el botó";color:var(--color-ink-mute);font-size:.95rem}
+.wordbox b{font-family:var(--font-serif);font-size:2.6rem;color:var(--cjd);font-weight:500}
+.wordbox i{font-style:normal;color:var(--color-ink-soft)}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+  <h1>Concurs · Jury Duty</h1>
+  <div class="actions"><button class="btn sm" id="bReset" type="button">Torna a començar</button></div>
+</header>
+<section class="score" id="score" aria-label="Puntuació"></section>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Proves"></nav>
+<main id="main"></main>
+<div id="modal"></div>
+
+<script>
+'use strict';
+/* ---------- data ---------- */
+const VF=[
+ ['El jurat d\'un judici té 9 membres.','Vertader'],
+ ['Ser jurat és un dret, però també un deure.','Vertader (art. 6)'],
+ ['Cada part pot recusar fins a 4 candidats sense dir el motiu.','Vertader (art. 40)'],
+ ['Un fet contrari a l\'acusat es dona per provat amb 5 vots.','Fals: en calen 7 (art. 59)'],
+ ['Per a declarar algú culpable calen 7 vots.','Vertader (art. 60)'],
+ ['Un jurat pot alçar la mà i preguntar directament a un testimoni.','Fals: ho fa per escrit i a través del magistrat (art. 46)'],
+ ['La deliberació del jurat és secreta.','Vertader (art. 55)'],
+ ['Un jurat pot abstindre\'s de votar si no ho veu clar.','Fals: ningú pot abstindre\'s'],
+ ['Pot ser jurat una persona de 17 anys amb permís dels pares.','Fals: cal ser major d\'edat'],
+ ['El jurat ha d\'explicar en quines proves es basa.','Vertader (art. 61)']];
+const STEPS=[['P','El jurat llig el veredicte'],['Q','Es tria el jurat'],['R','Les parts fan les conclusions'],['S','El magistrat dicta la sentència'],['T','Declaren els testimonis i es presenten les proves'],['U','El jurat es retira a deliberar'],['V','Les parts fan les al·legacions inicials']];
+const ORDER=['Q','V','T','R','U','P','S'];
+const OBJ=[
+ ['«No va vore Marc agafar res, però està segura que és un lladre, veritat?»','S','Suggestiva: la pregunta ja porta la resposta dins (i barreja un fet amb una opinió).'],
+ ['«A quina hora va vore Marc entrar al pis?»','OK','Correcta: demana un fet que ha vist.'],
+ ['«Marc ha tingut multes de trànsit, no és cert?»','I','Irrellevant: les multes no tenen res a vore amb el cas.'],
+ ['«Vosté pensa que Laura és una mentidera?»','O','Opinió: no demana un fet que haja vist.'],
+ ['«Marc va entrar amb la seua pròpia clau, veritat?»','S','Suggestiva: indica la resposta que s\'espera.'],
+ ['«Què va vore des de la seua porta?»','OK','Correcta: pregunta oberta sobre un fet.']];
+const VOT=[
+ ['Fet contrari a l\'acusat: 6 sí, 3 no','No provat (en calen 7)'],
+ ['Fet contrari a l\'acusat: 7 sí, 2 no','Provat'],
+ ['Fet favorable a l\'acusat: 5 sí, 4 no','Provat (en calen 5)'],
+ ['Fet favorable a l\'acusat: 4 sí, 5 no','No provat'],
+ ['Culpabilitat: 7 culpable, 2 no culpable','Culpable (7 vots)'],
+ ['Culpabilitat: 6 culpable, 3 no culpable','Cap dels dos: es continua deliberant'],
+ ['Culpabilitat: 4 culpable, 5 no culpable','No culpable (5 vots)'],
+ ['Votació: 6 sí, 2 no i una persona diu «m\'abstinc»','No val: ningú pot abstindre\'s']];
+const FACTS=['1 d\'octubre: Marc se\'n va i torna una clau. En conserva una còpia.','El contracte és només a nom de Laura. Marc havia pagat tot octubre.','10 d\'octubre, Laura: «No vingues més sense avisar-me».','11 d\'octubre: Marc avisa que passarà l\'endemà. Ella no contesta.','12 d\'octubre, 18 h: Marc entra i agafa la consola i una jaqueta. Laura arriba a les 20 h.'];
+const WORDS=[['Martell','el del jutge'],['Balança','la justícia'],['Esposes',''],['Clau','la del cas de Marc'],['Lupa','la prova'],['Porta del pis','el cas de Marc'],['Consola de videojocs','el cas de Marc'],['Mòbil amb un missatge','el missatge del 10'],['Jutge amb toga',''],['Llibre de lleis','el BOE']];
+const ROUNDS=[
+ {id:'r1',t:'Veritat o mentida',max:10},{id:'r2',t:'Ordena el judici',max:'7 (+2)'},{id:'r3',t:'Dibuixa',max:2},
+ {id:'r4',t:'Objecció!',max:6},{id:'r5',t:'El recompte',max:8},{id:'r6',t:'La conclusió',max:12}];
+const N=5, KEY='concurs-jury-duty-v1';
+
+/* ---------- state ---------- */
+const AUTO=['r1','r2','r4','r5'];
+const K1=['V','V','V','F','V','F','V','F','F','V'];
+const K4=OBJ.map(o=>o[1]);
+const K5=['No provat','Provat','Provat','No provat','Culpable','Es continua deliberant','No culpable','No val'];
+const O5=[['Provat','No provat'],['Provat','No provat'],['Provat','No provat'],['Provat','No provat'],['Culpable','No culpable','Es continua deliberant'],['Culpable','No culpable','Es continua deliberant'],['Culpable','No culpable','Es continua deliberant'],['Val','No val']];
+const CFG={
+ r1:{n:VF.length,text:i=>VF[i][0],opts:()=>['V','F'],lab:{V:'Vertader',F:'Fals'},key:K1,expl:i=>VF[i][1]},
+ r4:{n:OBJ.length,text:i=>OBJ[i][0],opts:()=>['OK','S','O','I'],lab:{OK:'OK · es pot fer',S:'S · suggestiva',O:'O · demana una opinió',I:'I · irrellevant'},sl:{},key:K4,expl:i=>OBJ[i][2]},
+ r5:{n:VOT.length,text:i=>VOT[i][0],opts:i=>O5[i],lab:{},key:K5,expl:i=>VOT[i][1]}};
+const mk=v=>Array.from({length:N},()=>v());
+const blank=()=>({started:false,names:Array.from({length:N},(_,i)=>'Jurat '+(i+1)),tab:'r1',
+ ans:{r1:mk(()=>Array(VF.length).fill(null)),r2:mk(()=>''),r4:mk(()=>Array(OBJ.length).fill(null)),r5:mk(()=>Array(VOT.length).fill(null))},
+ sent:{r1:Array(N).fill(false),r2:Array(N).fill(false),r4:Array(N).fill(false),r5:Array(N).fill(false)},
+ when:Array(N).fill(0),done:{r1:false,r2:false,r4:false,r5:false},adj:{r1:Array(N).fill(0),r2:Array(N).fill(0),r4:Array(N).fill(0),r5:Array(N).fill(0)},
+ qi:{r1:0,r4:0,r5:0},rev:{r1:Array(VF.length).fill(false),r4:Array(OBJ.length).fill(false),r5:Array(VOT.length).fill(false)},wused:[],wcur:-1,sp:0,srev:Array(N).fill(false),r2first:-1,r3:Array(N).fill(0),r6:mk(()=>Array(N).fill(0)),sides:Array(N).fill(''),open:{}});
+let S; try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');S=sv&&sv.ans?Object.assign(blank(),sv):blank()}catch(e){S=blank()}
+let CUR=null; /* {r,t}: team answering now (not saved) */
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm2=s=>String(s).toUpperCase().replace(/[^A-Z]/g,'');
+function raw(r,t){ /* points from answers, before adjust */
+ if(r!=='r2'){const c=CFG[r];return S.ans[r][t].reduce((x,v,i)=>x+(S.rev[r][i]&&v===c.key[i]?1:0),0)}
+ if(!S.done[r])return 0;
+ if(r==='r2'){const a=norm2(S.ans.r2[t]);return ORDER.reduce((x,l,i)=>x+(a[i]===l?1:0),0)+(S.r2first===t?2:0)}
+ const c=CFG[r];return S.ans[r][t].reduce((x,v,i)=>x+(v===c.key[i]?1:0),0)}
+const allRev=r=>S.rev[r].every(Boolean);
+const pts=(r,t)=>(r==='r2'?S.done.r2:S.rev[r].some(Boolean))?Math.max(0,raw(r,t)+S.adj[r][t]):0;
+function totals(){
+ const per=[0,1,2,3,4,5].map(k=>Array.from({length:N},(_,t)=>{
+  if(k===0)return pts('r1',t);if(k===1)return pts('r2',t);if(k===2)return S.r3[t]===true?2:(+S.r3[t]||0);
+  if(k===3)return pts('r4',t);if(k===4)return pts('r5',t);
+  return S.srev[t]?S.r6[t].reduce((x,y,j)=>x+(j===t?0:y),0):0}));
+ return {per,sum:Array.from({length:N},(_,t)=>per.reduce((x,r)=>x+r[t],0))};
+}
+function correct(r){
+ if(r==='r2'){ /* first team with all 7 right, by send time */
+  const perf=S.names.map((_,t)=>t).filter(t=>S.sent.r2[t]&&ORDER.every((l,i)=>norm2(S.ans.r2[t])[i]===l)).sort((a,b)=>S.when[a]-S.when[b]);
+  S.r2first=perf.length?perf[0]:-1}
+ S.done[r]=true}
+
+/* ---------- timer ---------- */
+const T={left:0,run:false,int:null,ctx:null};
+function beep(){try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)();const o=T.ctx.createOscillator(),g=T.ctx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(T.ctx.destination);o.start();o.stop(T.ctx.currentTime+.5)}catch(e){}}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function tshow(){const e=document.getElementById('tm');if(e){e.textContent=fmt(T.left);e.className='tm'+(T.left===0?' end':'')}}
+function tset(s){clearInterval(T.int);T.run=false;T.left=s;tshow()}
+function ttoggle(){
+ if(T.run){clearInterval(T.int);T.run=false;return}
+ if(T.left<=0)return;T.run=true;
+ T.int=setInterval(()=>{T.left--;tshow();if(T.left<=0){clearInterval(T.int);T.run=false;beep()}},1000)}
+const timerHtml=(sec,label)=>`<div class="timer"><span class="tm" id="tm">${fmt(T.left||sec)}</span>
+ <button class="btn sm" data-a="tset" data-v="${sec}" type="button">${label||fmt(sec)}</button>
+ <button class="btn sm pri" data-a="ttoggle" type="button">Inicia / pausa</button></div>`;
+
+/* ---------- auto rounds: shared panel ---------- */
+const TITLES={r1:'1 · Veritat o mentida',r2:'2 · Ordena el judici',r4:'4 · Objecció!',r5:'5 · El recompte'};
+const SUBS={r1:'Una afirmació cada vegada: tots els equips contesten, després es revela i se sumen els punts. 1 punt cada una.',
+ r2:'Cada equip escriu les set lletres en ordre. 1 punt per lloc encertat, i +2 per al primer equip que envie l\'ordre correcte sencer.',
+ r4:'La testimoni és la veïna Amparo. Per a cada pregunta: <b>OK</b> es pot fer · <b>S</b> suggestiva · <b>O</b> demana una opinió · <b>I</b> irrellevant. 1 punt cada una.',
+ r5:'Són 9 jurats. Fet contrari a l\'acusat: <b>7</b> vots. Fet favorable: <b>5</b>. Culpable: <b>7</b>. No culpable: <b>5</b>. 1 punt cada una.'};
+function statusPanel(r){
+ return `<div class="tgrid" style="margin:1rem 0">${S.names.map((n,t)=>`<div class="tc${S.sent[r][t]?' on':''}"><h3>${esc(n)}</h3>
+  <p class="max" style="margin:0 0 .4rem">${S.sent[r][t]?'✓ Respostes enviades':'Encara no ha enviat'}</p>
+  ${S.done[r]?'':`<button class="btn sm${S.sent[r][t]?'':' pri'}" type="button" data-a="open" data-r="${r}" data-t="${t}">${S.sent[r][t]?'Revisa / canvia':'Respon'}</button>`}</div>`).join('')}</div>`}
+function stimulus(r){
+ if(r==='r2')return `<ul class="steps">${STEPS.map(s=>`<li><b>${s[0]}</b>${esc(s[1])}</li>`).join('')}</ul>`;
+ const c=CFG[r];return `<ol class="qlist">${Array.from({length:c.n},(_,i)=>`<li>${esc(c.text(i))}</li>`).join('')}</ol>`}
+function resultsTable(r){
+ const heads=S.names.map(n=>`<th class="num">${esc(n)}</th>`).join('');
+ let body;
+ if(r==='r2'){
+  body=`<tr><td><b>Ordre correcte</b></td><td class="num" colspan="${N}" style="font-family:var(--font-mono);letter-spacing:.3em">${ORDER.join('')}</td></tr>
+  <tr><td>Han escrit</td>${S.names.map((_,t)=>`<td class="num" style="font-family:var(--font-mono)">${esc(norm2(S.ans.r2[t])||'—')}</td>`).join('')}</tr>
+  <tr><td>Llocs encertats</td>${S.names.map((_,t)=>`<td class="num">${ORDER.reduce((x,l,i)=>x+(norm2(S.ans.r2[t])[i]===l?1:0),0)}${S.r2first===t?' <b title="El primer">+2</b>':''}</td>`).join('')}</tr>`}
+ else{const c=CFG[r];
+  body=Array.from({length:c.n},(_,i)=>!S.rev[r][i]?'':`<tr><td><b>${i+1}.</b> ${esc(c.text(i)).slice(0,70)}${c.text(i).length>70?'…':''}<div class="max">${esc(c.expl(i))}</div></td>`+
+   S.names.map((_,t)=>{const v=S.ans[r][t][i],ok=v===c.key[i];return `<td class="num ${ok?'okc':'koc'}">${v?esc((c.sl||c.lab)[v]||v):'—'} ${ok?'✓':'✗'}</td>`}).join('')+'</tr>').join('')+
+   `<tr><td><b>Respostes correctes</b></td>${S.names.map((_,t)=>`<td class="num">${S.ans[r][t].reduce((x,v,i)=>x+(v===c.key[i]?1:0),0)}</td>`).join('')}</tr>`}
+ const adj=`<tr><td>Ajust del professor <span class="max">(si una resposta raonada es pot admetre)</span></td>${S.names.map((_,t)=>`<td class="num"><button class="btn sm" type="button" data-a="adj" data-r="${r}" data-t="${t}" data-v="-1" aria-label="Lleva un punt a ${esc(S.names[t])}">−</button> <b>${S.adj[r][t]>0?'+':''}${S.adj[r][t]}</b> <button class="btn sm" type="button" data-a="adj" data-r="${r}" data-t="${t}" data-v="1" aria-label="Afig un punt a ${esc(S.names[t])}">+</button></td>`).join('')}</tr>`;
+ const tot=`<tr class="tot"><td>Punts de la prova</td>${S.names.map((_,t)=>`<td class="num">${pts(r,t)}</td>`).join('')}</tr>`;
+ return `<table class="t"><tr><th>${r==='r2'?'':'Pregunta'}</th>${heads}</tr>${body}${adj}${tot}</table>`}
+const CASEBOX=()=>`<details class="cbox" open><summary>El cas de Marc i Laura</summary><p class="max" style="margin:.3rem 0">Marc és acusat d'haver entrat al pis de Laura sense permís (violació de domicili). El jurat ha de decidir si és culpable.</p><ul class="facts" style="font-size:.95rem;margin:.3rem 0 0">${FACTS.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details>`;
+const CTX={
+ r4:()=>CASEBOX()+`<div class="rule"><b>Al judici declara la veïna Amparo Sanz, testimoni.</b> Una de les parts li fa estes preguntes i cal jutjar-les: <b>OK</b> es pot fer, perquè demana un fet que ha vist · <b>S</b> suggestiva, perquè la pregunta ja porta la resposta dins · <b>O</b> demana una opinió, no un fet · <b>I</b> irrellevant, no té res a vore amb el cas.</div>`,
+ r5:()=>`<div class="rule"><b>Les regles del jurat.</b> Són 9 jurats i ningú pot abstindre's. Un fet <b>contrari a l'acusat</b> es dona per provat amb <b>7</b> vots; un fet <b>favorable</b>, amb <b>5</b>. Per a declarar <b>culpable</b> calen <b>7</b> vots; per a <b>no culpable</b>, <b>5</b>. Si no s'arriba a cap de les xifres, es continua deliberant.</div>`};
+function vSeq(r){
+ const c=CFG[r],i=S.qi[r],rev=S.rev[r][i],key=c.key[i],opts=c.opts(i);
+ const dots=Array.from({length:c.n},(_,k)=>`<button type="button" class="dot${k===i?' cur':''}${S.rev[r][k]?' ok':''}" data-a="qgo" data-r="${r}" data-v="${k}" aria-label="Pregunta ${k+1}">${k+1}</button>`).join('');
+ const rows=S.names.map((n,t)=>{
+  const v=S.ans[r][t][i];let cell;
+  if(rev){const ok=v===key;cell=`<span class="${ok?'okc':'koc'} pill">${v?esc(c.lab[v]||v):'sense resposta'} ${ok?'✓ +1':'✗'}</span>`}
+  else if(v){cell=`<span class="pill">✓ ha respost</span> <button class="btn sm" type="button" data-a="unpick" data-r="${r}" data-t="${t}" data-i="${i}">Canvia</button>`}
+  else cell=opts.map(o=>`<button type="button" class="chip big" data-a="pick" data-r="${r}" data-t="${t}" data-i="${i}" data-v="${esc(o)}">${esc(c.lab[o]||o)}</button>`).join('');
+  return `<div class="arow"><b class="an">${esc(n)}</b><div class="chips" style="margin:0">${cell}</div></div>`}).join('');
+ const n=S.ans[r].filter(a=>a[i]).length;
+ const sum=allRev(r)?`<h3 style="margin:1.4rem 0 .6rem">Resum de la prova</h3>${resultsTable(r)}`:'';
+ return `<h2>${TITLES[r]}</h2><p class="sub">${SUBS[r]}</p>
+ ${CTX[r]?CTX[r]():''}
+ <div class="dots" role="group" aria-label="Preguntes">${dots}</div>
+ <p class="q big"><span class="no">${i+1}</span>${esc(c.text(i))}</p>
+ ${rows}
+ <div class="row" style="margin-top:1rem">
+  <button class="btn" type="button" data-a="qgo" data-r="${r}" data-v="${i-1}" ${i===0?'disabled':''}>← Anterior</button>
+  ${rev?'':`<button class="btn pri" type="button" data-a="reveal" data-r="${r}">Revela la resposta (${n} de ${N} han respost)</button>`}
+  <button class="btn${rev?' pri':''}" type="button" data-a="qgo" data-r="${r}" data-v="${i+1}" ${i===c.n-1?'disabled':''}>Següent →</button>
+ </div>
+ ${rev?`<div class="ans"><b>Resposta: ${esc(c.lab[key]||key)}.</b> ${esc(c.expl(i))}</div>`:''}${sum}`}
+function vAuto(r){
+ const done=S.done[r],sent=S.sent[r].filter(Boolean).length;
+ return `<h2>${TITLES[r]}</h2><p class="sub">${SUBS[r]}</p>`+stimulus(r)+
+ `<h3 style="margin-top:1.2rem">Respostes dels equips</h3>`+statusPanel(r)+
+ (done?`<div class="row" style="margin-bottom:.8rem"><h3>Correcció</h3><button class="btn sm" type="button" data-a="undone" data-r="${r}">Reobri la prova</button></div>${resultsTable(r)}`
+ :`<button class="btn pri" type="button" data-a="correct" data-r="${r}">Corregix la prova (${sent} de ${N} han enviat)</button>`)}
+
+/* ---------- modal: a team answers ---------- */
+function modalHtml(){
+ if(!CUR)return '';
+ const {r,t}=CUR,n=S.names[t];let form;
+ if(r==='r2'){
+  form=`<ul class="steps">${STEPS.map(s=>`<li><b>${s[0]}</b>${esc(s[1])}</li>`).join('')}</ul>
+  <label for="o2" class="max">Escriviu les set lletres, de primer a últim (p. ex. PQRSTUV)</label>
+  <input class="txt big" id="o2" data-a="r2in" maxlength="14" autocomplete="off" value="${esc(S.ans.r2[t])}">`}
+ else{const c=CFG[r];
+  form=Array.from({length:c.n},(_,i)=>`<div class="item"><p class="q"><span class="no">${i+1}</span>${esc(c.text(i))}</p><div class="chips">`+
+   c.opts(i).map(o=>`<button type="button" class="chip big" aria-pressed="${S.ans[r][t][i]===o}" data-a="ans" data-i="${i}" data-v="${esc(o)}">${esc(c.lab[o]||o)}</button>`).join('')+'</div></div>').join('')}
+ return `<div class="mback"><div class="mbox" role="dialog" aria-modal="true" aria-label="Respostes de ${esc(n)}">
+  <div class="row"><h2 class="grow">${esc(n)} · ${TITLES[r]}</h2><button class="btn" type="button" data-a="close">Tanca sense enviar</button></div>
+  ${form}<p style="margin-top:1rem"><button class="btn pri" type="button" data-a="send">Envia les respostes</button></p></div></div>`}
+function renderModal(){const m=document.getElementById('modal');m.innerHTML=modalHtml();if(CUR){const f=m.querySelector('input');if(f&&!f.dataset.f){f.focus();f.dataset.f=1}}}
+
+/* ---------- manual rounds ---------- */
+function vRound3(){
+ return `<h2>3 · Dibuixa</h2><p class="sub">Una persona de l'equip dibuixa a la pissarra la paraula que veu mentre manté premut el botó «Mantén premut per veure la paraula» (que no la veja ningú més: gira-li la pantalla). La resta de l'equip l'ha d'endevinar en 60 segons. Qui dibuixa no pot parlar ni escriure lletres. Encert: <b>2 punts</b>. Si no l'encerten, els altres equips poden apuntar una resposta, i el primer que l'encerte <b>roba 1 punt</b>.</p>
+ <div class="tmwrap">${timerHtml(60)}
+  <button class="btn" type="button" data-a="newword">Paraula nova</button>
+  <button class="btn pri holdbtn" type="button" data-hold="1" ${S.wcur<0?'disabled':''}>Mantén premut per veure la paraula</button>
+  <span class="max">${S.wcur<0?'Primer tria una paraula nova.':'Paraules usades: '+S.wused.length+' de '+WORDS.length}</span></div>
+ <div id="wordbox" class="wordbox" aria-live="polite"></div>
+ <div class="tgrid">${S.names.map((n,t)=>{const v=S.r3[t]===true?2:+S.r3[t]||0;return `<div class="tc"><h3>${esc(n)}</h3>
+ <div class="chips"><button class="chip" type="button" aria-pressed="${v===2}" data-a="r3" data-t="${t}" data-v="2">Encert propi · +2</button>
+ <button class="chip" type="button" aria-pressed="${v===1}" data-a="r3" data-t="${t}" data-v="1">Ha robat · +1</button></div></div>`}).join('')}</div>
+ <p class="note" style="margin-top:1rem">Si hi ha empat al final, cada equip empatat fa un torn extra de dibuix amb una targeta de reserva.</p>`}
+function sideOf(t){return S.sides[t]}
+function vRound6(){
+ const drawn=S.sides.some(Boolean),i=S.sp,sp=S.names[i];
+ const intro=`<h2>6 · La conclusió</h2><p class="sub">Cada equip fa la conclusió d'un minut davant del jurat: defensa o acusació de Marc. Han d'usar <b>almenys dos fets del cas</b> i no inventar res. Després els altres equips la puntuen.</p>`;
+ if(!drawn)return intro+CASEBOX()+`<p><button class="btn pri" type="button" data-a="sort">Sorteja defensa o acusació per a cada equip</button></p>`;
+ const dots=S.names.map((n,k)=>`<button type="button" class="dot wide${k===i?' cur':''}${S.srev[k]?' ok':''}" data-a="spgo" data-v="${k}">${esc(n)}</button>`).join('');
+ const rev=S.srev[i];
+ const raters=S.names.map((n,j)=>{if(j===i)return '';const v=S.r6[i][j];let cell;
+  if(rev)cell=`<span class="pill">${v||'—'} punts</span>`;
+  else if(v)cell=`<span class="pill">✓ ha puntuat</span> <button class="btn sm" type="button" data-a="unrate" data-s="${i}" data-r="${j}">Canvia</button>`;
+  else cell=[1,2,3].map(x=>`<button type="button" class="chip big" data-a="rate" data-s="${i}" data-r="${j}" data-v="${x}">${x}</button>`).join('');
+  return `<div class="arow"><b class="an">${esc(n)}</b><div class="chips" style="margin:0">${cell}</div></div>`}).join('');
+ const n=S.names.filter((_,j)=>j!==i&&S.r6[i][j]).length;
+ const tot=S.r6[i].reduce((x,y,j)=>x+(j===i?0:y),0);
+ return intro+`<div class="dots" role="group" aria-label="Equips">${dots}</div>
+ <p class="q big" style="margin-bottom:.4rem">Parla: <b>${esc(sp)}</b> <span class="side${sideOf(i)==='Defensa'?' d':''}">${sideOf(i)} de Marc</span></p>
+ <div class="tmwrap">${timerHtml(180,'Preparació 3:00')} <button class="btn sm" data-a="tset" data-v="60" type="button">Discurs 1:00</button></div>
+ ${CASEBOX()}
+ <div class="rule"><b>Com puntuen els altres equips.</b> <b>3</b>: usa dos fets del cas, no inventa res i acaba amb una frase clara. <b>2</b>: li falta una d'eixes coses. <b>1</b>: és vaga o inventa fets. Puntueu pel que s'ha dit, no per amistat.</div>
+ <h3 style="margin:1rem 0 .3rem">Puntuació dels altres equips</h3>${raters}
+ <div class="row" style="margin-top:1rem">
+  <button class="btn" type="button" data-a="spgo" data-v="${i-1}" ${i===0?'disabled':''}>← Anterior</button>
+  ${rev?'':`<button class="btn pri" type="button" data-a="srev" data-s="${i}">Mostra la puntuació (${n} de ${N-1} han puntuat)</button>`}
+  <button class="btn${rev?' pri':''}" type="button" data-a="spgo" data-v="${i+1}" ${i===N-1?'disabled':''}>Següent equip →</button>
+ </div>
+ ${rev?`<div class="ans"><b>${esc(sp)} fa ${tot} de 12 punts.</b></div>`:''}`}
+function vFinal(){
+ const {per,sum}=totals();
+ const pend=AUTO.filter(r=>r==='r2'?!S.done.r2:!allRev(r)).map(r=>TITLES[r].replace(/^\d · /,'')).concat(S.srev.every(Boolean)?[]:['La conclusió']);
+ const ord=sum.map((p,t)=>({t,p})).sort((a,b)=>b.p-a.p||a.t-b.t);
+ const top=ord[0].p, tied=ord.filter(o=>o.p===top);
+ return `<h2>Veredicte</h2><p class="sub">Classificació final, calculada amb les sis proves.</p>
+ ${pend.length?`<div class="warn">Encara no s'han acabat de corregir: ${pend.join(', ')}.</div>`:''}
+ ${tied.length>1&&top>0?`<div class="warn">Hi ha empat a dalt: ${tied.map(o=>esc(S.names[o.t])).join(' i ')}. Desempat: un torn extra de dibuix amb una targeta de reserva.</div>`:''}
+ <ol class="rank">${ord.map((o,i)=>`<li class="${o.p===top&&top>0?'first':''}"><span class="pos">${i+1}</span><span class="tn">${esc(S.names[o.t])}</span><span class="tp">${o.p}</span></li>`).join('')}</ol>
+ <table class="t" style="max-width:48rem"><tr><th>Equip</th>${ROUNDS.map((r,i)=>`<th class="num" title="${r.t}">P${i+1}</th>`).join('')}<th class="num">Total</th></tr>`+
+ S.names.map((n,t)=>`<tr><td>${esc(n)}</td>${per.map(r=>`<td class="num">${r[t]}</td>`).join('')}<td class="num"><b>${sum[t]}</b></td></tr>`).join('')+'</table>'}
+function vSetup(){return `<div class="setup"><h2>Preparació</h2><p class="sub">Poseu nom a cada jurat (també podeu deixar els que hi ha). Es guarda en este navegador i la puntuació no es perd si tanqueu la pàgina.</p>`+
+ S.names.map((n,i)=>`<label for="n${i}">Equip ${i+1}</label><input class="txt" id="n${i}" data-a="name" data-t="${i}" value="${esc(n)}" maxlength="24">`).join('')+
+ `<p style="margin-top:1.2rem"><button class="btn pri" type="button" data-a="start">Comença el concurs</button></p></div>`}
+
+const VIEWS={r1:()=>vSeq('r1'),r2:()=>vAuto('r2'),r3:vRound3,r4:()=>vSeq('r4'),r5:()=>vSeq('r5'),r6:vRound6,fin:vFinal};
+
+/* ---------- render ---------- */
+function render(){
+ const {sum}=totals(), best=Math.max(...sum), max=45;
+ document.getElementById('score').innerHTML=S.names.map((n,t)=>`<div class="team${best>0&&sum[t]===best?' lead':''}"><div class="nm"><b>${t+1}</b>${esc(n)}</div>
+  <div class="pt">${sum[t]}<small>punts</small></div><div class="bar" style="width:${Math.min(100,sum[t]/max*100)}%"></div></div>`).join('');
+ const tabs=document.getElementById('tabs');
+ if(!S.started){tabs.innerHTML='';document.getElementById('main').innerHTML=vSetup();return}
+ tabs.innerHTML=ROUNDS.map((r,i)=>`<button role="tab" type="button" aria-selected="${S.tab===r.id}" data-a="tab" data-v="${r.id}"><span class="n">${i+1}</span>${r.t}</button>`).join('')+
+  `<button role="tab" type="button" aria-selected="${S.tab==='fin'}" data-a="tab" data-v="fin">Veredicte</button>`;
+ document.getElementById('main').innerHTML=VIEWS[S.tab]();tshow();renderModal();save();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='tab'){S.tab=b.dataset.v;tset(0)}
+else if(a==='pick'){S.ans[b.dataset.r][+b.dataset.t][+b.dataset.i]=b.dataset.v}
+ else if(a==='unpick'){S.ans[b.dataset.r][+b.dataset.t][+b.dataset.i]=null}
+ else if(a==='reveal'){S.rev[b.dataset.r][S.qi[b.dataset.r]]=true}
+ else if(a==='qgo'){const r=b.dataset.r,v=+b.dataset.v;if(v>=0&&v<CFG[r].n)S.qi[r]=v}
+ else if(a==='rate'){S.r6[+b.dataset.s][+b.dataset.r]=+b.dataset.v}
+ else if(a==='unrate'){S.r6[+b.dataset.s][+b.dataset.r]=0}
+ else if(a==='srev'){S.srev[+b.dataset.s]=true}
+ else if(a==='spgo'){const v=+b.dataset.v;if(v>=0&&v<N)S.sp=v}
+ else if(a==='newword'){let free=WORDS.map((_,k)=>k).filter(k=>!S.wused.includes(k));if(!free.length){S.wused=[];free=WORDS.map((_,k)=>k)}const k=free[Math.floor(Math.random()*free.length)];S.wcur=k;S.wused.push(k)}
+ else if(a==='open'){CUR={r:b.dataset.r,t:+b.dataset.t}}
+ else if(a==='close'){CUR=null}
+  else if(a==='send'){const {r,t}=CUR;
+  if(r==='r2'){S.ans.r2[t]=document.getElementById('o2').value}
+  const miss=r==='r2'?(norm2(S.ans.r2[t]).length<7):S.ans[r][t].some(v=>!v);
+  if(miss&&!confirm('Falten respostes. Vols enviar igualment?'))return;
+  S.sent[r][t]=true;S.when[t]=Date.now();CUR=null}
+ else if(a==='correct'){correct(b.dataset.r)}
+ else if(a==='undone'){S.done[b.dataset.r]=false;if(b.dataset.r==='r2')S.r2first=-1}
+ else if(a==='adj'){const r=b.dataset.r,t=+b.dataset.t;S.adj[r][t]+=+b.dataset.v}
+ else if(a==='r3'){const t=+b.dataset.t,v=+b.dataset.v,c=S.r3[t]===true?2:+S.r3[t]||0;S.r3[t]=c===v?0:v}
+ else if(a==='tset'){tset(+b.dataset.v);return tshow()}
+ else if(a==='ttoggle'){return ttoggle()}
+ else if(a==='sort'){const p=['Defensa','Defensa','Defensa','Acusació','Acusació'];for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}S.sides=p}
+ else if(a==='start'){S.started=true}
+ else return;
+ render();
+});
+document.addEventListener('change',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ if(b.dataset.a==='r6'){S.r6[+b.dataset.s][+b.dataset.r]=+b.value;render()}
+});
+document.addEventListener('input',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ if(b.dataset.a==='name'){S.names[+b.dataset.t]=b.value||('Jurat '+(+b.dataset.t+1));
+  document.getElementById('score').querySelectorAll('.nm')[+b.dataset.t].innerHTML=`<b>${+b.dataset.t+1}</b>${esc(S.names[+b.dataset.t])}`;save()}
+ else if(b.dataset.a==='r2in'){S.ans.r2[CUR.t]=b.value;S.sent.r2[CUR.t]=false}
+});
+/* hold to see the word: shown only while pressed */
+const holdShow=on=>{const w=document.getElementById('wordbox');if(!w)return;
+ w.innerHTML=on&&S.wcur>=0?`<b>${esc(WORDS[S.wcur][0])}</b>${WORDS[S.wcur][1]?`<i>${esc(WORDS[S.wcur][1])}</i>`:''}`:''};
+document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-hold]')&&!e.target.closest('[disabled]'))holdShow(true)});
+['pointerup','pointercancel','pointerleave','blur'].forEach(ev=>window.addEventListener(ev,()=>holdShow(false),true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.closest&&e.target.closest('[data-hold]')){e.preventDefault();if(!e.repeat)holdShow(true)}});
+document.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')holdShow(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CUR){CUR=null;render()}});
+document.getElementById('bReset').addEventListener('click',()=>{
+ if(confirm('Vols esborrar tota la puntuació i les respostes i tornar a començar?')){S=blank();CUR=null;tset(0);save();render()}
+});
+render();
+</script>
+</body>
+</html>

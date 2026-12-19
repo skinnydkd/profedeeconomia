@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA3 · Apunts — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.steps li{font-size:16pt}
+.law{border-left:4px solid var(--cjd);background:var(--cjd-soft);padding:2.5mm 5mm;border-radius:0 6px 6px 0;
+  font-family:var(--font-serif);font-size:14.5pt;line-height:1.38;margin:0 0 3mm}
+.law small{display:block;font-family:var(--font-sans);font-size:10pt;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--cjd)}
+.law.b{border-left-color:var(--color-terra);background:var(--color-terra-soft)}.law.b small{color:var(--color-terra-deep)}
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13.5pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:22%}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 8mm}
+.tl li{display:flex;gap:4mm;font-size:13.5pt;line-height:1.3;border-bottom:1px solid var(--color-line);padding:1.2mm 0}
+.tl li b{font-family:var(--font-serif);font-size:15pt;color:var(--cjd-ink);min-width:15mm}
+.tl li.es b{color:var(--color-terra-deep)}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Apunts de la SA3 · sessions 2 i 3</h1>
+  <ol class="guide">
+    <li><strong>Sessió 2 (diapos 2-12): Espanya i el sistema de l'ONU.</strong> La pregunta del cas, què és un organisme internacional, la cadena espanyola (CE 1.2, 93, 96.1 i la LO 10/1985), la línia del temps i els tres mons. Després, la Carta (2.1, 2.7, 57) i els dos convenis de Bretton Woods.</li>
+    <li><strong>Sessió 3 (diapos 13-22): la Unió Europea i el MEDE.</strong> Les set institucions, l'objectiu (3.3 TUE), els tipus de norma (288 TFUE), els dos mòbils, el MEDE (136.3 TFUE, art. 3 i 13.3) i el BOE de 2012.</li>
+    <li><strong>No es copia tot.</strong> Només els requadres grocs «A la llibreta». La resta es llig en veu alta i es comenta.</li>
+    <li><strong>Diapos «Comprova-ho» (11 i 20):</strong> 4 afirmacions, a mà alçada vertader o fals; la diapo següent dona la resposta amb l'article.</li>
+    <li><strong>La taula FMI · MEDE</strong> (diapo 22) és la clau de la fitxa del producte: es copia sencera.</li>
+  </ol>
+  <p class="note"><strong>Compte amb el 2012:</strong> el Memoràndum d'Espanya es va acordar a l'Eurogrup al juliol, abans que el Tractat del MEDE entrara en vigor; el MEDE va assumir després el finançament. Per això a classe diem «el MEDE negocia així» (art. 13.3), no «l'art. 13.3 es va aplicar a Espanya».</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 3 · El món que va eixir del 45</p>
+  <h1>Qui posa condicions a un estat, i d'on li ve?</h1>
+  <p class="big">Recorda el cas: Marènia rep diners amb una llista de condicions. I a l'estiu de 2012, Espanya va signar un <strong>Memoràndum d'Entesa</strong> per a rescatar els seus bancs.</p>
+  <ul class="steps">
+    <li>Qui és l'organisme que posa les condicions?</li>
+    <li>Quin <strong>tractat</strong> el va crear, i quan?</li>
+    <li>Quin <strong>article</strong> li dona la facultat de posar condicions?</li>
+  </ul>
+  <p class="note">Hui no discutim si les condicions eren justes. Això és el debat. Hui busquem <strong>d'on trau la facultat</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · la idea de partida</p>
+  <h1>Què és un organisme internacional</h1>
+  <ul class="steps">
+    <li>El creen <strong>uns quants estats</strong> amb un <strong>tractat</strong>: un acord escrit, amb nom, data i articles.</li>
+    <li>Només pot fer <strong>el que diu el seu tractat</strong>.</li>
+    <li>Cap estat hi és obligat si no ha volgut entrar: <strong>ha signat i ha ratificat</strong> el tractat.</li>
+  </ul>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Organisme internacional:</strong> organització creada per estats amb un tractat. Té només les facultats que li dona el tractat, i obliga només els estats que l'han signat.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · primer, Espanya</p>
+  <h1>Com entra Espanya en un organisme: la cadena</h1>
+  <div class="law"><small>Constitució · art. 1.2</small>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</div>
+  <div class="law"><small>Constitució · art. 93</small>Mediante <strong>ley orgánica</strong> se podrá autorizar la celebración de tratados por los que se atribuya a una organización o institución internacional el ejercicio de competencias derivadas de la Constitución. […]</div>
+  <div class="law"><small>Constitució · art. 96.1</small>Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno. […]</div>
+  <div class="copy"><b class="k">A la llibreta</b><strong>1.2</strong> el poble és sobirà → <strong>93</strong> les Corts, amb llei orgànica, autoritzen atribuir l'exercici de competències → <strong>96.1</strong> publicat al BOE, el tractat és dret espanyol.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · un exemple real</p>
+  <h1>Espanya entra a les Comunitats Europees (1985-1986)</h1>
+  <p class="big">Espanya no hi va entrar per decisió d'un ministre. Les Corts van aprovar una <strong>llei orgànica</strong>.</p>
+  <div class="law"><small>Llei orgànica 10/1985 · preàmbul</small>[…] procede, <strong>de acuerdo con lo previsto en el artículo 93 de la Constitución española</strong>, autorizar a tal efecto la prestación del consentimiento del Estado mediante la presente Ley Orgánica.</div>
+  <p class="note">Tractat d'adhesió signat el 12-6-1985; Espanya hi és des de l'1-1-1986.</p>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Atribuir l'exercici de competències és un acte de sobirania</strong>, no una renúncia: ho decidixen les Corts, que ha elegit el poble.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · la línia del temps · a la llibreta</p>
+  <h1>Del 1944 al 2012</h1>
+  <ul class="tl"><li class=""><b>1944</b><span>Bretton Woods: conveni del <strong>FMI</strong> i del <strong>Banc Mundial</strong> (22-7)</span></li><li class=""><b>1945</b><span>Carta de l'<strong>ONU</strong>: firmada el 26-6, en vigor el 24-10. El FMI naix el 27-12</span></li><li class=""><b>1949</b><span>Naix el <strong>Consell d'Europa</strong> (Estrasburg)</span></li><li class="es"><b>1955</b><span><strong>Espanya</strong> entra a l'ONU</span></li><li class=""><b>1957</b><span>Tractats de Roma: naix la <strong>CEE</strong></span></li><li class="es"><b>1958</b><span><strong>Espanya</strong> entra al FMI i al Banc Mundial</span></li><li class="es"><b>1977</b><span><strong>Espanya</strong> entra al Consell d'Europa</span></li><li class="es"><b>1978</b><span><strong>Constitució espanyola</strong>: art. 93</span></li><li class="es"><b>1986</b><span><strong>Espanya</strong> entra a les Comunitats Europees</span></li><li class=""><b>1992</b><span>Tractat de Maastricht: naix la <strong>Unió Europea</strong></span></li><li class="es"><b>2002</b><span>Bitllets i monedes en <strong>euros</strong></span></li><li class="es"><b>2012</b><span>Tractat del <strong>MEDE</strong> (2-2) · <strong>Espanya</strong>: rescat dels bancs</span></li></ul>
+  <p class="note">En <span style="color:var(--color-terra-deep);font-weight:600">terra</span>, el que fa Espanya. <strong>Compte:</strong> firmar el tractat i que l'organisme existisca no és el mateix dia. El text del FMI és més vell que la Carta; l'organisme, no.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · els tres mons · a la llibreta</p>
+  <h1>Cada organisme és d'un món</h1>
+  <table class="g"><tr><th></th><th>Sistema de l'ONU</th><th class="b">Unió Europea</th><th>Ni l'un ni l'altre</th></tr>
+  <tr><td>Qui</td><td>ONU · FMI · Banc Mundial</td><td>Parlament, Consell, Comissió, BCE…</td><td>MEDE · OMC</td></tr>
+  <tr><td>Tractat</td><td>Carta de San Francisco (1945) · convenis de Bretton Woods (1944)</td><td>TUE i TFUE</td><td>Tractat del MEDE (2012) · Acord de Marràqueix (1994)</td></tr>
+  <tr><td>Espanya hi és des de</td><td>1955 (ONU) · 1958 (FMI i BM)</td><td>1986</td><td>2012 (MEDE) · 1995 (OMC)</td></tr></table>
+  <p class="note" style="margin-top:4mm"><strong>El MEDE no és una institució de la Unió</strong>, encara que només el formen estats de l'euro: té el seu propi tractat.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · el sistema de l'ONU</p>
+  <h1>La Carta: iguals i sense ficar-se dins</h1>
+  <div class="law"><small>Carta de l'ONU · art. 2.1</small>La Organización está basada en el principio de la <strong>igualdad soberana</strong> de todos sus Miembros.</div>
+  <div class="law"><small>Carta de l'ONU · art. 2.7</small>Ninguna disposición de esta Carta autorizará a las Naciones Unidas a <strong>intervenir en los asuntos que son esencialmente de la jurisdicción interna</strong> de los Estados […].</div>
+  <div class="copy"><b class="k">A la llibreta</b><strong>2.1</strong> tots els estats són igual de sobirans · <strong>2.7</strong> l'ONU no es fica en els assumptes interns d'un estat.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · el sistema de l'ONU</p>
+  <h1>El FMI i el Banc Mundial: vinculats, no creats per la Carta</h1>
+  <div class="law"><small>Carta de l'ONU · art. 57.1</small>Los distintos organismos especializados establecidos por acuerdos intergubernamentales […] relativas a materias de carácter económico, social, cultural, educativo, sanitario, y otras conexas, <strong>serán vinculados con la Organización</strong> de acuerdo con las disposiciones del Artículo 63.</div>
+  <ul class="steps"><li>Cada organisme especialitzat té <strong>el seu propi tractat</strong>. Després es <strong>vincula</strong> a l'ONU (arts. 57 i 63).</li></ul>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Organisme especialitzat:</strong> creat amb el seu tractat i vinculat a l'ONU (arts. 57 i 63 de la Carta). Ex.: FMI, Banc Mundial.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · Bretton Woods · busquem una paraula</p>
+  <h1>«Condiciones» i «político»</h1>
+  <div class="two">
+    <div class="side"><h2>FMI · busca «condiciones»</h2><div class="cite"><small>Conveni del FMI · art. V, secció 3</small><strong>Condiciones que regularán el uso de los recursos generales del Fondo.</strong> […] que establezcan <strong>garantías adecuadas</strong> para el uso temporal de los recursos generales del Fondo.</div><p>El FMI <strong>pot posar condicions</strong> a qui li demana diners.</p></div>
+    <div class="side b"><h2>Banc Mundial · busca «político»</h2><div class="cite"><small>Conveni del BIRF · art. IV, secció 10</small><strong>Ni el Banco ni sus funcionarios se inmiscuirán en los asuntos políticos de los miembros</strong> […]. En sus decisiones, se regirán exclusivamente por consideraciones de tipo económico […].</div><p>I, alhora, presta «con arreglo a las condiciones siguientes» (art. III, secció 4).</p></div>
+  </div>
+  <div class="copy"><b class="k">A la llibreta</b>Com encaixa? <strong>Una condició pactada en un tractat que l'estat ha signat no és una intromissió, sinó el compliment del que l'estat va acceptar.</strong></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · comprova-ho · mà alçada</p>
+  <h1>Vertader o fals?</h1>
+  <ul class="vf"><li><b>1</b>L'ONU va crear el FMI amb la Carta.</li><li><b>2</b>Espanya va entrar a les Comunitats Europees amb una llei orgànica.</li><li><b>3</b>El FMI és més vell que l'ONU.</li><li><b>4</b>Un tractat publicat al BOE és dret espanyol.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · comprova-ho · respostes</p>
+  <h1>Vertader o fals: amb l'article</h1>
+  <ul class="vf"><li><b>F</b><span>L'ONU va crear el FMI amb la Carta. <em style="color:var(--color-ink-soft)">El FMI té el seu propi conveni (Bretton Woods, 1944) i es vincula a l'ONU pels arts. 57 i 63.</em></span></li><li><b>V</b><span>Espanya va entrar a les Comunitats Europees amb una llei orgànica. <em style="color:var(--color-ink-soft)">LO 10/1985, que cita l'art. 93 de la Constitució.</em></span></li><li><b>Mig</b><span>El FMI és més vell que l'ONU. <em style="color:var(--color-ink-soft)">El text, sí (juliol 1944). L'organisme naix el 27-12-1945, dos mesos després de l'ONU.</em></span></li><li><b>V</b><span>Un tractat publicat al BOE és dret espanyol. <em style="color:var(--color-ink-soft)">Art. 96.1 de la Constitució.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · la Unió Europea</p>
+  <h1>Set institucions, i cap més</h1>
+  <div class="law"><small>TUE · art. 13.1</small>Las instituciones de la Unión son: el <strong>Parlamento Europeo</strong>, el <strong>Consejo Europeo</strong>, el <strong>Consejo</strong>, la <strong>Comisión Europea</strong>, el <strong>Tribunal de Justicia</strong> de la Unión Europea, el <strong>Banco Central Europeo</strong>, el <strong>Tribunal de Cuentas</strong>.</div>
+  <ul class="steps"><li>El FMI <strong>no</strong> hi és. El Banc Mundial <strong>no</strong> hi és. El MEDE <strong>no</strong> hi és.</li>
+    <li>El <strong>BCE</strong> sí: és de la Unió i no té res a veure amb l'ONU.</li></ul>
+  <div class="copy"><b class="k">A la llibreta</b>Les <strong>7 institucions</strong> de la UE (art. 13.1 TUE): Parlament, Consell Europeu, Consell, Comissió, Tribunal de Justícia, BCE, Tribunal de Comptes.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · la Unió Europea</p>
+  <h1>Per a què servix: el mercat interior</h1>
+  <div class="law"><small>TUE · art. 3.3</small><strong>La Unión establecerá un mercado interior.</strong> Obrará en pro del desarrollo sostenible de Europa basado en un crecimiento económico equilibrado y en la estabilidad de los precios, en una economía social de mercado altamente competitiva […].</div>
+  <p class="big">Per això la Unió es fica en el teu mòbil: un mòbil comprat a qualsevol país de la Unió s'ha de poder usar i carregar igual a tot arreu.</p>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Objectiu de la UE</strong> que explica les normes del mòbil: el <strong>mercat interior</strong> (art. 3.3 TUE).</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · la Unió Europea</p>
+  <h1>La UE fa normes que t'obliguen a tu</h1>
+  <div class="law"><small>TFUE · art. 288</small>El <strong>reglamento</strong> […] será obligatorio en todos sus elementos y <strong>directamente aplicable</strong> en cada Estado miembro. La <strong>directiva</strong> obligará al Estado miembro destinatario <strong>en cuanto al resultado</strong> que deba conseguirse, dejando […] a las autoridades nacionales la elección de la forma y de los medios. […] Las recomendaciones y los dictámenes no serán vinculantes.</div>
+  <table class="g"><tr><th>Reglament</th><th class="b">Directiva</th><th>Decisió</th><th>Recomanació i dictamen</th></tr>
+  <tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">Obliga directament. No cal cap llei espanyola</td><td>Obliga al resultat. Espanya fa la seua norma (<strong>transposició</strong>)</td><td>Obliga només a qui va dirigida</td><td>No obliguen</td></tr></table>
+  <p class="note">Copia la taula.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · dos mòbils, dos camins · a la llibreta</p>
+  <h1>Reglament i directiva, al teu mòbil</h1>
+  <table class="g"><tr><th></th><th>Itinerància (roaming)</th><th class="b">Carregador comú</th></tr>
+  <tr><td>Norma de la UE</td><td>Reglament (UE) 2022/612</td><td>Directiva (UE) 2022/2380</td></tr>
+  <tr><td>Com arriba a Espanya</td><td><strong>Directament</strong>: cap norma espanyola</td><td>Espanya l'ha de <strong>transposar</strong></td></tr>
+  <tr><td>Norma espanyola</td><td>cap</td><td>Reial decret 442/2024</td></tr>
+  <tr><td>Què canvia per a tu</td><td>Uses el mòbil a França sense recàrrec</td><td>El mòbil nou porta USB tipus C</td></tr></table>
+  <p class="note" style="margin-top:3mm">Al preàmbul del Reial decret 442/2024 hi ha escrit «2022/2380»: ací el dret de la Unió es fa dret espanyol.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · el rescat</p>
+  <h1>El MEDE: d'on li ve posar condicions</h1>
+  <div class="law"><small>TFUE · art. 136.3</small>Los Estados miembros cuya moneda es el euro podrán establecer un mecanismo de estabilidad […]. La concesión de toda ayuda financiera necesaria con arreglo al mecanismo <strong>se supeditará a condiciones estrictas</strong>.</div>
+  <div class="law b"><small>Tractat del MEDE · art. 3</small>La finalidad del MEDE será movilizar fondos y proporcionar apoyo a la estabilidad, <strong>bajo una estricta condicionalidad</strong> […] a los miembros del MEDE que experimenten o corran el riesgo de experimentar graves problemas de financiación […].</div>
+  <div class="copy"><b class="k">A la llibreta</b>El <strong>MEDE</strong> (2012) presta als estats de l'euro amb <strong>condicions estrictes</strong>: art. 136.3 TFUE i art. 3 del seu tractat.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · el rescat</p>
+  <h1>Qui negocia les condicions: tres a la taula</h1>
+  <div class="law b"><small>Tractat del MEDE · art. 13.3</small>[…] el Consejo de Gobernadores encomendará a la <strong>Comisión Europea</strong> negociar con el miembro del MEDE en cuestión —en coordinación con el <strong>BCE</strong> y, cuando ello sea posible, conjuntamente con el <strong>FMI</strong>— un <strong>Memorándum de Entendimiento</strong> en el que se defina con precisión la condicionalidad […].</div>
+  <ul class="steps"><li><strong>Comissió</strong> i <strong>BCE</strong>: institucions de la Unió (art. 13.1 TUE).</li>
+    <li><strong>FMI</strong>: sistema de l'ONU. Hi és perquè <strong>el tractat el crida</strong>, no perquè siga europeu.</li></ul>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Memoràndum d'Entesa:</strong> document on s'escriuen les condicions del préstec del MEDE. El negocien Comissió, BCE i, si es pot, FMI (art. 13.3).</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · i ací, a Espanya</p>
+  <h1>El Memoràndum arriba al BOE</h1>
+  <div class="law"><small>Reial decret llei 24/2012 · preàmbul</small>[…] el programa de asistencia a España para la recapitalización del sector financiero, que nuestro país ha acordado en el seno del Eurogrupo y que se ha traducido, entre otros documentos, en la aprobación de un <strong>Memorando de Entendimiento</strong>.</div>
+  <ul class="steps"><li>El Memoràndum <strong>no és una llei espanyola</strong>: no el va votar el Congrés.</li>
+    <li>Per a complir-lo, el Govern fa una norma que <strong>sí</strong> va al BOE i que sí que t'obliga.</li>
+    <li>Hui eixa norma està <strong>derogada</strong>: el BOE ho diu dalt de tot. Mira sempre si una norma està en vigor.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · comprova-ho · mà alçada</p>
+  <h1>Vertader o fals?</h1>
+  <ul class="vf"><li><b>1</b>El BCE és un organisme de l'ONU.</li><li><b>2</b>Un reglament de la UE necessita una llei espanyola per a obligar-te.</li><li><b>3</b>El MEDE és una institució de la Unió Europea.</li><li><b>4</b>El FMI pot negociar un Memoràndum del MEDE.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · comprova-ho · respostes</p>
+  <h1>Vertader o fals: amb l'article</h1>
+  <ul class="vf"><li><b>F</b><span>El BCE és un organisme de l'ONU. <em style="color:var(--color-ink-soft)">És una de les set institucions de la Unió (art. 13.1 TUE).</em></span></li><li><b>F</b><span>Un reglament de la UE necessita una llei espanyola per a obligar-te. <em style="color:var(--color-ink-soft)">És directament aplicable (art. 288 TFUE). La directiva sí que es transposa.</em></span></li><li><b>F</b><span>El MEDE és una institució de la Unió Europea. <em style="color:var(--color-ink-soft)">Té el seu propi tractat (2012) i no és a la llista de l'art. 13.1 TUE.</em></span></li><li><b>V</b><span>El FMI pot negociar un Memoràndum del MEDE. <em style="color:var(--color-ink-soft)">Art. 13.3 del Tractat del MEDE: «cuando ello sea posible, conjuntamente con el FMI».</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Tancament · copia la taula sencera</p>
+  <h1>Dos organismes, dos mons</h1>
+  <table class="g"><tr><th></th><th>FMI</th><th class="b">MEDE</th></tr>
+  <tr><td>Tractat que el crea</td><td>Conveni del FMI, Bretton Woods, 1944</td><td>Tractat del MEDE, Brussel·les, 2-2-2012</td></tr>
+  <tr><td>De quin món</td><td>Sistema de l'ONU (Carta, arts. 57 i 63)</td><td>Cap: estats de l'euro. No és de la UE</td></tr>
+  <tr><td>Article de les condicions</td><td>Art. V, secció 3</td><td>Art. 3 i 12.1 · i art. 136.3 TFUE</td></tr>
+  <tr><td>Qui negocia</td><td>El mateix Fons</td><td>Comissió + BCE + (FMI) · art. 13.3</td></tr>
+  <tr><td>Espanya hi és des de</td><td>1958</td><td>2012</td></tr></table>
+  <p class="punch">Ningú no li va imposar condicions a Espanya des de fora: Espanya va signar un tractat que deia que n'hi hauria.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

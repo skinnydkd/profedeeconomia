@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persones físiques i jurídiques · Quan una empresa és una persona</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.sol{color:#2e6b3a;font-weight:600}
+.exp{border:1.5px solid var(--cjd);border-radius:6px;background:var(--cjd-soft);padding:2mm 4mm;margin:0 0 2mm;font-size:9.8pt;line-height:1.45}
+.exp p{margin:0 0 1mm}.exp p:last-child{margin:0}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:0 0 2mm}
+.two2 div{border:1.2px solid var(--color-line);border-radius:5px;background:var(--color-paper);padding:1.8mm 3mm;font-size:9.4pt;line-height:1.42}
+.two2 b.h{display:block;font-family:var(--font-serif);font-size:10.5pt;color:var(--cjd)}
+table.c{width:100%;border-collapse:collapse;font-size:9.3pt;margin:0 0 2mm;table-layout:fixed}
+table.c th,table.c td{border:1.2px solid var(--cjd);padding:1.1mm 1.8mm;text-align:left;vertical-align:middle}
+table.c th{background:var(--cjd);color:#fff;font-weight:600;line-height:1.25}
+table.c td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+table.c td.k{text-align:center;width:13%}
+table.c.tall td{height:17mm}
+table.c.cs td{height:8.6mm}
+.box{display:inline-block;width:3.4mm;height:3.4mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle}
+.fill{font-size:9.8pt;line-height:2.15}
+.lines div{height:6.8mm}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Quan una empresa és una persona · activitat</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Persones físiques i persones jurídiques</h1><div class="who"><div><b>Nom:</b></div><div><b>Grup:</b></div></div><h2 class="ex">1 · Què pots fer amb 17 anys? <span>llig i després contesta</span></h2><div class="exp"><p>Eres <b>persona</b> des que naixes amb vida, i ho eres fins que mors. Això ve amb dues capacitats distintes:</p></div><div class="two2"><div><b class="h">Capacitat jurídica</b>Poder <b>tindre</b> drets i deutes: ser propietari, heretar, tindre un compte. La té tothom des que naix, també un bebé.</div><div><b class="h">Capacitat d'obrar</b>Poder <b>fer-ho tu sol</b>, amb validesa: comprar, vendre, firmar. És plena als <b>18 anys</b>. Abans, els pares et representen, llevat de les coses de la vida corrent de la teua edat.</div></div><p class="en">Ona té <b>17 anys</b> i viu amb els seus pares. Marca què pot fer.</p><table class="c cs"><tr><th style="width:61%">Ona vol…</th><th class="k" style="font-size:8.2pt">Sí, sola</th><th class="k" style="font-size:8.2pt">Amb permís dels pares</th><th class="k" style="font-size:8.2pt">No: ho fan els pares o ha d'esperar als 18</th></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">a) Comprar-se un entrepà i una samarreta amb els seus diners.</td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">b) Ser propietària del pis que li ha deixat la seua iaia.</td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">c) Vendre eixe pis.</td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">d) Treballar els caps de setmana en un bar, de dia.</td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">e) Fer testament.</td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">f) Votar a les eleccions.</td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">g) Comprar un mòbil de 900 € a terminis.</td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td></tr><tr><td style="background:var(--color-paper);color:var(--color-ink);font-weight:400">h) Fer-se sòcia d'una associació juvenil.</td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td><td class="k"><span class="box"></span></td></tr></table><h2 class="ex">2 · I si s'emancipa? <span>un pas entremig</span></h2><div class="exp"><p>Des dels <b>16 anys</b>, amb el permís dels pares, et pots <b>emancipar</b>: per exemple, si vius pel teu compte i treballes. Aleshores fas la teua vida com un major d'edat, <b>però</b> fins als 18 encara necessites els pares per a demanar un préstec o per a vendre un pis, un negoci o una cosa de molt de valor.</p></div><p class="en">Ona s'emancipa als 17, lloga una habitació i treballa. Ara vol <b>llogar un pis</b> i <b>demanar un préstec de 6.000 € per a un cotxe</b>. Què pot fer sola i què no? Per què?</p><div class="lines"><div></div><div></div><div></div></div><p class="en">Per què creus que la llei deixa fer coses xicotetes als menors, però no les grans?</p><div class="lines"><div></div><div></div></div><div class="foot"><span>Quan una empresa és una persona · persones físiques i jurídiques · 1/2</span><span>Gira el full →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">Quan una empresa és una persona · activitat</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h2 class="ex">3 · Muntem una associació a l'institut <span>llig i després contesta</span></h2><div class="two2"><div><b class="h">Associació</b><b>Tres o més</b> persones s'unixen per a una finalitat <b>sense guanyar diners</b>: un club, una falla, una associació d'estudiants, una ONG. Firmen l'<b>acta fundacional</b> i els <b>estatuts</b> (nom, finalitat, quotes, qui mana). Existix <b>des de l'acta</b>. Inscriure-la al registre la fa pública i protegix els socis: <b>mentre no s'inscriu, els promotors responen dels deutes amb els seus béns</b>. Amb més de 14 anys la podeu crear amb el permís dels pares per escrit.</div><div><b class="h">Fundació</b><b>No té socis.</b> Algú (una persona o una empresa) posa un <b>patrimoni</b>, d'almenys 30.000 €, al servei d'una finalitat d'<b>interès general</b>: investigació, cultura, ajuda a qui ho necessita. La dirigix un <b>patronat</b>. Naix quan s'inscriu al Registre de Fundacions. Exemples: la Fundació «la Caixa» o la Fundació Josep Carreras.</div></div><p class="en">Amb el teu grup, inventeu una associació per a l'institut.</p><div class="fill">Nom: <span class="l" style="min-width:70mm"></span> · Finalitat: <span class="l" style="min-width:80mm"></span><br>Socis fundadors (mínim 3): <span class="l" style="min-width:140mm"></span><br>Quota: <span class="l" style="min-width:25mm"></span> € · Qui mana: <span class="l" style="min-width:110mm"></span></div><h2 class="ex">4 · Associació, fundació o SL? <span>completa la taula</span></h2><table class="c tall"><tr><th style="width:12%"></th><th>Per a què?</th><th>Qui la crea?</th><th>Des de quan existix?</th><th>Si deu diners, qui paga?</th><th>Què es fa amb el que sobra?</th></tr><tr><td>Associació</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Fundació</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>SL</td><td></td><td></td><td></td><td></td><td></td></tr></table><h2 class="ex">5 · El Club d'Escacs Peó <span>qui paga?</span></h2><p class="en">Cinc amigues firmen l'acta del <b>Club d'Escacs Peó</b> però <b>no el registren</b>. El club compra taulers per 600 € i només en té 150.</p><p class="en">a) El club existix?</p><div class="lines"><div></div></div><p class="en">b) Qui paga els 450 € que falten?</p><div class="lines"><div></div></div><p class="en">c) Què els hauria convingut fer, i per què?</p><div class="lines"><div></div><div></div></div><p class="rule" style="margin-top:2.5mm"><b>Paraules clau:</b> persona física ≠ persona jurídica · capacitat jurídica (tindre) ≠ capacitat d'obrar (fer-ho tu sol) · associació (socis, sense guanyar diners) ≠ fundació (patrimoni, sense socis) ≠ societat (socis que volen guanyar diners).</p><div class="foot"><span>Quan una empresa és una persona · persones físiques i jurídiques · 2/2</span><span></span></div></div>
+
+</body>
+</html>
