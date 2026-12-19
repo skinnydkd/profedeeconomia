@@ -16,8 +16,8 @@ Material interactivo para **proyectar**. Ábrelo y pon el navegador a pantalla c
 1. Elige **cuántos equipos** (de 2 a 6) y pulsa **Empieza**.
 2. Lee la pregunta en voz alta. Los equipos la escriben **en papel**, no la gritan.
 3. Pulsa **espacio** para revelar la respuesta y el «por qué».
-4. Da el punto con la tecla **1-6** del equipo, o con el botón **+**. La tecla **−** lo quita.
-5. **→** pasa a la siguiente. **←** vuelve atrás si hace falta repescarla.
+4. Da el punto con la tecla **1-6** del equipo, o con el botón **+**. El botón **−** lo quita.
+5. **→** pasa a la siguiente. **←** vuelve a la anterior si hace falta repetirla.
 
 | Tecla | Hace |
 |---|---|
@@ -45,16 +45,16 @@ los ítems, no. Si se memorizaran, el control dejaría de medir nada.
 
 ## Las trampas que hay plantadas
 
-Conviene no pasar de largo cuando caigan; son las que deciden aprobados.
+Cuando caigan, deteneos un rato en ellas: son las que deciden aprobados.
 
 | Ronda | Pregunta | La trampa |
 |---|---|---|
 | 2 | «Bien público = bien de titularidad pública» | **Falso.** Una cama de hospital la paga el Estado y es un bien privado de provisión pública |
 | 2 | «Si no produce nada, no tiene ningún coste» | **Falso.** Los costes fijos continúan; la pérdida es exactamente el coste fijo |
 | 2 | «Un punto dentro de la FPP es inalcanzable» | **Falso.** Es ineficiente. Dentro se podría producir más; fuera no se llega |
-| 3 | La harina del panadero / la harina de tu despensa | Mismo objeto, dos categorías. **El criterio es el uso** |
+| 3 | La harina del panadero / la harina de tu despensa | El mismo objeto, dos categorías. **El criterio es el uso** |
 | 3 | El móvil del repartidor | Lo mismo: de consumo para ti, de capital para quien trabaja con él |
-| 5 | Los 40 € del curso de guitarra | Coste hundido: continuar «porque ya lo he pagado» es el error clásico |
+| 5 | Los 40 € del curso de guitarra | Coste hundido: continuar «porque ya lo he pagado» es el error típico |
 
 ## Las tres sesiones antes del control
 
@@ -73,7 +73,7 @@ El **simulacro** se da para casa al acabar la sesión 2, con el solucionario ret
 - **Tres minutos de hoja en blanco.** Al empezar la clase: «escribid todo lo que recordéis de
   «Elegir es renunciar», sin mirar». Después comparan con el compañero y solo entonces abren el resumen. Es el
   método con más evidencia a favor y no cuesta ninguna preparación.
-- **El error de la semana.** Proyecta una respuesta mal hecha —inventada por ti— y que la corrijan
+- **El error de la semana.** Proyecta una respuesta mal hecha (inventada por ti) y que la corrijan
   en parejas. Corregir es más exigente que responder.
 - **Explícalo en treinta segundos.** Un alumno saca un concepto al azar y lo tiene que explicar sin decir
   tres palabras prohibidas que tú eliges. Funciona muy bien con «coste de oportunidad» sin decir

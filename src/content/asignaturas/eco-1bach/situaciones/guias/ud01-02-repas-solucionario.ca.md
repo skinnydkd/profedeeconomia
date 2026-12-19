@@ -10,25 +10,25 @@ slug: "asignaturas/eco-1bach/situaciones/guias/ud01-02-repas-solucionario.ca"
 
 No es reparteix a l'alumnat. Acompanya el dossier de repàs (4 pàgines). Economia · 1r de Batxillerat.
 
-## Per a què serveix este dossier
+## Per a què servix este dossier
 
 No és un resum ni un dossier d'exercicis més: eixos ja hi són (els resums i els dossiers d'exercicis de «Triar és renunciar» i de «Qui decidix què es produïx?»).
 
-És el pont entre estudiar i examinar-se: **què entra**, **recall actiu** (l'apartat 4) i **un
-simulacre amb el format exacte del control** (l'apartat 6). Pensat per a la sessió anterior al
-control, o per a donar-lo a casa amb el solucionari dels apartats 4 i 6 retingut fins que
+Fa de pont entre estudiar i examinar-se: **què entra**, **pràctica de recuperació** (l'apartat 4) i **un
+simulacre amb el format exacte del control** (l'apartat 6). Està pensat per a la sessió anterior al
+control, o per a fer-lo a casa. En eixe cas, el solucionari dels apartats 4 i 6 no es dona fins que
 l'hagen fet.
 
 Les dades numèriques de l'apartat 6 són **distintes** de les del control i de les del dossier
 de FPP de «Triar és renunciar» (blat/tomaca), a posta: memoritzar resultats no ha d'ajudar.
 
-## Com fer-lo servir en classe
+## Com fer-lo servir a classe
 
 | Moment | Què |
 |---|---|
 | 15 min | Apartats 1 i 2 en veu alta. Que marquen les casetes que **no** saben fer; eixa llista és el seu pla d'estudi |
 | 10 min | Apartat 3, el mapa. Projecta'l i que expliquen ells cada fila |
-| 15 min | Apartat 4 individual i en silenci. Després posada en comú d'on han fallat |
+| 15 min | Apartat 4 individual i en silenci. Després, posada en comú dels errors |
 | casa | Apartat 6 sencer, cronometrat |
 | 10 min (sessió següent) | Correcció de l'apartat 6 amb este solucionari |
 
@@ -42,7 +42,7 @@ el que es busca és que hi aparega **l'element clau que va en negreta**.
 | Terme | Definició |
 |---|---|
 | Escassetat | Els recursos són **limitats** i les necessitats, il·limitades. Per això cal **triar**, i tota tria té un cost |
-| Bé de capital | Bé que **serveix per a produir** altres béns o serveis i no es gasta en un sol ús: el forn del forner |
+| Bé de capital | Bé que **servix per a produir** altres béns o serveis i no es gasta en un sol ús: el forn del forner |
 | Bé intermedi | Bé que **s'incorpora a un altre producte i es transforma**: la farina del pa, el raïm del vi |
 | Bé públic | El poden **consumir diverses persones alhora sense excloure's**: l'enllumenat, la defensa. No és el mateix que un bé de titularitat pública |
 | Cost d'oportunitat | Valor de la **millor alternativa** a què renuncies quan tries. Només la millor, mai la suma de totes |
@@ -55,7 +55,7 @@ el que es busca és que hi aparega **l'element clau que va en negreta**.
 | Macroeconomia | Branca que estudia l'economia **en conjunt**: PIB, inflació, atur, creixement d'un país |
 | Les tres preguntes | **Què** produir, **com** produir-ho i **per a qui** produir-ho. Tota economia les ha de contestar |
 | Economia mixta | Sistema que combina **mercat i intervenció de l'Estat**. Hui totes les economies del món ho són |
-| Mà invisible | Metàfora d'Adam Smith: cadascú buscant el seu interés, els **preus** coordinen el mercat sense que ningú ho planifique |
+| Mà invisible | Metàfora d'Adam Smith: si cadascú busca el seu interés, els **preus** coordinen el mercat sense que ningú el planifique |
 | FPP | Corba que mostra les combinacions **màximes** de dos béns que es poden produir amb uns recursos i una tecnologia donats. És el dibuix de l'escassetat |
 | Creixement econòmic | **Augment de la producció** de béns i serveis d'un país al llarg del temps. Es mesura amb la variació del PIB i desplaça la FPP cap a fora |
 | Desenvolupament | Millora de les **condicions de vida** de la gent: salut, educació, igualtat, sostenibilitat. Es mesura amb l'IDH, no només amb el PIB |
@@ -76,8 +76,8 @@ El test resta com al control: **nota = (encerts − errors / 2) × 0,25**, mai p
 | 4 | **b.** S'està produint de manera ineficient | Dins de la corba hi ha recursos aturats o mal aprofitats: es podria produir més sense renunciar a res |
 | 5 | **b.** Economia normativa | «Hauria» és el senyal: hi ha un judici de valor |
 | 6 | **d.** El benefici | Els factors són terra, treball i capital. El benefici és el resultat, no un recurs |
-| 7 | **b.** Factors de producció | Al mercat de factors les famílies ofereixen i les empreses demanen |
-| 8 | **Fals** | Creixement no és desenvolupament: pot créixer el PIB i que la gent no visca millor |
+| 7 | **b.** Factors de producció | Al mercat de factors les famílies oferixen i les empreses demanen |
+| 8 | **Fals** | Creixement no és desenvolupament: pot créixer el PIB sense que la gent visca millor |
 
 ### B · Preguntes obertes — 5 punts
 
@@ -87,15 +87,15 @@ El test resta com al control: **nota = (encerts − errors / 2) × 0,25**, mai p
 |---|---|
 | Enunciar-les: **què** produir, **com** produir-ho, **per a qui** produir-ho | 0,5 |
 | Economia de mercat: les contesten **consumidors i empreses** a través dels **preus**. Es produïx el que la gent compra, de la manera més barata, i va a parar a qui el pot pagar | 0,5 |
-| Economia planificada: les contesta **l'Estat amb un pla**. Decidix què es fabrica, amb quins mitjans i com es reparteix | 0,5 |
+| Economia planificada: les contesta **l'Estat amb un pla**. Decidix què es fabrica, amb quins mitjans i com es repartix | 0,5 |
 
 #### B2 · Els agents econòmics · 1,5 punts
 
 | Element | Punts |
 |---|---|
-| **Famílies**: consumeixen i aporten els factors de producció | 0,3 |
-| **Empreses**: produeixen béns i serveis i contracten factors | 0,3 |
-| **Sector públic**: cobra impostos, proveeix béns públics, redistribuïx i regula | 0,3 |
+| **Famílies**: consumixen i aporten els factors de producció | 0,3 |
+| **Empreses**: produïxen béns i serveis i contracten factors | 0,3 |
+| **Sector públic**: cobra impostos, proveïx béns públics, redistribuïx i regula | 0,3 |
 | Dibuix del flux circular amb els **dos mercats** | 0,3 |
 | Les fletxes en els dos sentits: flux **real** i flux **monetari** | 0,3 |
 
@@ -136,7 +136,7 @@ Una cooperativa d'oli i vi. Dades de l'enunciat:
 
 #### C-b · Què s'observa
 
-El cost d'oportunitat **creix**, i ací es **dobla** a cada tram: 6 → 12 → 24 caixes. Per cada
+El cost d'oportunitat **creix**, i ací es **duplica** a cada tram: 6 → 12 → 24 caixes. Per cada
 bidó d'oli de més, la cooperativa renuncia cada vegada a més vi (0,3 → 0,6 → 1,2 caixes).
 
 Això s'anomena **llei del cost d'oportunitat creixent**, i és el que fa que la FPP siga
@@ -156,7 +156,7 @@ traslladen més, cal traure'n de bons per al vi.
 La frontera **pivota**, no es desplaça en paral·lel:
 
 - El punt **A (0 bidons, 90 caixes) no es mou**: si la cooperativa no fa oli, la premsa nova no li
-  serveix de res.
+  servix de res.
 - L'extrem de l'eix de l'oli se'n va **cap a la dreta** i tots els punts intermedis pugen.
 
 L'error típic és desplaçar tota la corba cap a fora: eixe seria el dibuix d'una millora que
@@ -179,5 +179,5 @@ afecta **els dos** béns.
 | C-d Pivot | 0,50 |
 | **Total** | **10,00** |
 
-El repartiment de B i C no és exactament el del control: ací es reparteix sobre els apartats que hi ha. Serveix per a orientar-los, no per a posar nota.
+El repartiment de B i C no és exactament el del control: ací es repartix sobre els apartats que hi ha. Servix per a orientar-los, no per a posar nota.
 

@@ -17,21 +17,20 @@ cuántas se hacen, cómo se hacen y quién se las queda?
 
 ## Por qué este caso
 
-- **Obliga a responder las tres preguntas.** Con un caso de consumo cualquiera se van al «para quién»;
-  con la vivienda tienen que decir también cuántas y cómo, que es donde se ve si han entendido el sistema.
-- **No quema nada.** La vivienda no la toca ninguna otra situación como caso; la lonja y la alcachofa las
-  necesitas para «La lonja de pescado».
-- **Les habla.** Tienen dieciséis años y ya oyen en casa lo que cuesta un alquiler. Cuando el tema les importa,
-  la posición asignada por sorteo les incomoda — y esa incomodidad es media clase.
-- **Ninguna posición es ridícula.** Las tres tienen argumentos defendibles en este caso concreto, cosa que no
-  pasaría con «quién debe producir las zapatillas».
+- **Obliga a responder las tres preguntas.** Con un caso de consumo se van al «para quién»;
+  con la vivienda tienen que decir también cuántas y cómo, y ahí se ve si han entendido el sistema.
+- **No gasta casos de otras situaciones.** Ninguna situación posterior usa la vivienda; la lonja y la alcachofa
+  se reservan para «La lonja de pescado».
+- **Les toca de cerca.** Ya oyen en casa lo que cuesta un alquiler, y defender una posición asignada por
+  sorteo les obliga a argumentar lo que quizá no piensan.
+- **Ninguna posición es ridícula.** Las tres tienen argumentos defendibles en este caso.
 
 Es un **supuesto de trabajo**, y así está escrito en la hoja: no hay datos reales de ningún municipio. No hace
 falta que los haya; lo que se discute es el mecanismo.
 
-## Dos relojes
+## Dos duraciones
 
-| | **50 min** — el protocolo entero | **25 min** — media sesión |
+| | **50 min**: protocolo entero | **25 min**: media sesión |
 |---|---|---|
 | Caso, sorteo y reparto de roles | 4 | 3 |
 | Preparación en grupo | 12 | 7 |
@@ -43,7 +42,7 @@ falta que los haya; lo que se discute es el mecanismo.
 | Retorno | 7 | 6 |
 
 La **ronda de vigencia** es la que da sentido al debate: *«tu sistema, hoy, dónde funciona y dónde no»*.
-Si vas corto de tiempo, es lo primero que quitaría, pero es lo que más les hace pensar.
+Si vas corto de tiempo, es la primera parte que puedes quitar, aunque es la que más les hace pensar.
 
 ## Cómo se reparte
 
@@ -83,20 +82,20 @@ Tres reglas, y solo tres:
 
 La moderación la haces tú y **no dices quién tiene razón**. El cronómetro, un alumno de fuera de los equipos.
 
-## El retorno (los 7 minutos que valen la sesión)
+## El retorno (7 minutos)
 
 Tres cosas, y en este orden:
 
 1. **Ningún equipo ha podido ganar en los tres criterios a la vez.** El mercado ha defendido eficiencia y
-   libertad y ha tenido que reconocer la equidad; la planificación, al revés. **Esto es exactamente por qué
-   todas las economías reales son mixtas**: no por tibieza, sino porque los criterios chocan.
+   libertad y ha tenido que reconocer la equidad; la planificación, al revés. **Por eso
+   todas las economías reales son mixtas**: los criterios chocan.
 2. **Las tres preguntas se pueden responder con mecanismos distintos.** Muchos habrán acabado diciendo «que
    construya el mercado y que el reparto lo corrija el Estado». Hazles ver que eso ya es una
    respuesta de economía mixta, y que la han construido ellos.
 3. **Positiva y normativa.** «Qué sistema produce más viviendas» tiene respuesta con datos. «Qué sistema
    es mejor» no: depende de cuánto pesa para ti cada criterio. Que se lleven esta frontera.
 
-Si el debate se te va hacia la política de partido —y se irá—, no lo pares en seco: recógelo aquí.
+Si el debate se te va hacia la política de partido (y se irá), no lo pares en seco: llévalo hacia esta idea.
 
 ## Rúbrica
 
@@ -108,8 +107,8 @@ Si el debate se te va hacia la política de partido —y se irá—, no lo pares
 | Respeto del rol | Se descuelga de la posición asignada | Defiende la posición | La defiende y, en la hoja, sabe decir dónde no está de acuerdo y por qué |
 
 Se puede valorar como **exposición oral y debate**; la observación de aula es de
-trabajo cooperativo: mira también quién hace funcionar el grupo sin hablar —la guardia de los datos y
-la anotación—.
+trabajo cooperativo: mira también quién hace funcionar el grupo sin hablar (la guardia de los datos y
+la anotación).
 
 ## Dónde enlaza
 

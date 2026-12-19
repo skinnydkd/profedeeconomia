@@ -1,27 +1,27 @@
 ---
 asignatura: eco-1bach
 material: ud03-dossier-costos
-title: "Dossier de costos, ingressos i llindar de rendibilitat · UD3 · solucionari"
+title: "Dossier de costos, ingressos i llindar de rendibilitat · Quant costa produir? · solucionari"
 tipo: solucionario
 lang: ca
 estado: publicado
 slug: "asignaturas/eco-1bach/situaciones/guias/ud03-dossier-costos-solucionario.ca"
 ---
 
-**No va al Drive de l'alumnat.** Acompanya `ud03-dossier-costos.pdf` (4 pàgines).
+No es reparteix a l'alumnat. Acompanya el dossier de costos (4 pàgines).
 Economia · 1r de Batxillerat.
 
 ## On encaixa
 
-Complementa, no repetix: la teoria és a `unitats/ud03-produccio/ud03-resum.pdf` i el cas guiat a
-`activitats/ud03-cas-paella.pdf`. Açò són **exercicis per a fer a casa**, per això cada bloc obri
-amb un exemple resolt. Mateixa empresa que el cas de l'obrador (`ud03-cas-obrador.pdf`) i que el
-dossier d'EDMN (`edmn-2bat/activitats/sa05-dossier-costos.pdf`): qui faça Empresa l'any que ve
+Complementa, no repetix: la teoria és al resum de «Quant costa produir?» i el cas guiat, al cas de la paella.
+Açò són **exercicis per a fer a casa**, per això cada bloc obri
+amb un exemple resolt. Mateixa empresa que el cas de l'obrador i que el
+dossier de costos d'EDMN: qui faça Empresa l'any que ve
 reconeixerà l'escenari.
 
-La **productivitat ja no és ací**: té dossier propi (`ud03-dossier-productivitat.pdf`).
+La **productivitat ja no és ací**: té dossier propi.
 
-Criteris de la UD3: **1.1, 1.4, 6.1**. Sabers: bloc 1, subbloc 1.3.
+Criteris de «Quant costa produir?»: **1.1, 1.4, 6.1**. Sabers: bloc 1, subbloc 1.3.
 
 | Entrega | Exercicis | Temps estimat a casa |
 |---|---|---|
@@ -47,14 +47,14 @@ Criteris de la UD3: **1.1, 1.4, 6.1**. Sabers: bloc 1, subbloc 1.3.
 
 | # | | Per què |
 |---|---|---|
-| 1 | Lloguer — **fix** | Es paga tanque o òbriga. |
-| 2 | Farina — **variable** | Només en gasta si fa coques. |
-| 3 | Sou fix de la dependenta — **fix** | Pactat per mes, no per coca. |
-| 4 | Electricitat del forn mentre cou — **variable** | Depén de les hores de forn. |
-| 5 | Assegurança — **fix** | Prima anual tancada. |
-| 6 | Caixes de cartó — **variable** | Una per coca que ix. |
-| 7 | Amortització de la pastadora — **fix** | La màquina es deprecia igual. |
-| 8 | Hores extres dels dies de festa — **variable** | Només es paguen si hi ha més feina. |
+| 1 | Lloguer: **fix** | Es paga tanque o òbriga. |
+| 2 | Farina: **variable** | Només en gasta si fa coques. |
+| 3 | Sou fix de la dependenta: **fix** | Pactat per mes, no per coca. |
+| 4 | Electricitat del forn mentre cou: **variable** | Depén de les hores de forn. |
+| 5 | Assegurança: **fix** | Prima anual tancada. |
+| 6 | Caixes de cartó: **variable** | Una per coca que ix. |
+| 7 | Amortització de la pastadora: **fix** | La màquina es deprecia igual. |
+| 8 | Hores extres dels dies de festa: **variable** | Només es paguen si hi ha més feina. |
 
 **a)** La que més costa és la **8**. Com que és «sou», tendixen a classificar-la de fixa per
 analogia amb la 3, però el criteri no és la mena de cost sinó **si varia amb la producció**: les
@@ -99,14 +99,14 @@ CMe de 3,40 del tram anterior.
 **b)** Els **rendiments decreixents**.
 
 **c)** A Q = 60 el benefici és **36 €**; a Q = 80 és **40 €**. El CMe mínim és el punt on cada coca
-surt més barata, però el benefici depén **també dels ingressos**, i cada coca de més encara n'aporta
+ix més barata, però el benefici depén **també dels ingressos**, i cada coca de més encara n'aporta
 4. Minimitzar el cost per unitat i maximitzar el benefici són **dues preguntes diferents**. Este
 apartat prepara l'exercici 10.
 
 ## 4 · Exemple resolt dels ingressos
 
-No té resposta: és model. El que ha de quedar és que **amb preu fix IMe = IMg = P**, i el per què
-—l'obrador és preu-acceptant. Si algú pregunta quan deixa de passar això, és la UD5.
+No té resposta: és model. El que ha de quedar és que **amb preu fix IMe = IMg = P**, i el perquè:
+l'obrador és preu-acceptant. Si algú pregunta quan deixa de passar això, és «Per què hi ha quatre elèctriques i trenta fleques?».
 
 ## 5 · Una comanda a un altre preu
 
@@ -142,14 +142,14 @@ llegir-la.
 
 ## 7 · Dibuixar-lo i llegir-lo
 
-**a)** L'IT ix de l'origen perquè **sense vendre res no ingressa res**. El CT arranca a 2.900 €
+**a)** L'IT ix de l'origen perquè **sense vendre res no ingressa res**. El CT comença a 2.900 €
 perquè **els costos fixos existixen encara que Q = 0**. L'ordenada a l'origen del CT **és** el cost
 fix.
 
 **b)** El **punt mort**: Q = 1.160 coques, on les dues rectes valen 4.640 €.
 
 **c)** Pèrdues a l'**esquerra** de 1.160 (la recta de costos va per damunt de la d'ingressos) i
-beneficis a la **dreta**. Als números del mes es llig en què venen 2.000, que és a la dreta de
+beneficis a la **dreta**. Als números del mes es veu que venen 2.000, que és a la dreta de
 1.160, i per això el benefici és positiu.
 
 **d)** Perdria exactament els **2.900 €** de costos fixos, que al gràfic és on la recta del CT talla
@@ -181,13 +181,13 @@ marge més prim, no tant.
 
 **b)** Amb Q* = 1.450: 2.000 − 1.450 = **550 coques**, és a dir 550 / 2.000 = **27,5 %**.
 
-> Ull: el marge de seguretat es calcula sempre sobre les **vendes reals** (2.000), no sobre el punt
+> Compte: el marge de seguretat es calcula sempre sobre les **vendes reals** (2.000), no sobre el punt
 > mort. És l'error de divisió més freqüent d'este exercici.
 
 **c)** La **b** és més arriscada. Amb el 42 % les vendes poden caure quasi a la meitat abans
 d'entrar en pèrdues; amb el 27,5 %, una caiguda de poc més d'una quarta part ja la posa en números
 rojos. Per això és una **mesura de risc**: no diu quant guanya l'empresa, diu **quant aguanta si les
-coses van mal**.
+coses van malament**.
 
 ## 10 · Fins on val la pena fer-ne més
 
@@ -199,7 +199,7 @@ coses van mal**.
 Ací, **80 coques al dia** (el tram 60 → 80 encara té CMg 3,80 < 4,00).
 
 **d)** A la fila del benefici, el màxim és **40 € a Q = 80**. Coincidix amb la regla. Que els dos
-camins —el marginal i el del benefici total— donen el mateix és la comprovació que buscàvem.
+camins (el marginal i el del benefici total) donen el mateix és la comprovació que buscàvem.
 
 ## 11 · Vertader o fals
 
@@ -215,17 +215,9 @@ camins —el marginal i el del benefici total— donen el mateix és la comprova
 
 ## Errors que es repetixen cada any
 
-1. **Dividir el marge de seguretat entre el punt mort** en lloc de entre les vendes reals (9b).
+1. **Dividir el marge de seguretat entre el punt mort** en lloc d'entre les vendes reals (9b).
 2. Comparar el preu d'una comanda amb el **cost mitjà** en lloc del variable (5c). És l'exercici que
    més discussió genera i val la pena corregir-lo en veu alta.
 3. Donar el punt mort **sense unitat**, o donar-lo en euros quan es demanen unitats.
 4. Dir que el CMe mínim és on es guanya més (3c).
 5. Oblidar que el benefici de la taula pot ser **negatiu** i deixar la casella en blanc (2).
-
-## Regenerar el PDF
-
-```bash
-"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu \
-  --no-pdf-header-footer --virtual-time-budget=12000 \
-  --print-to-pdf="ud03-dossier-costos.pdf" "file:///<ruta>/ud03-dossier-costos.html"
-```

@@ -1,26 +1,26 @@
 ---
 asignatura: eco-1bach
 material: ud03-dossier-costos
-title: "Dossier de costes, ingresos y umbral de rentabilidad · UD3 · solucionario"
+title: "Dossier de costes, ingresos y umbral de rentabilidad · ¿Cuánto cuesta producir? · solucionario"
 tipo: solucionario
 lang: es
 estado: publicado
 ---
 
-**No va al Drive del alumnado.** Acompaña a `ud03-dossier-costos.pdf` (4 páginas).
+No se reparte al alumnado. Acompaña al dossier de costes (4 páginas).
 Economía · 1.º de Bachillerato.
 
 ## Dónde encaja
 
-Complementa, no repite: la teoría está en `unitats/ud03-produccio/ud03-resum.pdf` y el caso guiado en
-`activitats/ud03-cas-paella.pdf`. Esto son **ejercicios para hacer en casa**, por eso cada bloque abre
-con un ejemplo resuelto. Misma empresa que el caso del obrador (`ud03-cas-obrador.pdf`) y que el
-dossier de EDMN (`edmn-2bat/activitats/sa05-dossier-costos.pdf`): quien haga Empresa el año que viene
+Complementa, no repite: la teoría está en el resumen de «¿Cuánto cuesta producir?» y el caso guiado, en
+el caso de la paella. Esto son **ejercicios para hacer en casa**, por eso cada bloque abre
+con un ejemplo resuelto. Misma empresa que el caso del obrador y que el
+dossier de costes de EDMN: quien haga Empresa el año que viene
 reconocerá el escenario.
 
-La **productividad ya no está aquí**: tiene dossier propio (`ud03-dossier-productivitat.pdf`).
+La **productividad ya no está aquí**: tiene dossier propio.
 
-Criterios de la UD3: **1.1, 1.4, 6.1**. Saberes: bloque 1, subbloque 1.3.
+Criterios de «¿Cuánto cuesta producir?»: **1.1, 1.4, 6.1**. Saberes: bloque 1, subbloque 1.3.
 
 | Entrega | Ejercicios | Tiempo estimado en casa |
 |---|---|---|
@@ -105,7 +105,7 @@ apartado prepara el ejercicio 10.
 ## 4 · Ejemplo resuelto de los ingresos
 
 No tiene respuesta: es modelo. Lo que debe quedar es que **con precio fijo IMe = IMg = P**, y el porqué
-—el obrador es precio-aceptante. Si alguien pregunta cuándo deja de pasar esto, es la UD5.
+—el obrador es precio-aceptante. Si alguien pregunta cuándo deja de pasar esto, es «¿Por qué hay cuatro eléctricas y treinta panaderías?».
 
 ## 5 · Un pedido a otro precio
 
@@ -198,7 +198,7 @@ cosas van mal**.
 Aquí, **80 cocas al día** (el tramo 60 → 80 todavía tiene CMg 3,80 < 4,00).
 
 **d)** En la fila del beneficio, el máximo es **40 € a Q = 80**. Coincide con la regla. Que los dos
-caminos —el marginal y el del beneficio total— den lo mismo es la comprobación que buscábamos.
+caminos (el marginal y el del beneficio total) den lo mismo es la comprobación que buscábamos.
 
 ## 11 · Verdadero o falso
 
@@ -220,11 +220,3 @@ caminos —el marginal y el del beneficio total— den lo mismo es la comprobaci
 3. Dar el punto muerto **sin unidad**, o darlo en euros cuando se piden unidades.
 4. Decir que el CMe mínimo es donde más se gana (3c).
 5. Olvidar que el beneficio de la tabla puede ser **negativo** y dejar la casilla en blanco (2).
-
-## Regenerar el PDF
-
-```bash
-"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu \
-  --no-pdf-header-footer --virtual-time-budget=12000 \
-  --print-to-pdf="ud03-dossier-costos.pdf" "file:///<ruta>/ud03-dossier-costos.html"
-```

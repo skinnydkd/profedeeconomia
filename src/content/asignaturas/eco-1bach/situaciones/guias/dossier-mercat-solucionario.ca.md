@@ -1,39 +1,34 @@
 ---
 asignatura: eco-1bach
 material: dossier-mercat
-title: "Dossier UD4 «El mercat» — solucionari i guia"
+title: "Dossier La llotja de peix «El mercat»: solucionari i guia"
 tipo: solucionario
 lang: ca
 estado: publicado
 slug: "asignaturas/eco-1bach/situaciones/guias/dossier-mercat-solucionario.ca"
 ---
 
-> NO ES REPARTIX. Material de l'alumnat: [`dossier-mercat.pdf`](dossier-mercat.pdf) (10 pàgines A4).
-> Full del professor amb els bessons: [`bessons-mercat.pdf`](bessons-mercat.pdf). **Cap dels dos MD ni
-> els bessons van al Drive de l'alumnat.**
+> No es reparteix a l'alumnat. El dossier de l'alumnat són 10 pàgines A4. Els bessons són material del professor.
 
-**Què és.** Els apunts de la UD4 ([`apunts-mercat.html`](apunts-mercat.html)) més tres coses:
+**Què és.** Els apunts de «La llotja de peix» ([`apunts-mercat.html`](apunts-mercat.html)) més tres coses:
 
-- l'apartat **9 · Qui paga un impost**, perquè la incidència ha passat de la UD5 a la UD4;
-- els exercicis del Drive «Ejercicios Prácticos Tema 4 (OyD, Elasticidad) 1BACH», traduïts i corregits;
+- l'apartat **9 · Qui paga un impost**, perquè la incidència ha passat de «Per què hi ha quatre elèctriques i trenta fleques?» a «La llotja de peix»;
+- els exercicis nous (12-27), tots propis, amb context i dades inventats;
 - un sistema perquè la IA a casa no els servisca de res.
 
-**Regenerar:** `python _grafics.py && python _dossier.py && python _bessons.py`. Després cal imprimir
-els PDF amb l'ordre de Chrome que hi ha al final d'[`apunts-mercat-SOLUCIONARI.md`](apunts-mercat-SOLUCIONARI.md).
-`_dossier.py` llig `apunts-mercat.html`, així que **un canvi als apunts arriba al dossier** quan es regenera.
 
 ## El sistema classe / casa / bessó
 
 - **Exercicis de CLASSE:** 1-6, 8, 9, 11, 12, 14, 16, 19, 21, 23, 25 i 27. Es fan en parella a l'aula.
 - **Exercicis de CASA:** 7, 10, 13, 15, 17, 18, 20, 22, 24 i 26. Porten la solució al final del dossier.
-- **Bessó:** cada exercici de casa en té un a `bessons-mercat.pdf`. Es fa a l'inici de la sessió
+- **Bessó:** cada exercici de casa en té un a un full de bessons, que és material del professor. Es fa a l'inici de la sessió
   següent, 10 minuts, a paper. Els controls es munten amb bessons.
-- **«Prediu»:** a l'2, el 5, el 9, el 12 i el 25. Es contesta en veu alta abans de calcular. Si ho
+- **«Prediu»:** al 2, al 5, al 9, al 12 i al 25. Es contesta en veu alta abans de calcular. Si ho
   deixes per a després, ja no servix.
 
 ## Exercicis 1-11
 
-Les solucions són a [`apunts-mercat-SOLUCIONARI.md`](apunts-mercat-SOLUCIONARI.md), perquè són els
+Les solucions estan a [`apunts-mercat-SOLUCIONARI.md`](apunts-mercat-SOLUCIONARI.md), perquè són els
 mateixos exercicis amb la mateixa numeració.
 
 ## Exercicis nous · respostes
@@ -49,80 +44,59 @@ mateixos exercicis amb la mateixa numeració.
   encaixa amb la regla.
 - **e)** Recaptació 3 × 60 = **180 €**. Es deixen de vendre 80 − 60 = **20 dotzenes**.
 
-### 14 · El cacau en pols
+### 14 · L'orxata de xufa
 
 | | Corba | Cap a | P | Q |
 |---|---|---|---|---|
-| 1. Baixa la llet (complementari) | demanda | dreta | ↑ | ↑ |
-| 2. Puja la beina de cacau | oferta | esquerra | ↑ | ↓ |
-| 3. Paga als estudiants | demanda | dreta | ↑ | ↑ |
-| 4. Millora el procés | oferta | dreta | ↓ | ↑ |
+| 1. Baixen els fartons (complementari) | demanda | dreta | ↑ | ↑ |
+| 2. Puja la xufa | oferta | esquerra | ↑ | ↓ |
+| 3. Paga extra als joves | demanda | dreta | ↑ | ↑ |
+| 4. Millora el premsat | oferta | dreta | ↓ | ↑ |
 
-El 1 és el que fallen: la llet és **complementària**, no un cost del cacau.
+L'1 és el que més fallen: els fartons són **complementaris**, no un cost de l'orxata.
 
 ### 16 · Un mercat de principi a fi
 
-- **a)** 200 − 2P = 50 + 3P → **P = 30**, **Q = 140**. Comprovació: 50 + 90 = 140 ✔
-- **b)** La demanda talla els eixos a P = 100 i Q = 200; l'oferta comença a Q = 50 quan P = 0.
-- **c)** A 20 €: Q<sub>d</sub> = 160 i Q<sub>s</sub> = 110, **en falten 50**. A 40 €: Q<sub>d</sub> = 120 i
-  Q<sub>s</sub> = 170, **en sobren 50**.
+- **a)** 190 − 2P = 15 + 3P → **P = 35**, **Q = 120**. Comprovació: 15 + 105 = 120 ✔
+- **b)** La demanda talla els eixos a P = 95 i Q = 190; l'oferta comença a Q = 15 quan P = 0.
+- **c)** A 25 €: Q<sub>d</sub> = 140 i Q<sub>s</sub> = 90, **en falten 50**. A 45 €: Q<sub>d</sub> = 100 i
+  Q<sub>s</sub> = 150, **en sobren 50**.
 
-### 19 · Un preu màxim de 30 € (la trampa, deliberada)
+### 19 · Un preu màxim de 35 € (la trampa, deliberada)
 
-L'equilibri és 150 − 3P = 2P + 40 → **P = 22 €**, Q = 84. Un màxim de 30 € està **per damunt**, així que
-**no té efecte** i no genera cap problema. Si calculen a 30 € ixen Q<sub>d</sub> = 60 i Q<sub>s</sub> = 100 i
-diran «excedent de 40». És l'error que busca l'exercici: un preu màxim no obliga a vendre a eixe preu.
+L'equilibri és 220 − 3P = 2P + 80 → **P = 28 €**, Q = 136. Un màxim de 35 € està **per damunt**, així que
+**no té efecte** i no genera cap problema. Si calculen a 35 € ixen Q<sub>d</sub> = 115 i Q<sub>s</sub> = 150 i
+diran «excedent de 35». És l'error que busca l'exercici: un preu màxim no obliga a vendre a eixe preu.
 
 ### 21 · El salari mínim
 
-- **a)** 300 − 10W = 100 + 10W → **W = 10 €/h** i Q = **200**.
-- **b)** A 12 €: Q<sub>d</sub> = **180** i Q<sub>s</sub> = **220**.
-- **c)** **Atur de 40**. Es treballen 180, que són 20 menys que abans.
-- **d)** **Hi guanyen** els qui conserven la feina, perquè cobren 12 en lloc de 10. **Hi perden** els 20
-  que la perden i les empreses. Els 20 que s'hi afigen a buscar feina tampoc no en troben. Enllaça
-  amb la nota de l'apartat 8: el mercat de treball real es discutix amb dades a la UD6.
+- **a)** 450 − 10W = 120 + 20W → **W = 11 €/h** i Q = **340**.
+- **b)** A 13 €: Q<sub>d</sub> = **320** i Q<sub>s</sub> = **380**.
+- **c)** **Atur de 60**. Es treballen 320, que són 20 menys que abans.
+- **d)** **Hi guanyen** els qui conserven la feina, perquè cobren 13 en lloc d'11. **Hi perden** els 20
+  que la perden i les empreses. Els 40 que s'hi afigen a buscar feina tampoc no en troben. Enllaça
+  amb la nota de l'apartat 8: el mercat de treball real es discutix amb dades a «L'ocupació de temporada».
 
-### 23 · De 10 a 12 €
+### 23 · De 25 a 30 €
 
-Q −50/500 = −10 %; P +2/10 = +20 % → E<sub>d</sub> = **−0,5**, **inelàstica**.
+Q −72/600 = −12 %; P +5/25 = +20 % → E<sub>d</sub> = **−0,6**, **inelàstica**.
 
-### 25 · Les samarretes
+### 25 · Els pastissos
 
-- **a)** Q −50/200 = −25 %; P +5/30 ≈ +16,67 % → E<sub>d</sub> = **−1,5**, **elàstica**.
-- **b)** Abans 30 × 200 = **6.000 €**; després 35 × 150 = **5.250 €**. Ingressa **750 € menys**: no
+- **a)** Q −42/150 = −28 %; P +4/20 = +20 % → E<sub>d</sub> = **−1,4**, **elàstica**.
+- **b)** Abans 20 × 150 = **3.000 €**; després 24 × 108 = **2.592 €**. Ingressa **408 € menys**: no
   va ser bona idea.
 - **c)** Amb demanda elàstica, la quantitat cau més que puja el preu, i l'ingrés baixa.
 
-### 27 · La bisuteria barata
+### 27 · Les sabatilles de lona
 
 - **a)** L'oferta va a l'**esquerra**: P ↑ i Q ↓.
-- **b)** 50.000 − 300P = 10.000 + 200P → **P = 80 €** i **Q = 26.000**.
-- **c)** A 20 €: Q<sub>d</sub> = 44.000 i Q<sub>s</sub> = 14.000. **Escassetat de 30.000**; se'n venen 14.000.
-- **d)** 50.000 − 300P = 8.000 + 200P → **P = 84 €** i **Q = 24.800**.
-- **e)** A 15 €, Q = 45.500; a 20 €, Q = 44.000. Q: −1.500/45.500 ≈ −3,30 %; P: +33,3 % →
-  E<sub>d</sub> = −9/91 ≈ **−0,10**, **molt inelàstica**. Una pujada de preu fa augmentar l'ingrés.
-- **f)** Sobretot el **comprador**, perquè la demanda és inelàstica.
-- **Avís:** amb els preus de 15-20 € la demanda és inelàstica, però l'equilibri és 80 €. En
-  l'equilibri, E<sub>d</sub> = −300 · 80/26.000 ≈ −0,92. Si algú ho calcula allí, també està ben fet:
-  és un bon moment per a recordar que l'elasticitat canvia al llarg de la recta.
-
-## Exercicis del Drive: què s'ha corregit
-
-| Drive | Al dossier | Problema | Correcció |
-|---|---|---|---|
-| Ex 1, 2 | 14, 15 | — | traduïts |
-| Ex 3 | 16 | — | s'hi afig la situació a 20 € i a 40 € |
-| Ex 4 | 17 | — | — |
-| Ex 5a | 18 | l'equilibri inicial no ix rodó (400/7) | es pregunta només pel signe del canvi |
-| **Ex 5b** | — | **enunciat tallat**, i l'equilibri ix negatiu | **eliminat** |
-| **Ex 6** | 19 | el màxim (30) està per damunt de l'equilibri (22) i no té efecte, però l'enunciat pregunta «quin problema genera» | **es manté com a trampa**, amb pista |
-| Ex 7 | — | no existix (la numeració salta del 6 al 8) | renumerat |
-| **Ex 8** | 20 | el màxim de 40 està per damunt de l'equilibri (26,67) i no genera escassetat | **màxim de 20** → Q<sub>d</sub> 400, Q<sub>s</sub> 300, escassetat de 100 |
-| **Ex 9** | 21 | diu que l'equilibri és 10 €, però amb les seues funcions ix 13,33 € i el mínim de 12 no actua | oferta **100 + 10W** → equilibri 10; a 12 €, atur de 40 |
-| **Ex 10** | 22 | diu que l'equilibri és 8 €, però ix 6,67 € | oferta **20 + 20W** → equilibri 8; a 10 €, sobren 120 |
-| **Ex 11** | 23 | «la quantitat baixa de 500 € a 450 €»: una quantitat no es mesura en euros | **unitats** |
-| Ex 12-14 | 24-26 | — | — |
-| Ex 15 | 27 | — | s'hi afig f), l'impost |
-
-**Si es reutilitza el document del Drive tal com està, els exercicis 6, 8, 9 i 10 no donen el resultat
-que demana l'enunciat.**
+- **b)** 12.000 − 200P = 2.000 + 300P → **P = 20 €** i **Q = 8.000**.
+- **c)** A 15 €: Q<sub>d</sub> = 9.000 i Q<sub>s</sub> = 6.500. **Escassetat de 2.500**; se'n venen 6.500.
+- **d)** 12.000 − 200P = 1.000 + 300P → **P = 22 €** i **Q = 7.600**.
+- **e)** A 20 €, Q = 8.000; a 25 €, Q = 7.000. Q: −1.000/8.000 = −12,5 %; P: +25 % →
+  E<sub>d</sub> = **−0,5**, **inelàstica**. Una pujada de preu fa augmentar l'ingrés (de 160.000 a 175.000 €).
+- **f)** Sobretot el **comprador**, perquè la demanda és inelàstica. En l'equilibri,
+  E<sub>d</sub> = −200 · 20/8.000 = −0,5 i E<sub>s</sub> = 300 · 20/8.000 = 0,75: reacciona menys qui compra.
+- **Nota:** el tram de 20 a 25 € parteix de l'equilibri, per això l'elasticitat de l'apartat e) coincidix amb
+  la de l'equilibri.

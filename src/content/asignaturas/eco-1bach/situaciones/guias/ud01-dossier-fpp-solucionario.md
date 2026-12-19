@@ -26,7 +26,7 @@ confundir moverse **a lo largo** de la frontera con **desplazarla**.
   recursos no son igual de buenos para las dos cosas: primero se dedican al trigo las tierras y la gente
   que mejor le van, y al final hay que sacrificar tierras muy buenas de tomate.
 - **e)** (20, 70) **ineficiente** — con 20 t de trigo se podrían cosechar 85 de tomate · (30, 85)
-  **inalcanzable** — con 30 de trigo el máximo son 70 · (40, 45) **eficiente** — es el punto E ·
+  **inalcanzable** (con 30 de trigo el máximo son 70 · (40, 45) **eficiente**) es el punto E ·
   (0, 90) **ineficiente**, aunque no se coseche nada de trigo: el máximo de tomate son 100.
   *La última es la que más cuesta de ver.*
 

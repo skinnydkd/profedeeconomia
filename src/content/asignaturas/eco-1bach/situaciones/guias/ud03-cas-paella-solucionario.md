@@ -25,7 +25,7 @@ Es el **caso de partida cuantificado** y el paso guiado previo al producto de la
 | Partes 4 y 5 · eficiencia y cocineros | 10 | 10 |
 | Puesta en común de la parte 3 y de la 5c | 2 | 3 |
 
-La **parte 1 en la hoja de cálculo** es lo que de verdad les cuesta: tienen que escribir `=$B$2+B3*4` y no
+La **parte 1 en la hoja de cálculo** es lo que más les cuesta: tienen que escribir `=$B$2+B3*4` y no
 teclear el resultado. Pasa por las mesas mirando la barra de fórmulas, no la celda. Si no hay aula
 de informática disponible, se hace a mano y la hoja de cálculo queda para la situación.
 
@@ -63,9 +63,9 @@ de informática disponible, se hace a mano y la hoja de cálculo queda para la s
 - **d)** (480 + 600) / 6 = **180 raciones**. *Truco de la fórmula: el beneficio deseado se trata como un
   coste fijo más.*
 - **e)** Con CVu = 4,80 €: margen 5,20 € → 480 / 5,20 = 92,3 → **93 raciones**. Con el tique a 11 € y el
-  coste original: margen 7 € → 480 / 7 = 68,6 → **69 raciones**. Un aumento de coste de 80 céntimos hace más
-  daño (+13 raciones) que el bien que hace un euro más de precio (−11): es la comparación
-  que vale la pena hacer en la pizarra.
+  coste original: margen 7 € → 480 / 7 = 68,6 → **69 raciones**. Un aumento de coste de 80 céntimos pesa más
+  que un euro más de precio, y **no se dan cuenta hasta que lo calculan**. Vale la pena hacer esta comparación
+  en la pizarra.
 
 ## Parte 3 · ¿Merece la pena hacer más de 200?
 
@@ -129,7 +129,7 @@ de informática disponible, se hace a mano y la hoja de cálculo queda para la s
 - **En la parte 4 elegirán el método con menos horas de trabajo** porque «hay menos faena». Recuérdales que
   una hora de fuego también se paga.
 - **Alguien dirá que el cocinero número cinco «trabaja menos».** No: trabaja igual. Lo que pasa es que la
-  paella es la que es. Es el momento exacto para decir que **rendimientos decrecientes es un concepto de corto
+  paella es la que es. Es el momento de decir que **rendimientos decrecientes es un concepto de corto
   plazo**.
 
 ## Evaluación

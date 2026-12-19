@@ -1,7 +1,7 @@
 ---
 asignatura: eco-1bach
 material: ud02-economistes
-title: "Les idees que han fet l'economia — guia del professor"
+title: "Les idees que han fet l'economia · guia del professor"
 tipo: guia
 lang: ca
 estado: publicado
@@ -21,16 +21,16 @@ passa a ser la plusvàlua. **Funciona millor després del debat que abans**: pri
 tenen, i després descobrixen que la seua posició té dos-cents anys i un autor.
 
 L'altre motiu és de context: l'alumnat estudia la revolució industrial, la Revolució Russa i la crisi
-del 29 en Història, i no les connecta amb el que fem ací. La línia del temps de la portada és eixa
-costura.
+del 29 en Història, i no les connecta amb el que fem ací. La línia del temps de la portada fa eixe
+pont.
 
 Hi ha dues seccions que no van d'autors sinó d'**història econòmica**:
 
-- **De la prehistòria al mercat** (pàgina 1). Serveix per a desactivar la idea que el mercat és l'ordre
-  natural de les coses: és el més nou dels tres mecanismes —tradició, autoritat, mercat— i només té uns
+- **De la prehistòria al mercat** (pàgina 1). Servix per a desactivar la idea que el mercat és l'ordre
+  natural de les coses: és el més nou dels tres mecanismes (tradició, autoritat, mercat) i només té uns
   250 anys. La taula d'eixa pàgina és el mateix esquema de la unitat, però estirat deu mil anys, i el
   gràfic de la renda per habitant explica d'un colp per què l'economia naix com a ciència el 1776 i no
-  abans: fins llavors no hi havia creixement que explicar.
+  abans: fins aleshores no hi havia creixement que explicar.
 - **La mateixa història, vista des d'ací** (pàgines 6 i 7). Espanya arriba tard a totes les cites, i
   eixe retard és la resposta a mitja classe de preguntes que faran a «L'ocupació de temporada» i a «En què es gasten els diners públics?». La caixa de
   la zona tanca el dossier a peu de carrer.
@@ -57,7 +57,7 @@ fas tu: si els la deixes llegir a soles se'ls fa llarga.
 
 ## El que imprimixes
 
-Vuit fulls. Les pàgines 1 a 7 són lectura —es poden projectar—; la **8 la necessiten en paper**, que és
+Vuit fulls. Les pàgines 1 a 7 són lectura (es poden projectar); la **8 la necessiten en paper**, que és
 on van les respostes. **No han de buscar res en línia**: tot el que cal per a contestar de l'1 a la 10
 està imprés. Per a l'11, porta tu tres o quatre retalls de premsa econòmica de la setmana.
 
@@ -71,11 +71,11 @@ deu anys. Friedman: per què hi ha inflació i atur alhora quan la recepta de ga
 
 **2 · La mateixa fàbrica.** Smith hi veu **divisió del treball i productivitat**: mai s'havia produït
 tant. Marx hi veu **qui es queda el que s'ha produït**: la plusvàlua. Els fets no decidixen la conclusió;
-la decidix la pregunta que et fas i el criteri que poses davant —eficiència o equitat—. *Resposta
+la decidix la pregunta que et fas i el criteri que poses davant (eficiència o equitat). *Resposta
 excel·lent: connectar-ho amb positiva i normativa.*
 
-**3 · Hayek.** El coneixement que caldria per a planificar està **dispers** —qui necessita què, on, quan,
-a quin cost— i **canvia cada dia**. No és que els planificadors siguen roïns o mandrosos: és que ningú
+**3 · Hayek.** El coneixement que caldria per a planificar està **dispers** (qui necessita què, on, quan,
+a quin cost) i **canvia cada dia**. El problema no és que els planificadors siguen roïns o mandrosos, sinó que ningú
 pot reunir eixa informació a temps. El preu la comprimix en un sol número que tothom sap llegir. Pa de
 Moscou: un preu fixat per decret durant dècades deixa de dir si en falta o en sobra.
 
@@ -109,12 +109,12 @@ el salari mínim, la llista d'espera de l'hospital, les places d'FP. *Mercat:* c
 buscar un treball d'estiu, el preu d'un lloguer. Es valora que diguen **qui decidix** en cada exemple i
 que no posen els tres en el mateix pla: quasi tota decisió real en barreja dos o tres.
 
-**10 · Espanya amb els autors.** Les combinacions fortes: el **segle XVI amb Friedman** —més diner per
-als mateixos béns, els preus pugen—, i l'Escola de Salamanca com a precedent; el **1959 amb Smith i
-Hayek** —obrir-se i deixar que els preus informen—; la **reconversió dels huitanta amb Schumpeter**
-—destrucció creativa, amb el cost social que no li importava massa—; el **2008 amb Keynes** —cau la
-demanda i l'Estat l'ha de sostindre— o amb **Piketty** si parlen de qui va pagar la crisi; l'**autarquia
-amb Hayek** —preus fixats i informació que desapareix—. S'accepta qualsevol emparellament ben
+**10 · Espanya amb els autors.** Les combinacions fortes: el **segle XVI amb Friedman** (més diner per
+als mateixos béns, els preus pugen), i l'Escola de Salamanca com a precedent; el **1959 amb Smith i
+Hayek** (obrir-se i deixar que els preus informen); la **reconversió dels huitanta amb Schumpeter**
+(destrucció creativa, amb el cost social que comporta); el **2008 amb Keynes** (cau la
+demanda i l'Estat l'ha de sostindre) o amb **Piketty** si parlen de qui va pagar la crisi; l'**autarquia
+amb Hayek** (preus fixats i informació que desapareix). S'accepta qualsevol emparellament ben
 argumentat; el que no s'accepta és citar l'autor sense el mecanisme.
 
 **11 · Premsa.** Oberta. Tres coses: que el fet estiga ben identificat, que l'autor triat siga coherent
@@ -134,8 +134,8 @@ les empreses el traslladen al preu», sí.
 - **El debat se te'n va a política de partit.** La mateixa regla del debat dels sistemes: *quin criteri i
   d'on ho traus*. Les etiquetes no argumenten.
 - **«Amb tot l'or d'Amèrica, Espanya era riquíssima.»** És la confusió que més rendix de tot el dossier:
-  diner no és riquesa. Va arribar metall, van pujar els preus, es van comprar manufactures fora i es van
-  perdre quatre vegades els pagaments. Si ho lligues amb Friedman, la primera fila de la taula d'Espanya
+  diner no és riquesa. Va arribar metall, van pujar els preus, es van comprar manufactures fora i la Corona
+  va suspendre pagaments quatre vegades. Si ho lligues amb Friedman, la primera fila de la taula d'Espanya
   val per mitja sessió de «Som el BCE».
 - **Et preguntaran qui té raó.** No contestes. La pàgina 4 ja diu que cap escola guanya per sempre, i eixa
   és la idea que s'han d'emportar.
@@ -150,12 +150,12 @@ l'exposició de 3 minuts compta com a **exposició oral i debat**.
 
 | Autor | Torna a eixir a |
 |---|---|
-| Smith, Robinson | «La llotja de peix» i «Per què hi ha quatre elèctriques i trenta fleques?» — mercats i poder de mercat |
-| Marx | «L'ocupació de temporada» — mercat de treball i repartiment |
-| Ricardo | «D'ací al món» — comerç internacional |
-| Schumpeter | «Quant costa produir?» i EDMN de 2n — innovació |
-| Keynes | «Radiografia d'una economia» i «En què es gasten els diners públics?» — macromagnituds i comptes de l'Estat |
-| Friedman, Hayek | «Som el BCE» — diner i política monetària |
-| Sen, Piketty, Raworth | «Una proposta per a 2030» — desequilibris de l'economia mundial |
+| Smith, Robinson | «La llotja de peix» i «Per què hi ha quatre elèctriques i trenta fleques?» (mercats i poder de mercat) |
+| Marx | «L'ocupació de temporada» (mercat de treball i repartiment) |
+| Ricardo | «D'ací al món» (comerç internacional) |
+| Schumpeter | «Quant costa produir?» i EDMN de 2n (innovació) |
+| Keynes | «Radiografia d'una economia» i «En què es gasten els diners públics?» (macromagnituds i comptes de l'Estat) |
+| Friedman, Hayek | «Som el BCE» (diner i política monetària) |
+| Sen, Piketty, Raworth | «Una proposta per a 2030» (desequilibris de l'economia mundial) |
 | Història econòmica d'Espanya | «L'ocupació de temporada» (atur estructural), «En què es gasten els diners públics?» (deute i rescat) i «Què ens dóna i què ens demana Europa?» (entrada a la CEE) |
 

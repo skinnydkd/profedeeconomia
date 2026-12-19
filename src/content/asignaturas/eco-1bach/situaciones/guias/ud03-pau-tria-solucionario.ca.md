@@ -17,90 +17,90 @@ Full: `ud03-pau-tria.html` / `.pdf`
 
 ## D'on ix la tria
 
-De la bateria de 2n de batxillerat, `edmn-2bat/activitats/bateria-practica-pau.docx`. Cinc de
-productivitat i cinc de llindar de rendibilitat, triats perquè cadascun demana una cosa que els
-altres no demanen, i **els enunciats estan copiats literalment**: no s'ha
-tocat cap xifra, cap paraula ni la llengua de l'original, i es manté la puntuació oficial allà
-on l'original la porta. Si cal corregir res, es corregeix al `.docx` d'origen i es torna a
-muntar este full.
+Els exercicis 4 i 5 són de convocatòries oficials de la PAU de la Comunitat Valenciana (juny de
+2024 i juliol de 2026) i es publiquen tal com són, amb la font indicada i la puntuació oficial.
+Els altres vuit estan reescrits amb context i xifres propis, i tots van en valencià. Cinc són de
+productivitat i cinc de llindar de rendibilitat, i cadascun demana una cosa que els altres no demanen.
 
-| Ací | A la bateria de 2n | Tipus | Què demana que no demane cap altre |
-|---|---|---|---|
-| 1 Pirotecnia Patrimoni | exercici 1 | productivitat | tres períodes i dues taxes de variació |
-| 2 Taller de plats | exercici 7 | productivitat | la inversa: quanta producció calia |
-| 3 Pelotas de tenis | exercici 8 | productivitat | la inversa: quants treballadors calien |
-| 4 A Cubierto | exercici 9 · **PAU juny 2024** | productivitat | taula d'opcions, PrG i eficiència |
-| 5 La Polar | exercici 10 · **PAU juliol 2026** | productivitat | enunciat llarg de PAU, 4 apartats |
-| 6 Dessuadores | exercici 11 | llindar | aïllar el preu amb un objectiu de benefici |
-| 7 Las puertas del paraíso | exercici 14 | llindar | gràfic i efecte d'un canvi de costos |
-| 8 Bus Nostrum | exercici 13 | llindar | pèrdua màxima i percentatge d'ocupació |
-| 9 La furgoneta | exercici 12 | llindar | CMe i benefici unitari |
-| 10 Paelles PAU | exercici 16 | llindar | classificar una llista llarga de costos |
+| Exercici | Tipus | Què demana que no demane cap altre |
+|---|---|---|
+| 1 Fusteria Garrofera | productivitat | tres períodes i dues taxes de variació |
+| 2 Obrador de sabó | productivitat | la inversa: quanta producció calia |
+| 3 Bosses de tela | productivitat | la inversa: quants treballadors calien |
+| 4 A Cubierto · **PAU juny 2024** | productivitat | taula d'opcions, PrG i eficiència |
+| 5 La Polar · **PAU juliol 2026** | productivitat | enunciat llarg de PAU, 4 apartats |
+| 6 Caixes de taronges | llindar | aïllar el preu amb un objectiu de benefici |
+| 7 Marcs Llinda | llindar | gràfic i efecte d'un canvi de costos |
+| 8 Mar de Fons | llindar | pèrdua màxima i percentatge d'ocupació |
+| 9 La xurreria ambulant | llindar | CMe i benefici unitari |
+| 10 Fideuà de final de curs | llindar | classificar una llista llarga de costos |
 
-Quatre estan en castellà (1, 3, 7 i 8) perquè així estan a l'original. Dos porten etiqueta de PAU.
-
-Les solucions de sota són les de la bateria d'origen, **recalculades i comprovades una a una**
-amb aritmètica exacta. Totes quadren.
+Les solucions dels exercicis 1-3 i 6-10 estan calculades de nou per als enunciats propis i
+comprovades una a una amb aritmètica exacta. Les de 4 i 5 són les oficials, també recomprovades.
+Totes quadren.
 
 ---
 
 ## Bloc A · Productivitat
 
-### 1 · Pirotecnia Patrimoni
+### 1 · Fusteria Garrofera
 
 **a)** Hores = treballadors × hores per treballador:
 
 | | Treballadors | Hores/treb. | Hores totals | Producció | PrL |
 |---|---|---|---|---|---|
-| 2014 | 20 | 2.048 | 40.960 | 18.000 | **0,439 carcasses/hora** |
-| 2015 | 25 | 2.048 | 51.200 | 21.000 | **0,410 carcasses/hora** |
-| 2016 | 25 | 2.018 | 50.450 | 24.000 | **0,476 carcasses/hora** |
+| 2021 | 16 | 1.800 | 28.800 | 14.400 | **0,50 cadires/hora** |
+| 2022 | 20 | 1.800 | 36.000 | 16.200 | **0,45 cadires/hora** |
+| 2023 | 20 | 1.600 | 32.000 | 17.280 | **0,54 cadires/hora** |
 
-**b)** TV 14-15 = 0,410 / 0,439 − 1 = **−6,67 %** · TV 15-16 = 0,476 / 0,410 − 1 = **+15,98 %**.
+**b)** TV 21-22 = 0,45 / 0,50 − 1 = **−10 %** · TV 22-23 = 0,54 / 0,45 − 1 = **+20 %**.
 
-**c)** El 2015 la plantilla puja un 25 % i la producció només un 16,7 %: cada hora de treball
-rendeix menys, la productivitat **cau**. El 2016 no contracten ningú i, amb tecnologia i formació,
-produeixen un 14,3 % més treballant menys hores: la productivitat **es recupera i supera la del
-2014**. La lliçó és que qui fa pujar la productivitat no és posar més gent, sinó la **tecnologia i
-la formació**.
+**c)** El 2022 la plantilla puja un 25 % i la producció només un 12,5 %: cada hora de treball
+rendeix menys, la productivitat **cau**. El 2023 no contracten ningú i produeixen un 6,7 % més
+(17.280 / 16.200) treballant un 11,1 % menys d'hores: la productivitat **es recupera i supera la del
+2021** (0,54 > 0,50). La productivitat puja per la **maquinària i la formació**, no per tindre més
+plantilla.
 
-> **Compte amb l'enunciat.** «2.018 horas por trabajador» són **hores**, no l'any 2018: el 2016
-> cada treballador en fa 30 menys que el 2015. És un parany de lectura, no de càlcul.
+> **Compte amb l'enunciat.** «1.600» són **hores per treballador**, no treballadors: el 2023 la
+> plantilla continua sent de 20 i cada persona en fa 200 menys que el 2022. Qui multiplica 20 × 1.800
+> també el 2023 troba una productivitat més baixa i falla c.
 
-### 2 · Taller de plats
+### 2 · Obrador de sabó
 
-**a)** Hores 2021 = 2 × 1.800 + 3 × 1.000 = **6.600 h** → PrL = 19.800 / 6.600 = **3 plats/hora**.
-El 2022 la producció puja un 8 %: 19.800 × 1,08 = **21.384 plats**. Un parcial passa a complet,
-per tant hi ha 3 complets i 2 parcials: 3 × 1.800 + 2 × 1.000 = **7.400 h** →
-PrL = 21.384 / 7.400 = **2,89 plats/hora**.
+**a)** Hores 2022 = 3 × 1.800 + 2 × 900 = **7.200 h** → PrL = 21.600 / 7.200 = **3 pastilles/hora**.
+El 2023 la producció puja un 8 %: 21.600 × 1,08 = **23.328 pastilles**. Un treballador a temps
+parcial passa a temps complet, per tant hi ha 4 complets i 1 parcial: 4 × 1.800 + 1 × 900 =
+**8.100 h** → PrL = 23.328 / 8.100 = **2,88 pastilles/hora**.
 
-**b)** TV = (2,89 − 3) / 3 = **−3,68 %**. La productivitat del treball **baixa**: la plantilla
-treballa 800 hores més (un +12,1 %) i la producció només puja un 8 %.
+**b)** TV = (2,88 − 3) / 3 = **−4 %**. La productivitat del treball **baixa**: la plantilla
+treballa 900 hores més (un +12,5 %) i la producció només puja un 8 %.
 
-**c)** Per a mantindre 3 plats/hora amb 7.400 h: 3 × 7.400 = **22.200 plats** (1.816 més dels que
-va fer).
+**c)** Per a mantindre 3 pastilles/hora amb 8.100 h: 3 × 8.100 = **24.300 pastilles** (972 més de les
+que es van fabricar).
 
-> **La trampa.** Els treballadors no canvien de nombre —continuen sent 5— però les **hores**
+> **La trampa.** Els treballadors no canvien de nombre (continuen sent 5), però les **hores**
 > sí. Qui divideix per 5 treballadors els dos anys troba una productivitat que puja i falla
 > l'apartat b sencer.
 
-### 3 · Pelotas de tenis
+### 3 · Bosses de tela
 
-**a)** 2019: 7 × 1.800 + 3 × 1.000 = **15.600 h** → PrL = 240.000 / 15.600 = **15,38 pilotes/hora**.
-2020: la producció puja un 20 % → 288.000 pilotes, i els 10 treballadors són a temps complet →
-10 × 1.800 = **18.000 h** → PrL = 288.000 / 18.000 = **16 pilotes/hora**.
+**a)** 2022: 6 × 1.600 + 4 × 800 = **12.800 h** → PrL = 192.000 / 12.800 = **15 bosses/hora**.
+2023: la producció puja un 35 % → 259.200 bosses, i els 10 treballadors són a temps complet →
+10 × 1.600 = **16.000 h** → PrL = 259.200 / 16.000 = **16,20 bosses/hora**.
 
-**b)** TV = (16 − 15,38) / 15,38 = **+4,00 %**. La productivitat del treball **millora**: les hores
-creixen un 15,4 % i la producció un 20 %.
+**b)** TV = (16,20 − 15) / 15 = **+8 %**. La productivitat del treball **millora**: les hores
+creixen un 25 % i la producció un 35 %.
 
-**c)** PrL 2021 = 16 × 1,025 = **16,40 pilotes/hora**. Hores = 354.240 / 16,40 = **21.600 h**. Com
-que tots són a temps complet, 21.600 / 1.800 = **12 treballadors**.
+**c)** PrL 2024 = 16,20 × 1,025 = **16,605 bosses/hora**. Hores = 345.384 / 16,605 = **20.800 h**. Com
+que tots són a temps complet, 20.800 / 1.600 = **13 treballadors**.
 
-> **La gràcia de l'apartat c** és que va al revés de tot el que s'ha fet abans: es parteix de la
-> productivitat i la producció per a arribar a les hores, i d'ahí als treballadors. Qui busque una
+> **L'interés de l'apartat c** és que va al revés de tot el que s'ha fet abans: es parteix de la
+> productivitat i la producció per a arribar a les hores, i d'ací als treballadors. Qui busque una
 > fórmula nova no la trobarà: és la mateixa, aïllada.
 
 ### 4 · A Cubierto — PAU juny 2024
+
+*Font: PAU de la Comunitat Valenciana, convocatòria de juny de 2024.*
 
 **a)** Cost mensual = màquines × 1.400 + treballadors × 1.800:
 
@@ -125,20 +125,22 @@ més producció**, és a dir, que s'aprofita millor el factor treball.
 
 ### 5 · La Polar — PAU juliol 2026
 
+*Font: PAU de la Comunitat Valenciana, convocatòria de juliol de 2026.*
+
 **Maig.** Hores = 20 × 180 = 3.600 h. Cost = 10 × 210 + 3.600 × 15 = 2.100 + 54.000 = **56.100 €**.
 Valor = 100.000 × 9 = **900.000 €**.
 
-**a)** PrL = 100.000 / 3.600 = **27,78 litres/hora** — cada hora de treball produeix prop de 28 litres.
-PrK = 100.000 / 10 = **10.000 litres/màquina** — cada congeladora dona 10.000 litres al mes.
+**a)** PrL = 100.000 / 3.600 = **27,78 litres/hora**: cada hora de treball produeix prop de 28 litres.
+PrK = 100.000 / 10 = **10.000 litres/màquina**: cada congeladora dona 10.000 litres al mes.
 
 **b)** PrG = 900.000 / 56.100 = **16,04 € produïts per € gastat**. Per cada euro gastat en factors
 l'empresa n'obté 16 de producció.
 
 **c)** Juliol: 100.000 × 1,25 = **125.000 litres** = **1.125.000 €**, amb **11 màquines** (2.310 €).
 
-- *Alternativa 1* — 25 treballadors a temps complet: 25 × 180 = **4.500 h** → 67.500 € de treball.
+- *Alternativa 1*: 25 treballadors a temps complet: 25 × 180 = **4.500 h** → 67.500 € de treball.
   Cost = 2.310 + 67.500 = **69.810 €** → PrG = 1.125.000 / 69.810 = **16,12**.
-- *Alternativa 2* — 23 complets i 4 parcials al 60 % (108 h): 23 × 180 + 4 × 108 = 4.140 + 432 =
+- *Alternativa 2*: 23 complets i 4 parcials al 60 % (108 h): 23 × 180 + 4 × 108 = 4.140 + 432 =
   **4.572 h** → 68.580 € de treball. Cost = 2.310 + 68.580 = **70.890 €** →
   PrG = 1.125.000 / 70.890 = **15,87**.
 
@@ -154,93 +156,93 @@ molt poc: la producció creix un 25 % i el cost, un 24,4 %.
 
 ## Bloc B · Llindar de rendibilitat
 
-### 6 · Dessuadores
+### 6 · Caixes de taronges
 
-**a)** Marge = 15 − 5 = 10 €. Q* = 300 / 10 = **30 dessuadores**. A partir de la **31a** hi ha
-benefici (en la 30a el benefici és exactament zero).
+**a)** Marge = 12 − 4 = 8 €. Q* = 320 / 8 = **40 caixes**. A partir de la **41a** hi ha
+benefici (a la 40a el benefici és exactament zero).
 
-**b)** (300 + 5.000) / 10 = **530 dessuadores**.
+**b)** (320 + 4.000) / 8 = **540 caixes**.
 
-**c)** Ara els costos són 300 € de disseny i publicitat + 60 € de transport + 800 × 3,50 = 2.800 €
-de compra = 3.160 € de cost total, i es venen les 800 unitats:
+**c)** Ara els costos són 320 € de cartells i fulletons + 90 € de transport + 600 × 2,50 = 1.500 €
+de compra = 1.910 € de cost total, i es venen les 600 unitats:
 
-800 × P = 3.160 + 5.000 = 8.160 → **P = 10,20 €**.
+600 × P = 1.910 + 4.000 = 5.910 → **P = 9,85 €**.
 
 > **Compte:** ací el cost de compra ja **no** és variable en el sentit de l'apartat a: compren
-> les 800 sí o sí. Per això l'apartat c no es resol amb la fórmula del llindar, sinó plantejant
+> les 600 sí o sí. Per això l'apartat c no es resol amb la fórmula del llindar, sinó plantejant
 > IT = CT + B.
 
-### 7 · Las puertas del paraíso
+### 7 · Marcs Llinda
 
-**a)** CF (mensuals) = 6.000 de sous + 30 d'assegurances + 620 de lloguer = **6.650 €**.
-CVu = 7 de metall + 1 de coles + 2 de pintura + 80 de fusta = **90 €**.
+**a)** CF (mensuals) = 3.900 de sous + 60 d'assegurances + 840 de lloguer = **4.800 €**.
+CVu = 40 de llistons + 10 de vidre + 4 de cola i claus + 6 d'embalatge = **60 €**.
 
-**b)** Marge = 160 − 90 = **70 €** → Q* = 6.650 / 70 = **95 portes al mes**.
-Al gràfic: eix X les portes, eix Y els euros. CF és una recta horitzontal en 6.650 €; CT ix de
-6.650 € i puja 90 € per porta; IT ix de l'origen i puja 160 € per porta. Es tallen en
-**(95; 15.200 €)**. A l'esquerra del punt, pèrdues; a la dreta, beneficis.
+**b)** Marge = 110 − 60 = **50 €** → Q* = 4.800 / 50 = **96 marcs al mes**.
+Al gràfic: eix X els marcs, eix Y els euros. CF és una recta horitzontal en 4.800 €; CT ix de
+4.800 € i puja 60 € per marc; IT ix de l'origen i puja 110 € per marc. Es tallen en
+**(96; 10.560 €)**. A l'esquerra del punt, pèrdues; a la dreta, beneficis.
 
-**c)** Fusta: 80 × 0,975 = 78 € → CVu = **88 €**. Lloguer: 620 × 1,05 = 651 € → CF = **6.681 €**.
-Q* = 6.681 / (160 − 88) = 92,79 → **93 portes**. El llindar **baixa en 2 portes**.
+**c)** Llistons: 40 × 0,95 = 38 € → CVu = **58 €**. Lloguer: 840 × 1,10 = 924 € → CF = **4.884 €**.
+Q* = 4.884 / (110 − 58) = 93,92 → **94 marcs**. El llindar **baixa en 2 marcs**.
 
 > Els dos canvis van en direccions contràries i l'alumnat sol donar per fet que es compensen. No:
-> 2 € menys de cost variable per porta pesen molt més que 31 € més de lloguer al mes, perquè el
+> 2 € menys de cost variable per marc pesen més que 84 € més de lloguer al mes, perquè el
 > cost variable es multiplica per cada unitat i el fix no.
 
-### 8 · Bus Nostrum
+### 8 · Mar de Fons
 
-**a)** CF = 15.000 d'autobús + 3.500 d'instal·lacions + 5.000 de combustible + 5.000 de laborals =
-**28.500 €**. CVu = 3 del llibre + 2 del refresc = **5 €**. Marge = 25 − 5 = **20 €** →
-Q* = 28.500 / 20 = **1.425 passatgers al mes**.
+**a)** CF = 12.000 de catamarà + 2.400 d'instal·lacions + 4.800 de combustible + 7.200 de laborals =
+**26.400 €**. CVu = 2,50 de la beguda + 3,50 de la gorra = **6 €**. Marge = 30 − 6 = **24 €** →
+Q* = 26.400 / 24 = **1.100 passatgers al mes**.
 
-**b)** 40 % de 6.000 = **2.400 passatgers** → B = 2.400 × 20 − 28.500 = **19.500 €**.
+**b)** 40 % de 5.000 = **2.000 passatgers** → B = 2.000 × 24 − 26.400 = **21.600 €**.
 
-**c)** La pèrdua màxima són els **28.500 €** de costos fixos, i es produiria **si no viatjara
-ningú**: sense passatgers no hi ha ni ingressos ni costos variables, però els autobusos ixen igual.
+**c)** La pèrdua màxima són els **26.400 €** de costos fixos, i es produiria **si no pujara
+ningú**: sense passatgers no hi ha ni ingressos ni costos variables, però el catamarà ix igual.
 
-> **El parany és el combustible.** Sembla variable —gastar gasoil depèn de moure's— però l'enunciat
-> diu que els trajectes es fan encara que no viatge ningú, així que és **fix**. Variable només és
-> el que es dona a cada viatger: el llibre i el refresc. Classificar-lo malament canvia els tres
+> **El parany és el combustible.** Sembla variable (gastar gasoil depén de moure's), però l'enunciat
+> diu que les eixides es fan encara que no hi haja ningú, així que és **fix**. Variable només és
+> el que es dona a cada passatger: la beguda i la gorra. Classificar-lo malament canvia els tres
 > apartats.
 
-### 9 · La furgoneta de la tia Amparín
+### 9 · La xurreria ambulant de l'oncle Tonet
 
-Costos fixos mensuals = 5.400 + 2.200 + 100 + 600 + 700 = **9.000 €**.
-Cost variable unitari = 4 + 0,50 = **4,50 €**. Marge = 9 − 4,50 = **4,50 €**.
+Costos fixos mensuals = 3.200 + 1.100 + 90 + 310 + 300 = **5.000 €**.
+Cost variable unitari = 1,10 + 0,40 = **1,50 €**. Marge = 4 − 1,50 = **2,50 €**.
 
-**a)** Amb 500 hamburgueses: IT = 500 × 9 = **4.500 €** · CF = **9.000 €** ·
-CV = 500 × 4,50 = **2.250 €** · B = 4.500 − 9.000 − 2.250 = **−6.750 € (pèrdues)**.
+**a)** Amb 500 cartutxos: IT = 500 × 4 = **2.000 €** · CF = **5.000 €** ·
+CV = 500 × 1,50 = **750 €** · B = 2.000 − 5.000 − 750 = **−3.750 € (pèrdues)**.
 
-**b)** (9.000 + 4.500) / 4,50 = **3.000 hamburgueses**.
+**b)** (5.000 + 5.000) / 2,50 = **4.000 cartutxos**.
 
-**c)** CT = 9.000 + 3.000 × 4,50 = **22.500 €** · CMe = 22.500 / 3.000 = **7,50 €** ·
-benefici unitari = 9 − 7,50 = **1,50 €** (× 3.000 = 4.500 € ✓).
+**c)** CT = 5.000 + 4.000 × 1,50 = **11.000 €** · CMe = 11.000 / 4.000 = **2,75 €** ·
+benefici unitari = 4 − 2,75 = **1,25 €** (× 4.000 = 5.000 € ✓).
 
-> De propina: el llindar és 9.000 / 4,50 = **2.000 hamburgueses**. Amb 500 està molt per davall,
+> A més, el llindar és 5.000 / 2,50 = **2.000 cartutxos**. Amb 500 està molt per davall,
 > d'ací les pèrdues de l'apartat a.
 
-### 10 · Paelles PAU
+### 10 · Fideuà de final de curs
 
 **a)**
 
 | Fixos (no depenen dels assistents) | Variables (per assistent) |
 |---|---|
-| Llicències 400 € · escenari i so 4.700 € | Paella **5 €** |
-| Vàters 30 × 100 = 3.000 € | Polsera **1 €** |
-| DJ 8 × 300 = 2.400 € | 2 refrescos × 0,50 = **1 €** |
-| Electricitat 600 € · seguretat 50 × 150 = 7.500 € | |
-| Publicitat 1.000 € · assegurança pluja 800 € | |
-| Assegurança RC 5.000 € · neteja 4.000 € | |
-| **CF = 29.400 €** | **CVu = 7 €** |
+| Permisos 500 € · escenari i so 4.800 € | Fideuà **3,50 €** |
+| Serveis portàtils 24 × 120 = 2.880 € | Braçalet **0,50 €** |
+| Grups 6 × 350 = 2.100 € | 2 begudes × 1 = **2 €** |
+| Electricitat 620 € · vigilància 40 × 140 = 5.600 € | |
+| Publicitat 900 € · assegurança pluja 700 € | |
+| Assegurança RC 5.500 € · neteja 4.900 € | |
+| **CF = 28.500 €** | **CVu = 6 €** |
 
-**b)** Marge = 20 − 7 = 13 €. Q* = 29.400 / 13 = 2.261,54 → **2.262 entrades** (no es ven mitja
+**b)** Marge = 22 − 6 = 16 €. Q* = 28.500 / 16 = 1.781,25 → **1.782 entrades** (no es ven mitja
 entrada: sempre cap amunt).
 
-**c)** 5.000 × 13 − 29.400 = 65.000 − 29.400 = **35.600 €**.
+**c)** 4.000 × 16 − 28.500 = 64.000 − 28.500 = **35.500 €**.
 
-> **La trampa.** Els vàters, els DJ i els guàrdies porten un «per unitat» a l'enunciat, però la
-> unitat **no és l'assistent**: són 30 vàters i 50 guàrdies fixos, es presenten 100 persones o
-> 5.000. Qui els posa a variables es carrega tot l'exercici. L'única cosa que es multiplica pels
+> **La trampa.** Els serveis portàtils, els grups i els vigilants porten un «per unitat» a l'enunciat,
+> però la unitat **no és l'assistent**: són 24 serveis i 40 vigilants fixos, vagen 100 persones
+> o 4.000. Qui els posa a variables es carrega tot l'exercici. L'única cosa que es multiplica pels
 > assistents és el que cada assistent es menja, beu o es posa al braç.
 
 ---
@@ -249,13 +251,13 @@ entrada: sempre cap amunt).
 
 | | a) | b) | c) | d) |
 |---|---|---|---|---|
-| **1** Pirotecnia | 0,439 · 0,410 · 0,476 c/h | −6,67 % i +15,98 % | interpretació | — |
-| **2** Taller de plats | 3 i 2,89 plats/h | −3,68 % | 22.200 plats | — |
-| **3** Pelotas de tenis | 15,38 i 16 pilotes/h | +4,00 % | 12 treballadors | — |
+| **1** Fusteria | 0,50 · 0,45 · 0,54 c/h | −10 % i +20 % | interpretació | — |
+| **2** Obrador de sabó | 3 i 2,88 pastilles/h | −4 % | 24.300 pastilles | — |
+| **3** Bosses de tela | 15 i 16,20 bosses/h | +8 % | 13 treballadors | — |
 | **4** A Cubierto | B (29.200 €) | 1,34 · 1,37 · 1,30 | 1.250 · 1.000 · 714,29 | — |
 | **5** La Polar | 27,78 l/h i 10.000 l/màq. | 16,04 | alt. 1 (16,12 vs 15,87) | +0,45 % |
-| **6** Dessuadores | 30 | 530 | 10,20 € | — |
-| **7** Las puertas | CF 6.650 · CVu 90 € | 95 portes | 93 portes (baixa 2) | — |
-| **8** Bus Nostrum | 1.425 passatgers | 19.500 € | 28.500 € sense ningú | — |
-| **9** Tia Amparín | −6.750 € | 3.000 | 22.500 / 7,50 / 1,50 € | — |
-| **10** Paelles PAU | CF 29.400 · CVu 7 € | 2.262 | 35.600 € | — |
+| **6** Caixes de taronges | 40 | 540 | 9,85 € | — |
+| **7** Marcs Llinda | CF 4.800 · CVu 60 € | 96 marcs | 94 marcs (baixa 2) | — |
+| **8** Mar de Fons | 1.100 passatgers | 21.600 € | 26.400 € sense ningú | — |
+| **9** Xurreria | −3.750 € | 4.000 | 11.000 / 2,75 / 1,25 € | — |
+| **10** Fideuà | CF 28.500 · CVu 6 € | 1.782 | 35.500 € | — |

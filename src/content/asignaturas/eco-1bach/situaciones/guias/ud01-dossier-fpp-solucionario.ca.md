@@ -26,10 +26,10 @@ confondre moure's **al llarg** de la frontera amb **desplaçar-la**.
 - **d)** Trams de 10 t de blat: **5, 10, 15, 25 i 45** tones de tomaca. El cost **creix**, perquè els
   recursos no són igual de bons per a les dues coses: primer es dediquen al blat les terres i la gent
   que millor li van, i al final cal sacrificar terres molt bones de tomaca.
-- **e)** (20, 70) **ineficient** — amb 20 t de blat es podrien collir 85 de tomaca · (30, 85)
-  **inassolible** — amb 30 de blat el màxim són 70 · (40, 45) **eficient** — és el punt E ·
+- **e)** (20, 70) **ineficient**: amb 20 t de blat es podrien collir 85 de tomaca · (30, 85)
+  **inassolible**: amb 30 de blat el màxim són 70 · (40, 45) **eficient**: és el punt E ·
   (0, 90) **ineficient**, encara que no es colliga gens de blat: el màxim de tomaca són 100.
-  *L'última és la que més costa de veure.*
+  *L'última és la que més costa de vore.*
 
 ## 2 · Què li passa a la frontera
 
@@ -146,8 +146,8 @@ Error típic: en el cas 3, moure la corba sencera.
 ## 10 · Per a rematar
 
 - **a)** El segon: dedicar més recursos a **béns de capital** augmenta la capacitat productiva futura i
-  la seua FPP serà més gran. El preu que paga és **menys consum hui** — cost d'oportunitat en estat pur.
-- **b)** **Mentida.** L'atur no destrueix recursos: els deixa **sense usar**, així que l'economia es
+  la seua FPP serà més gran. El preu que paga és **menys consum hui**: eixe és el cost d'oportunitat.
+- **b)** **Fals.** L'atur no destrueix recursos: els deixa **sense usar**, així que l'economia es
   col·loca **dins** de la frontera, que no es mou. Es desplaça cap a dins quan es **perden** recursos:
   una catàstrofe, desinversió, emigració.
 - **c)** **Escassetat:** existeix una frontera i, per tant, punts inassolibles; no es pot tindre tot.
@@ -156,7 +156,7 @@ Error típic: en el cas 3, moure la corba sencera.
 
 ---
 
-**Per a corregir ràpid:** els exercicis **1** i **3** són els que millor separen qui ho ha entés — un demana
+**Per a corregir ràpid:** els exercicis **1** i **3** són els que millor separen qui ho ha entés: un demana
 construir i l'altre interpretar. El **4e** (per què recta i no corba), el **6d** i el **7c** són les
 preguntes que distingeixen el notable de l'excel·lent.
 

@@ -1,24 +1,24 @@
 ---
 asignatura: eco-1bach
 material: ud03-dossier-productivitat
-title: "Dossier de productivitat i eficiència · UD3 · solucionari"
+title: "Dossier de productivitat i eficiència · Quant costa produir? · solucionari"
 tipo: solucionario
 lang: ca
 estado: publicado
 slug: "asignaturas/eco-1bach/situaciones/guias/ud03-dossier-productivitat-solucionario.ca"
 ---
 
-**No va al Drive de l'alumnat.** Acompanya `ud03-dossier-productivitat.pdf` (4 pàgines).
+No es reparteix a l'alumnat. Acompanya el dossier de productivitat (4 pàgines).
 Economia · 1r de Batxillerat.
 
 ## On encaixa
 
 Ix de l'exercici 7 del vell dossier de costos, ara ampliat a dossier propi. Són **exercicis per a
-fer a casa**: cada bloc obri amb un exemple resolt. Mateix obrador que `ud03-dossier-costos.pdf`,
+fer a casa**: cada bloc obri amb un exemple resolt. Mateix obrador que el dossier de costos,
 amb el competidor de Portbell afegit per a poder comparar.
 
-Criteris de la UD3: **1.1, 1.4, 6.1**. Sabers: bloc 1, subbloc 1.3 (eficiència i productivitat).
-La productivitat es recupera a la **UD8** quan es parle de creixement: val la pena dir-ho en veu
+Criteris de «Quant costa produir?»: **1.1, 1.4, 6.1**. Sabers: bloc 1, subbloc 1.3 (eficiència i productivitat).
+La productivitat es recupera a la **«Radiografia d'una economia»** quan es parle de creixement: val la pena dir-ho en veu
 alta a l'exercici 7.
 
 | Entrega | Exercicis | Temps estimat a casa |
@@ -51,7 +51,7 @@ alta a l'exercici 7.
 **a)** Per **producció**: Portbell 96 · Vilamar 80 · Castellmar 75 · Vallalta 44.
 Per **productivitat**: Vallalta 44 · Vilamar 40 · Portbell 32 · Castellmar 25.
 **No ix el mateix ordre**, i de fet el primer de la primera llista és el tercer de la segona. Este
-contrast és tot el dossier en una línia.
+contrast resumix tot el dossier.
 
 **b)** El més productiu és **Vallalta**; el que menys, **Castellmar**. Els dos ordres (per persona i per
 hora) coincidixen perquè totes les jornades són de 8 hores.
@@ -62,7 +62,7 @@ que la de Vallalta. Si Vilamar contractara una tercera persona amb el seu rendim
 120 coques i passaria Portbell.
 
 **d)** Li caldria **passar de 44 a 96 coques**, o siga més del doble, amb una sola persona: hauria
-de duplicar la seua productivitat fins a 96 per persona, cosa que amb un sol forn i unes mans no
+de més que duplicar la seua productivitat, fins a 96 per persona, cosa que amb un sol forn i unes mans no
 és realista. El problema és que la productivitat **no és infinita a curt termini**: topa amb el
 capital disponible. És l'avantsala dels rendiments decreixents de l'exercici 3.
 
@@ -81,7 +81,7 @@ factors; com més alt, millor.
 
 **e)** Perquè una empresa **no gasta només treball**. Si comparem només «coques per persona», una
 empresa que substituïsca gent per màquines semblarà sempre més productiva, encara que es gaste una
-fortuna en maquinària. La productivitat global ho posa tot al mateix sac —en euros— i per això
+fortuna en maquinària. La productivitat global ho posa tot al mateix sac (en euros) i per això
 permet comparar empreses amb combinacions de factors molt diferents.
 
 ## 3 · Quan posar-ne un més deixa de compensar
@@ -118,8 +118,8 @@ fenomen **de curt termini**, per definició.
 
 ## 4 · Exemple resolt de l'eficiència
 
-No té resposta: és model. El que ha de quedar és la frase final —**l'eficiència tècnica no depén
-dels preus; l'econòmica sí**— perquè és exactament el que es comprova a l'exercici 5.
+No té resposta: és model. El que ha de quedar és la frase final, **l'eficiència tècnica no depén
+dels preus; l'econòmica sí**, perquè és el que es comprova a l'exercici 5.
 
 ## 5 · Tria la tècnica
 
@@ -142,10 +142,10 @@ B estalvia gent i gasta forns; quan la gent és cara, B convé; quan els forns s
 n'usa menys. L'eficiència econòmica és una **resposta als preus**, no una propietat de la tècnica.
 
 **e)** Cap a tècniques que **estalvien treball**: més màquines i menys gent. Exemples que solen
-eixir i serveixen: les caixes automàtiques dels supermercats, els terminals de comanda dels
+eixir i servixen: les caixes automàtiques dels supermercats, els terminals de comanda dels
 restaurants de menjar ràpid, els robots de paletitzat dels magatzems de carxofa de la comarca o les
 màquines de calibrar fruita. Val la pena deixar la pregunta oberta i enllaçar-la amb l'atur
-tecnològic de la UD6.
+tecnològic de «L'ocupació de temporada».
 
 ## 6 · Quant ha millorat
 
@@ -160,10 +160,10 @@ contra 96. En productivitat el passa de llarg: 50 contra 32 per persona, un 56 %
 fer-los notar el contrast: en volum van quasi iguals, en eficiència no s'assemblen gens.
 
 **d)** És un **cost fix**: l'amortització es paga igual tant si fa 1 coca com 100. La pregunta de
-sempre —«si no fera cap coca, la pagaria?»— dona que sí.
+sempre («si no fera cap coca, la pagaria?») dona que sí.
 
 **e)** El punt mort puja de **1.160 a 1.240 coques**. La conclusió que han d'escriure:
-**millorar la productivitat sovint costa cost fix**, i el cost fix **puja el llistó de vendes** que
+**millorar la productivitat sovint comporta més cost fix**, i el cost fix **puja el llistó de vendes** que
 cal superar per a no perdre diners. O siga que una inversió que millora la productivitat **no és
 gratis**: fa l'empresa més eficient i alhora **més vulnerable** si cauen les vendes, perquè el marge
 de seguretat s'estreny. És el mateix resultat que l'exercici 8a del dossier de costos, vist des de
@@ -181,10 +181,10 @@ l'altre costat.
 
 **a)** El més barat és el **2**: reorganitzar no costa diners, només pensar-ho. El que més tardarà
 a notar-se és el **3**: la formació necessita temps per a convertir-se en rendiment, i a més la
-persona formada pot anar-se'n, cosa que explica per què moltes empreses hi inverteixen menys del
+persona formada pot anar-se'n, cosa que explica per què moltes empreses hi invertixen menys del
 que caldria.
 
-**b)** Perquè la productivitat **no és treballar més, és traure més de cada hora treballada**. En
+**b)** Perquè la productivitat **no és treballar més, sinó traure més de cada hora treballada**. En
 els cinc casos les hores són les mateixes; el que canvia és **amb què** i **com** es treballen.
 Val la pena deixar-ho dit: confondre «ser més productiu» amb «fer més hores» és un error que també
 es cola als debats públics.
@@ -201,11 +201,11 @@ es cola als debats públics.
 
 **b)** Quan la productivitat puja, el cost per unitat **baixa**. Són **inversos**: si de cada
 persona en traus més coques, el seu sou es repartix entre més coques. Això connecta les dues
-meitats de la UD3 i és la frase que més val la pena que s'enduguen.
+meitats de «Quant costa produir?» i és la idea més important que s'han d'endur.
 
 **c)** **Ara no pot**: cada coca li costa 2,50 € de personal contra els 1,60 € de Vilamar, o siga
 que si abaixa el preu perd abans que ell. Abans de competir en preu ha de **pujar la
-productivitat** —organització, formació o una màquina—, perquè si no només li queda abaixar sous o
+productivitat** (organització, formació o una màquina), perquè si no només li queda abaixar sous o
 perdre diners.
 
 **d)** L'altra manera és **pujar la productivitat**, que és precisament el que mostren les dues
@@ -235,11 +235,3 @@ més càrrega de l'exercici i el millor per a corregir en veu alta.
 4. Invertir la divisió a l'exercici 8 i donar «coques per euro» quan es demana «euros per coca».
 5. Oblidar que la pregunta de l'eficiència són **dues** preguntes, i contestar «és eficient» sense
    dir si tècnicament o econòmicament.
-
-## Regenerar el PDF
-
-```bash
-"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu \
-  --no-pdf-header-footer --virtual-time-budget=12000 \
-  --print-to-pdf="ud03-dossier-productivitat.pdf" "file:///<ruta>/ud03-dossier-productivitat.html"
-```

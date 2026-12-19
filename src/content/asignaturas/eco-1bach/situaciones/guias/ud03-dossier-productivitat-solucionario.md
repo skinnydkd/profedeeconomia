@@ -1,23 +1,23 @@
 ---
 asignatura: eco-1bach
 material: ud03-dossier-productivitat
-title: "Dossier de productividad y eficiencia · UD3 · solucionario"
+title: "Dossier de productividad y eficiencia · ¿Cuánto cuesta producir? · solucionario"
 tipo: solucionario
 lang: es
 estado: publicado
 ---
 
-**No va al Drive del alumnado.** Acompaña a `ud03-dossier-productivitat.pdf` (4 páginas).
+No se reparte al alumnado. Acompaña al dossier de productividad (4 páginas).
 Economía · 1.º de Bachillerato.
 
 ## Dónde encaja
 
 Sale del ejercicio 7 del viejo dossier de costes, ahora ampliado a dossier propio. Son **ejercicios para
-hacer en casa**: cada bloque abre con un ejemplo resuelto. Mismo obrador que `ud03-dossier-costos.pdf`,
+hacer en casa**: cada bloque abre con un ejemplo resuelto. Mismo obrador que el dossier de costes,
 con el competidor de Portbell añadido para poder comparar.
 
-Criterios de la UD3: **1.1, 1.4, 6.1**. Saberes: bloque 1, subbloque 1.3 (eficiencia y productividad).
-La productividad se recupera en la **UD8** cuando se hable de crecimiento: vale la pena decirlo en voz
+Criterios de «¿Cuánto cuesta producir?»: **1.1, 1.4, 6.1**. Saberes: bloque 1, subbloque 1.3 (eficiencia y productividad).
+La productividad se recupera en la **«Radiografía de una economía»** cuando se hable de crecimiento: vale la pena decirlo en voz
 alta en el ejercicio 7.
 
 | Entrega | Ejercicios | Tiempo estimado en casa |
@@ -80,7 +80,7 @@ es la gente, y el horno cuesta igual a los dos.
 
 **e)** Porque una empresa **no gasta solo trabajo**. Si comparamos solo «cocas por persona», una
 empresa que sustituya gente por máquinas parecerá siempre más productiva, aunque se gaste una
-fortuna en maquinaria. La productividad global lo pone todo en el mismo saco —en euros— y por eso
+fortuna en maquinaria. La productividad global lo pone todo en el mismo saco (en euros) y por eso
 permite comparar empresas con combinaciones de factores muy diferentes.
 
 ## 3 · Cuando poner uno más deja de compensar
@@ -126,7 +126,7 @@ de los precios; la económica sí**— porque es exactamente lo que se comprueba
 |---|---|---|---|---|
 | A | 3 | 2 | 3×80 + 2×30 = **300 €** | 3×40 + 2×100 = **320 €** |
 | B | 2 | 3 | 2×80 + 3×30 = **250 €** | 2×40 + 3×100 = **380 €** |
-| C | 3 | 3 | — | — |
+| C | 3 | 3 | (|) |
 
 **a)** La **C** es **técnicamente ineficiente**: gasta las mismas 3 personas que A pero **un horno
 más**, y produce lo mismo. Está dominada por A (y también por B en personas). Se descarta **sin
@@ -144,7 +144,7 @@ usa menos. La eficiencia económica es una **respuesta a los precios**, no una p
 salir y sirven: las cajas automáticas de los supermercados, los terminales de pedido de los
 restaurantes de comida rápida, los robots de paletizado de los almacenes de alcachofa de la comarca o las
 máquinas de calibrar fruta. Vale la pena dejar la pregunta abierta y enlazarla con el paro
-tecnológico de la UD6.
+tecnológico de «El empleo de temporada».
 
 ## 6 · Cuánto ha mejorado
 
@@ -159,7 +159,7 @@ contra 96. En productividad lo pasa de largo: 50 contra 32 por persona, un 56 % 
 hacerles notar el contraste: en volumen van casi iguales, en eficiencia no se parecen en nada.
 
 **d)** Es un **coste fijo**: la amortización se paga igual tanto si hace 1 coca como 100. La pregunta de
-siempre —«si no hiciera ninguna coca, ¿la pagaría?»— da que sí.
+siempre («si no hiciera ninguna coca, ¿la pagaría?») da que sí.
 
 **e)** El punto muerto sube de **1.160 a 1.240 cocas**. La conclusión que tienen que escribir:
 **mejorar la productividad a menudo cuesta coste fijo**, y el coste fijo **sube el listón de ventas** que
@@ -200,11 +200,11 @@ se cuela en los debates públicos.
 
 **b)** Cuando la productividad sube, el coste por unidad **baja**. Son **inversos**: si de cada
 persona sacas más cocas, su sueldo se reparte entre más cocas. Esto conecta las dos
-mitades de la UD3 y es la frase que más vale la pena que se lleven.
+mitades de «¿Cuánto cuesta producir?» y es la frase que más vale la pena que se lleven.
 
 **c)** **Ahora no puede**: cada coca le cuesta 2,50 € de personal contra los 1,60 € de Vilamar, o sea
 que si baja el precio pierde antes que él. Antes de competir en precio tiene que **subir la
-productividad** —organización, formación o una máquina—, porque si no solo le queda bajar sueldos o
+productividad** (organización, formación o una máquina), porque si no solo le queda bajar sueldos o
 perder dinero.
 
 **d)** La otra manera es **subir la productividad**, que es precisamente lo que muestran las dos
@@ -234,11 +234,3 @@ más carga del ejercicio y el mejor para corregir en voz alta.
 4. Invertir la división en el ejercicio 8 y dar «cocas por euro» cuando se pide «euros por coca».
 5. Olvidar que la pregunta de la eficiencia son **dos** preguntas, y contestar «es eficiente» sin
    decir si técnica o económicamente.
-
-## Regenerar el PDF
-
-```bash
-"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu \
-  --no-pdf-header-footer --virtual-time-budget=12000 \
-  --print-to-pdf="ud03-dossier-productivitat.pdf" "file:///<ruta>/ud03-dossier-productivitat.html"
-```

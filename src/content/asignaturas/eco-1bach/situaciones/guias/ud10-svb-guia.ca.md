@@ -1,14 +1,14 @@
 ---
 asignatura: eco-1bach
 material: ud10-svb
-title: "Guia i solucionari — «Silicon Valley Bank: com cau un banc»"
+title: "Guia i solucionari: «Silicon Valley Bank: com cau un banc»"
 tipo: guia
 lang: ca
 estado: publicado
 slug: "asignaturas/eco-1bach/situaciones/guias/ud10-svb-guia.ca"
 ---
 
-**Economia 1r BAT · UD10 · El diner i la política monetària** · criteris 4.1 i 6.5 · 1-2 sessions.
+**Economia 1r BAT · «Som el BCE» · El diner i la política monetària** · criteris 4.1 i 6.5 · 1-2 sessions.
 Fitxa: [`ud10-svb.pdf`](ud10-svb.pdf) (2 cares, 1 full). **Esta guia no es reparteix.**
 
 La pregunta 3 demana buscar el *quantitative easing*: cal mòbil o ordinador, o deixar-la per a casa.
@@ -26,7 +26,7 @@ La pregunta 3 demana buscar el *quantitative easing*: cal mòbil o ordinador, o 
    consum. Inconvenient: no té efectiu per a tornar tots els depòsits alhora; si hi ha pànic, pot fer fallida i
    contagiar altres bancs. SVB: retirades massives i actius atrapats en bons devaluats.
 2. **FGD:** fons finançat per les mateixes entitats que torna els diners als depositants si un banc fa fallida
-   (Espanya: 100.000 € per depositant i entitat). Objectiu: protegir l'estalviador i donar confiança per evitar
+   (Espanya: 100.000 € per depositant i entitat). Objectiu: protegir l'estalviador i donar confiança per a evitar
    pànics bancaris. A SVB, la majoria de clients (empreses) superaven el límit: sense assegurança, tenien motiu per
    córrer a retirar.
 3. **Política monetària** (BCE a la zona euro; objectiu: inflació del 2 % a mitjà termini).

@@ -16,86 +16,84 @@ Hoja: `ud03-pau-tria.html` / `.pdf`
 
 ## De dónde sale la selección
 
-De la batería de 2.º de bachillerato, `edmn-2bat/activitats/bateria-practica-pau.docx`. Cinco de
-productividad y cinco de umbral de rentabilidad, elegidos porque cada uno pide algo que los
-otros no piden, y **los enunciados están copiados literalmente**: no se ha
-tocado ninguna cifra, ninguna palabra ni la lengua del original, y se mantiene la puntuación oficial donde
-el original la lleva. Si hay que corregir algo, se corrige en el `.docx` de origen y se vuelve a
-montar esta hoja.
+Los ejercicios 4 y 5 son de convocatorias oficiales de la PAU de la Comunitat Valenciana (junio de
+2024 y julio de 2026) y se publican tal como son, con la fuente indicada y la puntuación oficial.
+Los otros ocho están reescritos con contexto y cifras propios. Cinco son de productividad y cinco
+de umbral de rentabilidad, y cada uno pide algo que los otros no piden.
 
-| Aquí | En la batería de 2.º | Tipo | Qué pide que no pida ningún otro |
-|---|---|---|---|
-| 1 Pirotecnia Patrimoni | ejercicio 1 | productividad | tres periodos y dos tasas de variación |
-| 2 Taller de platos | ejercicio 7 | productividad | la inversa: cuánta producción hacía falta |
-| 3 Pelotas de tenis | ejercicio 8 | productividad | la inversa: cuántos trabajadores hacían falta |
-| 4 A Cubierto | ejercicio 9 · **PAU junio 2024** | productividad | tabla de opciones, PrG y eficiencia |
-| 5 La Polar | ejercicio 10 · **PAU julio 2026** | productividad | enunciado largo de PAU, 4 apartados |
-| 6 Sudaderas | ejercicio 11 | umbral | despejar el precio con un objetivo de beneficio |
-| 7 Las puertas del paraíso | ejercicio 14 | umbral | gráfico y efecto de un cambio de costes |
-| 8 Bus Nostrum | ejercicio 13 | umbral | pérdida máxima y porcentaje de ocupación |
-| 9 La furgoneta | ejercicio 12 | umbral | CMe y beneficio unitario |
-| 10 Paellas PAU | ejercicio 16 | umbral | clasificar una lista larga de costes |
+| Ejercicio | Tipo | Qué pide que no pida ningún otro |
+|---|---|---|
+| 1 Fusteria Garrofera | productividad | tres periodos y dos tasas de variación |
+| 2 Obrador de jabón | productividad | la inversa: cuánta producción hacía falta |
+| 3 Bolsas de tela | productividad | la inversa: cuántos trabajadores hacían falta |
+| 4 A Cubierto · **PAU junio 2024** | productividad | tabla de opciones, PrG y eficiencia |
+| 5 La Polar · **PAU julio 2026** | productividad | enunciado largo de PAU, 4 apartados |
+| 6 Cajas de naranjas | umbral | despejar el precio con un objetivo de beneficio |
+| 7 Marcs Llinda | umbral | gráfico y efecto de un cambio de costes |
+| 8 Mar de Fons | umbral | pérdida máxima y porcentaje de ocupación |
+| 9 La xurreria ambulant | umbral | CMe y beneficio unitario |
+| 10 Fideuà de final de curso | umbral | clasificar una lista larga de costes |
 
-Cuatro (1, 3, 7 y 8) conservan el enunciado tal como está en el original. Dos llevan etiqueta de PAU.
-
-Las soluciones de abajo son las de la batería de origen, **recalculadas y comprobadas una a una**
-con aritmética exacta. Todas cuadran.
+Las soluciones de los ejercicios 1-3 y 6-10 están calculadas de nuevo para los enunciados propios y
+comprobadas una a una con aritmética exacta. Las de 4 y 5 son las oficiales, también recomprobadas.
+Todas cuadran.
 
 ---
 
 ## Bloque A · Productividad
 
-### 1 · Pirotecnia Patrimoni
+### 1 · Fusteria Garrofera
 
 **a)** Horas = trabajadores × horas por trabajador:
 
 | | Trabajadores | Horas/trab. | Horas totales | Producción | PrL |
 |---|---|---|---|---|---|
-| 2014 | 20 | 2.048 | 40.960 | 18.000 | **0,439 carcasas/hora** |
-| 2015 | 25 | 2.048 | 51.200 | 21.000 | **0,410 carcasas/hora** |
-| 2016 | 25 | 2.018 | 50.450 | 24.000 | **0,476 carcasas/hora** |
+| 2021 | 16 | 1.800 | 28.800 | 14.400 | **0,50 sillas/hora** |
+| 2022 | 20 | 1.800 | 36.000 | 16.200 | **0,45 sillas/hora** |
+| 2023 | 20 | 1.600 | 32.000 | 17.280 | **0,54 sillas/hora** |
 
-**b)** TV 14-15 = 0,410 / 0,439 − 1 = **−6,67 %** · TV 15-16 = 0,476 / 0,410 − 1 = **+15,98 %**.
+**b)** TV 21-22 = 0,45 / 0,50 − 1 = **−10 %** · TV 22-23 = 0,54 / 0,45 − 1 = **+20 %**.
 
-**c)** En 2015 la plantilla sube un 25 % y la producción solo un 16,7 %: cada hora de trabajo
-rinde menos, la productividad **cae**. En 2016 no contratan a nadie y, con tecnología y formación,
-producen un 14,3 % más trabajando menos horas: la productividad **se recupera y supera la de
-2014**. La lección es que quien hace subir la productividad no es poner más gente, sino la **tecnología y
-la formación**.
+**c)** En 2022 la plantilla sube un 25 % y la producción solo un 12,5 %: cada hora de trabajo
+rinde menos, la productividad **cae**. En 2023 no contratan a nadie y producen un 6,7 % más
+(17.280 / 16.200) trabajando un 11,1 % menos de horas: la productividad **se recupera y supera la de
+2021** (0,54 > 0,50). La productividad sube por la **maquinaria y la formación**, no por tener más
+plantilla.
 
-> **Cuidado con el enunciado.** «2.018 horas por trabajador» son **horas**, no el año 2018: en 2016
-> cada trabajador hace 30 menos que en 2015. Es una trampa de lectura, no de cálculo.
+> **Cuidado con el enunciado.** «1.600» son **horas por trabajador**, no trabajadores: en 2023 la
+> plantilla sigue siendo de 20 y cada persona hace 200 menos que en 2022. Quien multiplica 20 × 1.800
+> también en 2023 encuentra una productividad más baja y falla c.
 
-### 2 · Taller de platos
+### 2 · Obrador de jabón
 
-**a)** Horas 2021 = 2 × 1.800 + 3 × 1.000 = **6.600 h** → PrL = 19.800 / 6.600 = **3 platos/hora**.
-En 2022 la producción sube un 8 %: 19.800 × 1,08 = **21.384 platos**. Un parcial pasa a completo,
-por tanto hay 3 completos y 2 parciales: 3 × 1.800 + 2 × 1.000 = **7.400 h** →
-PrL = 21.384 / 7.400 = **2,89 platos/hora**.
+**a)** Horas 2022 = 3 × 1.800 + 2 × 900 = **7.200 h** → PrL = 21.600 / 7.200 = **3 pastillas/hora**.
+En 2023 la producción sube un 8 %: 21.600 × 1,08 = **23.328 pastillas**. Un trabajador a tiempo
+parcial pasa a tiempo completo, por tanto hay 4 completos y 1 parcial: 4 × 1.800 + 1 × 900 =
+**8.100 h** → PrL = 23.328 / 8.100 = **2,88 pastillas/hora**.
 
-**b)** TV = (2,89 − 3) / 3 = **−3,68 %**. La productividad del trabajo **baja**: la plantilla
-trabaja 800 horas más (un +12,1 %) y la producción solo sube un 8 %.
+**b)** TV = (2,88 − 3) / 3 = **−4 %**. La productividad del trabajo **baja**: la plantilla
+trabaja 900 horas más (un +12,5 %) y la producción solo sube un 8 %.
 
-**c)** Para mantener 3 platos/hora con 7.400 h: 3 × 7.400 = **22.200 platos** (1.816 más de los que
-hizo).
+**c)** Para mantener 3 pastillas/hora con 8.100 h: 3 × 8.100 = **24.300 pastillas** (972 más de las
+que se fabricaron).
 
-> **La trampa.** Los trabajadores no cambian de número —siguen siendo 5— pero las **horas**
+> **La trampa.** Los trabajadores no cambian de número (siguen siendo 5), pero las **horas**
 > sí. Quien divide por 5 trabajadores los dos años encuentra una productividad que sube y falla
 > el apartado b entero.
 
-### 3 · Pelotas de tenis
+### 3 · Bolsas de tela
 
-**a)** 2019: 7 × 1.800 + 3 × 1.000 = **15.600 h** → PrL = 240.000 / 15.600 = **15,38 pelotas/hora**.
-2020: la producción sube un 20 % → 288.000 pelotas, y los 10 trabajadores son a tiempo completo →
-10 × 1.800 = **18.000 h** → PrL = 288.000 / 18.000 = **16 pelotas/hora**.
+**a)** 2022: 6 × 1.600 + 4 × 800 = **12.800 h** → PrL = 192.000 / 12.800 = **15 bolsas/hora**.
+2023: la producción sube un 35 % → 259.200 bolsas, y los 10 trabajadores son a tiempo completo →
+10 × 1.600 = **16.000 h** → PrL = 259.200 / 16.000 = **16,20 bolsas/hora**.
 
-**b)** TV = (16 − 15,38) / 15,38 = **+4,00 %**. La productividad del trabajo **mejora**: las horas
-crecen un 15,4 % y la producción un 20 %.
+**b)** TV = (16,20 − 15) / 15 = **+8 %**. La productividad del trabajo **mejora**: las horas
+crecen un 25 % y la producción un 35 %.
 
-**c)** PrL 2021 = 16 × 1,025 = **16,40 pelotas/hora**. Horas = 354.240 / 16,40 = **21.600 h**. Como
-todos son a tiempo completo, 21.600 / 1.800 = **12 trabajadores**.
+**c)** PrL 2024 = 16,20 × 1,025 = **16,605 bolsas/hora**. Horas = 345.384 / 16,605 = **20.800 h**. Como
+todos son a tiempo completo, 20.800 / 1.600 = **13 trabajadores**.
 
-> **La gracia del apartado c** es que va al revés de todo lo que se ha hecho antes: se parte de la
+> **El interés del apartado c** es que va al revés de todo lo que se ha hecho antes: se parte de la
 > productividad y la producción para llegar a las horas, y de ahí a los trabajadores. Quien busque una
 > fórmula nueva no la encontrará: es la misma, despejada.
 
@@ -153,93 +151,93 @@ muy poco: la producción crece un 25 % y el coste, un 24,4 %.
 
 ## Bloque B · Umbral de rentabilidad
 
-### 6 · Sudaderas
+### 6 · Cajas de naranjas
 
-**a)** Margen = 15 − 5 = 10 €. Q* = 300 / 10 = **30 sudaderas**. A partir de la **31.ª** hay
-beneficio (en la 30.ª el beneficio es exactamente cero).
+**a)** Margen = 12 − 4 = 8 €. Q* = 320 / 8 = **40 cajas**. A partir de la **41.ª** hay
+beneficio (en la 40.ª el beneficio es exactamente cero).
 
-**b)** (300 + 5.000) / 10 = **530 sudaderas**.
+**b)** (320 + 4.000) / 8 = **540 cajas**.
 
-**c)** Ahora los costes son 300 € de diseño y publicidad + 60 € de transporte + 800 × 3,50 = 2.800 €
-de compra = 3.160 € de coste total, y se venden las 800 unidades:
+**c)** Ahora los costes son 320 € de carteles y folletos + 90 € de transporte + 600 × 2,50 = 1.500 €
+de compra = 1.910 € de coste total, y se venden las 600 unidades:
 
-800 × P = 3.160 + 5.000 = 8.160 → **P = 10,20 €**.
+600 × P = 1.910 + 4.000 = 5.910 → **P = 9,85 €**.
 
 > **Cuidado:** aquí el coste de compra ya **no** es variable en el sentido del apartado a: compran
-> las 800 sí o sí. Por eso el apartado c no se resuelve con la fórmula del umbral, sino planteando
+> las 600 sí o sí. Por eso el apartado c no se resuelve con la fórmula del umbral, sino planteando
 > IT = CT + B.
 
-### 7 · Las puertas del paraíso
+### 7 · Marcs Llinda
 
-**a)** CF (mensuales) = 6.000 de sueldos + 30 de seguros + 620 de alquiler = **6.650 €**.
-CVu = 7 de metal + 1 de colas + 2 de pintura + 80 de madera = **90 €**.
+**a)** CF (mensuales) = 3.900 de sueldos + 60 de seguros + 840 de alquiler = **4.800 €**.
+CVu = 40 de listones + 10 de vidrio + 4 de cola y clavos + 6 de embalaje = **60 €**.
 
-**b)** Margen = 160 − 90 = **70 €** → Q* = 6.650 / 70 = **95 puertas al mes**.
-En el gráfico: eje X las puertas, eje Y los euros. CF es una recta horizontal en 6.650 €; CT sale de
-6.650 € y sube 90 € por puerta; IT sale del origen y sube 160 € por puerta. Se cortan en
-**(95; 15.200 €)**. A la izquierda del punto, pérdidas; a la derecha, beneficios.
+**b)** Margen = 110 − 60 = **50 €** → Q* = 4.800 / 50 = **96 marcos al mes**.
+En el gráfico: eje X los marcos, eje Y los euros. CF es una recta horizontal en 4.800 €; CT sale de
+4.800 € y sube 60 € por marco; IT sale del origen y sube 110 € por marco. Se cortan en
+**(96; 10.560 €)**. A la izquierda del punto, pérdidas; a la derecha, beneficios.
 
-**c)** Madera: 80 × 0,975 = 78 € → CVu = **88 €**. Alquiler: 620 × 1,05 = 651 € → CF = **6.681 €**.
-Q* = 6.681 / (160 − 88) = 92,79 → **93 puertas**. El umbral **baja en 2 puertas**.
+**c)** Listones: 40 × 0,95 = 38 € → CVu = **58 €**. Alquiler: 840 × 1,10 = 924 € → CF = **4.884 €**.
+Q* = 4.884 / (110 − 58) = 93,92 → **94 marcos**. El umbral **baja en 2 marcos**.
 
 > Los dos cambios van en direcciones contrarias y el alumnado suele dar por hecho que se compensan. No:
-> 2 € menos de coste variable por puerta pesan mucho más que 31 € más de alquiler al mes, porque el
+> 2 € menos de coste variable por marco pesan más que 84 € más de alquiler al mes, porque el
 > coste variable se multiplica por cada unidad y el fijo no.
 
-### 8 · Bus Nostrum
+### 8 · Mar de Fons
 
-**a)** CF = 15.000 de autobús + 3.500 de instalaciones + 5.000 de combustible + 5.000 de laborales =
-**28.500 €**. CVu = 3 del libro + 2 del refresco = **5 €**. Margen = 25 − 5 = **20 €** →
-Q* = 28.500 / 20 = **1.425 pasajeros al mes**.
+**a)** CF = 12.000 de catamarán + 2.400 de instalaciones + 4.800 de combustible + 7.200 de laborales =
+**26.400 €**. CVu = 2,50 de la bebida + 3,50 de la gorra = **6 €**. Margen = 30 − 6 = **24 €** →
+Q* = 26.400 / 24 = **1.100 pasajeros al mes**.
 
-**b)** 40 % de 6.000 = **2.400 pasajeros** → B = 2.400 × 20 − 28.500 = **19.500 €**.
+**b)** 40 % de 5.000 = **2.000 pasajeros** → B = 2.000 × 24 − 26.400 = **21.600 €**.
 
-**c)** La pérdida máxima son los **28.500 €** de costes fijos, y se produciría **si no viajara
-nadie**: sin pasajeros no hay ni ingresos ni costes variables, pero los autobuses salen igual.
+**c)** La pérdida máxima son los **26.400 €** de costes fijos, y se produciría **si no subiera
+nadie**: sin pasajeros no hay ni ingresos ni costes variables, pero el catamarán sale igual.
 
-> **La trampa es el combustible.** Parece variable —gastar gasoil depende de moverse— pero el enunciado
-> dice que los trayectos se hacen aunque no viaje nadie, así que es **fijo**. Variable solo es
-> lo que se da a cada viajero: el libro y el refresco. Clasificarlo mal cambia los tres
+> **La trampa es el combustible.** Parece variable (gastar gasóleo depende de moverse), pero el enunciado
+> dice que las salidas se hacen aunque no haya nadie, así que es **fijo**. Variable solo es
+> lo que se da a cada pasajero: la bebida y la gorra. Clasificarlo mal cambia los tres
 > apartados.
 
-### 9 · La furgoneta de la tía Amparín
+### 9 · La xurreria ambulant de l'oncle Tonet
 
-Costes fijos mensuales = 5.400 + 2.200 + 100 + 600 + 700 = **9.000 €**.
-Coste variable unitario = 4 + 0,50 = **4,50 €**. Margen = 9 − 4,50 = **4,50 €**.
+Costes fijos mensuales = 3.200 + 1.100 + 90 + 310 + 300 = **5.000 €**.
+Coste variable unitario = 1,10 + 0,40 = **1,50 €**. Margen = 4 − 1,50 = **2,50 €**.
 
-**a)** Con 500 hamburguesas: IT = 500 × 9 = **4.500 €** · CF = **9.000 €** ·
-CV = 500 × 4,50 = **2.250 €** · B = 4.500 − 9.000 − 2.250 = **−6.750 € (pérdidas)**.
+**a)** Con 500 cucuruchos: IT = 500 × 4 = **2.000 €** · CF = **5.000 €** ·
+CV = 500 × 1,50 = **750 €** · B = 2.000 − 5.000 − 750 = **−3.750 € (pérdidas)**.
 
-**b)** (9.000 + 4.500) / 4,50 = **3.000 hamburguesas**.
+**b)** (5.000 + 5.000) / 2,50 = **4.000 cucuruchos**.
 
-**c)** CT = 9.000 + 3.000 × 4,50 = **22.500 €** · CMe = 22.500 / 3.000 = **7,50 €** ·
-beneficio unitario = 9 − 7,50 = **1,50 €** (× 3.000 = 4.500 € ✓).
+**c)** CT = 5.000 + 4.000 × 1,50 = **11.000 €** · CMe = 11.000 / 4.000 = **2,75 €** ·
+beneficio unitario = 4 − 2,75 = **1,25 €** (× 4.000 = 5.000 € ✓).
 
-> De propina: el umbral es 9.000 / 4,50 = **2.000 hamburguesas**. Con 500 está muy por debajo,
+> Además, el umbral es 5.000 / 2,50 = **2.000 cucuruchos**. Con 500 está muy por debajo,
 > de ahí las pérdidas del apartado a.
 
-### 10 · Paellas PAU
+### 10 · Fideuà de final de curso
 
 **a)**
 
 | Fijos (no dependen de los asistentes) | Variables (por asistente) |
 |---|---|
-| Licencias 400 € · escenario y sonido 4.700 € | Paella **5 €** |
-| Baños 30 × 100 = 3.000 € | Pulsera **1 €** |
-| DJ 8 × 300 = 2.400 € | 2 refrescos × 0,50 = **1 €** |
-| Electricidad 600 € · seguridad 50 × 150 = 7.500 € | |
-| Publicidad 1.000 € · seguro lluvia 800 € | |
-| Seguro RC 5.000 € · limpieza 4.000 € | |
-| **CF = 29.400 €** | **CVu = 7 €** |
+| Permisos 500 € · escenario y sonido 4.800 € | Fideuà **3,50 €** |
+| Servicios portátiles 24 × 120 = 2.880 € | Pulsera **0,50 €** |
+| Grupos 6 × 350 = 2.100 € | 2 bebidas × 1 = **2 €** |
+| Electricidad 620 € · vigilancia 40 × 140 = 5.600 € | |
+| Publicidad 900 € · seguro de lluvia 700 € | |
+| Seguro RC 5.500 € · limpieza 4.900 € | |
+| **CF = 28.500 €** | **CVu = 6 €** |
 
-**b)** Margen = 20 − 7 = 13 €. Q* = 29.400 / 13 = 2.261,54 → **2.262 entradas** (no se vende media
+**b)** Margen = 22 − 6 = 16 €. Q* = 28.500 / 16 = 1.781,25 → **1.782 entradas** (no se vende media
 entrada: siempre hacia arriba).
 
-**c)** 5.000 × 13 − 29.400 = 65.000 − 29.400 = **35.600 €**.
+**c)** 4.000 × 16 − 28.500 = 64.000 − 28.500 = **35.500 €**.
 
-> **La trampa.** Los baños, los DJ y los guardias llevan un «por unidad» en el enunciado, pero la
-> unidad **no es el asistente**: son 30 baños y 50 guardias fijos, se presenten 100 personas o
-> 5.000. Quien los pone en variables se carga todo el ejercicio. Lo único que se multiplica por los
+> **La trampa.** Los servicios portátiles, los grupos y los vigilantes llevan un «por unidad» en el enunciado,
+> pero la unidad **no es el asistente**: son 24 servicios y 40 vigilantes fijos, vayan 100 personas
+> o 4.000. Quien los pone en variables se carga todo el ejercicio. Lo único que se multiplica por los
 > asistentes es lo que cada asistente se come, bebe o se pone en el brazo.
 
 ---
@@ -248,13 +246,13 @@ entrada: siempre hacia arriba).
 
 | | a) | b) | c) | d) |
 |---|---|---|---|---|
-| **1** Pirotecnia | 0,439 · 0,410 · 0,476 c/h | −6,67 % y +15,98 % | interpretación | — |
-| **2** Taller de platos | 3 y 2,89 platos/h | −3,68 % | 22.200 platos | — |
-| **3** Pelotas de tenis | 15,38 y 16 pelotas/h | +4,00 % | 12 trabajadores | — |
+| **1** Fusteria | 0,50 · 0,45 · 0,54 s/h | −10 % y +20 % | interpretación | — |
+| **2** Obrador de jabón | 3 y 2,88 pastillas/h | −4 % | 24.300 pastillas | — |
+| **3** Bolsas de tela | 15 y 16,20 bolsas/h | +8 % | 13 trabajadores | — |
 | **4** A Cubierto | B (29.200 €) | 1,34 · 1,37 · 1,30 | 1.250 · 1.000 · 714,29 | — |
 | **5** La Polar | 27,78 l/h y 10.000 l/máq. | 16,04 | alt. 1 (16,12 vs 15,87) | +0,45 % |
-| **6** Sudaderas | 30 | 530 | 10,20 € | — |
-| **7** Las puertas | CF 6.650 · CVu 90 € | 95 puertas | 93 puertas (baja 2) | — |
-| **8** Bus Nostrum | 1.425 pasajeros | 19.500 € | 28.500 € sin nadie | — |
-| **9** Tía Amparín | −6.750 € | 3.000 | 22.500 / 7,50 / 1,50 € | — |
-| **10** Paellas PAU | CF 29.400 · CVu 7 € | 2.262 | 35.600 € | — |
+| **6** Cajas de naranjas | 40 | 540 | 9,85 € | — |
+| **7** Marcs Llinda | CF 4.800 · CVu 60 € | 96 marcos | 94 marcos (baja 2) | — |
+| **8** Mar de Fons | 1.100 pasajeros | 21.600 € | 26.400 € sin nadie | — |
+| **9** Xurreria | −3.750 € | 4.000 | 11.000 / 2,75 / 1,25 € | — |
+| **10** Fideuà | CF 28.500 · CVu 6 € | 1.782 | 35.500 € | — |

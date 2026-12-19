@@ -17,8 +17,8 @@ Material interactiu per a **projectar**. Obri'l i posa el navegador a pantalla c
 1. Tria **quants equips** (de 2 a 6) i polsa **Comença**.
 2. Llig la pregunta en veu alta. Els equips l'escriuen **al paper**, no la criden.
 3. Polsa **espai** per a revelar la resposta i el «per què».
-4. Dona el punt amb la tecla **1-6** de l'equip, o amb el botó **+**. La tecla **−** el lleva.
-5. **→** passa a la següent. **←** torna arrere si cal repescar-la.
+4. Dona el punt amb la tecla **1-6** de l'equip, o amb el botó **+**. El botó **−** el lleva.
+5. **→** passa a la següent. **←** torna a l'anterior si cal repetir-la.
 
 | Tecla | Fa |
 |---|---|
@@ -46,16 +46,16 @@ els ítems, no. Si es memoritzaren, el control deixaria de mesurar res.
 
 ## Les trampes que hi ha plantades
 
-Convé no passar de llarg quan hi caiguen; són les que decidixen aprovats.
+Quan hi caiguen, atureu-vos-hi una estona: són les que decidixen aprovats.
 
 | Ronda | Pregunta | El parany |
 |---|---|---|
 | 2 | «Bé públic = bé de titularitat pública» | **Fals.** Un llit d'hospital el paga l'Estat i és un bé privat de provisió pública |
 | 2 | «Si no produïx res, no té cap cost» | **Fals.** Els costos fixos continuen; la pèrdua és exactament el cost fix |
 | 2 | «Un punt dins de la FPP és inassolible» | **Fals.** És ineficient. Dins es podria produir més; fora no s'hi arriba |
-| 3 | La farina del forner / la farina del teu rebost | Mateix objecte, dues categories. **El criteri és l'ús** |
+| 3 | La farina del forner / la farina del teu rebost | El mateix objecte, dues categories. **El criteri és l'ús** |
 | 3 | El mòbil del repartidor | El mateix: de consum per a tu, de capital per a qui treballa amb ell |
-| 5 | Els 40 € del curs de guitarra | Cost enfonsat: continuar «perquè ja ho he pagat» és l'error clàssic |
+| 5 | Els 40 € del curs de guitarra | Cost enfonsat: continuar «perquè ja ho he pagat» és l'error típic |
 
 ## Les tres sessions abans del control
 
@@ -71,15 +71,15 @@ El **simulacre** es dona a casa en acabar la sessió 2, amb el solucionari retin
 
 ## Altres maneres de repassar, si en vols variar
 
-- **Tres minuts de full en blanc.** Al començar la classe: «escriviu tot el que recordeu de
-  «Triar és renunciar», sense mirar». Després comparen amb el company i només llavors obrin el resum. És el
+- **Tres minuts de full en blanc.** En començar la classe: «escriviu tot el que recordeu de
+  "Triar és renunciar", sense mirar». Després comparen amb el company i només llavors obrin el resum. És el
   mètode amb més evidència a favor i no costa cap preparació.
-- **L'error de la setmana.** Projecta una resposta mal feta —inventada per tu— i que la corregisquen
+- **L'error de la setmana.** Projecta una resposta mal feta (inventada per tu) i que la corregisquen
   en parelles. Corregir és més exigent que respondre.
 - **Explica-ho en trenta segons.** Un alumne trau un concepte a l'atzar i l'ha d'explicar sense dir
   tres paraules prohibides que tu tries. Funciona molt bé amb «cost d'oportunitat» sense dir
   «diners», «elegir» ni «perdre».
-- **El mapa de les dues situacions en la pissarra.** Dibuixa només les sis preguntes de l'apartat 3 del
+- **El mapa de les dues situacions a la pissarra.** Dibuixa només les sis preguntes de l'apartat 3 del
   dossier i que l'òmpliguen entre tots.
 
 Res d'això necessita material nou: si et fa falta alguna cosa impresa, demana-la.

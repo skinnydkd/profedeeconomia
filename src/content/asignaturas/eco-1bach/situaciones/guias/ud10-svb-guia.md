@@ -7,7 +7,7 @@ lang: es
 estado: publicado
 ---
 
-**Economía 1.º BACH · UD10 · El dinero y la política monetaria** · criterios 4.1 y 6.5 · 1-2 sesiones.
+**Economía 1.º BACH · «Somos el BCE» · El dinero y la política monetaria** · criterios 4.1 y 6.5 · 1-2 sesiones.
 Ficha: [`ud10-svb.pdf`](ud10-svb.pdf) (2 caras, 1 hoja). **Esta guía no se reparte.**
 
 La pregunta 3 pide buscar el *quantitative easing*: hace falta móvil u ordenador, o dejarla para casa.

@@ -1,7 +1,7 @@
 ---
 asignatura: eco-1bach
 material: ud05-intro-projectable
-title: "Sesión introductoria de UD5 — guía"
+title: "Sesión introductoria de ¿Por qué hay cuatro eléctricas y treinta panaderías? — guía"
 tipo: guia
 lang: es
 estado: publicado
@@ -11,7 +11,7 @@ estado: publicado
 > [`ud05-intro-projectable.html`](ud05-intro-projectable.html): ábrelo con doble clic y ya está,
 > no necesita conexión ni ningún programa.
 
-**UD5 · Tipos de mercado · sesión 1 de 9.** Da los **cuatro criterios** y **no dice el nombre de ninguna
+**«¿Por qué hay cuatro eléctricas y treinta panaderías?» · Tipos de mercado · sesión 1 de 9.** Da los **cuatro criterios** y **no dice el nombre de ninguna
 estructura de mercado**: esos los explican los equipos en las sesiones 3 y 4. Si los nombres los dices
 tú hoy, la flipped se queda sin sentido.
 

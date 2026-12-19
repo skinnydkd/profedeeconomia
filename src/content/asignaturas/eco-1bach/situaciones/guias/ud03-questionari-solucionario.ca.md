@@ -1,7 +1,7 @@
 ---
 asignatura: eco-1bach
 material: ud03-questionari
-title: "Solucionari — Qüestionari de «Quant costa produir?»"
+title: "Solucionari · Qüestionari de «Quant costa produir?»"
 tipo: solucionario
 lang: ca
 estado: publicado
@@ -24,13 +24,13 @@ menys hores de treball sense mirar el preu dels factors · donar el punt mort en
 el local i l'aigua (terra), les hores del forner (treball), el forn i la pastadora (capital), i qui
 decidix què es fa i assumix el risc (iniciativa empresarial).
 
-**2.** El **capital físic** són béns produïts que serveixen per a produir-ne d'altres —màquines, naus,
-eines—. El **capital humà** és la formació, l'experiència i la salut incorporades al treballador. És
+**2.** El **capital físic** són béns produïts que servixen per a produir-ne d'altres (màquines, naus,
+eines). El **capital humà** és la formació, l'experiència i la salut incorporades al treballador. És
 factor productiu perquè **augmenta el que una hora de treball és capaç de produir**: dues persones amb
 la mateixa màquina no produïxen el mateix si una sap usar-la i l'altra no.
 
 **3.** És la relació que diu **quina quantitat màxima de producte** s'obté amb cada combinació de
-factors, donada la tecnologia. Va en **unitats físiques** —hores, quilos, màquines— perquè és una
+factors, donada la tecnologia. Va en **unitats físiques** (hores, quilos, màquines) perquè és una
 relació **tècnica**: no depén dels preus. Quan hi posem preus ja no parlem de producció, sinó de costos.
 
 **4.** A **curt termini** almenys un factor és **fix** (normalment la instal·lació); a **llarg termini**
@@ -41,7 +41,7 @@ elèctrica, deu anys.
 **5.** El **producte marginal** del treball és el que aporta **l'últim treballador contractat**. La llei
 dels rendiments decreixents diu que, arribat un punt, cada unitat addicional d'un factor variable aporta
 **menys que l'anterior**. Només té sentit a curt termini **perquè necessita que hi haja un factor fix**:
-si tot es pot ampliar alhora —més gent i més màquines i més local—, el problema desapareix.
+si tot es pot ampliar alhora (més gent, més màquines i més local), el problema desapareix.
 
 **6.** No. És fix **només a curt termini**, mentre no es puga canviar la instal·lació. A llarg termini
 es pot no renovar el lloguer, vendre la maquinària o mudar-se: per això es diu que **a llarg termini
@@ -67,7 +67,7 @@ econòmicament ineficient si usa molt d'un factor que és car. **Al revés no é
 és tècnicament ineficient, sempre n'hi ha un altre que fa el mateix amb menys, i per tant més barat.
 
 **11.** Producció obtinguda per unitat de factor emprat: normalment **producció / hores de treball**. Es
-pot produir més contractant més gent i mantindre la mateixa productivitat —o fins i tot baixar-la—:
+pot produir més contractant més gent i mantindre la mateixa productivitat (o fins i tot baixar-la):
 **produir més és una qüestió de quantitat; ser més productiu, de rendiment**.
 
 **12.** Per exemple: **formació** dels treballadors (millora el capital humà), **més o millor
@@ -79,7 +79,7 @@ variables alts s'estalvia quasi tot el cost; la de costos fixos continua pagant 
 i les nòmines fixes. Té un **punt mort més alt** i menys marge de maniobra.
 
 **14.** L'**ingrés** és tot el que entra per les vendes. El **benefici comptable** és ingressos menys
-costos explícits —els que es paguen—. El **benefici econòmic** resta a més els **costos implícits**: allò
+costos explícits (els que es paguen). El **benefici econòmic** resta a més els **costos implícits**: allò
 a què es renuncia. Qui deixa un treball de 1.500 € al mes té un cost implícit de **18.000 € a l'any**;
 si el seu negoci li deixa 15.000 € de benefici comptable, el benefici econòmic és **−3.000 €** i, en
 termes econòmics, li convenia més el treball anterior. *És el cost d'oportunitat de «Triar és renunciar».*
@@ -149,15 +149,15 @@ termes econòmics, li convenia més el treball anterior. *És el cost d'oportuni
 - **b)** A partir del **tercer**: el producte marginal creix del primer al segon (12 → 16) i **a partir
   del tercer no para de caure** (14, 10, 6, 2). Els rendiments decreixents no comencen sempre amb el
   primer treballador.
-- **c)** Perquè el **local i les eines són fixos**. Els primers mecànics es reparteixen la faena i
-  s'especialitzen; a partir d'un punt es molesten, esperen les mateixes eines i comparteixen el mateix
-  espai. **No és culpa del treballador: és culpa del factor fix.**
+- **c)** Perquè el **local i les eines són fixos**. Els primers mecànics es repartixen la faena i
+  s'especialitzen; a partir d'un punt es molesten, esperen les mateixes eines i compartixen el mateix
+  espai. **La culpa no és del treballador, sinó del factor fix.**
 - **d)** Ingrés marginal de cada mecànic = PMg × 8 €:
   1r → 96 € · 2n → 128 € · 3r → 112 € · 4t → **80 €** · 5é → 48 € · 6é → 16 €.
   Es contracta mentre aporte **almenys els 90 € que costa**: **tres mecànics**. El quart aporta 80 € i
   en costa 90: cada setmana que el tinga contractat, perd 10 €.
 - **e)** Perquè el local i les eines estan donats: **és una decisió amb un factor fix**. A llarg termini
-  podria llogar un local més gran o comprar més eines, i llavors la taula sencera canviaria.
+  podria llogar un local més gran o comprar més eines, i aleshores la taula sencera canviaria.
 
 ### 19 · La impremta · CF = 1.200 € · CVu = 6 € · preu = 14 €
 
