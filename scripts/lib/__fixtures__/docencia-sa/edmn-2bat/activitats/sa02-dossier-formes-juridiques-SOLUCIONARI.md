@@ -1,0 +1,3 @@
+# Solucionari del dossier
+
+Text.

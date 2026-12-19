@@ -47,6 +47,7 @@ const copy = {
     secuencia: 'Secuencia', sesiones: (n: number) => `${n} sesiones`, sueltos: 'Más materiales',
     libro: 'En el libro', unidad: 'Unidad', web: 'También en la web',
     ver: 'Ver', pdf: 'PDF', guia: 'Guía docente', solucionario: 'Solucionario',
+    guiaSa: 'Guía docente de la situación', guiaSaDesc: 'Sesión a sesión, con las soluciones y los puntos delicados.',
     tipos: { caso: 'Caso', ficha: 'Ficha', dossier: 'Dossier', ejercicios: 'Ejercicios', apuntes: 'Apuntes', resumen: 'Resumen', dinamica: 'Dinámica', concurso: 'Concurso', repaso: 'Repaso', cuestionario: 'Cuestionario', control: 'Control', simulacro: 'Simulacro', examen: 'Examen', otro: 'Otro' },
   },
   ca: {
@@ -56,6 +57,7 @@ const copy = {
     secuencia: 'Seqüència', sesiones: (n: number) => `${n} sessions`, sueltos: 'Més materials',
     libro: 'Al llibre', unidad: 'Unitat', web: 'També al web',
     ver: 'Veure', pdf: 'PDF', guia: 'Guia docent', solucionario: 'Solucionari',
+    guiaSa: 'Guia docent de la situació', guiaSaDesc: 'Sessió a sessió, amb les solucions i els punts delicats.',
     tipos: { caso: 'Cas', ficha: 'Fitxa', dossier: 'Dossier', ejercicios: 'Exercicis', apuntes: 'Apunts', resumen: 'Resum', dinamica: 'Dinàmica', concurso: 'Concurs', repaso: 'Repàs', cuestionario: 'Qüestionari', control: 'Control', simulacro: 'Simulacre', examen: 'Examen', otro: 'Altre' },
   },
 }[locale];
@@ -72,6 +74,9 @@ for (const m of d.materiales.filter((x) => x.guia)) {
     })),
   );
 }
+
+// Teacher guide of the whole situación (optional): link only when the guide exists and is published.
+const guiaSa = d.guia_docente ? (await getGuias(a.slug, d.guia_docente, locale))[0] : undefined;
 
 // Book units this situation draws on.
 const libroAll = await getCollection('libro');
@@ -117,6 +122,13 @@ const breadcrumb = breadcrumbLd(
       <span class="kicker kicker--sentence">{copy.kicker} {String(d.orden).padStart(2, '0')}{d.sesiones ? ` · ${copy.sesiones(d.sesiones)}` : ''}</span>
       <h1>{d.title}</h1>
     </header>
+
+    {guiaSa && (
+      <aside class="guia-sa" aria-label={copy.guiaSa}>
+        <a class="guia-sa__link" href={`${base}${guiaSlug(guiaSa)}/`}>{copy.guiaSa}</a>
+        <span class="guia-sa__desc">{copy.guiaSaDesc}</span>
+      </aside>
+    )}
 
     <section class="bloque">
       <h2>{copy.reto}</h2>
@@ -219,6 +231,10 @@ const breadcrumb = breadcrumbLd(
   .sa { padding-bottom: clamp(3rem, 7vw, 6rem); }
   .sa__head { padding: 1rem 0 0.5rem; }
   .sa__head h1 { max-width: 24ch; margin: 1rem 0 0; color: var(--subj-ink); }
+  .guia-sa { margin-top: 1.5rem; max-width: 62rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; padding: 0.8rem 1.1rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 6px; }
+  .guia-sa__link { color: var(--color-terra-ink); font-weight: 600; text-decoration: none; }
+  .guia-sa__link:hover, .guia-sa__link:focus-visible { text-decoration: underline; }
+  .guia-sa__desc { color: var(--color-ink-soft); font-size: 0.95rem; }
   .bloque { margin-top: clamp(2rem, 4vw, 3rem); max-width: 62rem; }
   .bloque h2 { margin: 0 0 0.6rem; }
   .bloque p { max-width: 62ch; }

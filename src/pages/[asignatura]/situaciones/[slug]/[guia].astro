@@ -13,7 +13,7 @@ export const getStaticPaths = (async () => {
   const sas = (await getCollection('situaciones')).filter((s) => s.data.estado === 'publicado' && s.data.lang === 'es');
   const guias = (await getCollection('guias-sa')).filter((g) => g.data.estado === 'publicado' && g.data.lang === 'es');
   const lists = (sa: (typeof sas)[number], g: (typeof guias)[number]) =>
-    g.data.asignatura === sa.data.asignatura && sa.data.materiales.some((m) => m.id === g.data.material);
+    g.data.asignatura === sa.data.asignatura && (sa.data.guia_docente === g.data.material || sa.data.materiales.some((m) => m.id === g.data.material));
   return sas.flatMap((sa) =>
     guias.filter((g) => lists(sa, g)).map((g) => {
       // A guide shared by several SA has one URL per SA: canonical = the SA with the lowest `orden`.

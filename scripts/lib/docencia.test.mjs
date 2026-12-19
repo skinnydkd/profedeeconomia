@@ -15,6 +15,7 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(__dirname, '__fixtures__', 'docencia');
+const FIXTURES_SA = path.join(__dirname, '__fixtures__', 'docencia-sa'); // edmn-2bat + cultura-juridica-1bat
 const SCRIPT = path.join(__dirname, '..', 'importar-docencia.mjs');
 const MANIFEST = 'src/content/asignaturas/eco-4eso/situaciones/_import.json';
 
@@ -64,6 +65,185 @@ describe('helpers', () => {
     expect(() => groupMaterials(['a/ud01-x.html', 'b/ud01-x.html'])).toThrow(/collision/);
     expect(() => groupMaterials(['a/ud01-x-GUIA.md', 'b/ud01-x-GUIA.md'])).toThrow(/collision/);
     expect(() => groupMaterials(['a/ud01-x.html', 'b/ud01-x.pdf'])).not.toThrow();
+  });
+});
+
+describe('sa/ud conventions (EDMN, CJD)', () => {
+  it('unidadesDe accepts sa prefixes, sa dirs, resum-saNN and the explicit EDMN map', () => {
+    expect(unidadesDe('activitats/sa02-dossier-formes-juridiques.html')).toEqual([2]);
+    expect(unidadesDe('activitats/resum-sa01.html')).toEqual([1]);
+    expect(unidadesDe('activitats/resum-sa01-sa02.html')).toEqual([1, 2]);
+    expect(unidadesDe('activitats/sa02-questionari-breu-solucions.html')).toEqual([2]);
+    expect(unidadesDe('unitats/sa07-x/fitxa-debat.html')).toEqual([7]);
+    expect(unidadesDe('unitats/sa04-x/historia-democracia/dossier-democracia.pdf')).toEqual([4]);
+    expect(unidadesDe('unitats/sa14-x/dos-jurats/concurs/concurs-guia.html')).toEqual([14]);
+    // no prefix at all: explicit map (EDMN), otherwise none
+    expect(unidadesDe('activitats/repas-1bat-fitxa-calcul.pdf')).toEqual([5]);
+    expect(unidadesDe('activitats/bateria-practica-pau-1a-avaluacio.pdf')).toEqual([5]);
+    expect(unidadesDe('activitats/bateria-teoria-pau-2a-avaluacio.pdf')).toEqual([9]);
+    expect(unidadesDe('activitats/one-pagers-2bach-3ev.pdf')).toEqual([10]);
+    expect(unidadesDe('avaluacio/portafoli-1a-avaluacio/portafoli-fitxa.html')).toEqual([]);
+    expect(unidadesDe('unitats/ud01-paper-empresa/sessio-01-presentacio.html')).toEqual([1]);
+  });
+
+  it('materialId prefixes saNN- only for unprefixed files under unitats/saNN-*/; Eco ids stay', () => {
+    expect(materialId('unitats/sa07-x/fitxa-debat.html')).toBe('sa07-fitxa-debat');
+    expect(materialId('unitats/sa07-x/debat-GUIA.md')).toBe('sa07-debat');
+    expect(materialId('unitats/sa04-x/historia-democracia/dossier-democracia.html')).toBe('sa04-dossier-democracia');
+    expect(materialId('unitats/sa01-x/sa01-mapa.html')).toBe('sa01-mapa'); // already prefixed
+    expect(materialId('activitats/sa02-dossier.html')).toBe('sa02-dossier');
+    expect(materialId('unitats/ud02-x/apunts-mercat.html')).toBe('apunts-mercat'); // Eco: unchanged
+    expect(materialId('unitats/ud01/ud01-cas.html')).toBe('ud01-cas');
+  });
+
+  it('professor.md under unitats/saNN-*/ is the teacher guide; alumnat.md and templates are not', () => {
+    expect(guiaTipo('unitats/sa01-x/professor.md')).toBe('guia');
+    expect(materialId('unitats/sa01-x/professor.md')).toBe('sa01-guia-docente');
+    expect(guiaTipo('unitats/sa01-x/alumnat.md')).toBeNull();
+    expect(guiaTipo('unitats/_motllo/professor.md')).toBeNull();
+    expect(guiaTipo('unitats/sa01-x/sub/professor.md')).toBeNull();
+    expect(guiaTipo('sa01/professor.md')).toBeNull();
+  });
+
+  it('isPublishable excludes templates, session 0, exams, controls and graded tests', () => {
+    for (const p of [
+      'unitats/_motllo/alumnat.md',
+      'unitats/_material-base/fonts-per-bloc.md',
+      'unitats/sessio-00-presentacio/debat-zero.html',
+      'avaluacio/control-sa5.html',
+      'avaluacio/control01-sa1-sa2-MOSTRA.pdf',
+      'avaluacio/control-comptabilitat-RESOLUCIO.pdf',
+      'avaluacio/examen-1a-avaluacio-SOLUCIONARI.md',
+      'avaluacio/examen-1a-avaluacio-bn.pdf',
+      'avaluacio/prova-1a-avaluacio/simulacre-examen.html',
+      'avaluacio/prova-1a-avaluacio/resums-examen/resum-sa1.html',
+      'avaluacio/cas-integrador-1a-avaluacio/cas-integrador.pdf',
+    ])
+      expect(isPublishable(p), p).toBe(false);
+    for (const p of [
+      'avaluacio/portafoli-1a-avaluacio/portafoli-fitxa.html',
+      'activitats/sa02-dossier-formes-juridiques-SOLUCIONARI.md',
+      'activitats/repas-1bat-fitxa-calcul.html',
+      'unitats/sa01-x/professor.md',
+      'unitats/ud01-paper-empresa/sessio-01-presentacio.html',
+    ])
+      expect(isPublishable(p), p).toBe(true);
+  });
+
+  it('html answer keys (-solucions, -MODEL) are separate materials with their own id', () => {
+    const g = groupMaterials([
+      'unitats/sa07-x/questionari.html',
+      'unitats/sa07-x/questionari.pdf',
+      'unitats/sa07-x/questionari-solucions.html',
+      'unitats/sa07-x/questionari-solucions.pdf',
+      'unitats/sa07-x/redaccio-consell.html',
+      'unitats/sa07-x/redaccio-consell-MODEL.html',
+    ]);
+    expect([...g.keys()]).toEqual([
+      'sa07-questionari',
+      'sa07-questionari-solucions',
+      'sa07-redaccio-consell',
+      'sa07-redaccio-consell-MODEL',
+    ]);
+    expect(g.get('sa07-questionari-solucions')).toMatchObject({ html: 'unitats/sa07-x/questionari-solucions.html', unidades: [7] });
+  });
+
+  it('same file name in two SA does not collide', () => {
+    expect(() => groupMaterials(['unitats/sa01-x/apunts.html', 'unitats/sa02-y/apunts.html'])).not.toThrow();
+  });
+});
+
+describe('importDocencia on edmn-2bat and cultura-juridica-1bat', () => {
+  let out;
+  const run = () => importDocencia({ sourceDir: FIXTURES_SA, outDir: out, noGit: true });
+  const read = (p) => fs.readFileSync(path.join(out, p), 'utf8');
+  const manifest = (asig) => JSON.parse(read(`src/content/asignaturas/${asig}/situaciones/_import.json`));
+  beforeEach(() => {
+    out = fs.mkdtempSync(path.join(os.tmpdir(), 'docencia-sa-out-'));
+  });
+
+  it('edmn-2bach: publishes sa-prefixed and mapped files, never controls or exams', () => {
+    run();
+    expect(Object.keys(manifest('edmn-2bach')).sort()).toEqual([
+      'edmn-2bat/activitats/bateria-practica-pau-1a-avaluacio.pdf',
+      'edmn-2bat/activitats/repas-1bat-fitxa-calcul.html',
+      'edmn-2bat/activitats/sa02-dossier-formes-juridiques-SOLUCIONARI.md',
+      'edmn-2bat/activitats/sa02-dossier-formes-juridiques.html',
+      'edmn-2bat/activitats/sa02-dossier-formes-juridiques.pdf',
+      'edmn-2bat/unitats/ud01-paper-empresa/sessio-01-presentacio.html',
+    ]);
+    expect(fs.existsSync(path.join(out, 'public/situaciones/edmn-2bach/sa02-dossier-formes-juridiques.ca.html'))).toBe(true);
+    expect(read('src/content/asignaturas/edmn-2bach/situaciones/guias/sa02-dossier-formes-juridiques-solucionario.ca.md')).toContain('tipo: solucionario');
+  });
+
+  it('cjd-bach: unprefixed files get saNN- ids, nothing from templates, session 0 or graded tests', () => {
+    run();
+    const keys = Object.keys(manifest('cjd-bach')).map((k) => k.replace('cultura-juridica-1bat/', ''));
+    expect(keys.sort()).toEqual([
+      'activitats/resum-sa01-sa02.html',
+      'activitats/sa01-questionari-solucions.html',
+      'activitats/sa01-questionari.html',
+      'avaluacio/portafoli-1a-avaluacio/portafoli-fitxa.html',
+      'unitats/sa01-dret-invisible/apunts-base.html',
+      'unitats/sa01-dret-invisible/fitxa-mapa.html',
+      'unitats/sa01-dret-invisible/professor.md',
+      'unitats/sa02-fronteres-de-paper/apunts-base.html',
+      'unitats/sa02-fronteres-de-paper/fitxa-debat.html',
+      'unitats/sa02-fronteres-de-paper/professor.md',
+      'unitats/sa04-qui-decideix-que/historia-democracia/dossier-democracia.html',
+      'unitats/sa07-empresa-persona/debat-GUIA.md',
+      'unitats/sa07-empresa-persona/fitxa-debat.html',
+      'unitats/sa07-empresa-persona/questionari-solucions.html',
+      'unitats/sa07-empresa-persona/questionari.html',
+      'unitats/sa07-empresa-persona/redaccio-consell-MODEL.html',
+      'unitats/sa07-empresa-persona/redaccio-consell.html',
+    ]);
+    const ids = fs.readdirSync(path.join(out, 'public/situaciones/cjd-bach')).sort();
+    expect(ids).toContain('sa01-apunts-base.ca.html');
+    expect(ids).toContain('sa02-apunts-base.ca.html');
+    expect(ids).toContain('sa07-fitxa-debat.ca.html');
+    expect(ids).toContain('sa07-redaccio-consell-MODEL.ca.html');
+    expect(ids).toContain('resum-sa01-sa02.ca.html');
+  });
+
+  it('cjd-bach: professor.md becomes saNN-guia-docente-guia; alumnat.md is never published', () => {
+    run();
+    const g = read('src/content/asignaturas/cjd-bach/situaciones/guias/sa01-guia-docente-guia.ca.md');
+    expect(g).toContain('material: sa01-guia-docente');
+    expect(g).toContain('tipo: guia');
+    expect(g).toContain('title: "SA1 guia del professor"');
+    expect(g).toContain('slug: "asignaturas/cjd-bach/situaciones/guias/sa01-guia-docente-guia.ca"');
+    expect(g).not.toMatch(/^# /m);
+    const guias = fs.readdirSync(path.join(out, 'src/content/asignaturas/cjd-bach/situaciones/guias')).sort();
+    expect(guias).toEqual([
+      'sa01-guia-docente-guia.ca.md',
+      'sa02-guia-docente-guia.ca.md',
+      'sa07-debat-guia.ca.md',
+    ]);
+  });
+
+  it('is idempotent and Eco ids are unchanged', () => {
+    run();
+    const a = ['edmn-2bach', 'cjd-bach'].map((s) => JSON.stringify(manifest(s)));
+    const r = run();
+    expect(r).toMatchObject({ nuevos: [], cambiados: [] });
+    expect(['edmn-2bach', 'cjd-bach'].map((s) => JSON.stringify(manifest(s)))).toEqual(a);
+    // Eco fixture: same targets as before the sa/ud change
+    const eco = importDocencia({ sourceDir: FIXTURES, outDir: out, noGit: true });
+    expect(eco.nuevos.sort()).toEqual([
+      'economia-4eso/avaluacio/ud01-02-repas.html',
+      'economia-4eso/unitats/ud01-mercat/ud01-mercat-GUIA.md',
+      'economia-4eso/unitats/ud01-mercat/ud01-mercat-SOLUCIONARI.md',
+      'economia-4eso/unitats/ud01-mercat/ud01-mercat.html',
+      'economia-4eso/unitats/ud01-mercat/ud01-mercat.pdf',
+    ]);
+    expect(Object.values(manifest('eco-4eso')).flatMap((e) => e.targets).sort()).toEqual([
+      'public/downloads/situaciones/eco-4eso/ud01-mercat.ca.pdf',
+      'public/situaciones/eco-4eso/ud01-02-repas.ca.html',
+      'public/situaciones/eco-4eso/ud01-mercat.ca.html',
+      'src/content/asignaturas/eco-4eso/situaciones/guias/ud01-mercat-guia.ca.md',
+      'src/content/asignaturas/eco-4eso/situaciones/guias/ud01-mercat-solucionario.ca.md',
+    ]);
   });
 });
 

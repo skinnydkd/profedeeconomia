@@ -103,6 +103,15 @@ describe('published situaciones link only to content that exists', () => {
     }
   });
 
+  it('every guia_docente has its guide file (ES and CA) with that material id', () => {
+    for (const { asig, f, data } of sas.filter((s) => s.data.estado === 'publicado' && s.data.guia_docente)) {
+      const base = join(root, asig, 'situaciones', 'guias', `${data.guia_docente}-guia`);
+      const ext = data.lang === 'ca' ? '.ca.md' : '.md';
+      expect(existsSync(`${base}${ext}`), `${f}: guide ${data.guia_docente}`).toBe(true);
+      expect(matter(readFileSync(`${base}${ext}`, 'utf8')).data.material, f).toBe(data.guia_docente);
+    }
+  });
+
   it('every unidades_libro number has a book unit', () => {
     for (const { asig, f, data } of sas.filter((s) => s.data.estado === 'publicado')) {
       const libro = join(root, asig, 'libro');
