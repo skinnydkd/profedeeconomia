@@ -216,7 +216,7 @@ i18n: {
 ### Comandes
 - `npm run dev` · `npm test` (fa `prebuild` abans) · `npm run check` · `npm run build`
 - PDFs: `npm run build:pdf`, `build:decks` i la resta de `build:*`; `npm run upload:pdfs` els puja a Blob
-- Jocs multijugador: `npm run party:dev` / `npm run party:deploy`
+- Jocs multijugador: `npm run party:dev` / `npm run party:deploy` (la CLI no arrenca en Windows ARM64: desplega amb el workflow manual «PartyKit deploy» de GitHub Actions)
 
 ## Workflow Claude Code
 
