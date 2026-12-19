@@ -1,6 +1,6 @@
 ---
 asignatura: eco-1bach
-material: ud01-02-concurs
+material: ud01-02-concurs-1bach
 title: "Concurso de repaso · guía docente"
 tipo: guia
 lang: es
