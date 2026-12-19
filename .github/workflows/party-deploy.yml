@@ -1,0 +1,38 @@
+# Deploys the multiplayer game servers (Cajút, Insider) to PartyKit.
+# Manual only: a deploy cuts any open room, so run it outside class hours and
+# right after the Vercel deploy that ships the matching client.
+# Needs repo secrets PARTYKIT_LOGIN and PARTYKIT_TOKEN
+# (from `npx partykit token generate` on a machine where the CLI runs).
+name: PartyKit deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: party-deploy
+  cancel-in-progress: false
+
+env:
+  PUPPETEER_SKIP_DOWNLOAD: '1'
+
+jobs:
+  deploy:
+    name: Deploy PartyKit
+    # Only what is already on main reaches production.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run party:deploy
+        env:
+          PARTYKIT_LOGIN: ${{ secrets.PARTYKIT_LOGIN }}
+          PARTYKIT_TOKEN: ${{ secrets.PARTYKIT_TOKEN }}
