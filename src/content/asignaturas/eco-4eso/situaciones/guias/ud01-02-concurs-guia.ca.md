@@ -75,9 +75,9 @@ Són les que decidixen aprovats. Convé no passar de llarg quan hi caiguen.
 |---|---|---|
 | **1** | Repàs guiat de la unitat 2 amb el dossier: apunts, annex i els exercicis de dibuixar | `apunts-mercat.pdf` |
 | **2** | **El concurs**, 30 min. Els últims 15, repassar el que ha fallat mitja classe | `ud01-02-concurs.html` |
-| **3** | Correcció del simulacre, fet a classe, cronometrat, en la sessió anterior | — |
+| **3** | Correcció del simulacre, que hauran fet a casa cronometrat | — |
 
-El **simulacre** es fa a classe, cronometrat, en la sessió anterior a la correcció, i el solucionari es reté fins a eixa correcció.
+El **simulacre** es dona en acabar la sessió 2 i el solucionari es reté fins a la 3.
 
 ## El repartiment d'equips
 
@@ -92,3 +92,5 @@ A 4t l'equip que sempre perd desconnecta a la tercera pregunta. Dues coses que h
 Totes estan a l'array `RONDES` del `<script>`, al final del fitxer. Cada prova té el seu format
 (`q`/`items`/`pistes`/`mal`/`fig`), però dins d'una prova totes les preguntes són iguals: copia'n
 una i canvia-li el text. El comptador de minuts i la barra es recalculen sols.
+
+Les gràfiques del tipus 6 estan a l'objecte `FIG` de dalt: `punts`, `creix`, `gir`, `mercat` i `flux`.

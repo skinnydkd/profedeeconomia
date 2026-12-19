@@ -74,9 +74,9 @@ Son las que deciden aprobados. Conviene no pasar de largo cuando caigan.
 |---|---|---|
 | **1** | Repaso guiado de la unidad 2 con el dossier: apuntes, anexo y los ejercicios de dibujar | `apunts-mercat.pdf` |
 | **2** | **El concurso**, 30 min. Los últimos 15, repasar lo que ha fallado media clase | `ud01-02-concurs.html` |
-| **3** | Corrección del simulacro, hecho en clase, cronometrado, en la sesión anterior | — |
+| **3** | Corrección del simulacro, que habrán hecho en casa cronometrado | — |
 
-El **simulacro** se hace en clase, cronometrado, en la sesión anterior a su corrección, y el solucionario se retiene hasta esa corrección.
+El **simulacro** se da al acabar la sesión 2 y el solucionario se retiene hasta la 3.
 
 ## El reparto de equipos
 
@@ -91,3 +91,5 @@ En 4.º el equipo que siempre pierde desconecta en la tercera pregunta. Dos cosa
 Todas están en el array `RONDES` del `<script>`, al final del archivo. Cada prueba tiene su formato
 (`q`/`items`/`pistes`/`mal`/`fig`), pero dentro de una prueba todas las preguntas son iguales: copia una
 y cámbiale el texto. El contador de minutos y la barra se recalculan solos.
+
+Las gráficas del tipo 6 están en el objeto `FIG` de arriba: `punts`, `creix`, `gir`, `mercat` y `flux`.

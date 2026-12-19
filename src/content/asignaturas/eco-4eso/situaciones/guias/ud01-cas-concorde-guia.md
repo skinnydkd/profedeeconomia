@@ -18,7 +18,7 @@ cara**. El original editable es `ud01-cas-concorde.html`.
 ## Para qué sirve
 
 Complementa el cuestionario de la unidad 1: allí los costes
-hundidos y el análisis marginal ocupaban tres preguntas (14, 15 y 27). Aquí se trabajan a fondo,
+hundidos y el análisis marginal ocupaban una pregunta cada uno (14, 15 y 27). Aquí se trabajan a fondo,
 con números. Criterio **6.2** (decisiones económicas y coste de oportunidad).
 
 Reparto del tiempo: **20 min** la parte A, **30 min** la parte B y **5 min** de puesta en común del

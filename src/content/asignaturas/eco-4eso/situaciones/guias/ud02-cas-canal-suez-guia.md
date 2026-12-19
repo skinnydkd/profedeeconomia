@@ -10,7 +10,7 @@ estado: publicado
 **FPP y flujo circular de la renta** · sesión completa de 55 min · individual, se puede comentar en parejas
 
 Sirve para los dos cursos y **la hoja no lleva ninguna marca de nivel**: en **4.º de ESO** entra en la SA 2
-(«De dónde sale lo que consumimos»); en **1.º de Bachillerato**, cuando ya están la FPP, los agentes
+(«De dónde sale lo que consumimos»); en **1.º de Bachillerato**, en la unidad 1, donde ya están la FPP, los agentes
 económicos y el flujo circular.
 
 Ficha del alumnado: `ud02-cas-canal-suez.pdf` — **2 caras = 1 hoja A4 a
@@ -29,7 +29,7 @@ cuando ya saben dibujar la curva.
 ## Datos del caso (por si preguntan)
 
 - El **Ever Given** se encalló en el canal de Suez el **23 de marzo de 2021** y lo liberaron el
-  **29 de marzo**: seis días. Mide **400 m** y tiene capacidad para unos **20.000 contenedores**.
+  **29 de marzo**: seis días. Mide **400 m** y lleva más de **20.000 contenedores**.
 - Por Suez pasa **alrededor del 10 %** del comercio mundial. El 27 de marzo ya había **más de 300
   barcos** esperando.
 - **Detroit:** el gobierno de EE. UU. prohibió la fabricación de coches para particulares desde
@@ -79,7 +79,7 @@ la furgoneta sin el reparto) y acaba diciendo: **ese día estábamos dentro de l
 a) Curva descendente por los cinco puntos.
 b) **Movimiento sobre la curva**: no hay ni más ni menos recursos, se cambia la combinación. Las
 mismas fábricas y los mismos trabajadores pasan de coches a aviones.
-c) De **B** a **E** se renuncia a **3.000 miles de coches** (3 millones) para hacer 45 miles de aviones
+c) De **B** a **E** se renuncia a **3.000 miles de coches** (3 millones) para hacer 60 miles de aviones
 más. Si comparan A y E, 4 millones de coches. *Tiene que ir en coches, no en dólares.*
 d) Más trabajadores (las mujeres que entran en las fábricas) y plantas nuevas = **más recursos** → la
 FPP **se desplaza hacia fuera**. Es **crecimiento**.

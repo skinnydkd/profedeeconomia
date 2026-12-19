@@ -19,7 +19,7 @@ cara**. L'original editable és `ud01-cas-concorde.html`.
 ## Per a què serveix
 
 Complementa el qüestionari de la unitat 1: allà els costos
-enfonsats i l'anàlisi marginal ocupaven tres preguntes (14, 15 i 27). Ací es treballen a fons,
+enfonsats i l'anàlisi marginal ocupaven una pregunta cadascun (14, 15 i 27). Ací es treballen a fons,
 amb números. Criteri **6.2** (decisions econòmiques i cost d'oportunitat).
 
 Repartiment del temps: **20 min** la part A, **30 min** la part B i **5 min** de posada en comú de

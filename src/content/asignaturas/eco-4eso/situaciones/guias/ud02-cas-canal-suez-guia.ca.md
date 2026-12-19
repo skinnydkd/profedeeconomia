@@ -11,7 +11,7 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud02-cas-canal-suez-guia.ca"
 **FPP i flux circular de la renda** · sessió completa de 55 min · individual, es pot comentar en parelles
 
 Serveix per als dos cursos i **el full no porta cap marca de nivell**: a **4t d'ESO** entra a la SA 2
-(«D'on ix el que consumim»); a **1r de Batxillerat**, quan ja hi són la FPP, els agents
+(«D'on ix el que consumim»); a **1r de Batxillerat**, a la unitat 1, on ja hi són la FPP, els agents
 econòmics i el flux circular.
 
 Fitxa de l'alumnat: `ud02-cas-canal-suez.pdf` — **2 cares = 1 full A4 a
@@ -30,7 +30,7 @@ quan ja saben dibuixar la corba.
 ## Dades del cas (per si pregunten)
 
 - L'**Ever Given** es va encallar al canal de Suez el **23 de març de 2021** i el van alliberar el
-  **29 de març**: sis dies. Fa **400 m** i té capacitat per a uns **20.000 contenidors**.
+  **29 de març**: sis dies. Fa **400 m** i porta més de **20.000 contenidors**.
 - Per Suez passa **al voltant del 10 %** del comerç mundial. El 27 de març ja hi havia **més de 300
   vaixells** esperant.
 - **Detroit:** el govern dels EUA va prohibir la fabricació de cotxes per a particulars des del
@@ -80,7 +80,7 @@ la furgoneta sense el repartiment) i acaba dient: **eixe dia estàvem dins de la
 a) Corba descendent pels cinc punts.
 b) **Moviment sobre la corba**: no hi ha ni més ni menys recursos, es canvia la combinació. Les
 mateixes fàbriques i els mateixos treballadors passen de cotxes a avions.
-c) De **B** a **E** es renuncia a **3.000 milers de cotxes** (3 milions) per a fer 45 milers d'avions
+c) De **B** a **E** es renuncia a **3.000 milers de cotxes** (3 milions) per a fer 60 milers d'avions
 més. Si comparen A i E, 4 milions de cotxes. *Ha d'anar en cotxes, no en dòlars.*
 d) Més treballadors (les dones que entren a les fàbriques) i plantes noves = **més recursos** → la
 FPP **es desplaça cap enfora**. És **creixement**.
