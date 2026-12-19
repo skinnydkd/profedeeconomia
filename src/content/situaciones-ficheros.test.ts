@@ -33,4 +33,22 @@ describe('situaciones material files', () => {
     }
     expect(missing).toEqual([]);
   });
+
+  // A PDF no situación links is either a raw (non-anonymised) copy from docencia or a leftover.
+  it('every published PDF is linked by some situación', () => {
+    const linked = new Set<string>();
+    for (const { asig, file } of saFiles) {
+      const { data } = matter(fs.readFileSync(file, 'utf8'));
+      const sfx = /\.ca\.mdx?$/.test(file) ? '.ca' : '';
+      for (const m of (data.materiales ?? []) as { id: string; pdf?: boolean }[])
+        if (m.pdf) linked.add(`${asig}/${m.id}${sfx}.pdf`);
+    }
+    const dir = path.join(ROOT, 'public/downloads/situaciones');
+    const orphans = fs.existsSync(dir)
+      ? fs.readdirSync(dir).flatMap((asig) =>
+          fs.readdirSync(path.join(dir, asig)).map((f) => `${asig}/${f}`).filter((r) => r.endsWith('.pdf') && !linked.has(r)),
+        )
+      : [];
+    expect(orphans).toEqual([]);
+  });
 });

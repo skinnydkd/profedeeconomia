@@ -125,9 +125,11 @@ describe('sa/ud conventions (EDMN, CJD)', () => {
       'activitats/sa02-dossier-formes-juridiques-SOLUCIONARI.md',
       'activitats/repas-1bat-fitxa-calcul.html',
       'unitats/sa01-x/professor.md',
-      'unitats/ud01-paper-empresa/sessio-01-presentacio.html',
     ])
       expect(isPublishable(p), p).toBe(true);
+    // Course presentation: centre-specific (calendar, grading), never published.
+    expect(isPublishable('unitats/ud01-paper-empresa/sessio-01-presentacio.html')).toBe(false);
+    expect(isPublishable('activitats/sa02-questionari-breu.html')).toBe(false);
   });
 
   it('html answer keys (-solucions, -MODEL) are separate materials with their own id', () => {
@@ -170,7 +172,6 @@ describe('importDocencia on edmn-2bat and cultura-juridica-1bat', () => {
       'edmn-2bat/activitats/sa02-dossier-formes-juridiques-SOLUCIONARI.md',
       'edmn-2bat/activitats/sa02-dossier-formes-juridiques.html',
       'edmn-2bat/activitats/sa02-dossier-formes-juridiques.pdf',
-      'edmn-2bat/unitats/ud01-paper-empresa/sessio-01-presentacio.html',
     ]);
     expect(fs.existsSync(path.join(out, 'public/situaciones/edmn-2bach/sa02-dossier-formes-juridiques.ca.html'))).toBe(true);
     expect(read('src/content/asignaturas/edmn-2bach/situaciones/guias/sa02-dossier-formes-juridiques-solucionario.ca.md')).toContain('tipo: solucionario');
