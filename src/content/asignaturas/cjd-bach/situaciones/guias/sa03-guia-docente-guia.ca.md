@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa03-guia-docente
-title: "SA 03 · El món que va eixir del 45 · Guia del professor"
+title: "SA 04 · El món que va eixir del 45 · Guia del professor"
 tipo: guia
 lang: ca
 estado: publicado
@@ -18,7 +18,7 @@ línia del temps és digital, porta enllaços i captures, es lliura en digital i
 projecta a la sessió 9) · 1.2 (diari de sentències, R4) · Rúbrica del producte: R1 · Origen:
 NOU**
 
-> **On es puntua cada criteri.** Els criteris assignats a la SA3 són **1.1 · 3.2 · 3.3 · 6.2**.
+> **On es puntua cada criteri.** Els criteris assignats a la SA4 són **1.1 · 3.2 · 3.3 · 6.2**.
 > El **1.2** és el criteri fix del diari de sentències de totes les SA.
 >
 > - **1.1** (valors de l'ordenament): al debat, no al producte. A R2, la fila «Fonamentació
@@ -287,7 +287,7 @@ Fora d'ací, la resposta honesta, sense excuses:
 - **Com funciona el dret de la Unió per dins: primacia, efecte directe, qüestió prejudicial.** La
   SA2 ja va aparcar això dient que era «el bloc B2 més endavant i el B3». D'això, ací se'n
   veu **una part**: la tipologia de normes (art. 288 TFUE) i com s'apliquen als estats. La
-  primacia, l'efecte directe i la qüestió prejudicial **es queden per al B3, a la SA4**. No les
+  primacia, l'efecte directe i la qüestió prejudicial **es queden per al B3, a la SA5**. No les
   improvises: la primacia no està escrita als tractats, ve de jurisprudència del TJUE i d'una
   declaració annexa, i explicar-ho malament costa més que no explicar-ho.
 - **El procediment legislatiu de la Unió** (qui proposa, qui esmena, qui aprova). Es diu que

@@ -42,7 +42,7 @@ R1 · Origen: NOU**
 > les quatre seccions retolades, la durada, la veu o els subtítols, la llegibilitat projectada i el
 > fitxer accessible. El dret es puntua a les altres files: un vídeo ben editat amb el dret mal fet
 > trau un 3 en esta fila i un 0 a «Raonament amb la norma». Es fa un vídeo, i no una infografia,
-> perquè la SA3 (línia del temps) i la SA10 (infografia) ja declaren el 6.2 amb un format visual
+> perquè la SA4 (línia del temps) i la SA10 (infografia) ja declaren el 6.2 amb un format visual
 > estàtic; la càpsula obliga a ordenar la informació en el temps i a ajustar-se a tres minuts.
 
 | Ses. | Fase | Què passa en esta SA |
@@ -548,7 +548,7 @@ seua pròpia numeració (Uno, 1.º, a), A).1.ª), que és la que porta el consol
   74 (títol literal: «Escala autonómica del Impuesto») i 99, apartats 1 i 2.
 · Codi Penal, BOE-A-1995-25444, arts. 305.1 (llindar: «exceda de ciento veinte mil euros») i
   307.1 (llindar: «exceda de cincuenta mil euros»).
-· LSC, BOE-A-2010-10544, art. 33 (nomenat una vegada, no s'hi entra: és matèria de la SA7).
+· LSC, BOE-A-2010-10544, art. 33 (nomenat una vegada, no s'hi entra: és matèria de la SA3).
 · Les URL dels dos fitxers comprovades una a una amb curl (codi 200).
 
 El cas (l'empresa, els quatre papers i el lot de 100 pots) és inventat. No hi ha nom real, ni NIF,
@@ -580,11 +580,11 @@ què s'usa el material.** Els articles es mantenen.
 Cost d'implementació de la SA11 (mesura del test del motllo, §11 de la spec):
 primera marca de rellotge 23:26 · fi de la redacció 00:05 (9/10-9-2026) → ~39 min, dels quals
 uns 8 de lectura prèvia no cronometrada (brief, restriccions, motllo, zones-de-risc,
-comprovacions, criteris, SA6, SA10, SA3 i les rúbriques).
+comprovacions, criteris, SA7, SA10, SA4 i les rúbriques).
 Repartiment: verificació de fonts (~18 min, cinc lleis grans i una transitòria que no ix on
 s'espera) · disseny del cas i aritmètica creuada (~6 min) · redacció de les dues fitxes, la fila
 de R1 i les exigències de R2/R3 (~12 min) · comprovacions, verificador i URL (~3 min).
-Línia base: SA1 ~12 · SA2 ~14 · SA3 ~27 · SA4 ~35 · SA6 ~27 min. **La SA11 puja per una raó nova:
+Línia base: SA1 ~12 · SA2 ~14 · SA4 ~27 · SA5 ~35 · SA7 ~27 min. **La SA11 puja per una raó nova:
 no és que costara trobar els articles, és que un dels tipus vigents no és a l'article que el
 regula sinó a una disposició transitòria afegida per una altra llei**, i localitzar-la i datar-la
 va ser el tros més lent de tota la tasca.

@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa06-guia-docente
-title: "SA 06 · Techo y contrato · guía del profesor"
+title: "SA 07 · Techo y contrato · guía del profesor"
 tipo: guia
 lang: es
 estado: publicado
@@ -19,7 +19,7 @@ Al loro 5, adaptada**
 
 > En la cabecera solo va el criterio que evalúa un instrumento concreto de esta SA, con
 > el instrumento al lado. **El 1.2 va aparte:** es el criterio fijo del diario de sentencias en las
-> catorce SA. Los cuatro criterios asignados a la SA6 son **2.4 · 2.5 · 4.1 · 5.1**.
+> catorce SA. Los cuatro criterios asignados a la SA7 son **2.4 · 2.5 · 4.1 · 5.1**.
 >
 > **Dónde se puntúa el 2.4.** En las dos filas de peso de R1 y en la fila específica. El producto no es
 > un resumen de la LAU, sino la confrontación de un documento privado con la norma, línea por línea, con
@@ -50,8 +50,8 @@ Al loro 5, adaptada**
 > **Qué se ha tomado de Al loro 5** (*«¿Podría el hombre bicentenario independizarse?»*, sobre
 > propiedad). Solo el bloque «trámites en caso de alquiler» (documentación, cédula de habitabilidad,
 > certificado energético, fianza, garantía adicional, honorarios de agencia), convertido en una
-> auditoría de nulidades. La propiedad horizontal y la capacidad jurídica están en la SA7, y
-> la herencia, en la SA5.
+> auditoría de nulidades. La propiedad horizontal y la capacidad jurídica están en la SA3, y
+> la herencia, en la SA6.
 
 | Ses. | Fase | Qué pasa en esta SA |
 |---|---|---|
@@ -321,7 +321,7 @@ Para el resto, la respuesta honesta, sin excusarse:
   alguien trae un contrato de local, la mitad de lo que hemos dicho no le vale.
 - **La propiedad horizontal y la comunidad de vecinos.** Estatutos, cuotas, juntas, obras. Está en el
   bloque B4 y **no es de esta SA**: lo único que aparece es el pacto de gastos del art. 20.1. Los
-  estatutos y las juntas son material de la SA7.
+  estatutos y las juntas son material de la SA3.
 - **La compraventa, las arras y la hipoteca.** Aparecerán, porque la pregunta «¿y comprar?» sale
   siempre. **No entran.** «Aquí miramos quién alquila, no quién compra; comprar tiene sus propios contratos
   y sus propias trampas.»

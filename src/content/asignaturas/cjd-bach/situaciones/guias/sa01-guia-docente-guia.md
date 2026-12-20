@@ -51,7 +51,7 @@ El mapa correcto:
 | Subir la foto del compañero | **LO 1/1982**, de protección civil del derecho al honor, a la intimidad personal y familiar y a la propia imagen · y **LO 3/2018**, de protección de datos personales | Ley **orgánica** (art. 81.1 CE) | Cortes Generales |
 | Saludar y no levantarse de la mesa en casa de la abuela | Norma **social** (cortesía) | **No es norma jurídica** | Nadie en concreto: el entorno |
 | Respetar la cola del supermercado | Norma **social**. Si alguien dice «es costumbre», no lo resuelvas: guárdalo para la sesión 4, donde el art. 1.3 CC le pone tres filtros | **No es norma jurídica** | Nadie en concreto |
-| Devolver los 10 € a la amiga | Un **contrato de préstamo** (art. **1740 CC**): quien recibe dinero «está obligado a devolver» (art. **1753**), aunque la amiga no se acuerde. Y vale aunque no hayan firmado nada: los contratos obligan «cualquiera que sea la forma en que se hayan celebrado» (art. **1278**) | El contrato **no es fuente del derecho**, como el del autobús: obliga porque el Código Civil le da esa fuerza. **Si dos menores pueden hacerlo válidamente se ve en la SA7**: no lo abras aquí | Las dos amigas · el Código Civil (véase la fila del cruasán) |
+| Devolver los 10 € a la amiga | Un **contrato de préstamo** (art. **1740 CC**): quien recibe dinero «está obligado a devolver» (art. **1753**), aunque la amiga no se acuerde. Y vale aunque no hayan firmado nada: los contratos obligan «cualquiera que sea la forma en que se hayan celebrado» (art. **1278**) | El contrato **no es fuente del derecho**, como el del autobús: obliga porque el Código Civil le da esa fuerza. **Si dos menores pueden hacerlo válidamente se ve en la SA3**: no lo abras aquí | Las dos amigas · el Código Civil (véase la fila del cruasán) |
 | La norma del grupo de WhatsApp | Una norma **votada**, pero ninguna autoridad pública la hace cumplir | **No es norma jurídica** | Los miembros del grupo. **Contraste con las normas del centro (8:15):** esas no las ha votado nadie de la clase y sí obligan. Votar una norma no la hace jurídica |
 | Elegir la pizza para cenar | **Ninguna** | (ninguno) | Ella misma |
 
@@ -116,7 +116,7 @@ digan de cuál de las dos hablan.
 **Cómo se cierra.** El 6.1 se aplica: eso no es opinable y conviene decirlo claro en la devolución. Lo que sí
 es discutible, y es lo que han debatido, es **si debería ser así**, y esa es una pregunta
 política, no jurídica. Pídele a la B su propuesta concreta: cerrar con una propuesta
-de artículo es lo que en la SA6 y en la SA8 ya separa el 2 del 3.
+de artículo es lo que en la SA7 y en la SA8 ya separa el 2 del 3.
 
 **Qué no se abre aquí.** El art. **1.3 CC** (cuándo vale la costumbre) y la ordenanza contra la ley estatal
 quedan para el otro debate y para la simulación. Si salen, apúntalo y vuelve a la pregunta.
@@ -305,7 +305,7 @@ Fuera de aquí, la respuesta honesta, dicha sin excusarse:
   improvises la relación entre derecho europeo y derecho interno.
 - **Quién declara que una ley va contra la Constitución.** El Tribunal Constitucional. El nombre y
   nada más; cómo funciona se ve en el bloque 3.
-- **El procedimiento para hacer una ley.** Bloque 3 (SA4). Aquí solo interesa **quién** la hace, no cómo.
+- **El procedimiento para hacer una ley.** Bloque 3 (SA5). Aquí solo interesa **quién** la hace, no cómo.
 - **Un caso real de un alumno** (una multa, un despido en casa, un problema con el alquiler).
   Regla firme de todo el curso: **explica el mapa, nunca el camino.** «Eso es materia de consumo y la
   hoja de reclamaciones se pide en el establecimiento» es correcto; «reclama esto y ganarás» no lo

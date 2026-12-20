@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa04-guia-docente
-title: "SA 04 · Qui decidix què · guia del professor"
+title: "SA 05 · Qui decidix què · guia del professor"
 tipo: guia
 lang: ca
 estado: publicado
@@ -18,7 +18,7 @@ profedeeconomia u3)**
 
 > A la capçalera només hi va el criteri que avalua un instrument concret d'esta SA, amb
 > l'instrument al costat. **El 1.2 és a banda:** és el criteri fix del diari de sentències a les
-> catorze SA. Els quatre criteris assignats a la SA4 són **2.1 · 2.2 · 2.4 · 6.1**.
+> catorze SA. Els quatre criteris assignats a la SA5 són **2.1 · 2.2 · 2.4 · 6.1**.
 >
 > **On es puntua el 2.4.** En dos llocs. Les dues files de pes de R1 mesuren l'anàlisi escrita
 > d'un problema «concret i d'actualitat»: per això el producte és el seguiment d'un expedient viu

@@ -52,7 +52,7 @@ adaptada**
 > pujada a la carpeta compartida), **no si el dret és correcte**. Per a cobrir «integrar» i
 > «multimèdia», l'enunciat exigix que **cada article porte l'enllaç al text consolidat del BOE i la
 > captura de la línia** on es llig; una infografia només de text pla no arriba al 3. És el mateix
-> criteri i el mateix repartiment que a la **SA3** (línia del temps digital).
+> criteri i el mateix repartiment que a la **SA4** (línia del temps digital).
 >
 > **Què s'ha agafat d'Al loro 7** (*«Impostos i èxit digital: el món dels influencers»*, sobre
 > l'art. 31 CE, impostos directes i indirectes, IRPF, IS, IVA, ITPAJD, IBI i impostos especials).
@@ -456,11 +456,11 @@ Xifres que caduquen en esta SA: els 18.000 € del projecte, els 1.150 € l'any
 risc 8). Es comproven el curs en què s'usa el material. Els articles es mantenen.
 
 Cost d'implementació de la SA10 (mesura del test del motllo, §11 de la spec):
-lectura prèvia (brief, motllo, zones de risc, comprovacions, criteris, SA3, SA6, rúbriques, Al
+lectura prèvia (brief, motllo, zones de risc, comprovacions, criteris, SA4, SA7, rúbriques, Al
 loro 7) ~14 min · verificació de fonts al BOE ~18 min · disseny del cas, de les cinc fórmules i
 dels comptes ~7 min · redacció de les dues fitxes, la fila de R1 i les exigències de R2/R3 ~16 min
 · comprovacions, verificador i URL ~5 min → **~60 min** en total.
-Línia base: SA1 ~12 · SA2 ~14 · SA3 ~27 · SA4 ~35 · SA6 ~27. La SA10 puja perquè la font no és una
+Línia base: SA1 ~12 · SA2 ~14 · SA4 ~27 · SA5 ~35 · SA7 ~27. La SA10 puja perquè la font no és una
 sola llei sinó SIS, amb articles de numeració coincident entre elles, i perquè la distinció de
 l'art. 2.2 de la LGT no està a Al loro 7: s'ha construït sencera contra el text consolidat.
 -->

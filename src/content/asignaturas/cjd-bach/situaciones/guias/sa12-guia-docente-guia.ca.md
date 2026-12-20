@@ -473,7 +473,7 @@ dels cinc papers i dels comptes ~10 min · redacció de les dues fitxes, la fila
 exigències de R2/R3 ~22 min · les set comprovacions, el verificador i les URL ~18 min, dels
 quals ~10 min són les dues rondes de correcció que la comprovació 2 i la 6 van obligar a fer →
 ~100 min en total.
-Línia base: SA1 ~12 · SA2 ~14 · SA3 ~27 · SA4 ~35 · SA6 ~27 · SA10 ~60. La SA12 puja perquè són
+Línia base: SA1 ~12 · SA2 ~14 · SA4 ~27 · SA5 ~35 · SA7 ~27 · SA10 ~60. La SA12 puja perquè són
 SET normes amb col·lisions de numeració entre elles, perquè el pla portava la remissió equivocada
 (la 40 pel procediment en lloc de la 39) i perquè la protecció de dades no està a Al loro 8: s'ha
 construït sencera contra el Reglament i contra resolucions reals.

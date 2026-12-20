@@ -179,7 +179,7 @@ se puede pasar por alto. La respuesta tiene **dos tramos** y tienes que darlos l
 que un menor no pueda contratar nada**: dice que puede celebrar los contratos que las leyes le permiten
 y **«los relativos a bienes y servicios de la vida corriente propios de su edad de conformidad con
 los usos sociales»**. Un abono de gimnasio de **30 € al mes** cabe con naturalidad. **Compáralo
-con la SA7**, que es donde leyeron este artículo por primera vez: allí una **furgoneta de 900 €**
+con la SA3**, que es donde leyeron este artículo por primera vez: allí una **furgoneta de 900 €**
 no cabía. **Lo que cambia no es la edad de quien firma, sino qué se contrata y por cuánto.** Ahora bien,
 un compromiso de **permanencia de doce meses**, con un total de 360 €, es discutible, y quien quiera
 sostener que la permanencia se sale de «la vida corriente» puede hacerlo **si lo argumenta**.

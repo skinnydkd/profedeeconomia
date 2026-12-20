@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa04-guia-docente
-title: "SA 04 · ¿Quién decide qué? · guía del profesor"
+title: "SA 05 · ¿Quién decide qué? · guía del profesor"
 tipo: guia
 lang: es
 estado: publicado
@@ -17,7 +17,7 @@ profedeeconomia u3)**
 
 > En la cabecera solo va el criterio que evalúa un instrumento concreto de esta SA, con el
 > instrumento al lado. **El 1.2 es aparte:** es el criterio fijo del diario de sentencias en las
-> catorce SA. Los cuatro criterios asignados a la SA4 son **2.1 · 2.2 · 2.4 · 6.1**.
+> catorce SA. Los cuatro criterios asignados a la SA5 son **2.1 · 2.2 · 2.4 · 6.1**.
 >
 > **Dónde se puntúa el 2.4.** En dos sitios. Las dos filas de peso de R1 miden el análisis escrito
 > de un problema «concreto y de actualidad»: por eso el producto es el seguimiento de un expediente vivo

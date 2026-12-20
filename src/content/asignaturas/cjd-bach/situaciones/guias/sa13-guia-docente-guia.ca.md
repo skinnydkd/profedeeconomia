@@ -68,7 +68,7 @@ sentències, R4) · Rúbrica del producte: R1 · Origen: NOU, amb base parcial a
 >
 > **On es puntua el 2.5: al debat.** El 2.5 demana «valorar i **fer una crítica constructiva** de
 > la normativa reguladora del nostre ordenament jurídic». *Constructiva* vol dir que acaba en una
-> proposta. Per això el debat repetix el patró de les SA6, SA9 i SA11: **cap posició passa del 2 si
+> proposta. Per això el debat repetix el patró de les SA7, SA9 i SA11: **cap posició passa del 2 si
 > no tanca amb una proposta concreta de canvi de la llei dient quin article tocaria i què hi
 > diria**. El material del debat és una **contradicció real dins d'una llei en vigor**: l'art.
 > **3.3.b de la Llei 27/2006** contra l'art. **23.1** de la mateixa llei.

@@ -67,7 +67,7 @@ sentencias, R4) · Rúbrica del producto: R1 · Origen: NUEVO, con base parcial 
 >
 > **Dónde se puntúa el 2.5: en el debate.** El 2.5 pide «valorar y **hacer una crítica constructiva** de
 > la normativa reguladora de nuestro ordenamiento jurídico». *Constructiva* quiere decir que acaba en una
-> propuesta. Por eso el debate repite el patrón de las SA6, SA9 y SA11: **ninguna posición pasa del 2 si
+> propuesta. Por eso el debate repite el patrón de las SA7, SA9 y SA11: **ninguna posición pasa del 2 si
 > no cierra con una propuesta concreta de cambio de la ley diciendo qué artículo tocaría y qué
 > diría**. El material del debate es una **contradicción real dentro de una ley en vigor**: el art.
 > **3.3.b de la Ley 27/2006** contra el art. **23.1** de la misma ley.

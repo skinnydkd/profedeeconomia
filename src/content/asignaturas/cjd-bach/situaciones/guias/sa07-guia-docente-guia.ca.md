@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa07-guia-docente
-title: "SA 07 · Quan una empresa és una persona — guia del professor"
+title: "SA 03 · Quan una empresa és una persona — guia del professor"
 tipo: guia
 lang: ca
 estado: publicado
@@ -18,7 +18,7 @@ normativa» ×2) · 5.1 (R1, «Estructura del document» i «Llenguatge», a tra
 
 > A la capçalera només hi ha els criteris que avalua algun instrument d'esta SA, amb l'instrument al
 > costat. El 1.2 és el criteri fix del diari de sentències a les catorze SA. Els criteris propis de la
-> SA7 són el 2.2, el 2.4 i el 5.1.
+> SA3 són el 2.2, el 2.4 i el 5.1.
 >
 > **On es puntua el 2.2.** El criteri demana «explicar les característiques més rellevants de les
 > principals institucions regulades en el nostre ordenament jurídic». Ací la institució és la
@@ -381,7 +381,7 @@ El gest, en veu alta, quan cal comprovar alguna cosa:
    15.2 de la LO 1/2002, i art. 36 contra 38.2 LSC.
 
 **Regla fixa: no dictes mai un número d'article de memòria.** Si no el tens obert, no el dius. En
-esta SA n'hi ha una altra, que ve d'un error real detectat en revisar la SA5: **no digues mai quants
+esta SA n'hi ha una altra, que ve d'un error real detectat en revisar la SA6: **no digues mai quants
 apartats o paràgrafs té un article sense haver-los comptat al text consolidat.** Si has d'escriure
 «¶2» o «l'últim paràgraf», compta'ls primer. Ací l'article que ho exigix és el **4 LSC**: dos
 apartats i cinc paràgrafs, quatre dels quals a l'apartat 1 (comptats el 9-9-2026).
@@ -443,14 +443,14 @@ consolidat descarregat del BOE i llegit article per article. **Cap article citat
 Xifres que caduquen en esta SA: **l'euro de l'art. 4.1 LSC, els 3.000 € i els 60.000 € de l'art.
 4.2**. Els articles es mantenen; les quanties, no. Es comproven el curs en què s'usa el material.
 
-Cost d'implementació de la SA7 (mesura del test del motllo, §11 de la spec):
+Cost d'implementació de la SA3 (mesura del test del motllo, §11 de la spec):
 primera marca de rellotge 21:43 · verificador en verd 22:02 (9-9-2026) → **~19 min**, més uns 6 de
-lectura prèvia no cronometrada (brief, restriccions globals, motllo, zones-de-risc, criteris, SA6
+lectura prèvia no cronometrada (brief, restriccions globals, motllo, zones-de-risc, criteris, SA7
 sencera i les quatre rúbriques) i uns 5 posteriors d'informe i commit.
 Repartiment: **verificació de fonts (~9 min)** · disseny del cas i de les tres escenes (~3 min) ·
 redacció de les dues fitxes, la fila de R1 i les exigències de R2/R3 (~6 min) · verificador i
 comprovació d'URL (~1 min).
-Línia base: SA1 ~12 min · SA2 ~14 min · SA3 ~27 min · SA4 ~35 min · SA6 ~27 min. **La SA7 baixa
+Línia base: SA1 ~12 min · SA2 ~14 min · SA4 ~27 min · SA5 ~35 min · SA7 ~27 min. **La SA3 baixa
 malgrat ser d'origen NOU i no tindre cap material previ**, i convé dir per què, perquè és
 reutilitzable: quasi tot el temps se'n va en **verificació**, i la verificació d'esta SA és
 mecanitzable —descarregar els consolidats i extraure'n articles i paràgrafs amb un script curt, en

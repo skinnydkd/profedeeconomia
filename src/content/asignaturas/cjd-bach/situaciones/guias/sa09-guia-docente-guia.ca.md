@@ -503,12 +503,12 @@ consolidat descarregat del BOE i el PDF del BOP descarregat del portal de la Dip
 
 Cost d'implementació de la SA9 (mesura del test del motllo, §11 de la spec):
 primera marca de rellotge 22:25 · fi de la redacció 22:59 (9-9-2026) → **~34 min**, dels quals uns
-8 de lectura prèvia (brief, motllo, zones-de-risc, comprovacions, criteris, SA6 sencera, les quatre
+8 de lectura prèvia (brief, motllo, zones-de-risc, comprovacions, criteris, SA7 sencera, les quatre
 rúbriques i el verificador).
 Repartiment: **verificació de fonts i localització del conveni al BOP (~19 min)** · disseny del cas i
 de les set clàusules (~4 min) · redacció de les dues fitxes, la fila de R1 i les exigències de R2/R3
 (~8 min) · verificador, sis comprovacions i URL (~3 min).
-Línia base: SA1 ~12 min · SA2 ~14 min · SA3 ~27 min · SA4 ~35 min · SA6 ~27 min. **La SA9 puja per
+Línia base: SA1 ~12 min · SA2 ~14 min · SA4 ~27 min · SA5 ~35 min · SA7 ~27 min. **La SA9 puja per
 una raó nova i que es repetirà a la SA11:** la font principal **no estava a cap índex**. El BOE
 consolidat es llig en minuts; **localitzar el conveni al BOP va costar més que llegir tot
 el títol III de l'Estatut**, perquè el cercador del butlletí és un formulari JSF que no es pot

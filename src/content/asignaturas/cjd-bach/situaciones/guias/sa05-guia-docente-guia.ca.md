@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa05-guia-docente
-title: "SA 05 · Qui hereta què · guia del professor"
+title: "SA 06 · Qui hereta què · guia del professor"
 tipo: guia
 lang: ca
 estado: publicado
@@ -14,11 +14,11 @@ slug: "asignaturas/cjd-bach/situaciones/guias/sa05-guia-docente-guia.ca"
 cadascuna; fila específica de R1; i debat R2, «Fonamentació normativa», ×2) · 5.1 (R1,
 «Estructura del document» i «Llenguatge», ×1 cadascuna, i simulació R3, «Registre i llenguatge»)
 · 1.2 (diari de sentències, R4) · Rúbrica del producte: R1 · Origen: Al loro con la economía,
-SA 4, «Gestionem una herència» (Carmen Mallol; trad. Jesús Requena)**
+SA 5, «Gestionem una herència» (Carmen Mallol; trad. Jesús Requena)**
 
 > A la capçalera només hi va el criteri que avalua un instrument concret d'esta SA, amb
 > l'instrument al costat. **El 1.2 és a banda:** és el criteri fix del diari de sentències a les
-> catorze SA. Els criteris assignats a la SA5 són **2.4 i 5.1**.
+> catorze SA. Els criteris assignats a la SA6 són **2.4 i 5.1**.
 >
 > **El 5.3 no es declara.** El pla d'origen l'hi assignava, però la seua redacció és idèntica a la
 > del 2.4 (comprovat al text dels criteris d'avaluació). Es declara el 2.4 i prou; el mateix
@@ -341,7 +341,7 @@ Verificació de fonts (9-9-2026). Tot comprovat al text consolidat abans d'escri
   BOE-A-2021-9233 · BOE-A-1978-31229 · sede.mjusticia.gob.es/es/tramites/certificado-actos-ultima ·
   curia.europa.eu (comunicats) · hudoc.echr.coe.int. **CENDOJ** (`poderjudicial.es/search/indexAN.jsp`)
   respon 403/500 a curl —bloqueja clients no navegador— però obri bé al navegador; és la mateixa
-  URL que ja porten les SA1-SA4.
+  URL que ja porten les SA1-SA5.
 
 Aritmètica del cas, comprovada dues vegades:
 cabal 360.000 (pis 240.000 + estalvis 90.000 + garatge 30.000, sense deutes) · terç 120.000 ·
@@ -351,7 +351,7 @@ per l'altre costat: excés sobre l'estricta 200.000 + 20.000 + 30.000 = 250.000 
 disponibles = **10.000**. Les dues vies donen la mateixa xifra.
 Annex català: llegítima 1/4 de 360.000 = 90.000 → 30.000 per fill → **el testament seria vàlid**.
 
-Origen: Al loro con la economía, SA 4 «Gestionem una herència» (Carmen Mallol, trad. Jesús
+Origen: Al loro con la economía, SA 5 «Gestionem una herència» (Carmen Mallol, trad. Jesús
 Requena), extret amb `pdftotext -layout`. **Què se n'ha conservat:** el marc (testament, hereus
 forçosos, hereu i legatari, testada i intestada) i el certificat d'actes d'última voluntat.
 **Què s'ha llevat:** tota la meitat fiscal (Successions, IRPF, plusvàlua) → és B6; i els dos

@@ -180,7 +180,7 @@ es pot passar per alt. La resposta té **dos trams** i has de donar-los tots dos
 que un menor no puga contractar res**: diu que pot celebrar els contractes que les lleis li permeten
 i **«los relativos a bienes y servicios de la vida corriente propios de su edad de conformidad con
 los usos sociales»**. Un abonament de gimnàs de **30 € al mes** hi cap amb naturalitat. **Compara-ho
-amb la SA7**, que és on van llegir este article per primera vegada: allí una **furgoneta de 900 €**
+amb la SA3**, que és on van llegir este article per primera vegada: allí una **furgoneta de 900 €**
 no hi cabia. **El que canvia no és l'edat de qui firma, sinó què es contracta i per quant.** Ara bé,
 un compromís de **permanència de dotze mesos**, amb un total de 360 €, és discutible, i qui vulga
 sostindre que la permanència se n'ix de «la vida corriente» pot fer-ho **si ho argumenta**.

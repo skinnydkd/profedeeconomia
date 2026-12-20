@@ -14,7 +14,7 @@ y la fila específica de R1, «El contraste de fuentes»; y debate R2, «Fundame
 5.1 (R1, «Estructura del documento» y «Lenguaje», ×1 cada una: la carta de la parte B **es** el
 criterio, no el informe) · 4.1 (**simulación R3**, «Fundamentación normativa del rol» ×2, por la exigencia
 propia de la SA que figura en `r3-simulacio.md`) · 1.2 (diario de sentencias, R4) · Rúbrica del
-producto: R1 · Origen: Al loro con la economía, SA 6, «Los derechos laborales de la familia Simpson»
+producto: R1 · Origen: Al loro con la economía, SA 7, «Los derechos laborales de la familia Simpson»
 (Alejandro Moltó; trad. Jesús Requena), reconstruida**
 
 > En la cabecera solo va el criterio que evalúa un instrumento concreto de esta SA, con el
@@ -48,7 +48,7 @@ producto: R1 · Origen: Al loro con la economía, SA 6, «Los derechos laborales
 > **Dónde se puntúa el 4.1.** En la simulación (R3), no en el informe. En la reunión, con el contrato
 > a once días de acabarse, se ve que el derecho a exigir el contrato por escrito (art. 8.2) lo tiene
 > precisamente quien más caro puede pagarlo, y que la norma **no lo resuelve**. La exigencia está en
-> `r3-simulacio.md`, como en la SA6.
+> `r3-simulacio.md`, como en la SA7.
 >
 > **El 2.4 no se declara aquí.** El 2.4 y el 5.3 tienen el **mismo enunciado** (lo hace constar
 > `programacio/criteris-avaluacio.md`), y declarar los dos contaría dos veces la misma conducta.
@@ -279,7 +279,7 @@ alguien declare nulo nada; dependen de lo que dice la ley que vale una hora.*
    alta. **La nulidad no devuelve el dinero por sí sola**: dice que la cláusula no vale, no ordena ningún
    pago. Quien quiere cobrar lo que le falta lo tiene que reclamar y, si no hay acuerdo, eso acaba
    ante un juzgado. **A partir de aquí no continúas.** Y aquí hay un motivo adicional para no
-   improvisar que no estaba en la SA6: **los plazos laborales son muy cortos** y los hay de
+   improvisar que no estaba en la SA7: **los plazos laborales son muy cortos** y los hay de
    caducidad. La frase, literal: *«esto tiene camino, pero el camino concreto no es materia de esta clase, y
    en laboral el tiempo corre: se va a un sindicato, al servicio de orientación jurídica del colegio
    de abogados o a justicia gratuita (`justiciagratuita.es`), y se va enseguida.»* Es el riesgo 1 de
@@ -419,7 +419,7 @@ alguien declare nulo nada; dependen de lo que dice la ley que vale una hora.*
   salida, no la cierra.** Qué puertas hay es el art. 49 entero y el B8.
 
 - **Trampa del profesor, la mayor de esta SA: que alguien te traiga su nómina o su
-  contrato.** Pasará, y más que en la SA6, porque en 1.º de Bachillerato ya hay quien trabaja los
+  contrato.** Pasará, y más que en la SA7, porque en 1.º de Bachillerato ya hay quien trabaja los
   fines de semana. Tendrás la tentación de mirarlo y decir algo para ayudar. **No lo hagas.** Respuesta preparada, dicha
   sin excusarte: *«traemos el caso a clase sin nombres, sin empresa y sin importes, y lo miramos
   como un ejercicio; pero si esto es un problema de verdad, la respuesta no es mía, y en laboral los
@@ -603,14 +603,14 @@ de este curso)** y las cuantías del art. 40.1 LISOS. Los artículos se mantiene
 
 Coste de implementación de la SA8: primera marca de reloj 21:49 · fin de la redacción 22:21
 (9-9-2026) → **~32 min**, de los cuales unos 8 de lectura previa no cronometrada (brief, molde,
-zones-de-risc, comprobaciones, criterios, SA6 entera, las cuatro rúbricas, el verificador,
+zones-de-risc, comprobaciones, criterios, SA7 entera, las cuatro rúbricas, el verificador,
 fonts-per-bloc B5, gestions-externes y el PDF de Al loro 6).
 Reparto: **verificación de fuentes (~16 min)** · diseño del caso, de las nueve cláusulas y de los seis
 hechos, con la aritmética por los dos lados (~5 min) · redacción de las dos fichas, la fila de R1 y las
 exigencias de R2/R3 (~8 min) · comprobaciones de cierre, verificador y URL (~3 min).
-Línea base: SA1 ~12 min · SA2 ~14 min · SA3 ~27 min · SA4 ~35 min · SA6 ~27 min. **La SA8 es la más
+Línea base: SA1 ~12 min · SA2 ~14 min · SA4 ~27 min · SA5 ~35 min · SA7 ~27 min. **La SA8 es la más
 cara de todas hasta ahora, y la razón es una sola: siete normas de rangos distintos en vez de una.** La
-SA6 colgaba de una ley estable y consolidada; aquí hacen falta el Estatuto, un real decreto ley de
+SA7 colgaba de una ley estable y consolidada; aquí hacen falta el Estatuto, un real decreto ley de
 reforma con sus transitorias, el real decreto del SMI del año en curso, dos órdenes
 ministeriales encadenadas, la LGSS, la LISOS, el Código Penal y un tratado, y **el criterio que
 se evalúa es precisamente saber enfrentarlas**, o sea que la verificación no es un coste accesorio:

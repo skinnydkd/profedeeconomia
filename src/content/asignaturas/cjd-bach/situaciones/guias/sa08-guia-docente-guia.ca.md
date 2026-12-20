@@ -15,7 +15,7 @@ i la fila específica de R1, «El contrast de fonts»; i debat R2, «Fonamentaci
 5.1 (R1, «Estructura del document» i «Llenguatge», ×1 cadascuna: la carta de la part B **és** el
 criteri, no l'informe) · 4.1 (**simulació R3**, «Fonamentació normativa del rol» ×2, per l'exigència
 pròpia de la SA que hi ha a `r3-simulacio.md`) · 1.2 (diari de sentències, R4) · Rúbrica del
-producte: R1 · Origen: Al loro con la economía, SA 6, «Els drets laborals de la família Simpson»
+producte: R1 · Origen: Al loro con la economía, SA 7, «Els drets laborals de la família Simpson»
 (Alejandro Moltó; trad. Jesús Requena), reconstruïda**
 
 > A la capçalera només hi va el criteri que avalua un instrument concret d'esta SA, amb
@@ -49,7 +49,7 @@ producte: R1 · Origen: Al loro con la economía, SA 6, «Els drets laborals de 
 > **On es puntua el 4.1.** A la simulació (R3), no a l'informe. En la reunió, amb el contracte a
 > onze dies d'acabar-se, es veu que el dret a exigir el contracte per escrit (art. 8.2) el té
 > precisament qui més car pot pagar-lo, i que la norma **no ho resol**. L'exigència és a
-> `r3-simulacio.md`, com a la SA6.
+> `r3-simulacio.md`, com a la SA7.
 >
 > **El 2.4 no es declara ací.** El 2.4 i el 5.3 tenen el **mateix enunciat** (ho fa constar
 > `programacio/criteris-avaluacio.md`), i declarar-los tots dos comptaria dues vegades la mateixa
@@ -280,7 +280,7 @@ algú declare nul res; depenen del que diu la llei que val una hora.*
    alta. **La nul·litat no torna els diners tota sola**: diu que la clàusula no val, no ordena cap
    pagament. Qui vol cobrar el que li falta ho ha de reclamar i, si no hi ha acord, això acaba
    davant d'un jutjat. **A partir d'ací no continues.** I ací hi ha un motiu addicional per a no
-   improvisar que no hi era a la SA6: **els terminis laborals són molt curts** i n'hi ha de
+   improvisar que no hi era a la SA7: **els terminis laborals són molt curts** i n'hi ha de
    caducitat. La frase, literal: *«això té camí, però el camí concret no és matèria d'esta classe, i
    en laboral el temps corre: es va a un sindicat, al servici d'orientació jurídica del col·legi
    d'advocats o a justícia gratuïta (`justiciagratuita.es`), i s'hi va de seguida.»* És el risc 1 de
@@ -420,7 +420,7 @@ algú declare nul res; depenen del que diu la llei que val una hora.*
   sortida, no la tanca.** Quines portes hi ha és l'art. 49 sencer i el B8.
 
 - **Parany del professor, el més gran d'esta SA: que algú et porte la seua nòmina o el seu
-  contracte.** Passarà, i més que a la SA6, perquè a 1r de Batxillerat ja n'hi ha que treballen els
+  contracte.** Passarà, i més que a la SA7, perquè a 1r de Batxillerat ja n'hi ha que treballen els
   caps de setmana. Tindràs la temptació de mirar-ho i dir alguna cosa per a ajudar. **No ho faces.** Resposta preparada, dita
   sense excusar-se: *«portem el cas a classe sense noms, sense empresa i sense imports, i el mirem
   com un exercici; però si això és un problema de veres, la resposta no és meua, i en laboral els
@@ -604,14 +604,14 @@ d'este curs)** i les quanties de l'art. 40.1 LISOS. Els articles es mantenen.
 
 Cost d'implementació de la SA8: primera marca de rellotge 21:49 · fi de la redacció 22:21
 (9-9-2026) → **~32 min**, dels quals uns 8 de lectura prèvia no cronometrada (brief, motllo,
-zones-de-risc, comprovacions, criteris, SA6 sencera, les quatre rúbriques, el verificador,
+zones-de-risc, comprovacions, criteris, SA7 sencera, les quatre rúbriques, el verificador,
 fonts-per-bloc B5, gestions-externes i el PDF d'Al loro 6).
 Repartiment: **verificació de fonts (~16 min)** · disseny del cas, de les nou clàusules i dels sis
 fets, amb l'aritmètica pels dos costats (~5 min) · redacció de les dues fitxes, la fila de R1 i les
 exigències de R2/R3 (~8 min) · comprovacions de tancament, verificador i URL (~3 min).
-Línia base: SA1 ~12 min · SA2 ~14 min · SA3 ~27 min · SA4 ~35 min · SA6 ~27 min. **La SA8 és la més
+Línia base: SA1 ~12 min · SA2 ~14 min · SA4 ~27 min · SA5 ~35 min · SA7 ~27 min. **La SA8 és la més
 cara de totes fins ara, i la raó és una sola: set normes de rangs distints en compte d'una.** La
-SA6 penjava d'una llei estable i consolidada; ací fan falta l'Estatut, un reial decret llei de
+SA7 penjava d'una llei estable i consolidada; ací fan falta l'Estatut, un reial decret llei de
 reforma amb les seues transitòries, el reial decret del SMI de l'any en curs, dues ordres
 ministerials encadenades, la LGSS, la LISOS, el Codi Penal i un tractat — i **el criteri que
 s'avalua és precisament saber-les enfrontar**, o siga que la verificació no és un cost accessori:

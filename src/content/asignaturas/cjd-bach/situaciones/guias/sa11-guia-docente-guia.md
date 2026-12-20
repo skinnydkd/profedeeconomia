@@ -41,7 +41,7 @@ R1 · Origen: NUEVO**
 > las cuatro secciones rotuladas, la duración, la voz o los subtítulos, la legibilidad proyectada y el
 > fichero accesible. El derecho se puntúa en las otras filas: un vídeo bien editado con el derecho mal hecho
 > saca un 3 en esta fila y un 0 en «Razonamiento con la norma». Se hace un vídeo, y no una infografía,
-> porque la SA3 (línea del tiempo) y la SA10 (infografía) ya declaran el 6.2 con un formato visual
+> porque la SA4 (línea del tiempo) y la SA10 (infografía) ya declaran el 6.2 con un formato visual
 > estático; la cápsula obliga a ordenar la información en el tiempo y a ajustarse a tres minutos.
 
 | Ses. | Fase | Qué pasa en esta SA |
@@ -548,7 +548,7 @@ su propia numeración (Uno, 1.º, a), A).1.ª), que es la que lleva el consolida
   74 (título literal: «Escala autonómica del Impuesto») y 99, apartados 1 y 2.
 · Código Penal, BOE-A-1995-25444, arts. 305.1 (umbral: «exceda de ciento veinte mil euros») y
   307.1 (umbral: «exceda de cincuenta mil euros»).
-· LSC, BOE-A-2010-10544, art. 33 (nombrado una vez, no se entra: es materia de la SA7).
+· LSC, BOE-A-2010-10544, art. 33 (nombrado una vez, no se entra: es materia de la SA3).
 · Las URL de los dos ficheros comprobadas una a una con curl (código 200).
 
 El caso (la empresa, los cuatro papeles y el lote de 100 botes) es inventado. No hay nombre real, ni NIF,
@@ -580,11 +580,11 @@ que se usa el material.** Los artículos se mantienen.
 Coste de implementación de la SA11 (medida del test del molde, §11 de la spec):
 primera marca de reloj 23:26 · fin de la redacción 00:05 (9/10-9-2026) → ~39 min, de los cuales
 unos 8 de lectura previa no cronometrada (brief, restricciones, molde, zonas-de-riesgo,
-comprobaciones, criterios, SA6, SA10, SA3 y las rúbricas).
+comprobaciones, criterios, SA7, SA10, SA4 y las rúbricas).
 Reparto: verificación de fuentes (~18 min, cinco leyes grandes y una transitoria que no sale donde se
 espera) · diseño del caso y aritmética cruzada (~6 min) · redacción de las dos fichas, la fila
 de R1 y las exigencias de R2/R3 (~12 min) · comprobaciones, verificador y URL (~3 min).
-Línea base: SA1 ~12 · SA2 ~14 · SA3 ~27 · SA4 ~35 · SA6 ~27 min. **La SA11 sube por una razón nueva:
+Línea base: SA1 ~12 · SA2 ~14 · SA4 ~27 · SA5 ~35 · SA7 ~27 min. **La SA11 sube por una razón nueva:
 no es que costara encontrar los artículos, es que uno de los tipos vigentes no está en el artículo que lo
 regula sino en una disposición transitoria añadida por otra ley**, y localizarla y datarla
 fue el trozo más lento de toda la tarea.

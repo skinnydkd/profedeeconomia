@@ -51,7 +51,7 @@ adaptada**
 > subida a la carpeta compartida), **no si el derecho es correcto**. Para cubrir «integrar» y
 > «multimedia», el enunciado exige que **cada artículo lleve el enlace al texto consolidado del BOE y la
 > captura de la línea** donde se lee; una infografía solo de texto plano no llega al 3. Es el mismo
-> criterio y el mismo reparto que en la **SA3** (línea del tiempo digital).
+> criterio y el mismo reparto que en la **SA4** (línea del tiempo digital).
 >
 > **Qué se ha tomado de Al loro 7** (*«Impuestos y éxito digital: el mundo de los influencers»*, sobre
 > el art. 31 CE, impuestos directos e indirectos, IRPF, IS, IVA, ITPAJD, IBI e impuestos especiales).
@@ -455,11 +455,11 @@ Cifras que caducan en esta SA: los 18.000 € del proyecto, los 1.150 € al añ
 riesgo 8). Se comprueban el curso en que se usa el material. Los artículos se mantienen.
 
 Coste de implementación de la SA10 (medida del test del molde, §11 de la spec):
-lectura previa (brief, molde, zonas de riesgo, comprobaciones, criterios, SA3, SA6, rúbricas, Al
+lectura previa (brief, molde, zonas de riesgo, comprobaciones, criterios, SA4, SA7, rúbricas, Al
 loro 7) ~14 min · verificación de fuentes en el BOE ~18 min · diseño del caso, de las cinco fórmulas y
 de las cuentas ~7 min · redacción de las dos fichas, la fila de R1 y las exigencias de R2/R3 ~16 min
 · comprobaciones, verificador y URL ~5 min → **~60 min** en total.
-Línea base: SA1 ~12 · SA2 ~14 · SA3 ~27 · SA4 ~35 · SA6 ~27. La SA10 sube porque la fuente no es una
+Línea base: SA1 ~12 · SA2 ~14 · SA4 ~27 · SA5 ~35 · SA7 ~27. La SA10 sube porque la fuente no es una
 sola ley sino SEIS, con artículos de numeración coincidente entre ellas, y porque la distinción del
 art. 2.2 de la LGT no está en Al loro 7: se ha construido entera contra el texto consolidado.
 -->

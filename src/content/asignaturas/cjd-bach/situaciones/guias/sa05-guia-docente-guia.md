@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa05-guia-docente
-title: "SA 05 · Quién hereda qué · guía del profesor"
+title: "SA 06 · Quién hereda qué · guía del profesor"
 tipo: guia
 lang: es
 estado: publicado
@@ -13,11 +13,11 @@ estado: publicado
 cada una; fila específica de R1; y debate R2, «Fundamentación normativa», ×2) · 5.1 (R1,
 «Estructura del documento» y «Lenguaje», ×1 cada una, y simulación R3, «Registro y lenguaje»)
 · 1.2 (diario de sentencias, R4) · Rúbrica del producto: R1 · Origen: Al loro con la economía,
-SA 4, «Gestionem una herència» (Carmen Mallol; trad. Jesús Requena)**
+SA 5, «Gestionem una herència» (Carmen Mallol; trad. Jesús Requena)**
 
 > En la cabecera solo va el criterio que evalúa un instrumento concreto de esta SA, con el
 > instrumento al lado. **El 1.2 va aparte:** es el criterio fijo del diario de sentencias en las
-> catorce SA. Los criterios asignados a la SA5 son **2.4 y 5.1**.
+> catorce SA. Los criterios asignados a la SA6 son **2.4 y 5.1**.
 >
 > **El 5.3 no se declara.** El plan de origen se lo asignaba, pero su redacción es idéntica a la
 > del 2.4 (comprobado en el texto de los criterios de evaluación). Se declara el 2.4 y basta; el
@@ -340,7 +340,7 @@ Verificación de fuentes (9-9-2026). Todo comprobado en el texto consolidado ant
   BOE-A-2021-9233 · BOE-A-1978-31229 · sede.mjusticia.gob.es/es/tramites/certificado-actos-ultima ·
   curia.europa.eu (comunicados) · hudoc.echr.coe.int. **CENDOJ** (`poderjudicial.es/search/indexAN.jsp`)
   responde 403/500 a curl —bloquea clientes no navegador— pero abre bien en el navegador; es la misma
-  URL que ya llevan las SA1-SA4.
+  URL que ya llevan las SA1-SA5.
 
 Aritmética del caso, comprobada dos veces:
 caudal 360.000 (piso 240.000 + ahorros 90.000 + garaje 30.000, sin deudas) · tercio 120.000 ·
@@ -350,7 +350,7 @@ por el otro lado: exceso sobre la estricta 200.000 + 20.000 + 30.000 = 250.000 c
 disponibles = **10.000**. Las dos vías dan la misma cifra.
 Anexo catalán: legítima 1/4 de 360.000 = 90.000 → 30.000 por hijo → **el testamento sería válido**.
 
-Origen: Al loro con la economía, SA 4 «Gestionem una herència» (Carmen Mallol, trad. Jesús
+Origen: Al loro con la economía, SA 5 «Gestionem una herència» (Carmen Mallol, trad. Jesús
 Requena), extraído con `pdftotext -layout`. **Qué se ha conservado:** el marco (testamento, herederos
 forzosos, heredero y legatario, testada e intestada) y el certificado de actos de última voluntad.
 **Qué se ha quitado:** toda la mitad fiscal (Sucesiones, IRPF, plusvalía) → es B6; y los dos

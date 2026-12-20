@@ -472,7 +472,7 @@ de los cinco papeles y de las cuentas ~10 min · redacción de las dos fichas, l
 exigencias de R2/R3 ~22 min · las siete comprobaciones, el verificador y las URL ~18 min, de los
 cuales ~10 min son las dos rondas de corrección que la comprobación 2 y la 6 obligaron a hacer →
 ~100 min en total.
-Línea base: SA1 ~12 · SA2 ~14 · SA3 ~27 · SA4 ~35 · SA6 ~27 · SA10 ~60. La SA12 sube porque son
+Línea base: SA1 ~12 · SA2 ~14 · SA4 ~27 · SA5 ~35 · SA7 ~27 · SA10 ~60. La SA12 sube porque son
 SIETE normas con colisiones de numeración entre ellas, porque el plan llevaba la remisión equivocada
 (la 40 por el procedimiento en lugar de la 39) y porque la protección de datos no está en Al loro 8: se ha
 construido entera contra el Reglamento y contra resoluciones reales.

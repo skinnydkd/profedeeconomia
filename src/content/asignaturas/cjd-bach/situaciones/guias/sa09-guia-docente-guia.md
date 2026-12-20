@@ -502,12 +502,12 @@ consolidado descargado del BOE y el PDF del BOP descargado del portal de la Dipu
 
 Coste de implementación de la SA9 (medida del test del molde, §11 de la spec):
 primera marca de reloj 22:25 · fin de la redacción 22:59 (9-9-2026) → **~34 min**, de los cuales unos
-8 de lectura previa (brief, molde, zones-de-risc, comprobaciones, criterios, SA6 entera, las cuatro
+8 de lectura previa (brief, molde, zones-de-risc, comprobaciones, criterios, SA7 entera, las cuatro
 rúbricas y el verificador).
 Reparto: **verificación de fuentes y localización del convenio en el BOP (~19 min)** · diseño del caso y
 de las siete cláusulas (~4 min) · redacción de las dos fichas, la fila de R1 y las exigencias de R2/R3
 (~8 min) · verificador, seis comprobaciones y URL (~3 min).
-Línea base: SA1 ~12 min · SA2 ~14 min · SA3 ~27 min · SA4 ~35 min · SA6 ~27 min. **La SA9 sube por
+Línea base: SA1 ~12 min · SA2 ~14 min · SA4 ~27 min · SA5 ~35 min · SA7 ~27 min. **La SA9 sube por
 una razón nueva y que se repetirá en la SA11:** la fuente principal **no estaba en ningún índice**. El BOE
 consolidado se lee en minutos; **localizar el convenio en el BOP costó más que leer todo
 el título III del Estatuto**, porque el buscador del boletín es un formulario JSF que no se puede

@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa03-guia-docente
-title: "SA 03 · El mundo que salió del 45 · Guía del profesor"
+title: "SA 04 · El mundo que salió del 45 · Guía del profesor"
 tipo: guia
 lang: es
 estado: publicado
@@ -17,7 +17,7 @@ línea del tiempo es digital, lleva enlaces y capturas, se entrega en digital y 
 proyecta en la sesión 9) · 1.2 (diario de sentencias, R4) · Rúbrica del producto: R1 · Origen:
 NUEVO**
 
-> **Dónde se puntúa cada criterio.** Los criterios asignados a la SA3 son **1.1 · 3.2 · 3.3 · 6.2**.
+> **Dónde se puntúa cada criterio.** Los criterios asignados a la SA4 son **1.1 · 3.2 · 3.3 · 6.2**.
 > El **1.2** es el criterio fijo del diario de sentencias de todas las SA.
 >
 > - **1.1** (valores del ordenamiento): en el debate, no en el producto. En R2, la fila «Fundamentación
@@ -286,7 +286,7 @@ Fuera de aquí, la respuesta honesta, sin excusas:
 - **Cómo funciona el derecho de la Unión por dentro: primacía, efecto directo, cuestión prejudicial.** La
   SA2 ya aparcó esto diciendo que era «el bloque B2 más adelante y el B3». De esto, aquí se
   ve **una parte**: la tipología de normas (art. 288 TFUE) y cómo se aplican a los Estados. La
-  primacía, el efecto directo y la cuestión prejudicial **se quedan para el B3, en la SA4**. No las
+  primacía, el efecto directo y la cuestión prejudicial **se quedan para el B3, en la SA5**. No las
   improvises: la primacía no está escrita en los tratados, viene de jurisprudencia del TJUE y de una
   declaración anexa, y explicarlo mal cuesta más que no explicarlo.
 - **El procedimiento legislativo de la Unión** (quién propone, quién enmienda, quién aprueba). Se dice que

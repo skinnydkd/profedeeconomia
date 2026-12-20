@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa06-guia-docente
-title: "SA 06 · Sostre i contracte · guia del professor"
+title: "SA 07 · Sostre i contracte · guia del professor"
 tipo: guia
 lang: ca
 estado: publicado
@@ -20,7 +20,7 @@ Al loro 5, adaptada**
 
 > A la capçalera només hi va el criteri que avalua un instrument concret d'esta SA, amb
 > l'instrument al costat. **El 1.2 és a banda:** és el criteri fix del diari de sentències a les
-> catorze SA. Els quatre criteris assignats a la SA6 són **2.4 · 2.5 · 4.1 · 5.1**.
+> catorze SA. Els quatre criteris assignats a la SA7 són **2.4 · 2.5 · 4.1 · 5.1**.
 >
 > **On es puntua el 2.4.** A les dues files de pes de R1 i a la fila específica. El producte no és
 > un resum de la LAU, sinó la confrontació d'un document privat amb la norma, línia per línia, amb
@@ -51,8 +51,8 @@ Al loro 5, adaptada**
 > **Què s'ha agafat d'Al loro 5** (*«Podria l'home bicentenari independitzar-se?»*, sobre
 > propietat). Només el bloc «tràmits en cas de lloguer» (documentació, cèdula d'habitabilitat,
 > certificat energètic, fiança, garantia addicional, honoraris d'agència), convertit en una
-> auditoria de nul·litats. La propietat horitzontal i la capacitat jurídica són a la SA7, i
-> l'herència, a la SA5.
+> auditoria de nul·litats. La propietat horitzontal i la capacitat jurídica són a la SA3, i
+> l'herència, a la SA6.
 
 | Ses. | Fase | Què passa en esta SA |
 |---|---|---|
@@ -322,7 +322,7 @@ Per a la resta, la resposta honesta, sense excusar-se:
   algú porta un contracte de local, la meitat del que hem dit no li val.
 - **La propietat horitzontal i la comunitat de veïns.** Estatuts, quotes, juntes, obres. Està al
   bloc B4 i **no és d'esta SA**: l'únic que hi apareix és el pacte de despeses de l'art. 20.1. Els
-  estatuts i les juntes són material de la SA7.
+  estatuts i les juntes són material de la SA3.
 - **La compravenda, les arres i la hipoteca.** Apareixeran, perquè la pregunta «i comprar?» ix
   sempre. **No entren.** «Ací mirem qui lloga, no qui compra; comprar té els seus propis contractes
   i les seues pròpies trampes.»

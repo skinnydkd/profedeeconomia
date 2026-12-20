@@ -52,7 +52,7 @@ El mapa correcte:
 | Penjar la foto del company | **LO 1/1982**, de protecció civil del dret a l'honor, a la intimitat personal i familiar i a la pròpia imatge · i **LO 3/2018**, de protecció de dades personals | Llei **orgànica** (art. 81.1 CE) | Corts Generals |
 | Saludar i no alçar-se de taula a casa de la iaia | Norma **social** (cortesia) | **No és norma jurídica** | Ningú en concret: l'entorn |
 | Respectar la cua del supermercat | Norma **social**. Si algú diu «és costum», no ho resolgues: guarda-ho per a la sessió 4, on l'art. 1.3 CC hi posa tres filtres | **No és norma jurídica** | Ningú en concret |
-| Tornar els 10 € a l'amiga | Un **contracte de préstec** (art. **1740 CC**): qui rep diners «está obligado a devolver» (art. **1753**), encara que l'amiga no se'n recorde. I val encara que no hagen firmat res: els contractes obliguen «cualquiera que sea la forma en que se hayan celebrado» (art. **1278**) | El contracte **no és font del dret**, com el del bus: obliga perquè el Codi Civil li dona eixa força. **Si dues menors poden fer-lo vàlidament es veu a la SA7**: no ho obris ací | Les dues amigues · el Codi Civil (vegeu la fila del croissant) |
+| Tornar els 10 € a l'amiga | Un **contracte de préstec** (art. **1740 CC**): qui rep diners «está obligado a devolver» (art. **1753**), encara que l'amiga no se'n recorde. I val encara que no hagen firmat res: els contractes obliguen «cualquiera que sea la forma en que se hayan celebrado» (art. **1278**) | El contracte **no és font del dret**, com el del bus: obliga perquè el Codi Civil li dona eixa força. **Si dues menors poden fer-lo vàlidament es veu a la SA3**: no ho obris ací | Les dues amigues · el Codi Civil (vegeu la fila del croissant) |
 | La norma del grup de WhatsApp | Una norma **votada**, però cap autoritat pública no la fa complir | **No és norma jurídica** | Els membres del grup. **Contrast amb les normes del centre (8:15):** eixes no les ha votades ningú de la classe i sí que obliguen. Votar una norma no la fa jurídica |
 | Triar la pizza per a sopar | **Cap** | (cap) | Ella mateixa |
 
@@ -117,7 +117,7 @@ dir de quina de les dues parlen.
 **Com es tanca.** El 6.1 s'aplica: això no és opinable i convé dir-ho clar al retorn. El que sí que
 és discutible, i és el que han debatut, és **si hauria de ser així**, i eixa és una pregunta
 política, no jurídica. Demana-li a la B la seua proposta concreta: tancar amb una proposta
-d'article és el que a la SA6 i a la SA8 ja separa el 2 del 3.
+d'article és el que a la SA7 i a la SA8 ja separa el 2 del 3.
 
 **Què no s'obri ací.** L'art. **1.3 CC** (quan val el costum) i l'ordenança contra la llei estatal
 queden per a l'altre debat i per a la simulació. Si isquen, apunta-ho i torna a la pregunta.
@@ -306,7 +306,7 @@ Fora d'ací, la resposta honesta, dita sense excusar-se:
   improvises la relació entre dret europeu i dret intern.
 - **Qui declara que una llei va contra la Constitució.** El Tribunal Constitucional. El nom i
   prou; com funciona es veu al bloc 3.
-- **El procediment per a fer una llei.** Bloc 3 (SA4). Ací només interessa **qui** la fa, no com.
+- **El procediment per a fer una llei.** Bloc 3 (SA5). Ací només interessa **qui** la fa, no com.
 - **Un cas real d'un alumne** (una multa, un acomiadament a casa, un problema amb el lloguer).
   Regla ferma de tot el curs: **explica el mapa, mai el camí.** «Això és matèria de consum i el
   full de reclamacions es demana a l'establiment» és correcte; «reclama això i guanyaràs» no ho

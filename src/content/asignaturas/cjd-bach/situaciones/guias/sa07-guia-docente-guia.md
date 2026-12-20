@@ -1,7 +1,7 @@
 ---
 asignatura: cjd-bach
 material: sa07-guia-docente
-title: "SA 07 · Cuándo una empresa es una persona — guía del profesor"
+title: "SA 03 · Cuándo una empresa es una persona — guía del profesor"
 tipo: guia
 lang: es
 estado: publicado
@@ -17,7 +17,7 @@ normativa» ×2) · 5.1 (R1, «Estructura del documento» y «Lenguaje», a trav
 
 > En la cabecera solo están los criterios que evalúa algún instrumento de esta SA, con el instrumento
 > al lado. El 1.2 es el criterio fijo del diario de sentencias en las catorce SA. Los criterios propios
-> de la SA7 son el 2.2, el 2.4 y el 5.1.
+> de la SA3 son el 2.2, el 2.4 y el 5.1.
 >
 > **Dónde se puntúa el 2.2.** El criterio pide «explicar las características más relevantes de las
 > principales instituciones reguladas en nuestro ordenamiento jurídico». Aquí la institución es la
@@ -380,7 +380,7 @@ El gesto, en voz alta, cuando haya que comprobar algo:
    15.2 de la LO 1/2002, y art. 36 contra 38.2 LSC.
 
 **Regla fija: no dictes nunca un número de artículo de memoria.** Si no lo tienes abierto, no lo digas. En
-esta SA hay otra, que viene de un error real detectado al revisar la SA5: **no digas nunca cuántos
+esta SA hay otra, que viene de un error real detectado al revisar la SA6: **no digas nunca cuántos
 apartados o párrafos tiene un artículo sin haberlos contado en el texto consolidado.** Si tienes que escribir
 «¶2» o «el último párrafo», cuéntalos primero. Aquí el artículo que lo exige es el **4 LSC**: dos
 apartados y cinco párrafos, cuatro de ellos en el apartado 1 (contados el 9-9-2026).
@@ -442,14 +442,14 @@ consolidado descargado del BOE y leído artículo por artículo. **Ningún artí
 Cifras que caducan en esta SA: **el euro del art. 4.1 LSC, los 3.000 € y los 60.000 € del art.
 4.2**. Los artículos se mantienen; las cuantías, no. Se comprueban el curso en que se usa el material.
 
-Coste de implementación de la SA7 (medida de la prueba del molde, §11 de la spec):
+Coste de implementación de la SA3 (medida de la prueba del molde, §11 de la spec):
 primera marca de reloj 21:43 · verificador en verde 22:02 (9-9-2026) → **~19 min**, más unos 6 de
-lectura previa no cronometrada (brief, restricciones globales, molde, zones-de-risc, criterios, SA6
+lectura previa no cronometrada (brief, restricciones globales, molde, zones-de-risc, criterios, SA7
 entera y las cuatro rúbricas) y unos 5 posteriores de informe y commit.
 Reparto: **verificación de fuentes (~9 min)** · diseño del caso y de las tres escenas (~3 min) ·
 redacción de las dos fichas, la fila de R1 y las exigencias de R2/R3 (~6 min) · verificador y
 comprobación de URL (~1 min).
-Línea base: SA1 ~12 min · SA2 ~14 min · SA3 ~27 min · SA4 ~35 min · SA6 ~27 min. **La SA7 baja
+Línea base: SA1 ~12 min · SA2 ~14 min · SA4 ~27 min · SA5 ~35 min · SA7 ~27 min. **La SA3 baja
 a pesar de ser de origen NUEVO y no tener ningún material previo**, y conviene decir por qué, porque es
 reutilizable: casi todo el tiempo se va en **verificación**, y la verificación de esta SA es
 mecanizable —descargar los consolidados y extraer de ellos artículos y párrafos con un script corto, en
