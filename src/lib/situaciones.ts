@@ -33,7 +33,8 @@ const stem = (id: string) =>
 export const situacionSlug = (entry: { id: string }): string => stem(entry.id);
 
 /** Slug of a guía / solucionario, e.g. `ud01-cas-concorde-guia`. */
-export const guiaSlug = (entry: { id: string }): string => stem(entry.id);
+// File `saNN-guia-docente-guia` (material id + `-guia`) is served as `saNN-guia-docente`.
+export const guiaSlug = (entry: { id: string }): string => stem(entry.id).replace(/-guia-docente-guia$/, '-guia-docente');
 
 const suffix = (locale: Locale) => (locale === 'ca' ? '.ca' : '');
 

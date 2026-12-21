@@ -41,13 +41,14 @@ function situationLinks() {
 
 function barHtml({ locale, pdf, back, other }) {
   const t = T[locale];
-  const a = (href, text) => `<a href="${href}">${text}</a>`;
-  return `<style>.${MARK}{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;padding:.6rem 1rem;margin:0 0 1rem;background:#FBF6EC;border-bottom:1px solid #E5D4BD;font:600 15px/1.4 system-ui,sans-serif}.${MARK} a,.${MARK} button{color:#9C3A1C;text-decoration:none;background:none;border:0;padding:.35rem 0;font:inherit;cursor:pointer}.${MARK} a:hover,.${MARK} button:hover{text-decoration:underline}.${MARK} :focus-visible{outline:2px solid #9C3A1C;outline-offset:2px}@media print{.${MARK}{display:none!important}}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>`
+  const a = (href, text, attrs = '') => `<a href="${href}"${attrs}>${text}</a>`;
+  const otherLang = locale === 'ca' ? 'es' : 'ca';
+  return `<style>.${MARK}{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.25rem;align-items:center;padding:.6rem 1rem;margin:0 0 1rem;background:#FBF6EC;border-bottom:1px solid #E5D4BD;font:600 15px/1.4 system-ui,sans-serif}.${MARK} a,.${MARK} button{color:#9C3A1C;text-decoration:none;background:none;border:0;padding:.35rem 0;font:inherit;cursor:pointer}.${MARK} a:hover,.${MARK} button:hover{text-decoration:underline}.${MARK} :focus-visible{outline:2px solid #9C3A1C;outline-offset:2px}@media print{.${MARK}{display:none!important}}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>`
     + `<nav class="${MARK}" aria-label="${t.nav}">`
     + `<button type="button" onclick="window.print()">${t.print}</button>`
     + (pdf ? a(pdf, t.pdf) : '')
     + (back ? a(back, `← ${t.back}`) : '')
-    + (other ? a(other, t.other) : '')
+    + (other ? a(other, t.other, ` lang="${otherLang}" hreflang="${otherLang}"`) : '')
     + `</nav>`;
 }
 

@@ -52,6 +52,9 @@ describe('slugs', () => {
       'ud01-cas-concorde-guia',
     );
   });
+  it('does not repeat "guia" in situation-level teacher guides', () => {
+    expect(guiaSlug({ id: 'asignaturas/cjd-bach/situaciones/guias/sa01-guia-docente-guia.md' })).toBe('sa01-guia-docente');
+  });
 });
 
 describe('selectGuias', () => {
