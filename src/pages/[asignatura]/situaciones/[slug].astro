@@ -46,7 +46,8 @@ const d = sa.data;
 
 const copy = {
   es: {
-    inicio: 'Inicio', seccion: 'Situaciones de aprendizaje', kicker: 'Situación de aprendizaje',
+    inicio: 'Inicio', seccion: 'Situaciones de aprendizaje',
+    meta: (asig: string, ses: string, prod: string) => `Situación de aprendizaje de ${asig}${ses}. Producto final: ${prod}`,
     reto: 'El reto', producto: 'Producto final', rubrica: 'Rúbrica', criterio: 'Criterio',
     niveles: ['Insuficiente', 'Suficiente', 'Notable', 'Excelente'],
     secuencia: 'Secuencia', sesiones: (n: number, p: number) => `${n} sesiones${p ? ` en ${p} pasos` : ''}`, sueltos: 'Más materiales',
@@ -59,7 +60,8 @@ const copy = {
     tipos: { caso: 'Caso', ficha: 'Ficha', dossier: 'Dosier', ejercicios: 'Ejercicios', apuntes: 'Apuntes', resumen: 'Resumen', dinamica: 'Dinámica', concurso: 'Concurso', repaso: 'Repaso', cuestionario: 'Cuestionario', control: 'Control', simulacro: 'Simulacro', examen: 'Examen', otro: 'Otro' },
   },
   ca: {
-    inicio: 'Inici', seccion: "Situacions d'aprenentatge", kicker: "Situació d'aprenentatge",
+    inicio: 'Inici', seccion: "Situacions d'aprenentatge",
+    meta: (asig: string, ses: string, prod: string) => `Situació d'aprenentatge ${/^[aeiouàèéíòóú]/i.test(asig) ? "d'" : 'de '}${asig}${ses}. Producte final: ${prod}`,
     reto: 'El repte', producto: 'Producte final', rubrica: 'Rúbrica', criterio: 'Criteri',
     niveles: ['Insuficient', 'Suficient', 'Notable', 'Excel·lent'],
     secuencia: 'Seqüència', sesiones: (n: number, p: number) => `${n} sessions${p ? ` en ${p} passos` : ''}`, sueltos: 'Més materials',
@@ -117,10 +119,16 @@ const row = (m: (typeof d.materiales)[number]) => ({
 const nums = [...d.unidades_libro].sort((x, y) => x - y);
 const listaUnidades = nums.length > 1 ? `${nums.slice(0, -1).join(', ')} ${copy.y} ${nums.at(-1)}` : String(nums[0] ?? '');
 const resumen = [
+  `SA ${String(d.orden).padStart(2, '0')}`,
   d.sesiones ? copy.sesiones(d.sesiones, d.secuencia.length) : '',
   d.materiales.length ? copy.materiales(d.materiales.length) : copy.vacio,
   nums.length ? copy.unidades(listaUnidades, nums.length > 1) : '',
 ].filter(Boolean).join(' · ');
+const description = copy.meta(
+  a.shortLabel,
+  d.sesiones ? `, ${copy.sesiones(d.sesiones, 0)}` : '',
+  d.producto_final.charAt(0).toLowerCase() + d.producto_final.slice(1),
+);
 const breadcrumb = breadcrumbLd(
   [
     { name: copy.inicio, path: '/' },
@@ -132,7 +140,7 @@ const breadcrumb = breadcrumbLd(
 );
 ---
 
-<BaseLayout title={subjectTitle(d.title, a)} description={d.producto_final} jsonLd={breadcrumb} contentLang={sa.data.lang} translated={caById.has(`${saEs.id}.ca`)}>
+<BaseLayout title={subjectTitle(d.title, a)} description={description} jsonLd={breadcrumb} contentLang={sa.data.lang} translated={caById.has(`${saEs.id}.ca`)}>
   <div class="container">
     <Breadcrumb
       locale={locale}
@@ -147,7 +155,6 @@ const breadcrumb = breadcrumbLd(
 
   <article class="sa container" style={`--subj-ink: var(--color-${a.color}-ink); --subj-soft: var(--color-${a.color}-soft)`}>
     <header class="sa__head">
-      <span class="kicker kicker--sentence">{copy.kicker} {String(d.orden).padStart(2, '0')}</span>
       <h1>{d.title}</h1>
       <p class="sa__resumen">{resumen}</p>
     </header>
@@ -262,7 +269,7 @@ const breadcrumb = breadcrumbLd(
   .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
   .sa { padding-bottom: clamp(3rem, 7vw, 6rem); }
   .sa__head { padding: 1rem 0 0.5rem; }
-  .sa__head h1 { max-width: 24ch; margin: 1rem 0 0; color: var(--subj-ink); }
+  .sa__head h1 { max-width: 24ch; margin: 0.5rem 0 0; color: var(--subj-ink); }
   .sa__resumen { margin: 0.6rem 0 0; color: var(--color-ink-soft); }
   .rubrica-plegable { margin-top: 1rem; }
   .rubrica-plegable summary { cursor: pointer; font-weight: 600; color: var(--color-terra-ink); padding: 0.4rem 0; }
@@ -296,7 +303,7 @@ const breadcrumb = breadcrumbLd(
     .paso::before { grid-row: auto; padding-top: 0; }
     .paso h3, .paso p, .paso .materiales { grid-column: 1; }
   }
-  .rubrica-imprimir { margin-top: 0.8rem; padding: 0.4rem 0.8rem; min-height: 2.75rem; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-paper); color: var(--color-terra-ink); font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+  .rubrica-imprimir { margin-top: 0.8rem; padding: 0.4rem 0.8rem; min-height: 2.75rem; border: 1px solid var(--color-ink-mute); border-radius: 4px; background: var(--color-paper); color: var(--color-terra-ink); font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
   .rubrica-imprimir:hover { background: var(--color-terra-soft); border-color: var(--color-terra-ink); }
   .rubrica-imprimir:active { transform: translateY(1px); }
   .rubrica-papel__titulo { display: none; }

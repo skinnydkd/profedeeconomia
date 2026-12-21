@@ -43,8 +43,8 @@ const guia = pickLocalizedEntry(guiaEs, guiaCaById, locale);
 const { Content } = await render(guia);
 
 const copy = {
-  es: { inicio: 'Inicio', seccion: 'Situaciones de aprendizaje', aviso: 'Solo para el profesorado: incluye las soluciones. No lo compartáis con el alumnado.', ver: 'Ver la ficha en pantalla', pdf: 'Descargar la ficha (PDF)' },
-  ca: { inicio: 'Inici', seccion: "Situacions d'aprenentatge", aviso: "Només per al professorat: inclou les solucions. No ho compartiu amb l'alumnat.", ver: 'Veure la fitxa en pantalla', pdf: 'Descarregar la fitxa (PDF)' },
+  es: { inicio: 'Inicio', aviso: 'Solo para el profesorado: incluye las soluciones. No lo compartáis con el alumnado.', ver: 'Ver la ficha en pantalla', pdf: 'Descargar la ficha (PDF)' },
+  ca: { inicio: 'Inici', aviso: "Només per al professorat: inclou les solucions. No ho compartiu amb l'alumnat.", ver: 'Veure la fitxa en pantalla', pdf: 'Descarregar la fitxa (PDF)' },
 }[locale];
 const base = `/${a.slug}/situaciones/${situacionSlug(saEs)}/`;
 const material = sa.data.materiales.find((m) => m.id === guiaEs.data.material);
@@ -59,7 +59,6 @@ const avisoEnCuerpo = /No (lo|ho) compart/.test(guia.body ?? '');
       items={[
         { name: copy.inicio, path: '/' },
         { name: a.shortLabel, path: `/${a.slug}/` },
-        { name: copy.seccion, path: `/${a.slug}/situaciones/` },
         { name: sa.data.title, path: base },
         { name: guia.data.title },
       ]}
