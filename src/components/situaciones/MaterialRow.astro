@@ -1,0 +1,60 @@
+---
+import type { Locale } from '@/i18n/locale';
+import type { UsoMaterial } from '@/lib/situaciones';
+
+interface Props {
+  titulo: string;
+  tipo: string;
+  uso: UsoMaterial;
+  htmlHref?: string;
+  pdfHref?: string;
+  guias: { href: string; label: string }[];
+  locale: Locale;
+}
+const { titulo, tipo, uso, htmlHref, pdfHref, guias, locale } = Astro.props;
+
+const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+const t = {
+  es: {
+    ver: 'Ver en pantalla', pdf: 'Descargar PDF',
+    imprimir: (p: number, h: number) => `Para imprimir · A4, ${n(p, 'página', 'páginas')} (${n(h, 'hoja', 'hojas')} a doble cara)`,
+    proyectar: (p: number) => `Para proyectar · ${n(p, 'diapositiva', 'diapositivas')}`,
+    pantalla: 'En pantalla (interactivo)',
+  },
+  ca: {
+    ver: 'Veure en pantalla', pdf: 'Descarregar PDF',
+    imprimir: (p: number, h: number) => `Per a imprimir · A4, ${n(p, 'pàgina', 'pàgines')} (${n(h, 'full', 'fulls')} a doble cara)`,
+    proyectar: (p: number) => `Per a projectar · ${n(p, 'diapositiva', 'diapositives')}`,
+    pantalla: 'En pantalla (interactiu)',
+  },
+}[locale];
+
+const usoText =
+  uso?.uso === 'imprimir' ? t.imprimir(uso.paginas, uso.hojas)
+  : uso?.uso === 'proyectar' ? t.proyectar(uso.paginas)
+  : uso?.uso === 'pantalla' ? t.pantalla
+  : '';
+---
+
+<li class="material">
+  <div class="material__info">
+    <span class="material__titulo">{titulo}</span>
+    <span class="material__meta">{tipo}{usoText && ` · ${usoText}`}</span>
+  </div>
+  <span class="material__links">
+    {htmlHref && <a href={htmlHref} aria-label={`${t.ver}: ${titulo}`}>{t.ver}</a>}
+    {pdfHref && <a href={pdfHref} aria-label={`${t.pdf}: ${titulo}`}>{t.pdf}</a>}
+    {guias.map((g) => <a href={g.href} aria-label={`${g.label}: ${titulo}`}>{g.label}</a>)}
+  </span>
+</li>
+
+<style>
+  .material { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.7rem 0.9rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 6px; }
+  .material__info { flex: 1 1 16rem; display: grid; gap: 0.15rem; }
+  .material__titulo { font-weight: 600; }
+  .material__meta { font-size: 0.9rem; color: var(--color-ink-mute); }
+  .material__links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .material__links a { display: inline-block; padding: 0.4rem 0.6rem; min-height: 2.75rem; line-height: 1.9rem; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-bg, #fff); color: var(--color-terra-ink); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+  .material__links a:hover { background: var(--color-terra-soft); border-color: var(--color-terra-ink); }
+  .material__links a:active { transform: translateY(1px); }
+</style>

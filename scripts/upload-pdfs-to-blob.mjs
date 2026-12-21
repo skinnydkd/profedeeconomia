@@ -37,6 +37,8 @@ for (const rel of files) {
       addRandomSuffix: false,
       allowOverwrite: true,
       contentType: 'application/pdf',
+      // Situación PDFs get corrected often: a short cache so fixes reach teachers within the hour.
+      ...(rel.startsWith('downloads/situaciones/') && { cacheControlMaxAge: 3600 }),
     });
     uploaded++;
     console.log(`[upload-pdfs] ${rel}`);

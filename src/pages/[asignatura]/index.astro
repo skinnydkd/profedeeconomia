@@ -15,7 +15,7 @@ import { pickLocalizedEntry } from '@/i18n/content-locale';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import AsignaturaCaratula from '@components/asignaturas/AsignaturaCaratula.astro';
 import { getSituaciones } from '@/lib/situaciones-sources';
-import { situacionSlug } from '@/lib/situaciones';
+import { situacionSlug, etiquetaSituacion } from '@/lib/situaciones';
 
 export const getStaticPaths = (() => {
   return ASIGNATURA_SLUGS.map((slug) => ({
@@ -310,6 +310,7 @@ const jsonLd = isPublicado
               <a class={`sa-card c-${a.color}`} href={`/${a.slug}/situaciones/${situacionSlug(sa)}/`}>
                 <span class="sa-card__num" aria-hidden="true">{String(sa.data.orden).padStart(2, '0')}</span>
                 <span class="sa-card__title">{sa.data.title}</span>
+                <span class="sa-card__meta">{etiquetaSituacion(sa.data, locale)}</span>
                 <span class="sa-card__lede">{sa.data.producto_final}</span>
               </a>
             </li>
@@ -593,6 +594,7 @@ const jsonLd = isPublicado
   .sa-card.c-cjd { --card-color: var(--color-cjd); }
   .sa-card__num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-mustard-deep); }
   .sa-card__title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; line-height: 1.3; }
+  .sa-card__meta { font-size: 0.88rem; font-weight: 600; color: var(--color-ink-soft); }
   .sa-card__lede { font-size: 0.95rem; color: var(--color-ink-mute); line-height: 1.5; }
   .sa-all { margin: 1.2rem 0 0; }
 

@@ -42,13 +42,13 @@ const guia = pickLocalizedEntry(guiaEs, guiaCaById, locale);
 const { Content } = await render(guia);
 
 const copy = {
-  es: { inicio: 'Inicio', seccion: 'Situaciones de aprendizaje' },
-  ca: { inicio: 'Inici', seccion: "Situacions d'aprenentatge" },
+  es: { inicio: 'Inicio', seccion: 'Situaciones de aprendizaje', aviso: 'Solo para el profesorado: lleva las soluciones. No lo compartáis con el alumnado.' },
+  ca: { inicio: 'Inici', seccion: "Situacions d'aprenentatge", aviso: "Només per al professorat: porta les solucions. No ho compartiu amb l'alumnat." },
 }[locale];
 const base = `/${a.slug}/situaciones/${situacionSlug(saEs)}/`;
 ---
 
-<BaseLayout title={subjectTitle(guia.data.title, a)} description={`${sa.data.title}: ${guia.data.title}`} contentLang={guia.data.lang} canonicalPath={canonicalPath} translated={guiaCaById.has(`${guiaEs.id}.ca`)}>
+<BaseLayout title={subjectTitle(guia.data.title, a)} description={`${sa.data.title}: ${guia.data.title}`} contentLang={guia.data.lang} canonicalPath={canonicalPath} translated={guiaCaById.has(`${guiaEs.id}.ca`)} noindex>
   <div class="container">
     <Breadcrumb
       locale={locale}
@@ -63,6 +63,7 @@ const base = `/${a.slug}/situaciones/${situacionSlug(saEs)}/`;
   </div>
   <article class="container guia">
     <h1>{guia.data.title}</h1>
+    <p class="aviso" role="note">{copy.aviso}</p>
     <div class="prose"><Content /></div>
   </article>
 </BaseLayout>
@@ -71,5 +72,6 @@ const base = `/${a.slug}/situaciones/${situacionSlug(saEs)}/`;
   .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
   .guia { padding-bottom: clamp(3rem, 7vw, 6rem); }
   .guia h1 { max-width: 28ch; margin: 1rem 0 1.5rem; }
+  .aviso { max-width: 62ch; margin: 0 0 1.5rem; padding: 0.7rem 1rem; border: 1px solid var(--color-terra-ink); border-radius: 6px; background: var(--color-terra-soft); color: var(--color-ink); font-weight: 600; }
   .prose { max-width: var(--measure-prose, 68ch); }
 </style>

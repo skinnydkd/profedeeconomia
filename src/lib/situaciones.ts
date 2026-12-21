@@ -96,3 +96,39 @@ export function findForbidden(text: string): string[] {
 export function isNeverPublished(fileName: string): boolean {
   return NEVER_PUBLISHED.some((r) => r.test(fileName));
 }
+
+export type PdfMeta = Record<string, { pages: number; ratio: number }>;
+export type UsoMaterial =
+  | { uso: 'imprimir'; paginas: number; hojas: number }
+  | { uso: 'proyectar'; paginas: number }
+  | { uso: 'pantalla' }
+  | null;
+
+/** What a teacher does with a material, read from its PDF (16:9 slides → project; else print). */
+export function usoDeMaterial(
+  asig: string,
+  m: { id: string; html: boolean; pdf: boolean },
+  locale: Locale,
+  meta: PdfMeta,
+): UsoMaterial {
+  const pdf = m.pdf ? meta[`${asig}/${m.id}${suffix(locale)}.pdf`] : undefined;
+  if (pdf) {
+    return pdf.ratio > 1.6
+      ? { uso: 'proyectar', paginas: pdf.pages }
+      : { uso: 'imprimir', paginas: pdf.pages, hojas: Math.ceil(pdf.pages / 2) };
+  }
+  return m.html && !m.pdf ? { uso: 'pantalla' } : null;
+}
+
+/** One-line label for lists: «Unidades 3 y 4 · 8 materiales» or «… · Material en preparación». */
+export function etiquetaSituacion(d: { unidades_libro: number[]; materiales: unknown[] }, locale: Locale): string {
+  const es = locale === 'es';
+  const u = [...d.unidades_libro].sort((x, y) => x - y);
+  const lista = u.length > 1 ? `${u.slice(0, -1).join(', ')} ${es ? 'y' : 'i'} ${u.at(-1)}` : String(u[0] ?? '');
+  const unidades = u.length ? `${es ? (u.length > 1 ? 'Unidades' : 'Unidad') : u.length > 1 ? 'Unitats' : 'Unitat'} ${lista}` : '';
+  const n = d.materiales.length;
+  const mats = n
+    ? `${n} ${es ? (n === 1 ? 'material' : 'materiales') : n === 1 ? 'material' : 'materials'}`
+    : es ? 'Material en preparación' : 'Material en preparació';
+  return [unidades, mats].filter(Boolean).join(' · ');
+}
