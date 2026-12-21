@@ -76,7 +76,6 @@ const material = (await getMaterialPorUnidad(unit.data.asignatura, locale)).find
 const saUnidad = (await getSituaciones(unit.data.asignatura, locale)).filter((s) => s.data.unidades_libro.includes(unit.data.unidad));
 const mCopy = {
   es: {
-    situacion: 'Situación de aprendizaje',
     label: 'Material de esta unidad', enEsta: 'En esta unidad:', diapositivas: 'Diapositivas', pdf: 'PDF de diapositivas', test: 'Test', reto: 'Reto',
     actividades: (n: number) => (n === 1 ? '1 actividad' : `${n} actividades`),
     imprimir: 'Libro completo para imprimir',
@@ -85,7 +84,6 @@ const mCopy = {
     mas: 'Para ir más allá', comprueba: 'Comprueba lo que sabes', testUnidad: 'Test de la unidad',
   },
   ca: {
-    situacion: 'Situació d\'aprenentatge',
     label: 'Material d\'esta unitat', enEsta: 'En esta unitat:', diapositivas: 'Diapositives', pdf: 'PDF de diapositives', test: 'Test', reto: 'Repte',
     actividades: (n: number) => (n === 1 ? '1 activitat' : `${n} activitats`),
     // The printable book is Spanish only (see imprimir.astro).
@@ -186,7 +184,7 @@ const jsonLd = [
             <li><a href={r}>{material.retos.length > 1 ? `${mCopy.reto} ${i + 1}` : mCopy.reto}</a></li>
           ))}
           {saUnidad.map((sa) => (
-            <li><a href={`/${a.slug}/situaciones/${situacionSlug(sa)}/`} title={sa.data.title}>{mCopy.situacion} {String(sa.data.orden).padStart(2, '0')}</a></li>
+            <li><a href={`/${a.slug}/situaciones/${situacionSlug(sa)}/`} >SA {String(sa.data.orden).padStart(2, '0')} · {sa.data.title}</a></li>
           ))}
           <li><a href={imprimirHref}>{mCopy.imprimir}</a></li>
         </ul>

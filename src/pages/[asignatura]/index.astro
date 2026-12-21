@@ -177,8 +177,8 @@ const grupos = [
 // test, activities — and used to rebuild it by jumping across five indexes.
 const situaciones = isPublicado ? await getSituaciones(a.slug, locale) : [];
 const saCopy = {
-  es: { titulo: 'Situaciones de aprendizaje', intro: 'El curso en el orden en que lo damos: cada situación con su reto, su producto final y todo el material.', todas: 'Ver todas las situaciones →' },
-  ca: { titulo: "Situacions d'aprenentatge", intro: "El curs en l'ordre en què el donem: cada situació amb el seu repte, el seu producte final i tot el material.", todas: 'Veure totes les situacions →' },
+  es: { titulo: 'Situaciones de aprendizaje', intro: 'El curso en el orden en que lo damos: cada situación con su reto, su producto final y todo el material.', todas: (n: number) => `Ver las ${n} situaciones →` },
+  ca: { titulo: "Situacions d'aprenentatge", intro: "El curs en l'ordre en què el donem: cada situació amb el seu repte, el seu producte final i tot el material.", todas: (n: number) => `Veure les ${n} situacions →` },
 }[locale];
 const porUnidad = isPublicado ? await getMaterialPorUnidad(a.slug, locale) : [];
 const uCopy = {
@@ -305,7 +305,7 @@ const jsonLd = isPublicado
         <h2 id="hub-sa-h">{saCopy.titulo}</h2>
         <p class="hub-intro">{saCopy.intro}</p>
         <ol class="sa-cards">
-          {situaciones.map((sa) => (
+          {situaciones.slice(0, 6).map((sa) => (
             <li>
               <a class={`sa-card c-${a.color}`} href={`/${a.slug}/situaciones/${situacionSlug(sa)}/`}>
                 <span class="sa-card__num" aria-hidden="true">{String(sa.data.orden).padStart(2, '0')}</span>
@@ -316,7 +316,7 @@ const jsonLd = isPublicado
             </li>
           ))}
         </ol>
-        <p class="sa-all"><a class="editorial-link" href={`/${a.slug}/situaciones/`}>{saCopy.todas}</a></p>
+        <p class="sa-all"><a class="editorial-link" href={`/${a.slug}/situaciones/`}>{saCopy.todas(situaciones.length)}</a></p>
       </div>
     </section>
   )}

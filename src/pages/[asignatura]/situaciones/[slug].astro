@@ -49,11 +49,11 @@ const copy = {
     inicio: 'Inicio', seccion: 'Situaciones de aprendizaje', kicker: 'Situación de aprendizaje',
     reto: 'El reto', producto: 'Producto final', rubrica: 'Rúbrica', criterio: 'Criterio',
     niveles: ['Insuficiente', 'Suficiente', 'Notable', 'Excelente'],
-    secuencia: 'Secuencia', sesiones: (n: number) => `${n} sesiones`, sueltos: 'Más materiales',
+    secuencia: 'Secuencia', sesiones: (n: number, p: number) => `${n} sesiones${p ? ` en ${p} pasos` : ''}`, sueltos: 'Más materiales',
     libro: 'En el libro', unidad: 'Unidad', web: 'También en la web',
     guia: 'Guía docente', solucionario: 'Solucionario',
     materiales: (n: number) => `${n} ${n === 1 ? 'material' : 'materiales'}`, unidades: (l: string, many: boolean) => `${many ? 'Unidades' : 'Unidad'} ${l}`, y: 'y',
-    rubricaVer: (n: number) => `Rúbrica del producto final (${n} criterios)`,
+    rubricaVer: (n: number) => `Rúbrica del producto final (${n} criterios)`, rubricaImprimir: 'Imprimir la rúbrica',
     vacio: 'Material en preparación', vacioDesc: 'Esta situación todavía no tiene fichas para descargar. La secuencia de arriba, el libro y los enlaces de abajo sirven para prepararla.',
     guiaSa: 'Guía docente de la situación', guiaSaDesc: 'Sesión a sesión, con las soluciones y los puntos delicados.',
     tipos: { caso: 'Caso', ficha: 'Ficha', dossier: 'Dosier', ejercicios: 'Ejercicios', apuntes: 'Apuntes', resumen: 'Resumen', dinamica: 'Dinámica', concurso: 'Concurso', repaso: 'Repaso', cuestionario: 'Cuestionario', control: 'Control', simulacro: 'Simulacro', examen: 'Examen', otro: 'Otro' },
@@ -62,11 +62,11 @@ const copy = {
     inicio: 'Inici', seccion: "Situacions d'aprenentatge", kicker: "Situació d'aprenentatge",
     reto: 'El repte', producto: 'Producte final', rubrica: 'Rúbrica', criterio: 'Criteri',
     niveles: ['Insuficient', 'Suficient', 'Notable', 'Excel·lent'],
-    secuencia: 'Seqüència', sesiones: (n: number) => `${n} sessions`, sueltos: 'Més materials',
+    secuencia: 'Seqüència', sesiones: (n: number, p: number) => `${n} sessions${p ? ` en ${p} passos` : ''}`, sueltos: 'Més materials',
     libro: 'Al llibre', unidad: 'Unitat', web: 'També al web',
     guia: 'Guia docent', solucionario: 'Solucionari',
     materiales: (n: number) => `${n} ${n === 1 ? 'material' : 'materials'}`, unidades: (l: string, many: boolean) => `${many ? 'Unitats' : 'Unitat'} ${l}`, y: 'i',
-    rubricaVer: (n: number) => `Rúbrica del producte final (${n} criteris)`,
+    rubricaVer: (n: number) => `Rúbrica del producte final (${n} criteris)`, rubricaImprimir: 'Imprimir la rúbrica',
     vacio: 'Material en preparació', vacioDesc: 'Esta situació encara no té fitxes per a descarregar. La seqüència de dalt, el llibre i els enllaços de baix servixen per a preparar-la.',
     guiaSa: 'Guia docent de la situació', guiaSaDesc: 'Sessió a sessió, amb les solucions i els punts delicats.',
     tipos: { caso: 'Cas', ficha: 'Fitxa', dossier: 'Dossier', ejercicios: 'Exercicis', apuntes: 'Apunts', resumen: 'Resum', dinamica: 'Dinàmica', concurso: 'Concurs', repaso: 'Repàs', cuestionario: 'Qüestionari', control: 'Control', simulacro: 'Simulacre', examen: 'Examen', otro: 'Altre' },
@@ -117,7 +117,7 @@ const row = (m: (typeof d.materiales)[number]) => ({
 const nums = [...d.unidades_libro].sort((x, y) => x - y);
 const listaUnidades = nums.length > 1 ? `${nums.slice(0, -1).join(', ')} ${copy.y} ${nums.at(-1)}` : String(nums[0] ?? '');
 const resumen = [
-  d.sesiones ? copy.sesiones(d.sesiones) : '',
+  d.sesiones ? copy.sesiones(d.sesiones, d.secuencia.length) : '',
   d.materiales.length ? copy.materiales(d.materiales.length) : copy.vacio,
   nums.length ? copy.unidades(listaUnidades, nums.length > 1) : '',
 ].filter(Boolean).join(' · ');
@@ -208,7 +208,8 @@ const breadcrumb = breadcrumbLd(
       {d.rubrica.length > 0 && (
         <details class="rubrica-plegable">
         <summary>{copy.rubricaVer(d.rubrica.length)}</summary>
-        <div class="tabla-scroll">
+        <div class="tabla-scroll rubrica-papel">
+          <p class="rubrica-papel__titulo">{copy.rubrica}: {d.title}</p>
           <table class="rubrica">
             <caption class="sr-only">{copy.rubrica}</caption>
             <thead>
@@ -221,6 +222,7 @@ const breadcrumb = breadcrumbLd(
             </tbody>
           </table>
         </div>
+        <button type="button" class="rubrica-imprimir" data-imprimir-rubrica>{copy.rubricaImprimir}</button>
         </details>
       )}
     </section>
@@ -244,6 +246,17 @@ const breadcrumb = breadcrumbLd(
     )}
   </article>
 </BaseLayout>
+
+<script>
+  // Print only the rubric: a body class scopes the print stylesheet below.
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-imprimir-rubrica]')) {
+    b.addEventListener('click', () => {
+      document.documentElement.classList.add('imprimir-rubrica');
+      window.print();
+    });
+  }
+  window.addEventListener('afterprint', () => document.documentElement.classList.remove('imprimir-rubrica'));
+</script>
 
 <style>
   .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
@@ -282,6 +295,17 @@ const breadcrumb = breadcrumbLd(
     .paso { grid-template-columns: minmax(0, 1fr); }
     .paso::before { grid-row: auto; padding-top: 0; }
     .paso h3, .paso p, .paso .materiales { grid-column: 1; }
+  }
+  .rubrica-imprimir { margin-top: 0.8rem; padding: 0.4rem 0.8rem; min-height: 2.75rem; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-paper); color: var(--color-terra-ink); font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+  .rubrica-imprimir:hover { background: var(--color-terra-soft); border-color: var(--color-terra-ink); }
+  .rubrica-imprimir:active { transform: translateY(1px); }
+  .rubrica-papel__titulo { display: none; }
+  @media print {
+    :global(html.imprimir-rubrica body *) { visibility: hidden; }
+    :global(html.imprimir-rubrica) .rubrica-papel, :global(html.imprimir-rubrica) .rubrica-papel * { visibility: visible; }
+    :global(html.imprimir-rubrica) .rubrica-papel { position: absolute; top: 0; left: 0; width: 100%; }
+    :global(html.imprimir-rubrica) .rubrica-papel__titulo { display: block; margin: 0; font-weight: 600; font-size: 1.1rem; }
+    .rubrica-imprimir { display: none; }
   }
   .enlaces { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 </style>
