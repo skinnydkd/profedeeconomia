@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA1 · Apunts — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Same frame as projeccio-sessio-1.html. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.ap{margin:0;padding-left:7mm;font-size:15pt;line-height:1.42}
+.ap li{margin:0 0 3.5mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.ap small{display:block;font-size:13pt;color:var(--color-ink-soft)}
+.ap.tight{font-size:14pt;line-height:1.38}
+.ap.tight li{margin:0 0 2.6mm}
+.ap ul{margin:1mm 0 0;padding-left:6mm;font-size:13.5pt;list-style:disc}
+.ap ul li{margin:0 0 1mm}
+.key{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14.5pt;line-height:1.4}
+table.tipus{width:100%;border-collapse:collapse;font-size:13.5pt;line-height:1.35}
+.tipus th{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;color:var(--cjd-ink);
+  background:var(--cjd-soft);text-align:left;padding:2mm 3mm;border:1px solid var(--color-line)}
+.tipus td{padding:2mm 3mm;border:1px solid var(--color-line);vertical-align:top}
+.tipus td:first-child{font-weight:600;color:var(--color-ink-mute);width:34mm;font-size:12pt}
+.branques{display:grid;grid-template-columns:1.15fr 1fr;gap:0 10mm;flex:1}
+.branques h2,.jer h2{font-family:var(--font-serif);font-weight:600;font-size:16pt;letter-spacing:-0.02em;margin:0 0 1mm;color:var(--cjd-ink)}
+.branques .def{font-size:12.5pt;color:var(--color-ink-soft);margin:0 0 2.5mm}
+.branques ul{margin:0 0 4mm;padding-left:6mm;font-size:13.5pt;line-height:1.4}
+.branques li{margin:0 0 1mm}
+.sa{font-size:11pt;color:var(--cjd);font-weight:600;white-space:nowrap}
+.jer{display:grid;grid-template-columns:1.3fr 1fr;gap:0 9mm;flex:1}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:1.8mm}
+.pyr div{background:var(--cjd-soft);border:1px solid var(--cjd);border-radius:4px;text-align:center;
+  padding:1.8mm 3mm;font-size:12.5pt;line-height:1.3}
+.pyr div b{display:block;font-family:var(--font-serif);font-weight:600;font-size:14.5pt;color:var(--cjd-ink)}
+.pyr .l1{width:38%} .pyr .l2{width:64%} .pyr .l3{width:84%} .pyr .l4{width:100%}
+.jer p{font-size:13pt;line-height:1.4;margin:0 0 3mm}
+.llei{background:var(--color-bg);border:1px solid var(--color-line);border-left:3px solid var(--cjd);
+  border-radius:0 6px 6px 0;padding:3mm 5mm;margin:0 0 3mm}
+.llei .ref{font-size:10pt;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--cjd);margin:0 0 1.2mm}
+.llei p{margin:0;font-size:14pt;line-height:1.38;color:var(--color-ink)}
+.llei p.gloss{font-size:12.5pt;color:var(--color-ink-soft);margin-top:1.5mm}
+.arts{display:grid;grid-template-columns:1.3fr 1fr;gap:0 8mm;flex:1}
+table.art{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+.art th{font-family:var(--font-serif);font-weight:600;font-size:14pt;letter-spacing:-0.02em;color:var(--cjd-ink);
+  background:var(--cjd-soft);text-align:left;padding:1.6mm 3mm;border:1px solid var(--color-line)}
+.art td{padding:1.4mm 3mm;border:1px solid var(--color-line);vertical-align:top}
+.art td:first-child{font-weight:600;color:var(--cjd);white-space:nowrap;width:17mm}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 1/12 · 5 minuts</p>
+  <h1>Què és el dret</h1>
+  <ol class="ap">
+    <li><strong>Dret</strong> (o <strong>ordenament jurídic</strong>): el conjunt de normes que regulen la convivència
+      d'una societat, que el poder públic crea o reconeix i que l'Estat pot fer complir.</li>
+    <li><strong>Per a què servix:</strong> perquè cadascú sàpiga què pot fer, què no, i què passa si no ho complix.
+      Sense normes comunes, cada conflicte el guanyaria el més fort.</li>
+    <li><strong>Dret objectiu:</strong> les normes mateixes.
+      <small>Exemple: el Codi Civil.</small></li>
+    <li><strong>Dret subjectiu:</strong> la facultat que una norma reconeix a una persona.
+      <small>Exemple (7:55): Aitana té dret a un seient al bus, i l'empresa té dret a cobrar-li el bitllet.</small></li>
+  </ol>
+  <p class="key">La tercera pregunta del curs, <strong>«quin dret protegix»</strong>, parla del dret subjectiu.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 2/12 · 6 minuts</p>
+  <h1>Tres tipus de norma</h1>
+  <table class="tipus">
+    <tr><th></th><th>Moral</th><th>Social</th><th>Jurídica</th></tr>
+    <tr><td>Qui la posa</td><td>La pròpia consciència</td><td>L'entorn: la família, el grup, la gent</td><td>El poder públic, que la crea o la reconeix</td></tr>
+    <tr><td>Si no la complixes</td><td>Remordiment</td><td>Rebuig: et renyen, et miren malament, et fan fora del grup</td><td>Sanció de l'Estat, que la pot imposar per la força: multa, haver de pagar, condemna</td></tr>
+    <tr><td>Al dia d'Aitana</td><td>Tornar el que et deixen, encara que ningú ho sàpiga</td><td>Saludar a casa de la iaia (14:30) · la norma del WhatsApp (20:00)</td><td>Les normes del centre (8:15)</td></tr>
+  </table>
+  <p class="key">Una norma no és jurídica perquè obligue o perquè tinga càstig (la del WhatsApp en té). És jurídica perquè
+  <strong>darrere hi ha el poder públic</strong>. I una conducta pot estar en dues columnes: tornar els 10 € (18:30) és moral i, a més, jurídica.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 3/12 · 6 minuts</p>
+  <h1>Les branques del dret</h1>
+  <div class="branques">
+    <div>
+      <h2>Dret públic</h2>
+      <p class="def">Hi participa el poder públic, i mana.</p>
+      <ul>
+        <li><strong>Constitucional:</strong> l'organització de l'Estat i els drets fonamentals <span class="sa">SA5</span></li>
+        <li><strong>Internacional públic:</strong> els estats i els organismes internacionals <span class="sa">SA2 · SA4</span></li>
+        <li><strong>Administratiu:</strong> l'Administració i la ciutadania <span class="sa">SA13</span></li>
+        <li><strong>Financer i tributari:</strong> els impostos <span class="sa">SA10 · SA11</span></li>
+        <li><strong>Penal:</strong> els delictes i les penes <span class="sa">SA12</span></li>
+        <li><strong>Processal:</strong> com es fa un judici <span class="sa">SA14</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Dret privat</h2>
+      <p class="def">Relacions entre particulars, en pla d'igualtat.</p>
+      <ul>
+        <li><strong>Civil:</strong> la persona, la família, les herències, els contractes <span class="sa">SA6 · SA7</span></li>
+        <li><strong>Mercantil:</strong> les empreses i el comerç <span class="sa">SA3</span></li>
+      </ul>
+      <h2>A mig camí</h2>
+      <ul>
+        <li><strong>Laboral:</strong> l'empresa i les persones treballadores <span class="sa">SA8 · SA9</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="key">Al dia d'Aitana: l'IVA del croissant (8:05) → <strong>tributari</strong> · el bitllet del bus i els 10 € → <strong>civil</strong> · les normes del centre (8:15) → <strong>administratiu</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 4/12 · 6 minuts</p>
+  <h1>Les fonts del dret</h1>
+  <ol class="ap tight">
+    <li><strong>Font del dret:</strong> d'on naixen les normes jurídiques.</li>
+    <li><strong>Art. 1.1 CC:</strong> n'hi ha tres.
+      <ul>
+        <li><strong>La llei:</strong> tota norma escrita que dicta el poder públic (Constitució, lleis, reglaments). És la principal.</li>
+        <li><strong>El costum:</strong> norma no escrita que naix de repetir una conducta que la gent té per obligatòria. Quan val, ho veurem a la sessió 4.</li>
+        <li><strong>Els principis generals del dret:</strong> les idees de base de tot l'ordenament. Per exemple, la bona fe.</li>
+      </ul></li>
+    <li><strong>La jurisprudència no és font:</strong> complementa l'ordenament amb la doctrina reiterada del Tribunal Suprem (art. 1.6 CC).</li>
+    <li><strong>Obligar no és ser font:</strong> un contracte (el bitllet del bus, el préstec dels 10 €) obliga, però no és font del dret.</li>
+  </ol>
+  <p class="key">La pregunta clau no és «què diu la llei?», sinó <strong>«qui podia dictar això?»</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 5/12 · 8 minuts</p>
+  <h1>La jerarquia normativa</h1>
+  <div class="jer">
+    <div class="pyr">
+      <div class="l1"><b>Constitució</b>1978</div>
+      <div class="l2"><b>Lleis</b>orgàniques i ordinàries (Corts Generals) · decrets llei i decrets legislatius (Govern)</div>
+      <div class="l3"><b>Reglaments</b>reials decrets (Govern) · ordres ministerials · ordenances municipals</div>
+      <div class="l4"><b>Normes internes</b>el reglament de règim intern del centre</div>
+    </div>
+    <div>
+      <h2>Dues regles</h2>
+      <p><strong>Art. 9.3 CE:</strong> la Constitució garantix la jerarquia normativa.</p>
+      <p><strong>Art. 1.2 CC:</strong> la norma de rang inferior que contradiu una de superior no val.</p>
+      <h2>I la Comunitat Valenciana?</h2>
+      <p>Estatut d'Autonomia (una llei orgànica) → lleis de les Corts Valencianes → decrets del Consell → ordres de les conselleries.</p>
+      <p>Entre l'Estat i la Comunitat no mana el rang, sinó <strong>qui té la competència</strong> (art. 149 CE).</p>
+    </div>
+  </div>
+  <p class="key"><strong>Compte:</strong> la llei orgànica no està per damunt de l'ordinària. Es distingix per la
+  <strong>matèria</strong> i per la <strong>majoria</strong> que necessita (art. 81 CE).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 6/12 · 6 minuts</p>
+  <h1>Qui pot dictar què</h1>
+  <ol class="ap tight">
+    <li><strong>Art. 81 CE · llei orgànica.</strong> Cal per a desenvolupar els drets fonamentals i les llibertats públiques,
+      aprovar els Estatuts d'Autonomia, el règim electoral general i els altres casos que diu la Constitució.
+      Aprovar-la, modificar-la o derogar-la exigix <strong>majoria absoluta del Congrés</strong>. La resta de lleis són ordinàries.</li>
+    <li><strong>Art. 149.1 CE · competència exclusiva de l'Estat.</strong> Per exemple: la legislació civil, amb excepcions
+      per als drets civils forals (8a) · la Hisenda general (14a) · els títols acadèmics i professionals (30a).</li>
+    <li><strong>Art. 149.3 CE · la resta.</strong> Les matèries que la Constitució no atribuïx expressament a l'Estat poden
+      ser de les comunitats autònomes, segons el seu Estatut. El dret estatal és sempre <strong>supletori</strong> del de les comunitats.</li>
+  </ol>
+  <p class="key">Estat o Comunitat: no es mira qui està més amunt, sinó <strong>de qui és la matèria</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 7/12 · 6 minuts</p>
+  <h1>Per què obliga una llei que no has llegit</h1>
+  <ol class="ap tight">
+    <li><strong>Art. 9.3 CE:</strong> la Constitució garantix la <strong>legalitat</strong> (els poders públics, sotmesos a la llei),
+      la <strong>jerarquia normativa</strong> i la <strong>publicitat</strong> de les normes (es publiquen i tothom les pot llegir).</li>
+    <li><strong>Art. 9.1 CE:</strong> la ciutadania i els poders públics estan sotmesos a la Constitució i a la resta de l'ordenament.</li>
+    <li><strong>Art. 2.1 CC:</strong> una llei entra en vigor als <strong>20 dies</strong> de publicar-se sencera al BOE, si ella mateixa no diu una altra data.</li>
+    <li><strong>Art. 6.1 CC:</strong> la ignorància de les lleis <strong>no excusa</strong> de complir-les.</li>
+  </ol>
+  <p class="key">El sistema no t'exigix conéixer la llei: et garantix que <strong>la podies conéixer</strong>.
+  Per això una llei secreta seria inconstitucional.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 8/12 · 6 minuts</p>
+  <h1>Dos articles més del Codi Civil</h1>
+  <div class="llei">
+    <p class="ref">Art. 2.2 CC · quan una llei deixa d'estar en vigor</p>
+    <p>Las leyes sólo se derogan por otras posteriores. […] Por la simple derogación de una ley no recobran vigencia las que ésta hubiere derogado.</p>
+    <p class="gloss">Una llei val fins que una altra de posterior la deroga. I si es deroga la llei que en va derogar una altra, la primera <strong>no torna</strong>.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Art. 4.1 CC · l'analogia</p>
+    <p>Procederá la aplicación analógica de las normas cuando éstas no contemplen un supuesto específico, pero regulen otro semejante entre los que se aprecie identidad de razón.</p>
+    <p class="gloss">Si el teu cas no està previst, però n'hi ha un altre de semblant amb la <strong>mateixa raó</strong>, se li aplica la mateixa norma.</p>
+  </div>
+  <p class="key">El <strong>2.2</strong> completa el 2.1: quan entra en vigor una llei i quan deixa d'estar-hi.
+  El <strong>4.1</strong> completa el 3.1: com es llig una norma i què es fa quan no diu res del teu cas.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 9/12 · 6 minuts</p>
+  <h1>Què és el BOE</h1>
+  <ol class="ap tight">
+    <li>El <strong>Boletín Oficial del Estado</strong> és el <strong>diari oficial de l'Estat</strong>: on es publiquen
+      les lleis, les disposicions i els actes que s'han de publicar per obligació. El regula el <strong>Reial decret 181/2008</strong>.</li>
+    <li>És <strong>electrònic</strong>, i el text que s'hi publica és <strong>oficial i autèntic</strong> (arts. 2 i 3).
+      Ho és des de l'1 de gener de 2009.</li>
+    <li>Es publica <strong>tots els dies de l'any, excepte els diumenges</strong> (art. 4.1).</li>
+    <li>Té <strong>cinc seccions i una més</strong> (art. 7): I Disposicions generals · II Autoritats i personal ·
+      III Altres disposicions · IV Administració de Justícia · V Anuncis · Secció del Tribunal Constitucional.</li>
+  </ol>
+  <p class="key">Ací és on es complix la <strong>publicitat de les normes</strong> de l'art. 9.3 CE.
+  Una llei que no s'haja publicat ací no obliga ningú.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 10/12 · 6 minuts</p>
+  <h1>Text oficial i text consolidat</h1>
+  <ol class="ap tight">
+    <li><strong>El diari del dia</strong> és la publicació oficial. Cada document porta identificador:
+      <code>BOE-A-2026-1</code> és una disposició; <code>BOE-B-2026-1</code>, un anunci.</li>
+    <li><strong>El text consolidat</strong> és la norma amb tots els canvis ja integrats. És el que projectem a classe,
+      i el mateix BOE avisa que <strong>«es de carácter informativo y no tiene valor jurídico»</strong>: «para fines
+      jurídicos, debe consultarse la publicación oficial».</li>
+    <li>Per a estudiar i per al mapa, <strong>el consolidat</strong>. Per a un assumpte de veritat, <strong>la publicació oficial</strong>.</li>
+    <li>Davall de cada article, el BOE diu <strong>«Se modifica por…»</strong>, i des d'allí es pot obrir el
+      <strong>«Texto original»</strong>.</li>
+  </ol>
+  <p class="key">L'art. 1 del Codi Civil el va modificar el <strong>Decret 1836/1974</strong>: el que llegim és de 1974,
+  encara que el Codi siga de 1889.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 11/12 · 5 minuts</p>
+  <h1>Llegir i buscar una norma</h1>
+  <ol class="ap tight">
+    <li><strong>Art. 3.1 CC:</strong> les normes s'interpreten pel sentit de les paraules, el context, els antecedents,
+      la realitat social del moment i, sobretot, la seua <strong>finalitat</strong>.</li>
+    <li><strong>On es busca:</strong> al BOE, el <strong>text consolidat</strong>: el vigent hui, amb tots els canvis.</li>
+    <li><strong>Com:</strong> Ctrl+F «Artículo N» · davall de l'article, «Seleccionar redacción» diu quan va canviar · es llig l'apartat sencer.</li>
+    <li><strong>Mai es cita un article de memòria.</strong> Si no està obert, no es diu.</li>
+  </ol>
+  <p class="key">On es busca: <code>boe.es/buscar/legislacion.php</code>. Com se cita: <strong>norma, article i referència</strong>: «Codi Civil, art. 1.1, BOE-A-1889-4763».</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · apunts 12/12 · 5 minuts</p>
+  <h1>Els articles del bloc</h1>
+  <div class="arts">
+    <table class="art">
+      <tr><th colspan="2">Codi Civil</th></tr>
+      <tr><td>1.1</td><td>Les tres fonts: la llei, el costum i els principis generals</td></tr>
+      <tr><td>1.2</td><td>La norma inferior que contradiu una de superior no val</td></tr>
+      <tr><td>1.4</td><td>Els principis generals s'apliquen si no hi ha llei ni costum</td></tr>
+      <tr><td>1.6</td><td>La jurisprudència complementa l'ordenament; no és font</td></tr>
+      <tr><td>1.7</td><td>Els jutges han de resoldre sempre, amb el sistema de fonts</td></tr>
+      <tr><td>2.1</td><td>Entrada en vigor als 20 dies, si no diu una altra data</td></tr>
+      <tr><td>2.2</td><td>Una llei només es deroga per una altra de posterior</td></tr>
+      <tr><td>3.1</td><td>Com s'interpreta una norma, i sobretot la seua finalitat</td></tr>
+      <tr><td>4.1</td><td>Analogia: el cas semblant amb la mateixa raó</td></tr>
+      <tr><td>6.1</td><td>La ignorància de les lleis no excusa</td></tr>
+    </table>
+    <table class="art">
+      <tr><th colspan="2">Constitució</th></tr>
+      <tr><td>9.1</td><td>La ciutadania i els poders públics, sotmesos a l'ordenament</td></tr>
+      <tr><td>9.3</td><td>Legalitat, jerarquia normativa i publicitat de les normes</td></tr>
+      <tr><td>81</td><td>Llei orgànica: per matèria i per majoria absoluta</td></tr>
+      <tr><td>149</td><td>Competències de l'Estat i de les comunitats autònomes</td></tr>
+    </table>
+  </div>
+  <p class="key">En falta un: l'<strong>art. 1.3 CC</strong>, que diu quan val el costum. Eixe arriba al <strong>debat de la sessió 4</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

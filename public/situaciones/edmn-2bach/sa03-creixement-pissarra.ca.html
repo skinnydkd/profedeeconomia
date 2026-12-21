@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítol 3 · Torn a la pissarra · creixement de l'empresa</title>
+<!--
+  EDMN · 2n BAT · Capítol 3 · El creixement de l'empresa
+  Per a la pissarra digital: ix UNA persona per torn i classifica 6 casos (intern/extern i tipus).
+  La resta de la classe escriu les seues respostes a la llibreta i, al final, es corregix amb el resum.
+  El rànquing es guarda NOMÉS al navegador d'este ordinador (localStorage). Cap dada a internet.
+  Fes servir ÀLIES o inicials: no escriguem noms complets.
+  Els casos i les explicacions són de redacció pròpia, amb empreses inventades.
+-->
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --ok:#1f6e6e; --ok-soft:#dbeded;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);overflow:hidden}
+main{height:100vh;padding:4.6vh 6vw 4vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:baseline;gap:2vw}
+.top h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-.02em;font-size:clamp(22px,4.6vh,42px)}
+.top .sp{margin-left:auto}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:clamp(11px,2vh,18px);color:var(--color-ink-mute);text-transform:lowercase}
+.brand b{color:var(--color-terra);font-weight:500}.brand i{color:var(--color-mustard);font-style:normal}
+.lnk{font:inherit;font-size:clamp(12px,2.2vh,20px);font-weight:600;color:var(--color-ink-soft);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--color-terra)}
+p,li{font-size:clamp(14px,2.7vh,26px);line-height:1.42}
+.mute{color:var(--color-ink-mute)}
+.view{display:none;flex:1;min-height:0;flex-direction:column;margin-top:3vh}
+.view.on{display:flex}
+.btn{font:inherit;font-size:clamp(14px,2.8vh,26px);font-weight:600;border-radius:6px;padding:1.6vh 2.2vw;cursor:pointer;border:2px solid var(--color-terra);background:var(--color-terra);color:#fff;transition:background .18s var(--ease-soft)}
+.btn:hover{background:var(--color-terra-deep);border-color:var(--color-terra-deep)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--color-terra-deep)}
+.btn.ghost:hover{background:var(--color-terra-soft)}
+
+/* inici */
+.setup{max-width:760px}
+.setup label{display:block;font-weight:600;font-size:clamp(13px,2.4vh,22px);margin:2.4vh 0 .8vh;color:var(--color-ink-soft)}
+.seg{display:flex;gap:1vw}
+.seg button{font:inherit;font-size:clamp(14px,2.8vh,26px);font-weight:600;flex:1;padding:1.6vh 1vw;border:2px solid var(--color-line);border-radius:6px;background:var(--color-paper);cursor:pointer}
+.seg button:hover{border-color:var(--color-terra)}
+.seg button.on{border-color:var(--color-terra);background:var(--color-terra-soft);color:var(--color-terra-deep)}
+input[type=text]{font:inherit;font-size:clamp(16px,3.2vh,30px);width:100%;padding:1.4vh 1vw;border:2px solid var(--color-line);border-radius:6px;background:var(--color-paper);color:var(--color-ink)}
+input[type=text]:focus{outline:3px solid var(--color-mustard);border-color:var(--color-terra)}
+.priv{margin-top:2.4vh;font-size:clamp(12px,2.1vh,19px);color:var(--color-ink-mute);max-width:60ch}
+.setup .btn{margin-top:3vh}
+
+/* torn */
+.bar{display:flex;align-items:center;gap:1.4vw;margin-bottom:2vh}
+.who{font-family:var(--font-serif);font-weight:600;font-size:clamp(18px,3.6vh,34px)}
+.pts{font-weight:700;font-size:clamp(14px,2.6vh,24px);color:var(--color-ink-soft)}
+.dots{display:flex;gap:.7vw;margin-left:auto}
+.dots i{width:2.4vh;height:2.4vh;border-radius:50%;border:2px solid var(--color-line);background:var(--color-paper);display:block}
+.dots i.cur{border-color:var(--color-terra)}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}
+.dots i.ko{background:var(--color-terra);border-color:var(--color-terra)}
+.case{background:var(--color-paper);border:1px solid var(--color-line);border-left:6px solid var(--color-mustard);border-radius:0 6px 6px 0;padding:3vh 2vw;
+  font-family:var(--font-serif);font-weight:500;font-size:clamp(20px,4.2vh,40px);line-height:1.3;margin-bottom:2.6vh}
+.case small{display:block;font-family:var(--font-sans);font-size:clamp(11px,2vh,18px);letter-spacing:.07em;text-transform:uppercase;color:var(--color-ink-mute);font-weight:600;margin-bottom:.8vh}
+.step{font-weight:600;font-size:clamp(13px,2.4vh,22px);color:var(--color-ink-mute);margin-bottom:1.2vh}
+.opts{display:grid;gap:1.4vh 1vw}
+.opt{font:inherit;font-size:clamp(14px,2.9vh,27px);font-weight:600;color:var(--color-ink);background:var(--color-paper);border:2px solid var(--color-line);border-radius:6px;padding:2.2vh 1vw;cursor:pointer;text-align:center;transition:all .18s var(--ease-soft)}
+.opt:hover{border-color:var(--color-terra);background:var(--color-terra-soft)}
+.opt.good{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--color-terra-soft);border-color:var(--color-terra);color:var(--color-terra-deep);text-decoration:line-through}
+.opt.off{opacity:.25;pointer-events:none}
+.opt[disabled]{pointer-events:none}
+.fb{margin-top:2vh;background:var(--color-bg-cream);border-radius:6px;padding:1.8vh 1.6vw;font-size:clamp(14px,2.6vh,24px);line-height:1.4;min-height:8vh}
+.fb b{color:var(--ok)}
+.foot{margin-top:auto;display:flex;align-items:center;gap:1.4vw;padding-top:1.6vh}
+.foot .sp{margin-left:auto}
+
+/* resum */
+.big{font-family:var(--font-serif);font-weight:500;font-size:clamp(28px,7vh,64px);letter-spacing:-.02em}
+.res{list-style:none;margin:2vh 0;display:grid;gap:.8vh;max-height:46vh;overflow:auto}
+.res li{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;padding:1vh 1vw;font-size:clamp(12px,2.2vh,20px);line-height:1.35;display:grid;grid-template-columns:2.2em 1fr;gap:.4vw}
+.res li b.m{font-weight:700}
+.res li.ok b.m{color:var(--ok)}.res li.ko b.m{color:var(--color-terra)}
+.res .ans{color:var(--color-ink-mute)}
+
+/* rànquing */
+.tabs{display:flex;gap:1vw;margin-bottom:2vh}
+.tabs button{font:inherit;font-weight:600;font-size:clamp(13px,2.5vh,22px);padding:1vh 1.6vw;border:2px solid var(--color-line);border-radius:6px;background:var(--color-paper);cursor:pointer}
+.tabs button.on{border-color:var(--color-terra);background:var(--color-terra-soft);color:var(--color-terra-deep)}
+table{border-collapse:collapse;width:100%;max-width:900px}
+th,td{border-bottom:1px solid var(--color-line);padding:1.1vh 1vw;text-align:left;font-size:clamp(14px,2.7vh,25px)}
+th{font-size:clamp(11px,1.9vh,17px);letter-spacing:.07em;text-transform:uppercase;color:var(--color-ink-mute)}
+td.n{font-family:var(--font-serif);font-weight:700;color:var(--color-terra-deep);width:2.4em}
+td.p{font-weight:700}
+tr.first td{background:var(--color-mustard-soft)}
+.empty{color:var(--color-ink-mute);margin-top:2vh}
+.acts{display:flex;gap:1vw;margin-top:2.4vh}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Un torn a la pissarra</h1>
+    <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+    <span class="sp"></span>
+    <button class="lnk" id="goRank">Rànquing</button>
+  </div>
+
+  <!-- inici -->
+  <section class="view on" id="v-setup">
+    <div class="setup">
+      <p class="mute">Ix una persona a la pissarra i resol <b>6 casos</b> d'empreses. En cada cas diu si el creixement és <b>intern o extern</b> i de quin <b>tipus</b> és. La resta de la classe escriu les respostes a la llibreta i al final les corregix amb el resum.</p>
+      <label for="alias" style="margin-top:3vh">Àlies o inicials</label>
+      <input type="text" id="alias" maxlength="14" autocomplete="off" placeholder="p. ex. Tigre, MJ…">
+      <p class="priv">El rànquing es guarda només en este ordinador. Fes servir un àlies, no el nom complet.</p>
+      <button class="btn" id="start" disabled>Comença</button>
+    </div>
+  </section>
+
+  <!-- torn -->
+  <section class="view" id="v-turn">
+    <div class="bar"><span class="who" id="who"></span><span class="pts" id="pts"></span><div class="dots" id="dots"></div></div>
+    <div class="case" id="case"></div>
+    <div class="step" id="step"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="foot">
+      <button class="btn ghost" id="help">Ajuda de la classe (−1)</button>
+      <button class="btn sp" id="next" style="display:none">Següent →</button>
+    </div>
+  </section>
+
+  <!-- resum -->
+  <section class="view" id="v-end">
+    <div class="big" id="endTitle"></div>
+    <p class="mute">Resum per a corregir-vos a la llibreta (1 punt per encertar «intern/extern» i 2 pel tipus):</p>
+    <ul class="res" id="res"></ul>
+    <div class="acts"><button class="btn" id="again">Següent persona</button><button class="btn ghost" id="seeRank">Veure el rànquing</button></div>
+  </section>
+
+  <!-- rànquing -->
+  <section class="view" id="v-rank">
+    <div id="rank"></div>
+    <div class="acts"><button class="btn" id="back">Tornar</button><button class="btn ghost" id="csv">Exportar CSV</button><button class="btn ghost" id="wipe">Esborrar el rànquing</button></div>
+  </section>
+</main>
+
+<script>
+/* ---------- banc de casos ---------- */
+const INT=['Penetració de mercat','Desenv. de mercat','Desenv. de producte','Diversif. relacionada','Diversif. no relacionada','Vertical endavant','Vertical enrere'];
+const EXT=['Fusió','Absorció','Participació (holding)','Integració vertical','Joint venture','Clúster','UTE','Càrtel'];
+const BANK=[
+ {k:'Intern',ty:'Desenv. de producte',tx:'Begudes Fontclara',c:'Llança una versió sense sucre del seu refresc de llimona, pensada per als clients que ja li compren.',w:'Producte semblant en el mateix mercat: desenvolupament de producte.'},
+ {k:'Intern',ty:'Desenv. de mercat',tx:'Súpers Marjalet',c:'Obri les primeres botigues a França amb diners propis.',w:'El mateix negoci en un mercat nou: desenvolupament de mercat.'},
+ {k:'Intern',ty:'Penetració de mercat',tx:'Una marca de gelats',c:'Reforça les campanyes de publicitat a Espanya per a vendre més gelats als clients que ja té.',w:'Més vendes del mateix producte al mateix mercat: penetració.'},
+ {k:'Intern',ty:'Diversif. relacionada',tx:'Un obrador de pasta fresca',c:'Comença a fer també salses envasades, amb la mateixa cuina i els mateixos clients.',w:'Producte nou que té relació amb l\'anterior: diversificació relacionada.'},
+ {k:'Intern',ty:'Diversif. no relacionada',tx:'Una cadena de perruqueries',c:'Comença a gestionar residències per a gent gran, un negoci que no té relació amb el seu.',w:'Cap relació amb la seua activitat: diversificació no relacionada.'},
+ {k:'Intern',ty:'Vertical enrere',tx:'Bicicletes Rodaire',c:'Munta una fàbrica pròpia per a fer els quadres de les bicicletes, que abans comprava a un proveïdor.',w:'Assumix una fase anterior (el subministrament) amb inversió pròpia: vertical enrere.'},
+ {k:'Intern',ty:'Vertical endavant',tx:'Una marca de sabates',c:'Obri botigues pròpies en lloc de vendre només a través de botigues multimarca.',w:'Assumix la fase posterior, la venda: vertical endavant.'},
+ {k:'Intern',ty:'Vertical endavant',tx:'Un fabricant de matalassos',c:'Obri botigues pròpies per a vendre directament al client.',w:'Controla la distribució: vertical endavant.'},
+ {k:'Intern',ty:'Desenv. de producte',tx:'Una marca de galetes',c:'Llança una línia de galetes sense gluten per als clients que ja li compren galetes.',w:'Producte semblant en el mateix mercat: desenvolupament de producte.'},
+ {k:'Extern',ty:'Fusió',tx:'Conserves Roqueta i Salats Mirador',c:'Les dues empreses es dissolen i en naix una de nova, amb nom i junta directiva nous.',w:'De la unió naix una empresa nova: fusió (integració horitzontal).'},
+ {k:'Extern',ty:'Absorció',tx:'Banc Ponent',c:'Compra la Caixa Rural Olivera, que deixa d\'existir com a entitat.',w:'Una compra l\'altra, que desapareix: absorció (integració horitzontal).'},
+ {k:'Extern',ty:'Absorció',tx:'Una cadena de farmàcies',c:'Compra una cadena rival, que deixa d\'existir com a empresa.',w:'L\'adquirida desapareix: absorció.'},
+ {k:'Extern',ty:'Participació (holding)',tx:'Grup Tecnoplà',c:'Té la majoria de les accions de tres empreses de programari, que continuen funcionant amb la seua marca.',w:'La matriu controla les altres sense que desapareguen: participació (holding).'},
+ {k:'Extern',ty:'Participació (holding)',tx:'Una societat matriu',c:'Posseïx la majoria de les accions d\'una editorial, una cadena de cafeteries i una empresa d\'energia solar.',w:'Una matriu controla empreses de sectors diversos: holding.'},
+ {k:'Extern',ty:'Integració vertical',tx:'Melmelades Aurora',c:'Compra la finca de fruita que fins ara li venia la matèria primera.',w:'Controla un proveïdor: integració vertical enrere.'},
+ {k:'Extern',ty:'Integració vertical',tx:'Cafeteres Brisa',c:'Un fabricant de cafeteres compra la cadena de botigues d\'electrodomèstics que les venia.',w:'Controla la distribució: integració vertical endavant.'},
+ {k:'Extern',ty:'Joint venture',tx:'Voltia i Autos Marenys',c:'Funden una empresa conjunta per a fabricar bateries per a furgonetes elèctriques.',w:'Les dues cooperen i cada una aporta el que sap fer: joint venture.'},
+ {k:'Extern',ty:'Clúster',tx:'Una comarca del calçat',c:'Fabricants de sabates, adobadors de pell i tallers de maquinària s\'agrupen en la mateixa zona i comparteixen un centre tecnològic.',w:'Concentració geogràfica d\'empreses amb un interés comú: clúster.'},
+ {k:'Extern',ty:'UTE',tx:'Obra pública',c:'Dues empreses de reformes s\'agrupen només per a rehabilitar un edifici municipal i es dissolen quan l\'acaben.',w:'Un acord per a un projecte concret: UTE.'},
+ {k:'Extern',ty:'Càrtel',tx:'Fabricants de cartó',c:'Tres fabricants pacten els preus i es reparteixen els clients. L\'autoritat de competència els posa una multa.',w:'Acord per a fixar preus i repartir-se el mercat: càrtel (il·legal).'}
+];
+const N=6, MAXP=N*3;
+const $=id=>document.getElementById(id);
+
+/* ---------- emmagatzematge (només este navegador) ---------- */
+const KEY=()=>'edmn_sa3_creixement_rank_v1';
+const MEM={}; // si el navegador bloqueja localStorage, el rànquing viu només mentre la pàgina estiga oberta
+function load(){try{return JSON.parse(localStorage.getItem(KEY())||'[]')}catch(e){return MEM.r||[]}}
+function save(arr){try{localStorage.setItem(KEY(),JSON.stringify(arr))}catch(e){MEM.r=arr}}
+
+/* ---------- vistes ---------- */
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
+let turn=null, lastView='v-setup';
+
+/* inici */
+$('alias').oninput=()=>{$('start').disabled=!$('alias').value.trim()};
+$('alias').onkeydown=e=>{if(e.key==='Enter'&&$('alias').value.trim())startTurn()};
+$('start').onclick=startTurn;
+
+function startTurn(){
+  const pool=[...BANK].sort(()=>Math.random()-.5);
+  // barreja intern/extern: 3 + 3
+  const ints=pool.filter(c=>c.k==='Intern').slice(0,3), exts=pool.filter(c=>c.k==='Extern').slice(0,3);
+  turn={alias:$('alias').value.trim(),cases:[...ints,...exts].sort(()=>Math.random()-.5),i:0,pts:0,helpUsed:false,res:[]};
+  $('who').textContent=turn.alias;
+  show('v-turn'); drawCase();
+}
+
+function dots(){
+  $('dots').innerHTML=turn.cases.map((_,i)=>'<i class="'+(i===turn.i?'cur':'')+(turn.res[i]?(turn.res[i].pts>=3?' ok':' ko'):'')+'"></i>').join('');
+  $('pts').textContent=turn.pts+(turn.pts===1?' punt':' punts');
+}
+
+let stage=0, got={k:false,t:false};
+function drawCase(){
+  const c=turn.cases[turn.i]; stage=1; got={k:false,t:false};
+  $('case').innerHTML='<small>'+c.tx+'</small>'+c.c;
+  $('fb').innerHTML=''; $('next').style.display='none'; $('help').style.display='none';
+  dots(); drawOpts();
+}
+function drawOpts(){
+  const c=turn.cases[turn.i], o=$('opts'); o.innerHTML='';
+  if(stage===1){
+    $('step').textContent='1 · És creixement intern o extern?';
+    o.style.gridTemplateColumns='repeat(2,1fr)';
+    ['Intern','Extern'].forEach(n=>mk(n,n===c.k,()=>{got.k=true;turn.pts+=1;},()=>{}));
+  }else{
+    $('step').textContent='2 · De quin tipus?';
+    const list=c.k==='Intern'?INT:EXT; o.style.gridTemplateColumns='repeat(4,1fr)';
+    list.forEach(n=>mk(n,n===c.ty,()=>{got.t=true;turn.pts+=2;},()=>{}));
+    $('help').style.display=turn.helpUsed?'none':'inline-block';
+  }
+}
+function mk(name,right,onOk){
+  const b=document.createElement('button'); b.className='opt'; b.textContent=name;
+  b.onclick=()=>{
+    const all=[...$('opts').children];
+    all.forEach(x=>x.disabled=true);
+    if(right){b.classList.add('good');onOk();}
+    else{b.classList.add('bad');all.find(x=>x.textContent===(stage===1?turn.cases[turn.i].k:turn.cases[turn.i].ty)).classList.add('good');}
+    dots();
+    if(stage===1){setTimeout(()=>{stage=2;drawOpts();},right?500:1100);}
+    else finishCase(right);
+  };
+  $('opts').appendChild(b);
+}
+$('help').onclick=()=>{
+  if(turn.helpUsed||stage!==2)return;
+  turn.helpUsed=true; turn.pts=Math.max(0,turn.pts-1); $('help').style.display='none'; dots();
+  const c=turn.cases[turn.i], wrong=[...$('opts').children].filter(x=>x.textContent!==c.ty).sort(()=>Math.random()-.5);
+  wrong.slice(0,Math.floor(wrong.length/2)).forEach(x=>x.classList.add('off'));
+  $('fb').innerHTML='Ajuda de la classe: s\'ha desactivat la meitat de les opcions incorrectes.';
+};
+function finishCase(right){
+  const c=turn.cases[turn.i];
+  turn.res[turn.i]={c,k:got.k,t:got.t,pts:(got.k?1:0)+(got.t?2:0)};
+  dots(); $('help').style.display='none';
+  $('fb').innerHTML='<b>'+c.k+' · '+c.ty+'.</b> '+c.w;
+  const nx=$('next'); nx.style.display='inline-block';
+  nx.textContent=turn.i+1<N?'Següent cas →':'Veure el resum →';
+  nx.onclick=()=>{ if(turn.i+1<N){turn.i++;drawCase();} else endTurn(); };
+}
+
+/* final i rànquing */
+function endTurn(){
+  const rk=load();
+  rk.push({alias:turn.alias,pts:turn.pts,helps:turn.helpUsed?1:0,d:new Date().toISOString().slice(0,10)});
+  save(rk);
+  $('endTitle').textContent=turn.alias+': '+turn.pts+' de '+MAXP+' punts';
+  $('res').innerHTML=turn.res.map((r,i)=>'<li class="'+(r.pts>=3?'ok':'ko')+'"><b class="m">'+(r.pts>=3?'✔':(r.pts>0?'~':'✘'))+'</b><span>'+r.c.c+' <span class="ans">→ '+r.c.k+' · '+r.c.ty+'</span></span></li>').join('');
+  show('v-end');
+}
+$('again').onclick=()=>{$('alias').value='';$('start').disabled=true;show('v-setup');$('alias').focus();};
+$('seeRank').onclick=openRank;
+
+function openRank(){
+  lastView=document.querySelector('.view.on').id==='v-rank'?lastView:document.querySelector('.view.on').id;
+  const rk=load().sort((a,b)=>b.pts-a.pts||a.helps-b.helps||a.d.localeCompare(b.d)).slice(0,10);
+  $('rank').innerHTML=rk.length?'<table><tr><th>#</th><th>Àlies</th><th>Punts</th><th>Ajudes</th><th>Data</th></tr>'
+    +rk.map((r,i)=>'<tr class="'+(i===0?'first':'')+'"><td class="n">'+(i+1)+'</td><td>'+r.alias.replace(/[<>&]/g,'')+'</td><td class="p">'+r.pts+'</td><td>'+r.helps+'</td><td>'+r.d+'</td></tr>').join('')+'</table>'
+    :'<p class="empty">Encara no hi ha cap torn.</p>';
+  show('v-rank');
+}
+$('goRank').onclick=openRank;
+$('back').onclick=()=>show(lastView==='v-rank'?'v-setup':lastView);
+$('wipe').onclick=()=>{if(confirm('Esborrar el rànquing? No es pot desfer.')){save([]);openRank();}};
+$('csv').onclick=()=>{
+  const rk=load().sort((a,b)=>b.pts-a.pts);
+  const csv='alias,punts,ajudes,data\n'+rk.map(r=>[r.alias.replace(/,/g,' '),r.pts,r.helps,r.d].join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='ranquing-sa3-creixement.csv'; a.click();
+};
+</script>
+</body>
+</html>

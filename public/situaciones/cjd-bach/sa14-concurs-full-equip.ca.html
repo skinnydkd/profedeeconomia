@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concurs Jury Duty · full d'equip</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.page{padding:7mm 11mm 5mm}
+h1{font-size:14pt;margin:0 0 1.5mm}
+.who{grid-template-columns:1.6fr 1fr 1fr;font-size:10pt;margin:0 0 1.5mm}
+h2.ex{font-size:11pt;margin:2.4mm 0 1mm}
+p.t{font-size:9.4pt;line-height:1.4;margin:0 0 1.6mm}
+table.g{width:100%;border-collapse:collapse;font-size:9pt;table-layout:fixed;margin:0 0 1.5mm}
+table.g th,table.g td{border:1.1px solid var(--cjd);padding:1mm 1.8mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g td.h{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+table.ep td{height:27mm}
+.card{border:1.6px dashed var(--cjd);border-radius:6px;padding:3mm 5mm;margin:0 0 4mm;font-size:10pt;line-height:1.45;min-height:61mm}
+.card h3{font-family:var(--font-serif);font-size:13pt;color:var(--cjd);margin:0 0 1.5mm}
+.card p{margin:0 0 1.5mm}
+.lines div{height:6.4mm}
+.warn{border-left:4px solid var(--color-mustard);background:#f5e5bc;padding:1.6mm 4mm;font-size:9.4pt;line-height:1.45;margin:0 0 2mm}
+
+.page{display:flex;flex-direction:column}
+h3.ep{font-size:11pt;color:#fff;background:var(--cjd);padding:1mm 3mm;border-radius:4px;margin:2.5mm 0 1.2mm}
+.q{font-size:9.6pt;line-height:1.35;margin:1.4mm 0 0}
+.th{border-left:4px solid var(--cjd);background:var(--cjd-soft);padding:1.8mm 4mm;font-size:9.4pt;line-height:1.45;margin:0 0 2mm}
+.th p{margin:0 0 .8mm}
+.foot{margin-top:auto}
+.lines div{height:7.7mm}
+</style>
+<style>
+.page{padding:8mm 12mm 6mm}
+h1{font-size:15pt;margin:0 0 1.5mm}
+h2.ex{font-size:11.5pt;margin:3mm 0 1.3mm}
+p.t,.page ul,.page ol{font-size:10pt;line-height:1.42;margin:0 0 1.8mm}
+.page ul,.page ol{padding-left:5mm}
+.th{font-size:9.8pt;line-height:1.45}
+.law{font-family:var(--font-serif);font-size:9.6pt;line-height:1.4;border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.3mm 3mm;margin:0 0 1.6mm}
+.law b{font-family:var(--font-sans);font-size:8.6pt;color:var(--color-mustard-deep);margin-right:1.5mm}
+table.g{font-size:9.4pt}
+.bar{display:grid;grid-template-columns:1fr 1fr 1fr;margin:1mm 0 2mm;font-size:9.6pt;text-align:center;line-height:1.35}
+.bar div{border:1.5px solid var(--cjd);padding:1.6mm}
+.bar div+div{border-left:0}
+.bar b{display:block;font-family:var(--font-serif);font-size:11.5pt;color:var(--cjd)}
+.bar .x{background:var(--cjd-soft)}
+.br2{text-align:center;font-size:9pt;font-weight:600;color:var(--cjd);border:1.5px solid var(--cjd);border-bottom:0;width:66.6%;padding:.6mm}
+.lines div{height:7.4mm}
+
+.bx{display:inline-block;width:5.2mm;height:5.2mm;border:1.2px solid var(--cjd);vertical-align:-1mm;margin:0 1mm}
+.eq{display:grid;grid-template-columns:1.1fr 1.6fr 1.3fr;gap:3mm;font-size:10pt;margin:0 0 2mm}
+.eq div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.pts{text-align:right;font-weight:600;color:var(--cjd);font-size:10pt;margin:0 0 2mm}
+.ctab{width:100%;border-collapse:collapse;table-layout:fixed}.ct{border:1px dashed #8a7a66;height:44mm;text-align:center;vertical-align:middle;padding:3mm}.ct b{display:block;font-family:var(--font-serif);font-size:20pt;color:var(--cjd)}.ct i{display:block;margin-top:1.5mm;font-size:11pt;font-style:normal;color:var(--color-ink-soft)}.ct small{display:block;margin-top:3mm;font-size:8.5pt;color:var(--color-ink-mute)}
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:44mm;gap:0}
+.card{box-sizing:border-box;border:1px dashed #8a7a66;padding:4mm;height:44mm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card b{font-family:var(--font-serif);font-size:20pt;color:var(--cjd)}
+.card i{font-size:11pt;color:var(--color-ink-soft);display:block;margin-top:1.5mm;font-style:normal}
+.card small{display:block;margin-top:3mm;font-size:8.5pt;color:var(--color-ink-mute)}
+</style></head>
+<body><div class="page"><div class="top"><p class="eyebrow">CJD · 1r BAT · Dos jurats · Concurs</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Concurs · Jury Duty</h1><div class="eq"><div><b>Equip número:</b></div><div><b>Nom del jurat:</b></div><div><b>Portaveu:</b></div></div><h2 class="ex">Prova 1 · Veritat o mentida (1 punt cada una)</h2><table class="g"><tr><th style="width:6%"></th><th style="width:66%">Afirmació</th><th style="width:14%">V</th><th style="width:14%">F</th></tr><tr><td style="height:9.6mm" class=h>1</td><td style="height:9.6mm">El jurat d'un judici té 9 membres.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>2</td><td style="height:9.6mm">Ser jurat és un dret, però també un deure.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>3</td><td style="height:9.6mm">Cada part pot recusar fins a 4 candidats sense dir el motiu.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>4</td><td style="height:9.6mm">Un fet contrari a l'acusat es dona per provat amb 5 vots.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>5</td><td style="height:9.6mm">Per a declarar algú culpable calen 7 vots.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>6</td><td style="height:9.6mm">Un jurat pot alçar la mà i preguntar directament a un testimoni.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>7</td><td style="height:9.6mm">La deliberació del jurat és secreta.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>8</td><td style="height:9.6mm">Un jurat pot abstindre's de votar si no ho veu clar.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>9</td><td style="height:9.6mm">Pot ser jurat una persona de 17 anys amb permís dels pares.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr><tr><td style="height:9.6mm" class=h>10</td><td style="height:9.6mm">El jurat ha d'explicar en quines proves es basa.</td><td style="height:9.6mm"></td><td style="height:9.6mm"></td></tr></table><p class="pts">Punts: ______ / 10</p><h2 class="ex">Prova 2 · Ordena el judici (1 punt per lloc encertat, +2 si sou el primer equip que l'encerta)</h2><table class="g"><tr><th style="width:100%"></th></tr><tr><td class=h><b>P</b> &nbsp; El jurat llig el veredicte</td></tr><tr><td class=h><b>Q</b> &nbsp; Es tria el jurat</td></tr><tr><td class=h><b>R</b> &nbsp; Les parts fan les conclusions</td></tr><tr><td class=h><b>S</b> &nbsp; El magistrat dicta la sentència</td></tr><tr><td class=h><b>T</b> &nbsp; Declaren els testimonis i es presenten les proves</td></tr><tr><td class=h><b>U</b> &nbsp; El jurat es retira a deliberar</td></tr><tr><td class=h><b>V</b> &nbsp; Les parts fan les al·legacions inicials</td></tr></table><p class="t">Ordre correcte, de primer a últim (escriviu les lletres):</p><p class="t" style="font-size:13pt;letter-spacing:3mm">&nbsp;<span class="bx"></span>&nbsp;<span class="bx"></span>&nbsp;<span class="bx"></span>&nbsp;<span class="bx"></span>&nbsp;<span class="bx"></span>&nbsp;<span class="bx"></span>&nbsp;<span class="bx"></span></p><p class="pts">Punts: ______ / 7 (+2)</p><div class="foot"><span>Concurs Jury Duty · full d'equip · cara 1</span><span>Gira el full →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">CJD · 1r BAT · Dos jurats · Concurs</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Concurs · Jury Duty (2)</h1><h2 class="ex">Prova 4 · Objecció! (1 punt cada una)</h2><p class="t">Parla la veïna Amparo, testimoni. Una de les parts li fa estes preguntes. Escriviu el codi: <b>OK</b> es pot fer · <b>S</b> suggestiva (porta la resposta dins) · <b>O</b> demana una opinió · <b>I</b> irrellevant per al cas.</p><table class="g"><tr><th style="width:6%"></th><th style="width:74%">Pregunta</th><th style="width:20%">Codi</th></tr><tr><td style="height:7.2mm" class=h>1</td><td style="height:7.2mm">«No va vore Marc agafar res, però està segura que és un lladre, veritat?»</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>2</td><td style="height:7.2mm">«A quina hora va vore Marc entrar al pis?»</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>3</td><td style="height:7.2mm">«Marc ha tingut multes de trànsit, no és cert?»</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>4</td><td style="height:7.2mm">«Vosté pensa que Laura és una mentidera?»</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>5</td><td style="height:7.2mm">«Marc va entrar amb la seua pròpia clau, veritat?»</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>6</td><td style="height:7.2mm">«Què va vore des de la seua porta?»</td><td style="height:7.2mm"></td></tr></table><p class="pts">Punts: ______ / 6</p><h2 class="ex">Prova 5 · El recompte (1 punt cada una)</h2><p class="t">Sou 9 jurats. Un fet contrari a l'acusat: 7 vots; favorable: 5. Culpable: 7; no culpable: 5. Què en resulta?</p><table class="g"><tr><th style="width:6%"></th><th style="width:56%">Votació</th><th style="width:38%">Resultat</th></tr><tr><td style="height:7.2mm" class=h>1</td><td style="height:7.2mm">Fet contrari a l'acusat: 6 sí, 3 no</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>2</td><td style="height:7.2mm">Fet contrari a l'acusat: 7 sí, 2 no</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>3</td><td style="height:7.2mm">Fet favorable a l'acusat: 5 sí, 4 no</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>4</td><td style="height:7.2mm">Fet favorable a l'acusat: 4 sí, 5 no</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>5</td><td style="height:7.2mm">Culpabilitat: 7 culpable, 2 no culpable</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>6</td><td style="height:7.2mm">Culpabilitat: 6 culpable, 3 no culpable</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>7</td><td style="height:7.2mm">Culpabilitat: 4 culpable, 5 no culpable</td><td style="height:7.2mm"></td></tr><tr><td style="height:7.2mm" class=h>8</td><td style="height:7.2mm">Votació: 6 sí, 2 no, i una persona diu «m'abstinc»</td><td style="height:7.2mm"></td></tr></table><p class="pts">Punts: ______ / 8</p><h2 class="ex">Prova 6 · La conclusió (60 segons)</h2><p class="t">Heu tret el paper de <b>defensa de Marc</b> o <b>acusació</b>: ________________________. Prepareu la conclusió (3 minuts) amb <b>almenys dos fets</b> del cas. Parla una sola persona. Mentre parlen els altres 4 equips, escolteu-los per a puntuar-los.</p><div class="lines"><div></div><div></div></div><h2 class="ex">Puntueu els altres equips (1 = fluix · 2 = bé · 3 = molt bé)</h2><p class="t">3 punts: usa dos fets del cas, no inventa res i tanca amb una frase clara. 2: li falta una d'estes tres coses. 1: és vague o inventa fets. Poseu la nota segons estos criteris, no per amistat.</p><table class="g"><tr><th style="width:20%">Equip 1</th><th style="width:20%">Equip 2</th><th style="width:20%">Equip 3</th><th style="width:20%">Equip 4</th><th style="width:20%">Equip 5</th></tr><tr><td style="height:14mm" class=h></td><td style="height:14mm"></td><td style="height:14mm"></td><td style="height:14mm"></td><td style="height:14mm"></td></tr></table><p class="pts">Punts de la nostra conclusió (els posen els altres): ______ / 12</p><div class="foot"><span>Concurs Jury Duty · full d'equip · cara 2</span><span></span></div></div>
+</body>
+</html>

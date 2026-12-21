@@ -26,7 +26,7 @@ slug: "asignaturas/eco-1bach/situaciones/guias/ud03-cas-paella-solucionario.ca"
 | Parts 4 i 5 · eficiència i cuiners | 10 | 10 |
 | Posada en comú de la part 3 i de la 5c | 2 | 3 |
 
-La **part 1 al full de càlcul** és el que de veritat els costa: han d'escriure `=$B$2+B3*4` i no
+La **part 1 al full de càlcul** és el que més els costa: han d'escriure `=$B$2+B3*4` i no
 teclejar el resultat. Passa per les taules mirant la barra de fórmules, no la cel·la. Si no hi ha aula
 d'informàtica disponible, es fa a mà i el full de càlcul queda per a la situació.
 
@@ -64,9 +64,9 @@ d'informàtica disponible, es fa a mà i el full de càlcul queda per a la situa
 - **d)** (480 + 600) / 6 = **180 racions**. *Truc de la fórmula: el benefici desitjat es tracta com un
   cost fix més.*
 - **e)** Amb CVu = 4,80 €: marge 5,20 € → 480 / 5,20 = 92,3 → **93 racions**. Amb el tiquet a 11 € i el
-  cost original: marge 7 € → 480 / 7 = 68,6 → **69 racions**. Un increment de cost de 80 cèntims fa més
-  mal (+13 racions) que el bé que fa un euro més de preu (−11): és la comparació
-  que val la pena fer a la pissarra.
+  cost original: marge 7 € → 480 / 7 = 68,6 → **69 racions**. Un increment de cost de 80 cèntims pesa
+  més que un euro més de preu, i **no se n'adonen fins que ho calculen**. Val la pena fer esta comparació
+  a la pissarra.
 
 ## Part 3 · Val la pena fer-ne més de 200?
 
@@ -80,7 +80,7 @@ d'informàtica disponible, es fa a mà i el full de càlcul queda per a la situa
 - **d)** Amb 120 racions i havent ampliat: CT = 680 + 480 = 1.160 €, IT = 1.200 € → **+40 €**. Sense
   ampliar hauria sigut **+240 €**: la decisió els costa **200 €**, exactament el cost fix afegit.
   *No hi ha resposta única.* Es valora que diguen **de què depén**: de com de segura és la previsió de
-  vendes. Ampliar guanya 100 € si tot va bé i en costa 200 si va malament — i el temps no el decidixen
+  vendes. Ampliar guanya 100 € si tot va bé i en costa 200 si va malament, i el temps no el decidixen
   ells.
 
 ## Part 4 · Dues maneres de cuinar
@@ -105,7 +105,7 @@ d'informàtica disponible, es fa a mà i el full de càlcul queda per a la situa
 | **Producte mitjà** | 30,00 | 27,50 | 25,00 | 22,00 | 19,00 | 16,00 |
 
 - **a)** Els rendiments decreixents apareixen **des del segon cuiner**: el producte marginal no puja mai.
-  Ací no hi ha la fase creixent que sí que apareix a l'exercici 18 del qüestionari — **compara-les**.
+  Ací no hi ha la fase creixent que sí que apareix a l'exercici 18 del qüestionari: **compara-les**.
 - **b)** Perquè el factor fix és **la paella**: només hi caben tantes mans al voltant. El sisé cuiner no
   treballa pitjor, és que **ja no hi cap**.
 - **c)** Aportació de cada cuiner = PMg × 6 €: 1r → 180 € · 2n → 150 € · 3r → 120 € · 4t → **78 €** ·
@@ -120,7 +120,7 @@ d'informàtica disponible, es fa a mà i el full de càlcul queda per a la situa
 ## El que passarà
 
 - **Ompliran la taula amb la calculadora i no amb fórmules.** És el vici que ve de l'ESO. Demana'ls que
-  canvien el preu del tiquet a 12 € i mires què passa: si la taula està ben feta, es recalcula sola; si
+  canvien el preu del tiquet a 12 € i que miren què passa: si la taula està ben feta, es recalcula sola; si
   no, s'han de tornar a fer sis columnes. Eixa és la lliçó, i es dona una vegada.
 - **Confondran cost mitjà i cost marginal.** A la part 1 els dos existixen i donen números diferents
   (6,40 € i 4 €). Pregunta sempre la mateixa cosa: *quin dels dos et diu si val la pena fer una ració
@@ -130,13 +130,13 @@ d'informàtica disponible, es fa a mà i el full de càlcul queda per a la situa
 - **A la part 4 triaran el mètode amb menys hores de treball** perquè «hi ha menys faena». Recorda'ls que
   una hora de foc també es paga.
 - **Algú dirà que el cuiner número cinc «treballa menys».** No: treballa igual. El que passa és que la
-  paella és la que és. És el moment exacte per a dir que **rendiments decreixents és un concepte de curt
+  paella és la que és. És el moment de dir que **rendiments decreixents és un concepte de curt
   termini**.
 
 ## Avaluació
 
 El full de càlcul i la mitja pàgina de conclusió van a **treballs i activitats**; la part 1 i la 2 són
-les que després es repetixen al **control**. Si vols nota d'aquest cas, mira tres
+les que després es repetixen al **control**. Si vols nota d'este cas, mira tres
 coses: que les **fórmules** estiguen escrites al full, que cada resultat porte la seua **frase
 d'interpretació**, i que a la part 3 **diguen el risc**, no només el número.
 

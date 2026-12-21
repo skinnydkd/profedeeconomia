@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Preparació de la simulació — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:3mm;flex:1;min-height:0}
+.card{border:1.5px solid var(--color-line);border-left:5px solid var(--cjd);border-radius:0 6px 6px 0;background:var(--color-paper);
+  padding:2mm 3.5mm;font-size:12.3pt;line-height:1.33}
+.cards.b .card{border-left-color:var(--color-terra)}
+.card h3{margin:0 0 1mm;font-size:10pt;letter-spacing:.05em;text-transform:uppercase;color:var(--cjd)}
+.cards.b .card h3{color:var(--color-terra-deep)}
+.card .tpl{color:var(--color-ink-mute);font-style:italic;margin:0 0 1.2mm;border-bottom:1px dashed var(--color-line);padding-bottom:1.2mm}
+.card .ex{margin:0}
+.card .ex b{font-weight:600}
+.tpls{margin:0;padding:0;list-style:none}
+.tpls li{border:2px solid var(--cjd);border-radius:6px;background:var(--cjd-soft);padding:2.5mm 5mm;margin:0 0 3mm;font-size:15pt;line-height:1.45}
+.tpls li b.k{display:block;font-size:10.5pt;letter-spacing:.05em;text-transform:uppercase;color:var(--cjd)}
+.tpls u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 7mm}
+.qa{margin:0;padding:0;list-style:none}
+.qa li{border-bottom:1px solid var(--color-line);padding:1.6mm 0;font-size:12.5pt;line-height:1.33}
+.qa li .q{display:block;font-family:var(--font-sans);font-weight:600;font-size:12.5pt;color:var(--color-ink);margin:0;max-width:none}
+.qa li .who{font-size:9.5pt;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--cjd);border-radius:3px;padding:0 1.5mm;margin-right:2mm}
+.qa li .who.b{background:var(--color-terra)}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Preparació de la simulació · plantilles i exemples</h1>
+  <ol class="guide">
+    <li><strong>Quan:</strong> a la classe preparatòria, després de sortejar els rols (diapos 3-7 de <code>projeccio-sessions-5-6</code>). Substituïx la part de copiar els guions.</li>
+    <li><strong>Diapo 2:</strong> les quatre plantilles. Les copia <strong>tothom</strong>, també el Comitè: així sap què ha d'escoltar.</li>
+    <li><strong>Diapos 3-6:</strong> una per equip i vista. Cada persona de l'equip copia la plantilla i l'exemple del <strong>seu número</strong>. L'exemple és un model: l'ha de dir amb les seues paraules, però amb el mateix article.</li>
+    <li><strong>Diapos 7-8:</strong> les preguntes que farà el Comitè, amb una resposta model. Cada equip copia les que li toquen. El Comitè ja les té: el que val és que les respostes duguen article.</li>
+    <li><strong>Assaig (10'):</strong> en parelles dins de l'equip, cadascú diu la seua intervenció sense llegir. L'altre comprova que diu l'article.</li>
+  </ol>
+  <p class="note">Tots els articles citats són els del guió de la simulació, ja comprovats al BOE.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Per a tothom · a la llibreta · 5 minuts</p>
+  <h1>Quatre plantilles per a parlar davant del Comitè</h1>
+  <ul class="tpls"><li><b class="k">1 · Per a obrir (intervenció 1)</b>Membres del Comitè: venim a dir que <u></u>. L'article <u></u> de <u></u> diu que <u></u>. Per això <u></u>.</li><li><b class="k">2 · Per a donar un argument (intervencions 2 i 3)</b>L'article <u></u> de <u></u> diu: «<u></u>». En el cas de la Nadia, això vol dir que <u></u>.</li><li><b class="k">3 · Per a replicar i tancar (intervenció 4)</b>L'altra part ha dit que <u></u>. Però l'article <u></u> diu <u></u>. Per tant, demanem que <u></u>.</li><li><b class="k">4 · Per a respondre una pregunta del Comitè</b>La resposta és <u></u>. Ho diu l'article <u></u> de <u></u>: «<u></u>».</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Vista 1 · admissibilitat · equip Nadia</p>
+  <h1>Plantilla i exemple de cada intervenció</h1>
+  <div class="cards"><div class="card"><h3>Nadia · 1 · obrir</h3><p class="tpl">Membres del Comitè: venim a dir que… L'article… de… diu que… Per això…</p><p class="ex">Membres del Comitè: venim en nom de la Nadia, que té 17 anys i viu a Vilamar. Venim a dir que <b>esta queixa la podeu rebre</b>. L'<b>article 5.1 del Tercer Protocol</b> diu que es poden presentar queixes «en nombre de» persones sota la jurisdicció d'un estat part. La Nadia viu a Espanya i Espanya n'és part. Per això estem ací. I té menys de 18 anys: per a la Convenció, és una xiqueta (<b>art. 1</b>).</p></div><div class="card"><h3>Nadia · 2 · argument</h3><p class="tpl">L'article… de… diu: «…». En el cas de la Nadia, això vol dir que…</p><p class="ex">L'<b>article 7.e del Tercer Protocol</b> diu que s'han d'esgotar els recursos interns, «<b>salvo que la tramitación de esos recursos se prolongue injustificadamente</b>». En el cas de la Nadia, això vol dir que <b>no ha d'esperar més</b> si Espanya ja va tard.</p></div><div class="card"><h3>Nadia · 3 · argument</h3><p class="tpl">L'article… de… diu: «…». En el cas de la Nadia, això vol dir que…</p><p class="ex">L'<b>article 11.1 del Reial decret 865/2001</b> diu que el Ministre «resolverá en un plazo no superior a <b>tres meses</b>». En el cas de la Nadia, això vol dir que Espanya ha tardat <b>set mesos</b>: més del doble del que diu la seua pròpia norma.</p></div><div class="card"><h3>Nadia · 4 · rèplica i tancament</h3><p class="tpl">L'altra part ha dit que… Però l'article… diu… Per tant, demanem que…</p><p class="ex">L'altra part ha dit que la Nadia podia anar als tribunals. Però l'<b>article 7.e</b> diu «salvo que… se prolongue injustificadamente», i set mesos de silenci és allargar-ho sense raó. Per tant, demanem que <b>admeteu la queixa ara</b>.</p></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Vista 1 · admissibilitat · equip Espanya</p>
+  <h1>Plantilla i exemple de cada intervenció</h1>
+  <div class="cards b"><div class="card"><h3>Espanya · 1 · obrir</h3><p class="tpl">Membres del Comitè: venim a dir que… L'article… de… diu que… Per això…</p><p class="ex">Membres del Comitè: Espanya respecta la Convenció i el Protocol. Venim a dir que <b>esta queixa arriba massa prompte</b>. I comencem amb una pregunta a l'altra part: <b>heu anat als tribunals espanyols?</b> No. Per això la queixa no es pot admetre.</p></div><div class="card"><h3>Espanya · 2 · argument</h3><p class="tpl">L'article… de… diu: «…». En el cas de la Nadia, això vol dir que…</p><p class="ex">L'<b>article 7.e del Tercer Protocol</b> diu que el Comitè no admetrà una queixa presentada «<b>sin que se hayan agotado todos los recursos internos disponibles</b>». En el cas de la Nadia, això vol dir que <b>primer ha de passar pels tribunals d'Espanya</b>.</p></div><div class="card"><h3>Espanya · 3 · argument</h3><p class="tpl">L'article… de… diu: «…». En el cas de la Nadia, això vol dir que…</p><p class="ex">L'<b>article 11.1 del Reial decret 865/2001</b> diu que, passats tres mesos sense resposta, la sol·licitud «podrá entenderse <b>desestimada</b>». En el cas de la Nadia, això vol dir que <b>des del juny ja podia recórrer</b> als tribunals. No ho ha fet.</p></div><div class="card"><h3>Espanya · 4 · rèplica i tancament</h3><p class="tpl">L'altra part ha dit que… Però l'article… diu… Per tant, demanem que…</p><p class="ex">L'altra part ha dit que set mesos és massa. Ho reconeixem. Però l'<b>article 7.e</b> parla de «la tramitación de <b>esos recursos</b>», i la Nadia <b>no n'ha començat cap</b>. Per tant, demanem que la queixa siga <b>inadmissible</b>.</p></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Vista 2 · el fons · equip Nadia</p>
+  <h1>Plantilla i exemple de cada intervenció</h1>
+  <div class="cards"><div class="card"><h3>Nadia · 1 · obrir</h3><p class="tpl">Membres del Comitè: venim a dir que… L'article… de… diu que… Per això…</p><p class="ex">Membres del Comitè: venim a dir que <b>Espanya no ha complit el dret de la Nadia a tindre una nacionalitat</b>. L'<b>article 7.1 de la Convenció</b> diu que tot infant té dret «a <b>adquirir una nacionalidad</b>». Per això ens queixem: la Nadia té 17 anys i no en té cap.</p></div><div class="card"><h3>Nadia · 2 · argument</h3><p class="tpl">L'article… de… diu: «…». En el cas de la Nadia, això vol dir que…</p><p class="ex">L'<b>article 7.2 de la Convenció</b> diu que els estats «<b>velarán</b>» per este dret, «<b>sobre todo cuando el niño resultara de otro modo apátrida</b>». En el cas de la Nadia, això vol dir que és <b>just el cas que més protegix</b> la Convenció.</p></div><div class="card"><h3>Nadia · 3 · argument</h3><p class="tpl">L'article… de… diu: «…». En el cas de la Nadia, això vol dir que…</p><p class="ex">L'<b>article 11.1 del Reial decret 865/2001</b> diu que la resposta ha d'arribar en «un plazo no superior a <b>tres meses</b>». En el cas de la Nadia, això vol dir que en porta <b>set esperant</b>. Velar vol dir fer alguna cosa; esperar en silenci no és velar.</p></div><div class="card"><h3>Nadia · 4 · rèplica i tancament</h3><p class="tpl">L'altra part ha dit que… Però l'article… diu… Per tant, demanem que…</p><p class="ex">L'altra part ha dit que el procediment està obert. Però l'<b>article 7.2</b> diu «velarán», i un procediment parat no protegix ningú. No demanem que la facen espanyola. Per tant, demanem que el Comitè recomane a Espanya <b>resoldre ja l'estatut d'apàtrida</b> (RD 865/2001, <b>art. 13.2</b>: residir, treballar i viatjar).</p></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Vista 2 · el fons · equip Espanya</p>
+  <h1>Plantilla i exemple de cada intervenció</h1>
+  <div class="cards b"><div class="card"><h3>Espanya · 1 · obrir</h3><p class="tpl">Membres del Comitè: venim a dir que… L'article… de… diu que… Per això…</p><p class="ex">Membres del Comitè: venim a dir que <b>Espanya sí que protegix els apàtrides</b>. L'<b>article 1.1 del Reial decret 865/2001</b> diu que Espanya reconeix l'estatut d'apàtrida segons la Convenció de 1954. Per això la Nadia ha pogut demanar-lo, i <b>la sol·licitud està oberta</b>.</p></div><div class="card"><h3>Espanya · 2 · argument</h3><p class="tpl">L'article… de… diu: «…». En el cas de la Nadia, això vol dir que…</p><p class="ex">L'<b>article 7.2 de la Convenció</b> diu que els estats velen per este dret «<b>de conformidad con su legislación nacional</b>». En el cas de la Nadia, això vol dir que Espanya ho fa <b>amb el seu procediment</b>, i el procediment s'està aplicant.</p></div><div class="card"><h3>Espanya · 3 · argument</h3><p class="tpl">L'article… de… diu: «…». En el cas de la Nadia, això vol dir que…</p><p class="ex">L'<b>article 7.1 de la Convenció</b> diu que l'infant té dret a adquirir «<b>una</b> nacionalidad». En el cas de la Nadia, això vol dir que <b>cap article obliga Espanya a fer-la espanyola</b>.</p></div><div class="card"><h3>Espanya · 4 · rèplica i tancament</h3><p class="tpl">L'altra part ha dit que… Però l'article… diu… Per tant, demanem que…</p><p class="ex">L'altra part ha dit que esperar no és velar. Reconeixem el retard. Però l'<b>article 7.2</b> diu «de conformidad con su legislación nacional», i la porta d'Espanya <b>continua oberta</b>. Per tant, demanem que el Comitè diga que Espanya <b>no ha incomplit</b> l'article 7.</p></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Vista 1 · admissibilitat · les preguntes del Comitè</p>
+  <h1>Si et pregunten això, respon així</h1>
+  <ul class="qa"><li><span class="q"><span class="who">Nadia</span>Per què no heu anat als tribunals, si ja podíeu?</span>Perquè Espanya ni tan sols ens ha contestat. L'<b>art. 7.e</b> diu «salvo que… se prolongue injustificadamente»: no hem d'esperar un procediment que ja va tard.</li><li><span class="q"><span class="who b">Espanya</span>Per què no heu contestat en tres mesos, com diu el vostre reglament?</span>No ho justifiquem. Però per això l'<b>art. 11.1 del RD 865/2001</b> deixa que la sol·licitud s'entenga desestimada: la Nadia té una eixida, que és anar als tribunals.</li><li><span class="q"><span class="who">Nadia</span>Quant de temps hauria d'esperar encara, si l'enviem als tribunals?</span>No ho sabem, i eixe és el problema: si l'administració ja tarda set mesos, un judici pot tardar molt més. Per això existix el «salvo» de l'<b>art. 7.e</b>.</li><li><span class="q"><span class="who b">Espanya</span>Reconeixeu que set mesos és més del que diu l'art. 11.1?</span>Sí. Però l'<b>art. 7.e del Protocol</b> demana esgotar «los recursos internos», i la Nadia no n'ha començat cap.</li><li><span class="q"><span class="who">Nadia</span>La queixa s'ha portat també a un altre organisme internacional?</span>No. Només ací. L'<b>art. 7.d</b> només ho impedix si un altre organisme ja l'ha examinada.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Vista 2 · el fons · les preguntes del Comitè</p>
+  <h1>Si et pregunten això, respon així</h1>
+  <ul class="qa"><li><span class="q"><span class="who b">Espanya</span>Si el procediment s'està aplicant, per què no hi ha resposta en set mesos?</span>Reconeixem el retard. Però l'<b>art. 7.2 de la Convenció</b> diu «de conformidad con su legislación nacional», i el procediment espanyol està obert.</li><li><span class="q"><span class="who">Nadia</span>Per què no demaneu la nacionalitat espanyola directament?</span>Perquè la Convenció parla d'«<b>una</b> nacionalidad» (<b>art. 7.1</b>) i el Comitè no la pot donar. El primer pas a la nostra mà és l'estatut d'apàtrida (<b>RD 865/2001</b>). I, pel <b>Codi civil (art. 22)</b>, encara li falten anys de residència legal.</li><li><span class="q"><span class="who b">Espanya</span>Què faríeu si el Comitè vos recomana resoldre en un mes?</span>Espanya donarà «<b>la debida consideración</b>» al dictamen i contestarà per escrit en sis mesos, com diu l'<b>art. 11.1 del Protocol</b>.</li><li><span class="q"><span class="who">Nadia</span>Què li canviaria l'estatut a la Nadia?</span>Podria viure i treballar legalment i viatjar amb un document. Ho diu l'<b>art. 13.2 del RD 865/2001</b>.</li></ul>
+  <p class="note">Si et fan una pregunta que no està ací, usa la plantilla 4. Primer la resposta, després l'article.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

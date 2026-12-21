@@ -1,7 +1,7 @@
 ---
 asignatura: eco-1bach
 material: ud01-questionari
-title: "Solucionari — Qüestionari de «Triar és renunciar»"
+title: "Solucionari · Qüestionari de «Triar és renunciar»"
 tipo: solucionario
 lang: ca
 estado: publicado
@@ -25,7 +25,7 @@ de jocs. Vocabulari alineat amb profedeeconomia.es (llibre de 1r, capítols 01 i
 *Substituïbles*: una necessitat es pot cobrir de maneres diferents. *Il·limitades en conjunt*: quan en cobreixes
 unes n'apareixen de noves. Com que els recursos són limitats, eixa última és la que obliga a triar: sense ella no
 hi hauria problema econòmic. La frontera primàries/secundàries depén de la societat i l'època: l'aigua corrent,
-l'electricitat o la connexió a internet eren un luxe i avui es consideren bàsiques.
+l'electricitat o la connexió a internet eren un luxe i hui es consideren bàsiques.
 *Error a caçar:* dir que les necessitats il·limitades són «la gent que vol massa coses» (és un tret del conjunt,
 no un defecte moral).
 
@@ -69,18 +69,18 @@ cuinera → **treball** (capital humà). Qui obri la botiga i assumeix el risc �
 | Sector públic | Béns, serveis i factors (compres, funcionariat) | Béns públics i serveis (sanitat, educació, justícia), regles; redistribueix amb impostos i transferències |
 | Sector exterior | Les nostres exportacions | Les nostres importacions |
 
-**9** **Mercat de factors**: les famílies ofereixen factors (flux real) i reben rendes —salaris, lloguers,
-interessos, beneficis— (flux monetari). **Mercat de béns i serveis**: les empreses ofereixen béns i serveis (real)
+**9** **Mercat de factors**: les famílies ofereixen factors (flux real) i reben rendes (salaris, lloguers,
+interessos, beneficis): és el flux monetari. **Mercat de béns i serveis**: les empreses ofereixen béns i serveis (real)
 i les famílies els paguen (monetari). Els dos fluxos van **en sentit contrari**. El sector públic cobra impostos a
 famílies i empreses i els torna en forma de transferències, béns i serveis públics i compres. El dibuix ha de tindre
 els dos mercats, les fletxes dels dos fluxos amb sentit i el nom de cada flux.
 
 **10** Positiva: descriu i explica com **és** l'economia; es pot contrastar amb dades. Normativa: diu com **hauria
-de ser**; depén de judicis de valor. «Massa alta» no es pot comprovar: depén de fins a on creu cadascú que és
+de ser**; depén de judicis de valor. «Massa alta» no es pot comprovar: depén de fins on creu cadascú que és
 acceptable. La dada (un 4 %, per exemple) és positiva; la valoració no.
 
-**11** Micro: agents individuals i mercats concrets — el preu i la quantitat de l'oli d'oliva, la renda d'una
-explotació, què fan els agricultors, com canvia el consum d'oli de les famílies. Macro: agregats — l'efecte en la
+**11** Micro: agents individuals i mercats concrets, com ara el preu i la quantitat de l'oli d'oliva, la renda d'una
+explotació, què fan els agricultors, com canvia el consum d'oli de les famílies. Macro: agregats, com ara l'efecte en la
 inflació (IPC), el PIB agrari, l'ocupació del sector o la balança comercial.
 
 **12** Perquè quan tries **només renuncies a una** alternativa: la millor de les que deixes. Si no hagueres triat

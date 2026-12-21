@@ -26,7 +26,7 @@ costura.
 Hay dos secciones que no van de autores sino de **historia económica**:
 
 - **De la prehistoria al mercado** (página 1). Sirve para desactivar la idea de que el mercado es el orden
-  natural de las cosas: es el más nuevo de los tres mecanismos —tradición, autoridad, mercado— y solo tiene unos
+  natural de las cosas: es el más nuevo de los tres mecanismos (tradición, autoridad, mercado) y solo tiene unos
   250 años. La tabla de esa página es el mismo esquema de la unidad, pero estirado diez mil años, y el
   gráfico de la renta por habitante explica de un golpe por qué la economía nace como ciencia en 1776 y no
   antes: hasta entonces no había crecimiento que explicar.
@@ -56,7 +56,7 @@ haces tú: si se la dejas leer solos se les hace larga.
 
 ## Lo que imprimes
 
-Ocho hojas. Las páginas 1 a 7 son lectura —se pueden proyectar—; la **8 la necesitan en papel**, que es
+Ocho hojas. Las páginas 1 a 7 son lectura (se pueden proyectar); la **8 la necesitan en papel**, que es
 donde van las respuestas. **No tienen que buscar nada en línea**: todo lo que hace falta para contestar de la 1 a la 10
 está impreso. Para la 11, lleva tú tres o cuatro recortes de prensa económica de la semana.
 
@@ -70,7 +70,7 @@ diez años. Friedman: por qué hay inflación y paro a la vez cuando la receta d
 
 **2 · La misma fábrica.** Smith ve **división del trabajo y productividad**: nunca se había producido
 tanto. Marx ve **quién se queda lo que se ha producido**: la plusvalía. Los hechos no deciden la conclusión;
-la decide la pregunta que te haces y el criterio que pones delante —eficiencia o equidad—. *Respuesta
+la decide la pregunta que te haces y el criterio que pones delante (eficiencia o equidad). *Respuesta
 excelente: conectarlo con positiva y normativa.*
 
 **3 · Hayek.** El conocimiento que haría falta para planificar está **disperso** —quién necesita qué, dónde, cuándo,
@@ -110,10 +110,10 @@ que no pongan los tres en el mismo plano: casi toda decisión real mezcla dos o 
 
 **10 · España con los autores.** Las combinaciones fuertes: el **siglo XVI con Friedman** —más dinero para
 los mismos bienes, los precios suben—, y la Escuela de Salamanca como precedente; el **1959 con Smith y
-Hayek** —abrirse y dejar que los precios informen—; la **reconversión de los ochenta con Schumpeter**
-—destrucción creativa, con el coste social que no le importaba demasiado—; el **2008 con Keynes** —cae la
+Hayek** (abrirse y dejar que los precios informen); la **reconversión de los ochenta con Schumpeter**
+ (destrucción creativa, con el coste social que no le importaba demasiado); el **2008 con Keynes** —cae la
 demanda y el Estado la tiene que sostener— o con **Piketty** si hablan de quién pagó la crisis; la **autarquía
-con Hayek** —precios fijados e información que desaparece—. Se acepta cualquier emparejamiento bien
+con Hayek** (precios fijados e información que desaparece). Se acepta cualquier emparejamiento bien
 argumentado; lo que no se acepta es citar al autor sin el mecanismo.
 
 **11 · Prensa.** Abierta. Tres cosas: que el hecho esté bien identificado, que el autor elegido sea coherente
@@ -133,8 +133,8 @@ las empresas lo trasladan al precio», sí.
 - **El debate se te va a política de partido.** La misma regla del debate de los sistemas: *qué criterio y
   de dónde lo sacas*. Las etiquetas no argumentan.
 - **«Con todo el oro de América, España era riquísima.»** Es la confusión que más rinde de todo el dossier:
-  dinero no es riqueza. Llegó metal, subieron los precios, se compraron manufacturas fuera y se
-  suspendieron pagos cuatro veces. Si lo ligas con Friedman, la primera fila de la tabla de España
+  dinero no es riqueza. Llegó metal, subieron los precios, se compraron manufacturas fuera y la Corona
+  suspendió pagos cuatro veces. Si lo ligas con Friedman, la primera fila de la tabla de España
   vale por media sesión de «Somos el BCE».
 - **Te preguntarán quién tiene razón.** No contestes. La página 4 ya dice que ninguna escuela gana para siempre, y esa
   es la idea que se tienen que llevar.

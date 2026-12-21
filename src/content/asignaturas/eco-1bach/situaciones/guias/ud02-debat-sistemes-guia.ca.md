@@ -13,26 +13,25 @@ slug: "asignaturas/eco-1bach/situaciones/guias/ud02-debat-sistemes-guia.ca"
 És el debat estructurat amb posicions assignades («sobre la vigència actual de cada sistema») i el pas previ al producte de la situació:
 l'informe comparat dels tres sistemes sobre un mateix problema de partida.
 
-**El cas:** una ciutat mitjana de la costa necessita 500 habitatges de lloguer assequible. Qui decideix
+**El cas:** una ciutat mitjana de la costa necessita 500 habitatges de lloguer assequible. Qui decidix
 quants se'n fan, com es fan i qui se'ls queda?
 
 ## Per què este cas
 
-- **Obliga a respondre les tres preguntes.** Amb un cas de consum qualsevol se'n van al «per a qui»;
-  amb l'habitatge han de dir també quants i com, que és on es veu si han entés el sistema.
-- **No crema res.** L'habitatge no el toca cap altra situació com a cas; la llotja i la carxofa les
-  necessites per a «La llotja de peix».
-- **Els parla.** Tenen setze anys i ja senten a casa el que costa un lloguer. Quan el tema els importa,
-  la posició assignada per sorteig els incomoda — i eixa incomoditat és mitja classe.
-- **Cap posició és ridícula.** Les tres tenen arguments defensables en este cas concret, cosa que no
-  passaria amb «qui ha de produir les sabatilles».
+- **Obliga a respondre les tres preguntes.** Amb un cas de consum se'n van al «per a qui»; amb
+  l'habitatge han de dir també quants i com, i ací es veu si han entés el sistema.
+- **No gasta casos d'altres situacions.** Cap situació posterior usa l'habitatge; la llotja i la carxofa
+  es reserven per a «La llotja de peix».
+- **Els toca de prop.** Ja senten a casa el que costa un lloguer, i defendre una posició assignada per
+  sorteig els obliga a argumentar el que potser no pensen.
+- **Cap posició és ridícula.** Les tres tenen arguments defensables en este cas.
 
 És un **supòsit de treball**, i així està escrit al full: no hi ha dades reals de cap municipi. No fa
 falta que n'hi haja; el que es discutix és el mecanisme.
 
-## Dos rellotges
+## Dues durades
 
-| | **50 min** — el protocol sencer | **25 min** — mitja sessió |
+| | **50 min**: protocol sencer | **25 min**: mitja sessió |
 |---|---|---|
 | Cas, sorteig i repartiment de rols | 4 | 3 |
 | Preparació en grup | 12 | 7 |
@@ -44,7 +43,7 @@ falta que n'hi haja; el que es discutix és el mecanisme.
 | Retorn | 7 | 6 |
 
 La **ronda de vigència** és la que dona sentit al debat: *«el teu sistema, hui, on funciona i on no»*.
-Si vas curt de temps, és el primer que llevaria, però és el que més els fa pensar.
+Si vas curt de temps, és la primera part que pots llevar, encara que és la que més els fa pensar.
 
 ## Com es reparteix
 
@@ -55,7 +54,7 @@ conversa que vols: es defensa un paper, i al full d'observació hi ha un espai p
 - **Sis grups** (el cas normal amb 25-30): dos per posició. Dins de cada parella, un grup fa l'exposició
   inicial i l'altre la rèplica; els dos preparen junts.
 
-**El que imprimixes.** Cinc fulls. L'1 (*Qui decideix què es produeix*) i el 2 (full d'observació) són per
+**El que imprimixes.** Cinc fulls. L'1 (*Qui decidix què es produïx*) i el 2 (full d'observació) són per
 a tothom i es poden projectar; el 2 el necessiten en paper. Els fulls 3, 4 i 5 són les targetes: una per
 grup, dues còpies de cada una si fas sis grups.
 
@@ -84,20 +83,20 @@ Tres regles, i només tres:
 
 La moderació la fas tu i **no dius qui té raó**. El cronòmetre, un alumne de fora dels equips.
 
-## El retorn (els 7 minuts que valen la sessió)
+## El retorn (7 minuts)
 
 Tres coses, i en este ordre:
 
 1. **Cap equip ha pogut guanyar en els tres criteris alhora.** El mercat ha defensat eficiència i
-   llibertat i ha hagut de reconéixer l'equitat; la planificació, al revés. **Això és exactament per què
-   totes les economies reals són mixtes**: no per tebiesa, sinó perquè els criteris xoquen.
+   llibertat i ha hagut de reconéixer l'equitat; la planificació, al revés. **Per això totes les economies
+   reals són mixtes**: els criteris xoquen.
 2. **Les tres preguntes es poden respondre amb mecanismes diferents.** Molts hauran acabat dient «que
    construïsca el mercat i que el repartiment el corregisca l'Estat». Fes-los veure que això ja és una
    resposta d'economia mixta, i que l'han construïda ells.
-3. **Positiva i normativa.** «Quin sistema produeix més habitatges» té resposta amb dades. «Quin sistema
+3. **Positiva i normativa.** «Quin sistema produïx més habitatges» té resposta amb dades. «Quin sistema
    és millor» no: depén de quant pesa per a tu cada criteri. Que se n'emporten esta frontera.
 
-Si el debat se te'n va cap a la política de partit —i se n'anirà—, no el pares en sec: recull-ho ací.
+Si el debat se'n va cap a la política de partit, no el pares en sec: porta'l cap a esta idea.
 
 ## Rúbrica
 
@@ -109,12 +108,12 @@ Si el debat se te'n va cap a la política de partit —i se n'anirà—, no el p
 | Respecte del rol | Es despenja de la posició assignada | Defensa la posició | La defensa i, al full, sap dir on no hi està d'acord i per què |
 
 Es pot valorar com a **exposició oral i debat**; l'observació d'aula és de
-treball cooperatiu: mira també qui fa funcionar el grup sense parlar —la guàrdia de les dades i
-l'anotació—.
+treball cooperatiu: mira també qui fa funcionar el grup sense parlar (la guàrdia de les dades i
+l'anotació).
 
 ## On enllaça
 
-- **Producte de la situació** «Qui decidix què es produïx?»: el full d'observació omplit **és el borrador**
+- **Producte de la situació** «Qui decidix què es produïx?»: el full d'observació omplit **és l'esborrany**
   de l'informe comparat. Que no el perden.
 - **Qüestionari de «Qui decidix què es produïx?»**: les preguntes **7** (comparar els tres sistemes amb els tres criteris),
   **8** (economia mixta) i **9** (funcions del sector públic) es contesten soles després d'este debat.
@@ -126,7 +125,7 @@ l'anotació—.
   triar un instrument i defensar-lo. Si diuen «una miqueta de cada», pregunta'ls quant, de què i qui ho
   paga.
 - **L'equip B fa riure algú.** Talla-ho de seguida i recorda dos fets de la unitat: places escolars i
-  trasplantaments es reparteixen per necessitat i ningú proposa subhastar-los.
+  trasplantaments es repartixen per necessitat i ningú proposa subhastar-los.
 - **L'equip A s'encalla en «és que no es pot fer res».** Recorda'ls que la seua posició sí que té
   proposta: ajudes a la renda i més permisos per a construir.
 - **Ningú pregunta qui paga.** Si en vint minuts no ha eixit, ho preguntes tu: és la pregunta que obri

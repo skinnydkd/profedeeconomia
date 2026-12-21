@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud01-questionari
-title: "Solucionario — Cuestionario de la unidad 1"
+title: "Solucionario: cuestionario de la unidad 1"
 tipo: solucionario
 lang: es
 estado: publicado
@@ -15,8 +15,9 @@ comportamiento.
 
 > **Ojo con la secuencia:** los agentes económicos y el flujo circular se trabajan en la SA 2 («De dónde sale lo que consumimos»). Aquí entran de forma anticipada. Si la prueba escrita se hace con esa situación no hay problema; si el cuestionario se hace antes, hay que haberlos explicado o quitar el bloque C (preguntas 9-11, 25 y 26).
 >
-> La economía del comportamiento, el análisis marginal y los incentivos **no** están en el capítulo 01 del libro web:
-> provienen de un cuestionario de otros cursos.
+> La economía del comportamiento, el análisis marginal y los incentivos **no** están en el capítulo 1 del libro web:
+> provienen de un cuestionario de otros cursos. (El capítulo 3 sí tiene un apartado breve, «El consumidor no
+> siempre es racional».)
 
 > **No lo compartáis con el alumnado.** Contiene el solucionario.
 
@@ -47,7 +48,7 @@ alrededor de eso y sin ello no puedes hacer cosas básicas (estudiar, hacer trá
 
 **4** No, en sentido estricto: sin móvil **no corre peligro la vida**, que es lo que define una necesidad
 primaria. Respuesta excelente: matiza que la frontera se mueve con la época (tener uno se acerca a básico para
-estudiar o hacer trámites), pero que **un móvil de última generación** es claramente secundaria.
+estudiar o hacer trámites), pero que **un móvil de última generación** es claramente una necesidad secundaria.
 *Error que cazar:* responder con opinión («yo no podría vivir sin él») en lugar de la definición, que es lo que pide
 el enunciado.
 

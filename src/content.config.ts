@@ -175,6 +175,8 @@ const situaciones = defineCollection({
         }),
       )
       .default([]),
+    /** Id of the guía (guias-sa `material`) that is the teacher guide of the whole situación, e.g. `sa01-guia-docente`. */
+    guia_docente: z.string().optional(),
     piezas: z.array(z.object({ href: z.string(), label: z.string() })).default([]),
     lang: z.enum(LANGS).default('es'),
     estado: z.enum(ESTADOS),
@@ -186,7 +188,7 @@ const guiasSa = defineCollection({
   loader: glob({ pattern: 'asignaturas/*/situaciones/guias/*.md', base: './src/content' }),
   schema: z.object({
     asignatura: z.enum(ASIGNATURA_SLUGS),
-    /** Id of the material (in the situación's `materiales`) this guide belongs to. */
+    /** Id of the material (in the situación's `materiales`, or its `guia_docente`) this guide belongs to. */
     material: z.string(),
     title: z.string(),
     tipo: z.enum(['guia', 'solucionario']),

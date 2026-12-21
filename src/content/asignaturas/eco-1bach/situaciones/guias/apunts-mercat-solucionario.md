@@ -25,7 +25,7 @@ Si algún grupo va sobrado, la ampliación natural es **el impuesto por unidad**
 el mejor ejemplo de desplazamiento de la oferta.
 
 **Un dato que hay que repasar cada curso:** el **salario mínimo interprofesional** (en los apuntes está el
-de 2026, 1.221 € en 14 pagas, RD 126/2026). El resto de los números son inventados y elegidos para que salgan
+de 2026, 1.221 € en 14 pagas, RD 126/2026, y el de 2027, 1.286 €, RD 1013/2026). El resto de los números son inventados y elegidos para que salgan
 redondos.
 
 ---
@@ -104,11 +104,11 @@ el que más cuesta; no la encajes en una sesión para ganar tiempo.
 | 3. Sube el gasóleo | | ✔ | izquierda | ↑ | ↓ |
 | 4. Baja el precio del brócoli | ✔ | | izquierda | ↓ | ↓ |
 | 5. Máquina que limpia el doble | | ✔ | derecha | ↓ | ↑ |
-| 6. **La cooperativa sube el precio de 4 € a 5 €** | **ninguna** | **ninguna** | — | — | — |
+| 6. **La cooperativa sube el precio de 4 € a 5 €** | **ninguna** | **ninguna** | (|) | — |
 | 7. Se prevé que estará más cara | ✔ | | derecha | ↑ | ↑ |
 | 8. Abren dos cooperativas más | | ✔ | derecha | ↓ | ↑ |
 
-El **6 es la trampa**, y la que más se falla. Cambiar el precio del bien no desplaza nada: mueve **sobre**
+El **6 es la trampa**, y el que más se falla. Cambiar el precio del bien no desplaza ninguna curva: nos movemos **sobre**
 la curva. A 5 € sobrarían 30 docenas y el precio volvería a bajar hacia 4 €.
 
 **Con números.** 120 − 10P = 20P − 30 → 150 = 30P → **P\* = 5 €** y **Q\* = 70 docenas**.
@@ -177,7 +177,7 @@ Comprobación: 20 · 5 − 30 = 70 ✔ El precio sube 1 € (+25 %) y la cantida
 - **c)** Con el mínimo de 6 €: Q<sub>d</sub> = 60 y Q<sub>s</sub> = 120 → **sobran 60**. Se venden
   **60 docenas**, también menos que las 80 del equilibrio.
 - **d)** Un **precio máximo** solo tiene efecto si se pone **por debajo** del equilibrio; un **precio mínimo**,
-  solo si se pone **por encima**. Si no, la norma existe pero no muerde.
+  solo si se pone **por encima**. Si no, la norma existe pero no tiene ningún efecto.
 - **e)** **No cambiaría nada.** 7 € está por encima de los 4 € de equilibrio. Es el apartado que separa a quien ha
   entendido la regla de quien ha memorizado «tope → escasez».
 
@@ -201,7 +201,7 @@ Comprobación: 20 · 5 − 30 = 70 ✔ El precio sube 1 € (+25 %) y la cantida
 - **Mercado B · aceite de oliva.** Se ha movido la **oferta hacia la izquierda**: **P ↑ y Q ↓**. Titular:
   sequía, helada, subida del coste de la energía.
 
-Lo que se corrige aquí **no es el titular, es la coherencia**: si han dicho «demanda a la derecha», el
+Aquí no se corrige el titular sino **la coherencia**: si han dicho «demanda a la derecha», el
 titular tiene que hablar de los **compradores**. El error frecuente es escribir «sube el precio del aceite» como
 causa, cuando es el resultado.
 
@@ -214,12 +214,12 @@ causa, cuando es el resultado.
 - **Rellenarán la tabla del ejercicio 5 con la calculadora y no entenderán el resultado.** Un −0,5 no es
   una respuesta: la respuesta es «si el precio sube un 10 %, la cantidad baja un 5 %». Exige la frase
   siempre, no solo el número.
-- **Confundirán pendiente y elasticidad.** Es el error número uno y vuelve en «¿Por qué hay cuatro eléctricas y treinta panaderías?». La vacuna es la tabla del
+- **Confundirán pendiente y elasticidad.** Es el error más frecuente y vuelve a salir en «¿Por qué hay cuatro eléctricas y treinta panaderías?». Para evitarlo, la tabla del
   ejercicio 5: misma recta, cuatro elasticidades distintas. Que las calculen ellos.
 - **Olvidarán que se vende la menor de las dos cantidades.** Aparece en el ejercicio 2e y en el 9a. Una sola
   frase: *el mercado no puede vender lo que no existe ni comprar lo que nadie quiere.*
-- **Se comerán el paso 5 del equilibrio.** La comprobación en la otra ecuación es lo que los salva de
-  entregar un disparate, y cuesta diez segundos.
+- **Se saltarán el paso 5 del equilibrio.** La comprobación en la otra ecuación evita entregar
+  un disparate, y cuesta diez segundos.
 - **En el ejercicio 3 marcarán una curva en el caso 6.** Deja que lo hagan y corrígelo en común: es el
   momento en que se entiende la diferencia entre moverse por la curva y mover la curva.
 

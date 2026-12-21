@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud02-exercicis-mercat
-title: "Solucionario — El mercado: oferta y demanda"
+title: "Solucionario: el mercado, la oferta y la demanda"
 tipo: solucionario
 lang: es
 estado: publicado
@@ -10,22 +10,21 @@ estado: publicado
 **Economía y Emprendimiento · 4.º de ESO · UD2**
 
 **Dossier único** (apuntes + anexo + los diez ejercicios), que es el que se reparte:
-`apunts-mercat.pdf`
-— **7 caras**: 4 de apuntes y anexo, 3 de ejercicios. Se contesta sobre la misma hoja.
+`apunts-mercat.pdf`, 7 caras: 4 de apuntes y anexo, 3 de ejercicios. Se contesta sobre la misma hoja.
 
 Si algún año solo quieres repartir los ejercicios 1-6, la hoja suelta sigue aquí:
-`ud02-exercicis-mercat.pdf` — **2 caras**.
+`ud02-exercicis-mercat.pdf` (2 caras).
 
 Los apuntes van del concepto de mercado a los precios intervenidos: demanda con movimiento y desplazamiento,
 oferta, equilibrio con los excesos marcados en la gráfica, los cuatro casos, precios máximos y mínimos con
 gráfica propia, límites del modelo y un **anexo** sobre los tipos de mercado según la competencia.
-Todo el dossier sigue el **capítulo 03 del libro web de 4.º** (mercados, oferta, demanda y
-competencia): mismo ejemplo de las sudaderas, mismos factores de desplazamiento y los mismos
+Todo el dossier sigue el **capítulo 3 del libro web de 4.º** («Los mercados: oferta, demanda y
+competencia»): mismo ejemplo de las sudaderas, mismos factores de desplazamiento y los mismos
 cuatro pasos para leer una noticia.
 
-> **Anexo (caras 3-4).** Los tipos de mercado según la competencia, como al final del capítulo 03 del
-> libro. Abre diciendo lo que el modelo se había callado: todo el dibujo de las dos curvas supone
-> **competencia perfecta** —muchos vendedores, producto idéntico, entrada libre— y por eso los vendedores
+> **Anexo (caras 3-4).** Los tipos de mercado según la competencia, como al final del capítulo 3 del
+> libro. Empieza por lo que el modelo no decía: todo el dibujo de las dos curvas supone
+> **competencia perfecta** (muchos vendedores, producto idéntico, entrada libre) y por eso los vendedores
 > son **precio-aceptantes**. Cuando eso falla aparece el **poder de mercado** y el precio ya no sale del
 > encuentro. Después, la tabla de las cuatro estructuras, una caja para monopolística, oligopolio y
 > monopolio, y la CNMC con el cártel de los pañales (128,8 M€, 2016).
@@ -35,9 +34,8 @@ cuatro pasos para leer una noticia.
 
 > **No lo compartáis con el alumnado.** Contiene el solucionario.
 
-**Puntuación orientativa (sobre 10).** Si se hacen los diez: 1 → 1,5 · 2 → 1 · 3 → 1 · 4 → 1 ·
-5 → 0,5 · 6 → 0,5 · 7 → 1 · 8 → 1,5 · 9 → 1 · 10 → 1. Si solo se hacen los seis primeros, vale
-la antigua: 1 → 2,5 · 2 → 2 · 3 → 2,5 · 4 → 1,5 · 5 → 1 · 6 → 0,5.
+**Puntuación orientativa (sobre 10).** Si se hacen los diez: 1 → 1,5 · 2 → 1 · 3 → 1,5 · 4 → 1 ·
+5 → 0,5 · 6 → 0,5 · 7 → 1,5 · 8 → 1,5 · 9 → 1 · 10 → 1. Si solo se hacen los seis primeros: 1 → 2,5 · 2 → 2 · 3 → 2,5 · 4 → 1,5 · 5 → 1 · 6 → 0,5.
 
 ---
 
@@ -76,8 +74,8 @@ bocadillos no existen).
 | 7 | Corre la voz de que subirán de precio | **Demanda** | **Derecha** (expectativas) |
 | 8 | El bar sube el precio de 2,00 € a 2,50 € | **Ninguna** | Movimiento **a lo largo** de las curvas |
 
-El 8 es el que decide el ejercicio: **el precio del propio bien no desplaza nada**. Si alguien ha marcado
-«demanda, izquierda», es exactamente el error del apartado 5.1 de los apuntes.
+El 8 es la clave del ejercicio: **el precio del propio bien no desplaza ninguna curva**. Si alguien ha marcado
+«demanda, izquierda», comete el error del apartado 5.1 de los apuntes.
 
 ## 3 · Seis titulares
 
@@ -97,7 +95,7 @@ El quinto es el más fino: la marca blanca es un **bien inferior**, y cuando la 
 
 a) Con un **precio máximo de 1,00 €**: se demandan 120 y se ofrecen 40 → se venden **40** y **80
 personas se quedan sin**. En equilibrio se vendían 80: el tope **reduce a la mitad** los
-bocadillos que llegan al alumnado. Es lo mismo que pasa con las sudaderas en los apuntes.
+bocadillos que llegan al alumnado. Pasa lo mismo con las sudaderas en los apuntes.
 
 b) Con un **precio máximo de 2,50 €** no pasa **nada**: está **por encima** del equilibrio (2,00 €) y el
 mercado sigue vaciándose a 2,00 € con 80 bocadillos.
@@ -176,7 +174,7 @@ moda, un carril bici nuevo. Lo que no vale es «han subido de precio porque las 
 sequía que se comió la cosecha de aceituna de 2022-2023 (apartado 5 de los apuntes), una helada, un
 encarecimiento de la energía.
 
-Las dos gráficas suben el precio, y aquí es donde se ve si lo han entendido: **lo que las distingue es la
+En las dos gráficas sube el precio, y aquí se ve si lo han entendido: **lo que las distingue es la
 cantidad**. Si no saben decir por qué en una sube y en la otra baja, vuelven al apartado 5.
 
 ## Cómo llevar la sesión
@@ -185,7 +183,7 @@ El dossier da para **tres sesiones**: la primera, apartados 1 a 4 de los apuntes
 la segunda, apartados 5 y 6 y ejercicios 2, 3 y 8; la tercera, el apartado 6 a fondo y los ejercicios 4, 9
 y 10. El 5 y el 6 se pueden dejar para casa, y el anexo es lectura o una cuarta sesión corta.
 
-Los ejercicios **7 a 10 son los de dibujar**, y es donde se ve de verdad quién ha entendido el modelo. Conviene
+Los ejercicios **7 a 10 son los de dibujar**, y es donde se ve quién ha entendido el modelo. Conviene
 hacer uno juntos en la pizarra antes de soltarlos: el 7 proyectado, con un voluntario marcando
 el equilibrio.
 

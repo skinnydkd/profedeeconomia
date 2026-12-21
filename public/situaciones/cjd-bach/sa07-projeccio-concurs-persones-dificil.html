@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuándo una empresa es una persona · concurso difícil: ¿quién es persona? — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm}
+.opts div{border:2px solid var(--cjd);border-radius:6px;background:var(--cjd-soft);padding:3mm 4mm;font-size:15pt;line-height:1.3}
+.opts div b{font-family:var(--font-serif);font-size:19pt;color:var(--cjd-ink);margin-right:3mm}
+.opts div.ok{background:var(--cjd);color:#fff;border-color:var(--cjd)}.opts div.ok b{color:#fff}
+.opts div.no{opacity:.35}
+.why{font-size:16pt;line-height:1.4;margin-top:5mm;border-left:4px solid var(--color-mustard);padding-left:4mm}
+.n{font-family:var(--font-serif);color:var(--color-terra-deep)}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>Concurso difícil «¿Quién es persona?» · 40 min</h1>
+  <ol class="guide">
+    <li><strong>Por qué esta versión.</strong> La primera se acertó casi entera: preguntas directas, 2-3 opciones. Esta lleva <strong>cuatro opciones</strong>, casos con fechas y cifras, y una ronda de «encuentra la falsa».</li>
+    <li><strong>Mecánica.</strong> Equipos de 3 o 4, una hoja de cuaderno por equipo, <strong>solo la letra en grande</strong>. 30 segundos por pregunta, a la de tres todos levantan la hoja. <strong>1 punto</strong> por acierto.</li>
+    <li><strong>Punto extra.</strong> Antes de pasar a la respuesta, pide a un equipo que haya acertado que explique <strong>por qué</strong>: si lo hace bien, <strong>+1</strong>. Si un equipo falla, quien lo explique correctamente <strong>le puede robar el punto</strong>.</li>
+    <li><strong>Rondas.</strong> 1 · edad y capacidad · 2 · haz la cuenta · 3 · cuándo nace y quién responde · 4 · encuentra la falsa. 20 preguntas, cada una con la respuesta detrás.</li>
+    <li><strong>Reto final (10').</strong> Un caso de tres pasos que apuntan en el cuaderno (diapositivas finales). El equipo que lo tenga todo, <strong>3 puntos</strong>.</li>
+  </ol>
+  <p class="note">Las preguntas de «haz la cuenta» piden papel rayado: que hagan los números en el cuaderno antes de elegir. Las cifras del reto final: 3.000 + 2.280 = 5.280 €.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · concurso difícil</p>
+  <h1>¿Quién es persona? Versión difícil</h1>
+  <p class="q">Concurso por equipos</p>
+  <ul class="steps">
+    <li>Equipos de 3 o 4. Una hoja de cuaderno con el nombre del equipo.</li>
+    <li>Cada pregunta tiene <strong>cuatro opciones</strong>: escribid solo la letra, en grande. Tenéis 30 segundos.</li>
+    <li>A la de tres, levantad todos la hoja. <strong>1 punto</strong> por acierto.</li>
+    <li>Si explicáis bien el <strong>porqué</strong>, <strong>+1</strong>. Y si otro equipo falla, podéis robarle el punto.</li>
+    <li>Ojo: algunas preguntas piden hacer una <strong>cuenta</strong> antes de elegir.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · concurso difícil</p>
+  <h1>Ronda 1 · Edad y capacidad</h1>
+  <p class="big">5 preguntas. Cuatro opciones cada una.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 1</p>
+  <h1><span class="n">1.</span> Aina tiene <strong>17 años</strong> y está <strong>emancipada</strong>. Quiere pedir un préstamo de 6.000 € para un coche.</h1>
+  <div class="opts"><div><b>A</b>Sí, ella sola</div><div><b>B</b>Necesita el permiso de los padres</div><div><b>C</b>No, tiene que esperar a los 21 años</div><div><b>D</b>No: los préstamos solo los puede pedir un juez</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 1 · respuesta</p>
+  <h1><span class="n">1.</span> Aina tiene <strong>17 años</strong> y está <strong>emancipada</strong>. Quiere pedir un préstamo de 6.000 € para un coche.</h1>
+  <div class="opts"><div class="no"><b>A</b>Sí, ella sola</div><div class="ok"><b>B</b>Necesita el permiso de los padres</div><div class="no"><b>C</b>No, tiene que esperar a los 21 años</div><div class="no"><b>D</b>No: los préstamos solo los puede pedir un juez</div></div>
+  <p class="why">Emancipada, vive como una persona mayor de edad, pero hasta los 18 necesita a sus padres para un préstamo.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 2</p>
+  <h1><span class="n">2.</span> Ona tiene <strong>15 años</strong> y ha heredado un piso. ¿Quién lo puede vender?</h1>
+  <div class="opts"><div><b>A</b>Ella, porque es la propietaria</div><div><b>B</b>Ella, con la firma de los padres</div><div><b>C</b>Los padres, con permiso del juez</div><div><b>D</b>Nadie: un menor no lo puede vender nunca</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 2 · respuesta</p>
+  <h1><span class="n">2.</span> Ona tiene <strong>15 años</strong> y ha heredado un piso. ¿Quién lo puede vender?</h1>
+  <div class="opts"><div class="no"><b>A</b>Ella, porque es la propietaria</div><div class="no"><b>B</b>Ella, con la firma de los padres</div><div class="ok"><b>C</b>Los padres, con permiso del juez</div><div class="no"><b>D</b>Nadie: un menor no lo puede vender nunca</div></div>
+  <p class="why">Ona es la propietaria (capacidad jurídica), pero para vender el piso de un menor tienen que actuar los padres y hace falta permiso del juez.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 3</p>
+  <h1><span class="n">3.</span> Un bebé de dos meses hereda una casa. ¿Qué capacidad tiene?</h1>
+  <div class="opts"><div><b>A</b>La jurídica sí, la de obrar no</div><div><b>B</b>Las dos</div><div><b>C</b>Ninguna de las dos hasta los 18</div><div><b>D</b>La de obrar sí, la jurídica no</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 3 · respuesta</p>
+  <h1><span class="n">3.</span> Un bebé de dos meses hereda una casa. ¿Qué capacidad tiene?</h1>
+  <div class="opts"><div class="ok"><b>A</b>La jurídica sí, la de obrar no</div><div class="no"><b>B</b>Las dos</div><div class="no"><b>C</b>Ninguna de las dos hasta los 18</div><div class="no"><b>D</b>La de obrar sí, la jurídica no</div></div>
+  <p class="why">Capacidad jurídica = poder tener (desde que naces). Capacidad de obrar = poder hacerlo tú solo (plena a los 18).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 4</p>
+  <h1><span class="n">4.</span> Marc tiene <strong>14 años</strong>. Quiere hacer testamento y hacerse socio de una asociación de fútbol.</h1>
+  <div class="opts"><div><b>A</b>Las dos cosas, él solo</div><div><b>B</b>El testamento, él solo; la asociación, con el permiso de los padres por escrito</div><div><b>C</b>La asociación, él solo; el testamento, con permiso</div><div><b>D</b>Ninguna de las dos hasta los 18</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 4 · respuesta</p>
+  <h1><span class="n">4.</span> Marc tiene <strong>14 años</strong>. Quiere hacer testamento y hacerse socio de una asociación de fútbol.</h1>
+  <div class="opts"><div class="no"><b>A</b>Las dos cosas, él solo</div><div class="ok"><b>B</b>El testamento, él solo; la asociación, con el permiso de los padres por escrito</div><div class="no"><b>C</b>La asociación, él solo; el testamento, con permiso</div><div class="no"><b>D</b>Ninguna de las dos hasta los 18</div></div>
+  <p class="why">Desde los 14 se puede hacer testamento. Para hacerse socio de una asociación hace falta el permiso de los padres por escrito.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 5</p>
+  <h1><span class="n">5.</span> Lucía tiene <strong>16 años</strong> y quiere trabajar de noche en un bar. Sus padres lo autorizan.</h1>
+  <div class="opts"><div><b>A</b>Sí, con el permiso de los padres</div><div><b>B</b>No: tiene que esperar a los 18</div><div><b>C</b>Sí, porque ya tiene 16 años</div><div><b>D</b>No: con 16 solo puede trabajar de día</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · Edad y capacidad · pregunta 5 · respuesta</p>
+  <h1><span class="n">5.</span> Lucía tiene <strong>16 años</strong> y quiere trabajar de noche en un bar. Sus padres lo autorizan.</h1>
+  <div class="opts"><div class="no"><b>A</b>Sí, con el permiso de los padres</div><div class="no"><b>B</b>No: tiene que esperar a los 18</div><div class="no"><b>C</b>Sí, porque ya tiene 16 años</div><div class="ok"><b>D</b>No: con 16 solo puede trabajar de día</div></div>
+  <p class="why">Con 16 años se puede trabajar con permiso de los padres, pero de día y sin horas extra.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · concurso difícil</p>
+  <h1>Ronda 2 · Haz la cuenta</h1>
+  <p class="big">5 preguntas. Cuatro opciones cada una.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 1</p>
+  <h1><span class="n">1.</span> Marta es <strong>autónoma</strong>. La floristería cierra debiendo 15.000 €, y lo que queda en la tienda vale 6.000 €. ¿Cuánto paga de su bolsillo?</h1>
+  <div class="opts"><div><b>A</b>0 €</div><div><b>B</b>6.000 €</div><div><b>C</b>9.000 €</div><div><b>D</b>15.000 €</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 1 · respuesta</p>
+  <h1><span class="n">1.</span> Marta es <strong>autónoma</strong>. La floristería cierra debiendo 15.000 €, y lo que queda en la tienda vale 6.000 €. ¿Cuánto paga de su bolsillo?</h1>
+  <div class="opts"><div class="no"><b>A</b>0 €</div><div class="no"><b>B</b>6.000 €</div><div class="ok"><b>C</b>9.000 €</div><div class="no"><b>D</b>15.000 €</div></div>
+  <p class="why">15.000 − 6.000 = 9.000 €. El autónomo responde con todo lo que tiene y tendrá.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 2</p>
+  <h1><span class="n">2.</span> Una <strong>SL con 3.000 €</strong> de capital cierra debiendo 10.000 € a proveedores (ningún aval) y tiene 4.000 €. ¿Cuánto pagan los socios?</h1>
+  <div class="opts"><div><b>A</b>0 €</div><div><b>B</b>3.000 €</div><div><b>C</b>6.000 €</div><div><b>D</b>10.000 €</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 2 · respuesta</p>
+  <h1><span class="n">2.</span> Una <strong>SL con 3.000 €</strong> de capital cierra debiendo 10.000 € a proveedores (ningún aval) y tiene 4.000 €. ¿Cuánto pagan los socios?</h1>
+  <div class="opts"><div class="ok"><b>A</b>0 €</div><div class="no"><b>B</b>3.000 €</div><div class="no"><b>C</b>6.000 €</div><div class="no"><b>D</b>10.000 €</div></div>
+  <p class="why">Con 3.000 € de capital o más, los socios no pagan las deudas. Los proveedores pierden los 6.000 € que faltan.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 3</p>
+  <h1><span class="n">3.</span> Una <strong>SL con 1 €</strong> de capital cierra y faltan 5.000 € para un proveedor. ¿Cuánto se queda sin cobrar?</h1>
+  <div class="opts"><div><b>A</b>0 €</div><div><b>B</b>2.001 €</div><div><b>C</b>2.999 €</div><div><b>D</b>5.000 €</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 3 · respuesta</p>
+  <h1><span class="n">3.</span> Una <strong>SL con 1 €</strong> de capital cierra y faltan 5.000 € para un proveedor. ¿Cuánto se queda sin cobrar?</h1>
+  <div class="opts"><div class="no"><b>A</b>0 €</div><div class="ok"><b>B</b>2.001 €</div><div class="no"><b>C</b>2.999 €</div><div class="no"><b>D</b>5.000 €</div></div>
+  <p class="why">Los socios pagan hasta 3.000 − 1 = 2.999 €. De los 5.000 que faltan, se pierden 5.000 − 2.999 = 2.001 €.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 4</p>
+  <h1><span class="n">4.</span> Una SL cierra sin dinero. El banco le había prestado 5.000 € y <strong>Nil y Rita avalaron</strong> el préstamo. ¿Quién paga al banco?</h1>
+  <div class="opts"><div><b>A</b>La SL</div><div><b>B</b>Nadie: la SL es una persona distinta</div><div><b>C</b>El notario</div><div><b>D</b>Nil y Rita, por el aval</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 4 · respuesta</p>
+  <h1><span class="n">4.</span> Una SL cierra sin dinero. El banco le había prestado 5.000 € y <strong>Nil y Rita avalaron</strong> el préstamo. ¿Quién paga al banco?</h1>
+  <div class="opts"><div class="no"><b>A</b>La SL</div><div class="no"><b>B</b>Nadie: la SL es una persona distinta</div><div class="no"><b>C</b>El notario</div><div class="ok"><b>D</b>Nil y Rita, por el aval</div></div>
+  <p class="why">Avalar es prometer que pagarás tú si la empresa no paga. Ante el banco, la SL no los protege.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 5</p>
+  <h1><span class="n">5.</span> Una <strong>SL</strong> termina el año con 40.000 € de beneficio. Con el Impuesto sobre Sociedades al 25 %, ¿cuánto paga de impuesto?</h1>
+  <div class="opts"><div><b>A</b>4.000 €</div><div><b>B</b>10.000 €</div><div><b>C</b>25.000 €</div><div><b>D</b>40.000 €</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · Haz la cuenta · pregunta 5 · respuesta</p>
+  <h1><span class="n">5.</span> Una <strong>SL</strong> termina el año con 40.000 € de beneficio. Con el Impuesto sobre Sociedades al 25 %, ¿cuánto paga de impuesto?</h1>
+  <div class="opts"><div class="no"><b>A</b>4.000 €</div><div class="ok"><b>B</b>10.000 €</div><div class="no"><b>C</b>25.000 €</div><div class="no"><b>D</b>40.000 €</div></div>
+  <p class="why">40.000 × 25 % = 10.000 €. El IS lo paga la sociedad; si después reparte el beneficio, los socios pagan IRPF.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · concurso difícil</p>
+  <h1>Ronda 3 · Cuándo nace y quién responde</h1>
+  <p class="big">5 preguntas. Cuatro opciones cada una.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 1</p>
+  <h1><span class="n">1.</span> <strong>Helados Penyeta, SL</strong> firma la escritura el 2 de marzo y se inscribe en el Registro el 20 de abril. El 10 de marzo, ¿es persona jurídica?</h1>
+  <div class="opts"><div><b>A</b>Sí, desde la escritura</div><div><b>B</b>Depende del notario</div><div><b>C</b>Sí, desde que tiene NIF</div><div><b>D</b>No, hasta que se inscribe</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 1 · respuesta</p>
+  <h1><span class="n">1.</span> <strong>Helados Penyeta, SL</strong> firma la escritura el 2 de marzo y se inscribe en el Registro el 20 de abril. El 10 de marzo, ¿es persona jurídica?</h1>
+  <div class="opts"><div class="no"><b>A</b>Sí, desde la escritura</div><div class="no"><b>B</b>Depende del notario</div><div class="no"><b>C</b>Sí, desde que tiene NIF</div><div class="ok"><b>D</b>No, hasta que se inscribe</div></div>
+  <p class="why">Una SL nace cuando se inscribe en el Registro Mercantil.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 2</p>
+  <h1><span class="n">2.</span> El 10 de marzo, la administradora de Helados Penyeta encarga una máquina de 4.000 € y firma «Helados Penyeta, SL». ¿Quién responde?</h1>
+  <div class="opts"><div><b>A</b>Quien ha firmado</div><div><b>B</b>La SL</div><div><b>C</b>Nadie</div><div><b>D</b>El notario</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 2 · respuesta</p>
+  <h1><span class="n">2.</span> El 10 de marzo, la administradora de Helados Penyeta encarga una máquina de 4.000 € y firma «Helados Penyeta, SL». ¿Quién responde?</h1>
+  <div class="opts"><div class="ok"><b>A</b>Quien ha firmado</div><div class="no"><b>B</b>La SL</div><div class="no"><b>C</b>Nadie</div><div class="no"><b>D</b>El notario</div></div>
+  <p class="why">Antes de la inscripción, responde quien ha firmado.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 3</p>
+  <h1><span class="n">3.</span> Una <strong>asociación</strong> firma el acta el 1 de octubre y no se inscribe. El 15 de octubre compra material por 500 € y no tiene dinero. ¿Quién paga?</h1>
+  <div class="opts"><div><b>A</b>Nadie</div><div><b>B</b>El registro</div><div><b>C</b>Los promotores, con sus bienes</div><div><b>D</b>El Ayuntamiento</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 3 · respuesta</p>
+  <h1><span class="n">3.</span> Una <strong>asociación</strong> firma el acta el 1 de octubre y no se inscribe. El 15 de octubre compra material por 500 € y no tiene dinero. ¿Quién paga?</h1>
+  <div class="opts"><div class="no"><b>A</b>Nadie</div><div class="no"><b>B</b>El registro</div><div class="ok"><b>C</b>Los promotores, con sus bienes</div><div class="no"><b>D</b>El Ayuntamiento</div></div>
+  <p class="why">Existe desde el acta, pero no está inscrita: responden los promotores.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 4</p>
+  <h1><span class="n">4.</span> Una <strong>fundación</strong> se inscribe el 15 de diciembre. El 1 de diciembre, un patrono firma un contrato en su nombre. ¿Qué pasa?</h1>
+  <div class="opts"><div><b>A</b>Existe y paga la fundación</div><div><b>B</b>No existe y el contrato no vale</div><div><b>C</b>Existe y pagan los socios</div><div><b>D</b>Aún no existe: responde quien ha actuado</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 4 · respuesta</p>
+  <h1><span class="n">4.</span> Una <strong>fundación</strong> se inscribe el 15 de diciembre. El 1 de diciembre, un patrono firma un contrato en su nombre. ¿Qué pasa?</h1>
+  <div class="opts"><div class="no"><b>A</b>Existe y paga la fundación</div><div class="no"><b>B</b>No existe y el contrato no vale</div><div class="no"><b>C</b>Existe y pagan los socios</div><div class="ok"><b>D</b>Aún no existe: responde quien ha actuado</div></div>
+  <p class="why">Una fundación nace cuando se inscribe. Antes, responde quien actúa en su nombre. Y no tiene socios.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 5</p>
+  <h1><span class="n">5.</span> Una asociación termina el año con 2.000 € de sobra. ¿Qué hace con ellos?</h1>
+  <div class="opts"><div><b>A</b>Los gasta en su finalidad</div><div><b>B</b>Los reparte entre los socios</div><div><b>C</b>Se los da a Hacienda</div><div><b>D</b>Se los queda el presidente</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · Cuándo nace y quién responde · pregunta 5 · respuesta</p>
+  <h1><span class="n">5.</span> Una asociación termina el año con 2.000 € de sobra. ¿Qué hace con ellos?</h1>
+  <div class="opts"><div class="ok"><b>A</b>Los gasta en su finalidad</div><div class="no"><b>B</b>Los reparte entre los socios</div><div class="no"><b>C</b>Se los da a Hacienda</div><div class="no"><b>D</b>Se los queda el presidente</div></div>
+  <p class="why">La asociación no tiene ánimo de lucro: lo que sobra se gasta en la finalidad.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · concurso difícil</p>
+  <h1>Ronda 4 · Encuentra la falsa</h1>
+  <p class="big">5 preguntas. Cuatro opciones cada una.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 1</p>
+  <h1><span class="n">1.</span> ¿Cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>Una fundación tiene socios que votan</div><div><b>B</b>Una asociación existe desde el acta</div><div><b>C</b>Un bebé puede heredar un piso</div><div><b>D</b>Una SL nace al inscribirse</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 1 · respuesta</p>
+  <h1><span class="n">1.</span> ¿Cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="ok"><b>A</b>Una fundación tiene socios que votan</div><div class="no"><b>B</b>Una asociación existe desde el acta</div><div class="no"><b>C</b>Un bebé puede heredar un piso</div><div class="no"><b>D</b>Una SL nace al inscribirse</div></div>
+  <p class="why">La fundación no tiene socios: es un patrimonio dirigido por un patronato.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 2</p>
+  <h1><span class="n">2.</span> Sobre una SL con 1 € de capital, ¿cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>Se puede crear así desde 2022</div><div><b>B</b>Si cierra con deudas, los socios pagan hasta 3.000 € entre todos</div><div><b>C</b>Si han avalado un préstamo, el banco se lo puede cobrar</div><div><b>D</b>Los socios nunca pagan nada</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 2 · respuesta</p>
+  <h1><span class="n">2.</span> Sobre una SL con 1 € de capital, ¿cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="no"><b>A</b>Se puede crear así desde 2022</div><div class="no"><b>B</b>Si cierra con deudas, los socios pagan hasta 3.000 € entre todos</div><div class="no"><b>C</b>Si han avalado un préstamo, el banco se lo puede cobrar</div><div class="ok"><b>D</b>Los socios nunca pagan nada</div></div>
+  <p class="why">Si el capital es menor de 3.000 € y cierra con deudas, los socios pagan la diferencia. Y el aval es personal.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 3</p>
+  <h1><span class="n">3.</span> Sobre la edad, ¿cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>La capacidad de obrar es plena a los 18</div><div><b>B</b>Una emancipada de 17 puede vender un piso sola</div><div><b>C</b>Con 14 se puede hacer testamento</div><div><b>D</b>Con 16 se puede trabajar, con permiso</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 3 · respuesta</p>
+  <h1><span class="n">3.</span> Sobre la edad, ¿cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="no"><b>A</b>La capacidad de obrar es plena a los 18</div><div class="ok"><b>B</b>Una emancipada de 17 puede vender un piso sola</div><div class="no"><b>C</b>Con 14 se puede hacer testamento</div><div class="no"><b>D</b>Con 16 se puede trabajar, con permiso</div></div>
+  <p class="why">Hasta los 18 necesita a los padres para vender un piso, también si está emancipada.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 4</p>
+  <h1><span class="n">4.</span> Sobre los impuestos, ¿cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>El IRPF es progresivo</div><div><b>B</b>El IS es un porcentaje fijo</div><div><b>C</b>El autónomo paga Impuesto sobre Sociedades</div><div><b>D</b>Si la SL reparte beneficios, los socios pagan IRPF</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 4 · respuesta</p>
+  <h1><span class="n">4.</span> Sobre los impuestos, ¿cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="no"><b>A</b>El IRPF es progresivo</div><div class="no"><b>B</b>El IS es un porcentaje fijo</div><div class="ok"><b>C</b>El autónomo paga Impuesto sobre Sociedades</div><div class="no"><b>D</b>Si la SL reparte beneficios, los socios pagan IRPF</div></div>
+  <p class="why">El autónomo paga IRPF. El IS lo pagan las sociedades.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 5</p>
+  <h1><span class="n">5.</span> Sobre vender tu parte, ¿cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div><b>A</b>Las acciones de una SA se venden libremente</div><div><b>B</b>En una SL, vender a un desconocido requiere la aprobación de la junta</div><div><b>C</b>El autónomo no tiene partes: traspasa el negocio</div><div><b>D</b>En una cooperativa, vendes tu parte a quien quieras</div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · Encuentra la falsa · pregunta 5 · respuesta</p>
+  <h1><span class="n">5.</span> Sobre vender tu parte, ¿cuál es la <strong>FALSA</strong>?</h1>
+  <div class="opts"><div class="no"><b>A</b>Las acciones de una SA se venden libremente</div><div class="no"><b>B</b>En una SL, vender a un desconocido requiere la aprobación de la junta</div><div class="no"><b>C</b>El autónomo no tiene partes: traspasa el negocio</div><div class="ok"><b>D</b>En una cooperativa, vendes tu parte a quien quieras</div></div>
+  <p class="why">En una cooperativa el socio se va y recupera lo que puso: no vende su parte.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · concurso difícil · reto final</p>
+  <h1>Ressò, SL, cierra: ¿quién paga qué?</h1>
+  <p class="big"><strong>Ressò, SL</strong> tiene <strong>1 €</strong> de capital. Cierra debiendo <strong>2.400 €</strong> a la proveedora de luz y <strong>3.000 €</strong> al banco (préstamo <strong>avalado</strong> por Nil y Rita). Solo tiene <strong>120 €</strong>, que van a la proveedora.</p>
+  <ul class="steps">
+    <li><strong>1.</strong> ¿Cuánto falta por pagar a la proveedora? ¿Cuánto pagan los socios?</li>
+    <li><strong>2.</strong> ¿Quién paga al banco, y por qué?</li>
+    <li><strong>3.</strong> En total, ¿cuánto pagan Nil y Rita de su bolsillo?</li>
+  </ul>
+  <p class="punch">Cinco minutos en el cuaderno. 3 puntos si lo tienen todo.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · concurso difícil · reto final · respuesta</p>
+  <h1>Ressò, SL, cierra: la respuesta</h1>
+  <div class="calc">Proveedora: 2.400 − 120 = <strong>2.280 €</strong> que faltan<br>Los socios responden hasta 3.000 − 1 = 2.999 €: caben dentro, <strong>pagan 2.280 €</strong><br>Banco: la SL no tiene nada, y como Nil y Rita avalaron, <strong>pagan 3.000 €</strong><br>Total: 2.280 + 3.000 = <strong>5.280 €</strong></div>
+  <p class="punch">La SL no los protegió: ante la proveedora, por el euro de capital; ante el banco, por el aval.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · concurso difícil · cierre</p>
+  <h1>Qué nos llevamos</h1>
+  <div class="copy"><b class="k">En el cuaderno</b>Haz la <strong>cuenta</strong> antes de elegir. Una SL con poco capital y con avales no protege tanto como parece. Y una persona, una asociación, una fundación y una sociedad <strong>nacen en momentos distintos</strong>: lo que pasa antes, lo paga quien lo firma.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

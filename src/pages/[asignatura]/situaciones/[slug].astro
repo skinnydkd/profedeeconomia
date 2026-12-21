@@ -4,6 +4,7 @@ import { breadcrumbLd, subjectTitle } from '@/lib/seo';
 import { ASIGNATURAS } from '@/lib/asignaturas';
 import { getCollection } from 'astro:content';
 import { getLocale } from '@/i18n/locale';
+import { localizeAsignatura } from '@/i18n/asignaturas-ca';
 import { pickLocalizedEntry } from '@/i18n/content-locale';
 import { getGuias } from '@/lib/situaciones-sources';
 import {
@@ -13,7 +14,11 @@ import {
   materialPdfHref,
   materialesDePaso,
   materialesSueltos,
+  usoDeMaterial,
+  type PdfMeta,
 } from '@/lib/situaciones';
+import pdfMetaJson from '@/lib/situaciones-pdf-meta.json';
+import MaterialRow from '@components/situaciones/MaterialRow.astro';
 import type { GetStaticPaths } from 'astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 
@@ -29,7 +34,7 @@ export const getStaticPaths = (async () => {
 
 const locale = getLocale(Astro.currentLocale);
 const saEs = Astro.props.sa;
-const a = ASIGNATURAS[saEs.data.asignatura];
+const a = localizeAsignatura(ASIGNATURAS[saEs.data.asignatura], locale);
 const caById = new Map(
   (await getCollection('situaciones'))
     .filter((s) => s.data.estado === 'publicado' && s.data.lang === 'ca')
@@ -44,18 +49,26 @@ const copy = {
     inicio: 'Inicio', seccion: 'Situaciones de aprendizaje', kicker: 'Situación de aprendizaje',
     reto: 'El reto', producto: 'Producto final', rubrica: 'Rúbrica', criterio: 'Criterio',
     niveles: ['Insuficiente', 'Suficiente', 'Notable', 'Excelente'],
-    secuencia: 'Secuencia', sesiones: (n: number) => `${n} sesiones`, sueltos: 'Más materiales',
+    secuencia: 'Secuencia', sesiones: (n: number, p: number) => `${n} sesiones${p ? ` en ${p} pasos` : ''}`, sueltos: 'Más materiales',
     libro: 'En el libro', unidad: 'Unidad', web: 'También en la web',
-    ver: 'Ver', pdf: 'PDF', guia: 'Guía docente', solucionario: 'Solucionario',
-    tipos: { caso: 'Caso', ficha: 'Ficha', dossier: 'Dossier', ejercicios: 'Ejercicios', apuntes: 'Apuntes', resumen: 'Resumen', dinamica: 'Dinámica', concurso: 'Concurso', repaso: 'Repaso', cuestionario: 'Cuestionario', control: 'Control', simulacro: 'Simulacro', examen: 'Examen', otro: 'Otro' },
+    guia: 'Guía docente', solucionario: 'Solucionario',
+    materiales: (n: number) => `${n} ${n === 1 ? 'material' : 'materiales'}`, unidades: (l: string, many: boolean) => `${many ? 'Unidades' : 'Unidad'} ${l}`, y: 'y',
+    rubricaVer: (n: number) => `Rúbrica del producto final (${n} criterios)`, rubricaImprimir: 'Imprimir la rúbrica',
+    vacio: 'Material en preparación', vacioDesc: 'Esta situación todavía no tiene fichas para descargar. La secuencia de arriba, el libro y los enlaces de abajo sirven para prepararla.',
+    guiaSa: 'Guía docente de la situación', guiaSaDesc: 'Sesión a sesión, con las soluciones y los puntos delicados.',
+    tipos: { caso: 'Caso', ficha: 'Ficha', dossier: 'Dosier', ejercicios: 'Ejercicios', apuntes: 'Apuntes', resumen: 'Resumen', dinamica: 'Dinámica', concurso: 'Concurso', repaso: 'Repaso', cuestionario: 'Cuestionario', control: 'Control', simulacro: 'Simulacro', examen: 'Examen', otro: 'Otro' },
   },
   ca: {
     inicio: 'Inici', seccion: "Situacions d'aprenentatge", kicker: "Situació d'aprenentatge",
     reto: 'El repte', producto: 'Producte final', rubrica: 'Rúbrica', criterio: 'Criteri',
     niveles: ['Insuficient', 'Suficient', 'Notable', 'Excel·lent'],
-    secuencia: 'Seqüència', sesiones: (n: number) => `${n} sessions`, sueltos: 'Més materials',
+    secuencia: 'Seqüència', sesiones: (n: number, p: number) => `${n} sessions${p ? ` en ${p} passos` : ''}`, sueltos: 'Més materials',
     libro: 'Al llibre', unidad: 'Unitat', web: 'També al web',
-    ver: 'Veure', pdf: 'PDF', guia: 'Guia docent', solucionario: 'Solucionari',
+    guia: 'Guia docent', solucionario: 'Solucionari',
+    materiales: (n: number) => `${n} ${n === 1 ? 'material' : 'materials'}`, unidades: (l: string, many: boolean) => `${many ? 'Unitats' : 'Unitat'} ${l}`, y: 'i',
+    rubricaVer: (n: number) => `Rúbrica del producte final (${n} criteris)`, rubricaImprimir: 'Imprimir la rúbrica',
+    vacio: 'Material en preparació', vacioDesc: 'Esta situació encara no té fitxes per a descarregar. La seqüència de dalt, el llibre i els enllaços de baix servixen per a preparar-la.',
+    guiaSa: 'Guia docent de la situació', guiaSaDesc: 'Sessió a sessió, amb les solucions i els punts delicats.',
     tipos: { caso: 'Cas', ficha: 'Fitxa', dossier: 'Dossier', ejercicios: 'Exercicis', apuntes: 'Apunts', resumen: 'Resum', dinamica: 'Dinàmica', concurso: 'Concurs', repaso: 'Repàs', cuestionario: 'Qüestionari', control: 'Control', simulacro: 'Simulacre', examen: 'Examen', otro: 'Altre' },
   },
 }[locale];
@@ -73,6 +86,9 @@ for (const m of d.materiales.filter((x) => x.guia)) {
   );
 }
 
+// Teacher guide of the whole situación (optional): link only when the guide exists and is published.
+const guiaSa = d.guia_docente ? (await getGuias(a.slug, d.guia_docente, locale))[0] : undefined;
+
 // Book units this situation draws on.
 const libroAll = await getCollection('libro');
 const libroCaById = new Map(
@@ -88,6 +104,23 @@ const unidades = libroAll
   }));
 
 const sueltos = materialesSueltos(d);
+const pdfMeta = pdfMetaJson as PdfMeta;
+const row = (m: (typeof d.materiales)[number]) => ({
+  titulo: m.titulo,
+  tipo: copy.tipos[m.tipo],
+  uso: usoDeMaterial(a.slug, m, locale, pdfMeta),
+  htmlHref: m.html ? materialHtmlHref(a.slug, m.id, locale) : undefined,
+  pdfHref: m.pdf ? materialPdfHref(a.slug, m.id, locale) : undefined,
+  guias: guiasPorMaterial.get(m.id) ?? [],
+  locale,
+});
+const nums = [...d.unidades_libro].sort((x, y) => x - y);
+const listaUnidades = nums.length > 1 ? `${nums.slice(0, -1).join(', ')} ${copy.y} ${nums.at(-1)}` : String(nums[0] ?? '');
+const resumen = [
+  d.sesiones ? copy.sesiones(d.sesiones, d.secuencia.length) : '',
+  d.materiales.length ? copy.materiales(d.materiales.length) : copy.vacio,
+  nums.length ? copy.unidades(listaUnidades, nums.length > 1) : '',
+].filter(Boolean).join(' · ');
 const breadcrumb = breadcrumbLd(
   [
     { name: copy.inicio, path: '/' },
@@ -114,33 +147,21 @@ const breadcrumb = breadcrumbLd(
 
   <article class="sa container" style={`--subj-ink: var(--color-${a.color}-ink); --subj-soft: var(--color-${a.color}-soft)`}>
     <header class="sa__head">
-      <span class="kicker kicker--sentence">{copy.kicker} {String(d.orden).padStart(2, '0')}{d.sesiones ? ` · ${copy.sesiones(d.sesiones)}` : ''}</span>
+      <span class="kicker kicker--sentence">{copy.kicker} {String(d.orden).padStart(2, '0')}</span>
       <h1>{d.title}</h1>
+      <p class="sa__resumen">{resumen}</p>
     </header>
+
+    {guiaSa && (
+      <aside class="guia-sa" aria-label={copy.guiaSa}>
+        <a class="guia-sa__link" href={`${base}${guiaSlug(guiaSa)}/`}>{copy.guiaSa}</a>
+        <span class="guia-sa__desc">{copy.guiaSaDesc}</span>
+      </aside>
+    )}
 
     <section class="bloque">
       <h2>{copy.reto}</h2>
       <p class="reto">{d.reto}</p>
-    </section>
-
-    <section class="bloque">
-      <h2>{copy.producto}</h2>
-      <p>{d.producto_final}</p>
-      {d.rubrica.length > 0 && (
-        <div class="tabla-scroll">
-          <table class="rubrica">
-            <caption class="sr-only">{copy.rubrica}</caption>
-            <thead>
-              <tr><th scope="col">{copy.criterio}</th>{copy.niveles.map((n) => <th scope="col">{n}</th>)}</tr>
-            </thead>
-            <tbody>
-              {d.rubrica.map((r) => (
-                <tr><th scope="row">{r.criterio}</th>{r.niveles.map((n) => <td>{n}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
     </section>
 
     {d.secuencia.length > 0 && (
@@ -155,17 +176,7 @@ const breadcrumb = breadcrumbLd(
                 <p>{paso.descripcion}</p>
                 {mats.length > 0 && (
                   <ul class="materiales">
-                    {mats.map((m) => (
-                      <li class="material">
-                        <span class="material__titulo">{m.titulo}</span>
-                        <span class="material__tipo">{copy.tipos[m.tipo]}</span>
-                        <span class="material__links">
-                          {m.html && <a href={materialHtmlHref(a.slug, m.id, locale)}>{copy.ver}</a>}
-                          {m.pdf && <a href={materialPdfHref(a.slug, m.id, locale)}>{copy.pdf}</a>}
-                          {(guiasPorMaterial.get(m.id) ?? []).map((g) => <a href={g.href}>{g.label}</a>)}
-                        </span>
-                      </li>
-                    ))}
+                    {mats.map((m) => <MaterialRow {...row(m)} />)}
                   </ul>
                 )}
               </li>
@@ -179,20 +190,42 @@ const breadcrumb = breadcrumbLd(
       <section class="bloque">
         <h2>{copy.sueltos}</h2>
         <ul class="materiales">
-          {sueltos.map((m) => (
-            <li class="material">
-              <span class="material__titulo">{m.titulo}</span>
-              <span class="material__tipo">{copy.tipos[m.tipo]}</span>
-              <span class="material__links">
-                {m.html && <a href={materialHtmlHref(a.slug, m.id, locale)}>{copy.ver}</a>}
-                {m.pdf && <a href={materialPdfHref(a.slug, m.id, locale)}>{copy.pdf}</a>}
-                {(guiasPorMaterial.get(m.id) ?? []).map((g) => <a href={g.href}>{g.label}</a>)}
-              </span>
-            </li>
-          ))}
+          {sueltos.map((m) => <MaterialRow {...row(m)} />)}
         </ul>
       </section>
     )}
+
+    {d.materiales.length === 0 && (
+      <aside class="vacio">
+        <strong>{copy.vacio}</strong>
+        <p>{copy.vacioDesc}</p>
+      </aside>
+    )}
+
+    <section class="bloque">
+      <h2>{copy.producto}</h2>
+      <p>{d.producto_final}</p>
+      {d.rubrica.length > 0 && (
+        <details class="rubrica-plegable">
+        <summary>{copy.rubricaVer(d.rubrica.length)}</summary>
+        <div class="tabla-scroll rubrica-papel">
+          <p class="rubrica-papel__titulo">{copy.rubrica}: {d.title}</p>
+          <table class="rubrica">
+            <caption class="sr-only">{copy.rubrica}</caption>
+            <thead>
+              <tr><th scope="col">{copy.criterio}</th>{copy.niveles.map((n) => <th scope="col">{n}</th>)}</tr>
+            </thead>
+            <tbody>
+              {d.rubrica.map((r) => (
+                <tr><th scope="row">{r.criterio}</th>{r.niveles.map((n) => <td>{n}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="rubrica-imprimir" data-imprimir-rubrica>{copy.rubricaImprimir}</button>
+        </details>
+      )}
+    </section>
 
     {unidades.length > 0 && (
       <section class="bloque">
@@ -214,11 +247,32 @@ const breadcrumb = breadcrumbLd(
   </article>
 </BaseLayout>
 
+<script>
+  // Print only the rubric: a body class scopes the print stylesheet below.
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-imprimir-rubrica]')) {
+    b.addEventListener('click', () => {
+      document.documentElement.classList.add('imprimir-rubrica');
+      window.print();
+    });
+  }
+  window.addEventListener('afterprint', () => document.documentElement.classList.remove('imprimir-rubrica'));
+</script>
+
 <style>
   .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
   .sa { padding-bottom: clamp(3rem, 7vw, 6rem); }
   .sa__head { padding: 1rem 0 0.5rem; }
   .sa__head h1 { max-width: 24ch; margin: 1rem 0 0; color: var(--subj-ink); }
+  .sa__resumen { margin: 0.6rem 0 0; color: var(--color-ink-soft); }
+  .rubrica-plegable { margin-top: 1rem; }
+  .rubrica-plegable summary { cursor: pointer; font-weight: 600; color: var(--color-terra-ink); padding: 0.4rem 0; }
+  .rubrica-plegable summary:hover { text-decoration: underline; }
+  .vacio { margin-top: clamp(2rem, 4vw, 3rem); max-width: 62rem; padding: 1rem 1.2rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 6px; }
+  .vacio p { margin: 0.3rem 0 0; color: var(--color-ink-soft); max-width: 62ch; }
+  .guia-sa { margin-top: 1.5rem; max-width: 62rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; padding: 0.8rem 1.1rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 6px; }
+  .guia-sa__link { color: var(--color-terra-ink); font-weight: 600; text-decoration: none; }
+  .guia-sa__link:hover, .guia-sa__link:focus-visible { text-decoration: underline; }
+  .guia-sa__desc { color: var(--color-ink-soft); font-size: 0.95rem; }
   .bloque { margin-top: clamp(2rem, 4vw, 3rem); max-width: 62rem; }
   .bloque h2 { margin: 0 0 0.6rem; }
   .bloque p { max-width: 62ch; }
@@ -235,11 +289,23 @@ const breadcrumb = breadcrumbLd(
   .paso p { grid-column: 2; margin: 0.3rem 0 0; color: var(--color-ink-soft); }
   .materiales { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
   .paso .materiales { grid-column: 2; }
-  .material { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; padding: 0.6rem 0.9rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 6px; }
-  .material__titulo { font-weight: 600; flex: 1 1 14rem; }
-  .material__tipo { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--color-ink-mute); }
-  .material__links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
-  .material__links a, .enlaces a { color: var(--color-terra-ink); text-decoration: none; font-weight: 600; }
-  .material__links a:hover, .enlaces a:hover { text-decoration: underline; }
+  .enlaces a { color: var(--color-terra-ink); text-decoration: none; font-weight: 600; }
+  .enlaces a:hover { text-decoration: underline; }
+  @media (max-width: 40rem) {
+    .paso { grid-template-columns: minmax(0, 1fr); }
+    .paso::before { grid-row: auto; padding-top: 0; }
+    .paso h3, .paso p, .paso .materiales { grid-column: 1; }
+  }
+  .rubrica-imprimir { margin-top: 0.8rem; padding: 0.4rem 0.8rem; min-height: 2.75rem; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-paper); color: var(--color-terra-ink); font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+  .rubrica-imprimir:hover { background: var(--color-terra-soft); border-color: var(--color-terra-ink); }
+  .rubrica-imprimir:active { transform: translateY(1px); }
+  .rubrica-papel__titulo { display: none; }
+  @media print {
+    :global(html.imprimir-rubrica body *) { visibility: hidden; }
+    :global(html.imprimir-rubrica) .rubrica-papel, :global(html.imprimir-rubrica) .rubrica-papel * { visibility: visible; }
+    :global(html.imprimir-rubrica) .rubrica-papel { position: absolute; top: 0; left: 0; width: 100%; }
+    :global(html.imprimir-rubrica) .rubrica-papel__titulo { display: block; margin: 0; font-weight: 600; font-size: 1.1rem; }
+    .rubrica-imprimir { display: none; }
+  }
   .enlaces { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 </style>

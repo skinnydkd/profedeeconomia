@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA1 · Sesión 1 — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.grid{columns:2;column-gap:10mm;flex:1}
+.beat{display:grid;grid-template-columns:19mm 1fr;gap:3mm;border-top:1px solid var(--color-line-soft);
+  padding-top:2.5mm;margin:0 0 4mm;break-inside:avoid}
+.hh{font-family:var(--font-serif);font-weight:600;font-size:17pt;color:var(--cjd);letter-spacing:-0.02em}
+.beat p{margin:0;font-size:14.5pt;line-height:1.36}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:230mm;margin:0 0 4mm}
+.big strong{color:var(--color-ink)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm 8mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:13pt;border-bottom:1px solid var(--color-line-soft);padding:1.2mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:2mm}
+.note{margin-top:auto;font-size:12pt;color:var(--color-ink-mute)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:15pt;line-height:1.42}
+.ap li{margin:0 0 3.5mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · antes de empezar</p>
+  <h1>El Derecho invisible</h1>
+  <div class="intro2">
+    <div>
+      <h2>La pregunta</h2>
+      <p>Desde que os habéis levantado, habéis cumplido decenas de normas y no habéis leído ninguna.
+      <strong>¿Cuáles son derecho? ¿Quién las ha hecho? ¿Y por qué os obligan, si no las habéis leído?</strong></p>
+      <h2>Las cuatro preguntas de todo el curso</h2>
+      <ol>
+        <li>Qué norma se aplica.</li>
+        <li>Quién la dictó.</li>
+        <li>Qué derecho protege.</li>
+        <li>Qué se puede hacer con ella.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Dónde acabaremos</h2>
+      <p>Un <strong>mapa de las fuentes del derecho de un día cualquiera</strong>: cada acto del día, la norma
+      que lo regula, su rango y quién la dictó. Lo haréis en clase, en las sesiones 7 y 8, con los
+      textos legales abiertos.</p>
+      <h2>Por qué hacemos la actividad de hoy</h2>
+      <p>Hoy <strong>todavía no abrimos ninguna ley</strong>. Primero escribís lo que pensáis ahora, y la hoja se
+      guarda doblada hasta la sesión 9, cuando la compararéis con vuestro mapa.</p>
+      <p>Después, por parejas, clasificáis el día de Aitana. <strong>Lo que no os cuadre es lo que
+      abriremos en el BOE en la sesión 2.</strong></p>
+    </div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · sesión 1</p>
+  <h1>Un martes cualquiera de Aitana, 16 años</h1>
+  <div class="grid">
+    <div class="beat"><div class="hh">7:10</div><p>Suena el despertador. Lo ha puesto ella. Nadie la obliga a levantarse a esta hora. Si se queda en la cama, lo único que pasará es que perderá el autobús.</p></div>
+    <div class="beat"><div class="hh">7:40</div><p>En casa, en la mesa no hay móvil. La regla la puso su madre. Aitana la cumple porque no le apetece discutir a las siete de la mañana.</p></div>
+    <div class="beat"><div class="hh">7:55</div><p>Sube al autobús y pasa la tarjeta por el lector. No ha hablado con nadie, no ha firmado nada y no ha leído nada. Pero desde ese momento tiene derecho a un asiento y a llegar al instituto, y la empresa tiene derecho a cobrarle el billete. Si el conductor la hace bajar a mitad de camino sin motivo, algo se ha roto. El precio del billete tampoco lo decide la empresa por su cuenta.</p></div>
+    <div class="beat"><div class="hh">8:05</div><p>En la panadería de al lado del instituto compra un cruasán y una botella de agua: 2,40 €. El tique dice «IVA incluido». Aitana no ha elegido pagar ese IVA y no sabe adónde va a parar. La panadera tampoco se lo queda.</p></div>
+  </div>
+  <p class="note">Aitana es un personaje inventado.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · sesión 1</p>
+  <h1>Un martes cualquiera de Aitana</h1>
+  <div class="grid">
+    <div class="beat"><div class="hh">8:15</div><p>Entra en el instituto. Tiene clase de Cultura Jurídica porque alguien, en un despacho, decidió qué materias se cursan en 1.º de Bachillerato y cuántas horas. En la entrada hay un cartel con las normas del centro. Nadie de su clase las ha votado.</p></div>
+    <div class="beat"><div class="hh">11:30</div><p>En el patio, un compañero se ha quedado dormido encima de la mesa. Aitana le hace una foto y la sube al grupo de la clase. Hace gracia. El compañero no lo sabe.</p></div>
+    <div class="beat"><div class="hh">14:30</div><p>Come en casa de la abuela. Cuando llega, saluda a todos, y no se levanta de la mesa hasta que se levanta la abuela. Nadie se lo ha dicho nunca.</p></div>
+    <div class="beat"><div class="hh">17:45</div><p>En la cola de la caja del supermercado, un hombre se cuela. Nadie le dice nada, pero todos lo miran mal.</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · sesión 1</p>
+  <h1>Un martes cualquiera de Aitana</h1>
+  <div class="grid">
+    <div class="beat"><div class="hh">18:30</div><p>Ayer una amiga le dejó 10 € para la entrada del cine. No firmaron nada, y la amiga ni se acuerda. Aitana se los devuelve igualmente.</p></div>
+    <div class="beat"><div class="hh">20:00</div><p>En el grupo de WhatsApp de la clase, ayer votaron una norma: quien envíe audios de más de un minuto, fuera del grupo. Votaron a favor 24 de 26.</p></div>
+    <div class="beat"><div class="hh">21:15</div><p>Cena. Puede elegir entre tortilla y la pizza que ha sobrado. Elige la pizza.</p></div>
+    <div class="beat"><div class="hh">22:30</div><p>Aitana se va a dormir. En todo el día no ha leído ninguna ley, no ha pisado ningún juzgado y no ha hablado con ningún abogado.</p></div>
+  </div>
+  <p class="punch">Y todas han funcionado.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 1 · individual · 10 minutos</p>
+  <h1>Cinco líneas</h1>
+  <p class="big">¿Qué cosas del día de Aitana crees que <strong>«son ley»</strong>?</p>
+  <ul class="steps">
+    <li>En una <strong>hoja suelta</strong>, con tu nombre arriba.</li>
+    <li>Cinco líneas. <strong>Sin móvil y sin abrir ninguna ley:</strong> lo que piensas ahora mismo.</li>
+    <li>Dobla la hoja y entrégala. <strong>No se vuelve a abrir hasta la sesión 9.</strong></li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 1 · por parejas · 20 minutos</p>
+  <h1>Cada momento, en una columna</h1>
+  <div class="cols"><div>Norma jurídica</div><div>Norma de casa o social</div><div>Ninguna norma</div></div>
+  <ul class="moments">
+    <li><b>7:10</b>el despertador</li>
+    <li><b>8:15</b>el instituto y las normas del centro</li>
+    <li><b>18:30</b>los 10 € de la amiga</li>
+    <li><b>7:40</b>el móvil en la mesa</li>
+    <li><b>11:30</b>la foto en el grupo de la clase</li>
+    <li><b>20:00</b>la norma del grupo de WhatsApp</li>
+    <li><b>7:55</b>el autobús</li>
+    <li><b>14:30</b>la comida con la abuela</li>
+    <li><b>21:15</b>la cena</li>
+    <li><b>8:05</b>el cruasán y el IVA</li>
+    <li><b>17:45</b>la cola del supermercado</li>
+  </ul>
+  <p class="note">En el cuaderno, las tres columnas. Junto a cada momento, <strong>por qué</strong>, en una línea.
+  Sin móvil. Si no os ponéis de acuerdo, apuntad las dos opciones: también vale.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 1 · toda la clase · 10 minutos</p>
+  <h1>Donde no coincidimos</h1>
+  <p class="big">Decimos <strong>solo</strong> los momentos en los que las parejas han puesto columnas distintas.</p>
+  <p class="big"><strong>Hoy no se resuelve ninguno.</strong> Esa lista es lo que abriremos en el BOE en la
+  sesión 2, y el mapa que haréis en las sesiones 7 y 8 dirá quién tenía razón.</p>
+  <p class="q5">La quinta pregunta, propia de esta SA: <strong>qué momentos del día de Aitana no los
+  regula ninguna norma jurídica</strong>, y qué los regula, entonces.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 1 · apuntes · en el cuaderno · 5 minutos</p>
+  <h1>Apuntes de la sesión 1</h1>
+  <ol class="ap">
+    <li><strong>SA1 · El Derecho invisible.</strong> Qué normas del día son derecho, quién las ha hecho y por qué obligan si no las hemos leído.</li>
+    <li><strong>Norma:</strong> regla que dice cómo debe comportarse alguien.</li>
+    <li><strong>Las cuatro preguntas del curso:</strong> qué norma se aplica · quién la dictó · qué derecho protege · qué se puede hacer con ella.</li>
+    <li><strong>Clasificación provisional:</strong> norma jurídica · norma de casa o social · ninguna norma. Los desacuerdos se resuelven en las sesiones 2 a 4.</li>
+  </ol>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

@@ -5,7 +5,8 @@ import { ASIGNATURAS } from '@/lib/asignaturas';
 import { getCollection, render } from 'astro:content';
 import { getLocale } from '@/i18n/locale';
 import { pickLocalizedEntry } from '@/i18n/content-locale';
-import { situacionSlug, guiaSlug } from '@/lib/situaciones';
+import { situacionSlug, guiaSlug, materialHtmlHref, materialPdfHref } from '@/lib/situaciones';
+import { localizeAsignatura } from '@/i18n/asignaturas-ca';
 import type { GetStaticPaths } from 'astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 
@@ -13,7 +14,7 @@ export const getStaticPaths = (async () => {
   const sas = (await getCollection('situaciones')).filter((s) => s.data.estado === 'publicado' && s.data.lang === 'es');
   const guias = (await getCollection('guias-sa')).filter((g) => g.data.estado === 'publicado' && g.data.lang === 'es');
   const lists = (sa: (typeof sas)[number], g: (typeof guias)[number]) =>
-    g.data.asignatura === sa.data.asignatura && sa.data.materiales.some((m) => m.id === g.data.material);
+    g.data.asignatura === sa.data.asignatura && (sa.data.guia_docente === g.data.material || sa.data.materiales.some((m) => m.id === g.data.material));
   return sas.flatMap((sa) =>
     guias.filter((g) => lists(sa, g)).map((g) => {
       // A guide shared by several SA has one URL per SA: canonical = the SA with the lowest `orden`.
@@ -32,7 +33,7 @@ export const getStaticPaths = (async () => {
 
 const locale = getLocale(Astro.currentLocale);
 const { sa: saEs, guia: guiaEs, canonicalPath } = Astro.props;
-const a = ASIGNATURAS[guiaEs.data.asignatura];
+const a = localizeAsignatura(ASIGNATURAS[guiaEs.data.asignatura], locale);
 const caById = <T extends { id: string; data: { estado: string; lang: string } }>(all: T[]) =>
   new Map(all.filter((e) => e.data.estado === 'publicado' && e.data.lang === 'ca').map((e) => [e.id, e]));
 const saCaById = caById(await getCollection('situaciones'));
@@ -42,13 +43,16 @@ const guia = pickLocalizedEntry(guiaEs, guiaCaById, locale);
 const { Content } = await render(guia);
 
 const copy = {
-  es: { inicio: 'Inicio', seccion: 'Situaciones de aprendizaje' },
-  ca: { inicio: 'Inici', seccion: "Situacions d'aprenentatge" },
+  es: { inicio: 'Inicio', seccion: 'Situaciones de aprendizaje', aviso: 'Solo para el profesorado: incluye las soluciones. No lo compartáis con el alumnado.', ver: 'Ver la ficha en pantalla', pdf: 'Descargar la ficha (PDF)' },
+  ca: { inicio: 'Inici', seccion: "Situacions d'aprenentatge", aviso: "Només per al professorat: inclou les solucions. No ho compartiu amb l'alumnat.", ver: 'Veure la fitxa en pantalla', pdf: 'Descarregar la fitxa (PDF)' },
 }[locale];
 const base = `/${a.slug}/situaciones/${situacionSlug(saEs)}/`;
+const material = sa.data.materiales.find((m) => m.id === guiaEs.data.material);
+// Some imported guides already say it in their first lines: don't say it twice.
+const avisoEnCuerpo = /No (lo|ho) compart/.test(guia.body ?? '');
 ---
 
-<BaseLayout title={subjectTitle(guia.data.title, a)} description={`${sa.data.title}: ${guia.data.title}`} contentLang={guia.data.lang} canonicalPath={canonicalPath} translated={guiaCaById.has(`${guiaEs.id}.ca`)}>
+<BaseLayout title={subjectTitle(guia.data.title, a)} description={`${sa.data.title}: ${guia.data.title}`} contentLang={guia.data.lang} canonicalPath={canonicalPath} translated={guiaCaById.has(`${guiaEs.id}.ca`)} noindex>
   <div class="container">
     <Breadcrumb
       locale={locale}
@@ -63,6 +67,13 @@ const base = `/${a.slug}/situaciones/${situacionSlug(saEs)}/`;
   </div>
   <article class="container guia">
     <h1>{guia.data.title}</h1>
+    {!avisoEnCuerpo && <p class="aviso" role="note">{copy.aviso}</p>}
+    {material && (
+      <p class="ficha">
+        {material.html && <a href={materialHtmlHref(a.slug, material.id, locale)}>{copy.ver}</a>}
+        {material.pdf && <a href={materialPdfHref(a.slug, material.id, locale)}>{copy.pdf}</a>}
+      </p>
+    )}
     <div class="prose"><Content /></div>
   </article>
 </BaseLayout>
@@ -71,5 +82,9 @@ const base = `/${a.slug}/situaciones/${situacionSlug(saEs)}/`;
   .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
   .guia { padding-bottom: clamp(3rem, 7vw, 6rem); }
   .guia h1 { max-width: 28ch; margin: 1rem 0 1.5rem; }
+  .aviso { max-width: 62ch; margin: 0 0 1.5rem; padding: 0.7rem 1rem; border: 1px solid var(--color-terra-ink); border-radius: 6px; background: var(--color-terra-soft); color: var(--color-ink); font-weight: 600; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+  .ficha a { display: inline-block; min-height: 2.75rem; padding: 0.4rem 0.75rem; line-height: 1.9rem; border: 1px solid var(--color-terra-ink); border-radius: 4px; color: var(--color-terra-ink); font-weight: 600; text-decoration: none; }
+  .ficha a:hover { background: var(--color-terra-soft); }
   .prose { max-width: var(--measure-prose, 68ch); }
 </style>

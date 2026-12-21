@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Sesión 4 · debate — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>Sesión 4 · el debate (55 min) · puntúa, R2</h1>
+  <ol class="guide">
+    <li><strong>Formato.</strong> Pregunta concreta (sí o no sobre Nadia). Los argumentos y las réplicas <strong>ya están escritos</strong>: el alumnado los <strong>elige, los adapta y los dice</strong>. R2 evalúa el artículo, por qué se aplica a Nadia y la respuesta a la otra parte.</li>
+    <li><strong>Equipos (3').</strong> Sorteo: mitad A (no) y mitad B (sí). Cada mitad forma <strong>4 equipos de 3</strong>, uno por ronda. Dentro del equipo, tres papeles: <strong>argumento</strong>, <strong>artículo</strong> y <strong>réplica</strong>. Así cada alumno habla una vez y puedes puntuarlo. Si sobra alguien, equipos de 4 y dos se reparten la réplica.</li>
+    <li><strong>Explicación (5').</strong> Diapos 3-6: la pregunta, las dos posturas, cómo funciona y las frases para hablar.</li>
+    <li><strong>Preparación (12').</strong> Diapos 7-10, una por ronda, <strong>2 minutos cada una</strong>: el equipo de esa ronda copia su argumento, el artículo y la réplica. Los 4 minutos finales, cada equipo lo pasa a la plantilla (diapo 6) con sus palabras.</li>
+    <li><strong>Debate (18').</strong> Diapos 11-14. Cada ronda, 4 minutos: abre un equipo (argumento + artículo, 1'30"), contesta el otro (1'30"), réplica de cada equipo (30" + 30").</li>
+    <li><strong>Cierre (7').</strong> Diapo 15: votación de verdad (ahora cada uno puede votar lo que piensa) y lo que dice el derecho.</li>
+  </ol>
+  <p class="note"><strong>Aviso R2:</strong> con una intervención por persona, la exigencia completa de la SA2 (DUDH 15, PIDCP 24.3, CDN 7, CE 10.2 y 96.1) la cubre la <strong>ronda 2</strong>, no cada alumno. Por eso, <strong>un 3 en Fundamentación</strong> es para quien cita el artículo de su ronda y dice qué significa para Nadia (anexo de <code>r2-debat.md</code>, revisado el 19-10-2026).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>R2 · la rúbrica, para puntuar en directo</h1>
+  <table class="r">
+    <tr><th>Criterio</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><td>Fundamentación normativa ×2</td><td>No cita ninguna norma</td><td>Norma sin artículo, o el artículo no dice lo que afirma</td><td>Norma y artículo correctos, sin explicar por qué se aplican</td><td>Norma y artículo, y por qué se aplican a este caso</td></tr>
+    <tr><td>Estructura ×1</td><td>Opinión sin estructura</td><td>Afirmación sin apoyo</td><td>Afirmación con apoyo, sin conclusión</td><td>Afirmación, apoyo normativo y conclusión ligada al caso</td></tr>
+    <tr><td>Réplica ×1</td><td>No responde</td><td>Repite su argumento</td><td>Responde de manera genérica</td><td>Responde al argumento concreto y lo rebate con norma</td></tr>
+    <tr><td>Respeto del rol ×1</td><td>Abandona la posición</td><td>La mezcla con la opinión propia</td><td>La mantiene con alguna fuga</td><td>La defiende con rigor, la comparta o no</td></tr>
+  </table>
+  <p class="note">Nota = (suma / 15) × 10. Quien solo hace «argumento» o «artículo» no tiene réplica: se le pone la réplica de su equipo. Fuente: <code>avaluacio/rubriques/r2-debat.md</code>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 2 · sesión 4 · el debate</p>
+  <h1>La pregunta de hoy</h1>
+  <p class="q">«¿Debería España darle ya la nacionalidad española a Nadia?»</p>
+  <p class="big">Ya sabéis el camino normal: <strong>estatuto de apátrida</strong> ahora, y <strong>diez años</strong> de residencia legal para pedir la nacionalidad (sesión 2).
+  Pero el Código Civil tiene también una puerta especial: la <strong>carta de naturaleza</strong>, que el Gobierno puede conceder en casos excepcionales.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 4 · las dos posturas</p>
+  <h1>Dos respuestas, las dos con artículos</h1>
+  <div class="two">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p class="slogan">«Que siga el camino que marca la ley.»</p>
+      <p style="font-size:17pt">Ahora, el estatuto de apátrida. Después de diez años, la nacionalidad. Como todo el mundo.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p class="slogan">«Ya, por la vía excepcional.»</p>
+      <p style="font-size:17pt">Carta de naturaleza ahora: una menor sin ningún país es un caso excepcional.</p></div>
+  </div>
+  <p class="note"><strong>La postura se elige por sorteo.</strong> Defender una postura que no compartes es lo que hace un abogado, y también puntúa.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 4 · cómo funciona</p>
+  <h1>4 rondas, 8 equipos, 3 papeles</h1>
+  <table class="t">
+    <tr><td>Ronda 1</td><td>¿Quién decide quién es español, y cómo?</td><td>4 min</td></tr>
+    <tr><td>Ronda 2</td><td>¿Qué dicen los tratados que España ha firmado?</td><td>4 min</td></tr>
+    <tr><td>Ronda 3</td><td>¿No hay otra solución?</td><td>4 min</td></tr>
+    <tr><td>Ronda 4</td><td>¿Y Nadia, ahora mismo?</td><td>4 min</td></tr>
+  </table>
+  <div class="roles">
+    <div><b>1 · Argumento</b>Dice qué piensa el equipo y por qué.</div>
+    <div><b>2 · Artículo</b>Lee la frase de la ley en voz alta y dice <strong>qué significa para Nadia</strong>.</div>
+    <div><b>3 · Réplica</b>Responde a lo que acaba de decir el otro equipo.</div>
+  </div>
+  <p class="note">Cada equipo prepara <strong>solo su ronda</strong>. Los argumentos ya los tenéis escritos: tenéis que entenderlos y decirlos con vuestras palabras.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 4 · las frases para hablar · copiadlas</p>
+  <h1>Plantillas: rellenad los huecos</h1>
+  <div class="frame"><h2>1 · Argumento</h2>
+    Nosotros pensamos que <u></u> porque <u></u>. Por tanto, Nadia <u></u>.</div>
+  <div class="frame"><h2>2 · Artículo</h2>
+    El artículo <u></u> de <u></u> dice: «<u></u>». Esto quiere decir que Nadia <u></u>.</div>
+  <div class="frame"><h2>3 · Réplica</h2>
+    Habéis dicho que <u></u>. Pero el artículo <u></u> dice <u></u>. Por tanto, <u></u>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Preparación · ronda 1 de 4 · 2 minutos para copiar</p>
+  <h1>Ronda 1 · ¿Quién decide quién es español, y cómo?</h1>
+  <div class="two rd">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p>La Constitución dice que la nacionalidad se da <strong>según la ley</strong>. Y la ley, el Código Civil, pide <strong>diez años de residencia legal</strong>. Nadia no los tiene. <strong>Por tanto, todavía no le toca.</strong></p>
+      <div class="cite"><small>Constitución · art. 11.1</small>La nacionalidad española se adquiere, se conserva y se pierde de acuerdo con lo establecido por la ley.</div><div class="cite"><small>Código Civil · art. 22.1 y 22.3</small>[…] se requiere que ésta haya durado diez años. […] la residencia habrá de ser legal […].</div>
+      <p class="reply"><b>Réplica preparada.</b> Si dicen «carta de naturaleza»: el artículo dice «<strong>discrecionalmente</strong>». Es una opción del Gobierno, no un derecho de Nadia.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p>La misma ley tiene una puerta para los casos especiales: la <strong>carta de naturaleza</strong>. Una menor sin ningún país es un caso excepcional. <strong>Por tanto, España puede hacerla española ya.</strong></p>
+      <div class="cite"><small>Código Civil · art. 21.1</small>La nacionalidad española se adquiere por carta de naturaleza, otorgada discrecionalmente mediante Real Decreto, cuando en el interesado concurran <strong>circunstancias excepcionales</strong>.</div>
+      <p class="reply"><b>Réplica preparada.</b> Si dicen «diez años»: ese es el camino normal. El art. 21.1 existe <strong>precisamente</strong> para los casos que no caben en él.</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Preparación · ronda 2 de 4 · 2 minutos para copiar</p>
+  <h1>Ronda 2 · ¿Qué dicen los tratados que España ha firmado?</h1>
+  <div class="two rd">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p>Los tratados dicen que tiene derecho a <strong>una</strong> nacionalidad, pero ninguno dice <strong>qué Estado</strong> debe dársela. Y la Declaración Universal no es un tratado: en España solo sirve para interpretar. <strong>Por tanto, no obligan a España a darle la suya.</strong></p>
+      <div class="cite"><small>Declaración Universal · art. 15.1</small>Toda persona tiene derecho a una nacionalidad.</div><div class="cite"><small>Constitución · art. 10.2</small>Las normas relativas a los derechos fundamentales […] se interpretarán de conformidad con la Declaración Universal […].</div>
+      <p class="reply"><b>Réplica preparada.</b> Si dicen «sobre todo cuando […] apátrida»: la misma frase dice «<strong>de conformidad con su legislación nacional</strong>». Y nuestra ley dice diez años.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p>El Pacto y la Convención sobre los Derechos del Niño dicen que todo niño tiene derecho a <strong>adquirir</strong> una nacionalidad, «sobre todo» si no tiene ninguna. España los ha firmado, y son derecho español. <strong>Por tanto, España tiene que hacer algo ya.</strong></p>
+      <div class="cite"><small>Pacto Derechos Civiles y Políticos · art. 24.3</small>Todo niño tiene derecho a adquirir una nacionalidad.</div><div class="cite"><small>Convención Derechos del Niño · art. 7.2</small>Los Estados Partes velarán por […] estos derechos […] sobre todo cuando el niño resultara de otro modo apátrida.</div><div class="cite"><small>Constitución · art. 96.1</small>Los tratados internacionales […] publicados oficialmente en España, formarán parte del ordenamiento interno.</div>
+      <p class="reply"><b>Réplica preparada.</b> Si dicen «ninguno dice qué Estado»: el art. 7.2 obliga a «<strong>los Estados Partes</strong>», y España es uno. Nadia vive aquí, no en el otro Estado.</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Preparación · ronda 3 de 4 · 2 minutos para copiar</p>
+  <h1>Ronda 3 · ¿No hay otra solución?</h1>
+  <div class="two rd">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p>Sí: el <strong>estatuto de apátrida</strong>. España ya lo reconoce, y le da residencia, trabajo, tarjeta y documento de viaje. Ya no es invisible. <strong>Por tanto, no hace falta hacerla española ahora.</strong></p>
+      <div class="cite"><small>Ley Orgánica 4/2000 · art. 34.1</small>El Ministro del Interior reconocerá la condición de apátrida […].</div><div class="cite"><small>Real decreto 865/2001 · art. 13.1</small>Los apátridas reconocidos tendrán derecho a residir en España y a desarrollar actividades laborales […].</div>
+      <p class="reply"><b>Réplica preparada.</b> Si dicen «diez años es demasiado»: eso es criticar la ley. Si no nos gusta, <strong>se cambia en las Cortes</strong>, pero no nos la podemos saltar.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p>El estatuto <strong>no es la nacionalidad</strong>: sigue sin ningún país. Y para pedirla después tiene que esperar <strong>diez años</strong>, cuando a los refugiados la ley les pide <strong>cinco</strong>. <strong>Por tanto, el estatuto no resuelve el problema.</strong></p>
+      <div class="cite"><small>Código Civil · art. 22.1</small>[…] se requiere que ésta haya durado diez años. Serán suficientes cinco años para los que hayan obtenido la condición de refugiado […].</div>
+      <p class="reply"><b>Réplica preparada.</b> Si dicen «ya tiene el estatuto»: el art. 13 habla de <strong>residir y trabajar</strong>. En ningún sitio dice que sea española.</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Preparación · ronda 4 de 4 · 2 minutos para copiar</p>
+  <h1>Ronda 4 · ¿Y Nadia, ahora mismo?</h1>
+  <div class="two rd">
+    <div class="side"><h2><span class="tag">A</span>NO</h2>
+      <p>Mientras tanto, Nadia ya tiene derechos: como menor extranjera, tiene educación, sanidad y servicios sociales <strong>igual que una menor española</strong>. Su vida no se detiene. <strong>Por tanto, puede seguir el camino normal.</strong></p>
+      <div class="cite"><small>Ley Orgánica 1/1996, del menor · art. 10.3</small>Los menores extranjeros que se encuentren en España tienen derecho a la educación, asistencia sanitaria y servicios y prestaciones sociales básicas, en las mismas condiciones que los menores españoles. […]</div>
+      <p class="reply"><b>Réplica preparada.</b> Si dicen «solo tiene 17 años»: ser menor le da protección ahora mismo (art. 10.3). <strong>No</strong> le da derecho a una nacionalidad concreta.</p></div>
+    <div class="side b"><h2><span class="tag b">B</span>SÍ</h2>
+      <p>Tiene <strong>17 años</strong>. Para la Convención, todavía es una niña, y la Constitución le da la protección de los tratados. Cuando cumpla 18 años, la Convención ya no la protegerá. <strong>Por tanto, hay que actuar ya.</strong></p>
+      <div class="cite"><small>Convención Derechos del Niño · art. 1</small>[…] se entiende por niño todo ser humano menor de dieciocho años de edad […].</div><div class="cite"><small>Constitución · art. 39.4</small>Los niños gozarán de la protección prevista en los acuerdos internacionales que velan por sus derechos.</div>
+      <p class="reply"><b>Réplica preparada.</b> Si dicen «ya tiene sanidad y escuela»: eso no es tener un país. Sin nacionalidad sigue siendo apátrida, y eso es justo lo que la CDN 7.2 quiere evitar «sobre todo».</p></div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Debate · ronda 1 de 4 · en directo</p>
+  <h1>Ronda 1 · ¿Quién decide quién es español, y cómo?</h1>
+  <ul class="live">
+    <li><span>Equipo <strong>A</strong> · argumento y artículo</span><span>1'30"</span></li>
+    <li><span>Equipo <strong>B</strong> · argumento y artículo</span><span>1'30"</span></li>
+    <li><span>Réplica del equipo <strong>A</strong></span><span>30"</span></li>
+    <li><span>Réplica del equipo <strong>B</strong></span><span>30"</span></li>
+  </ul>
+  <p class="note">Réplica: «Habéis dicho que… Pero el artículo… dice… Por tanto…». <strong>Sin artículo, no puntúa.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Debate · ronda 2 de 4 · en directo</p>
+  <h1>Ronda 2 · ¿Qué dicen los tratados que España ha firmado?</h1>
+  <ul class="live">
+    <li><span>Equipo <strong>B</strong> · argumento y artículo</span><span>1'30"</span></li>
+    <li><span>Equipo <strong>A</strong> · argumento y artículo</span><span>1'30"</span></li>
+    <li><span>Réplica del equipo <strong>B</strong></span><span>30"</span></li>
+    <li><span>Réplica del equipo <strong>A</strong></span><span>30"</span></li>
+  </ul>
+  <p class="note">Réplica: «Habéis dicho que… Pero el artículo… dice… Por tanto…». <strong>Sin artículo, no puntúa.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Debate · ronda 3 de 4 · en directo</p>
+  <h1>Ronda 3 · ¿No hay otra solución?</h1>
+  <ul class="live">
+    <li><span>Equipo <strong>A</strong> · argumento y artículo</span><span>1'30"</span></li>
+    <li><span>Equipo <strong>B</strong> · argumento y artículo</span><span>1'30"</span></li>
+    <li><span>Réplica del equipo <strong>A</strong></span><span>30"</span></li>
+    <li><span>Réplica del equipo <strong>B</strong></span><span>30"</span></li>
+  </ul>
+  <p class="note">Réplica: «Habéis dicho que… Pero el artículo… dice… Por tanto…». <strong>Sin artículo, no puntúa.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Debate · ronda 4 de 4 · en directo</p>
+  <h1>Ronda 4 · ¿Y Nadia, ahora mismo?</h1>
+  <ul class="live">
+    <li><span>Equipo <strong>B</strong> · argumento y artículo</span><span>1'30"</span></li>
+    <li><span>Equipo <strong>A</strong> · argumento y artículo</span><span>1'30"</span></li>
+    <li><span>Réplica del equipo <strong>B</strong></span><span>30"</span></li>
+    <li><span>Réplica del equipo <strong>A</strong></span><span>30"</span></li>
+  </ul>
+  <p class="note">Réplica: «Habéis dicho que… Pero el artículo… dice… Por tanto…». <strong>Sin artículo, no puntúa.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 4 · cierre · 7 minutos</p>
+  <h1>Ahora, lo que piensas de verdad</h1>
+  <p class="q" style="font-size:24pt">«¿Debería España darle ya la nacionalidad española a Nadia?»</p>
+  <ul class="steps">
+    <li><strong>Votamos</strong>, ya sin posición asignada. Mano levantada: A o B.</li>
+    <li><strong>Qué dice el derecho:</strong> las dos posturas tienen artículos. La ley da un camino normal (estatuto y diez años) y una puerta excepcional (carta de naturaleza) que <strong>depende del Gobierno</strong>. Si hay que cambiar la ley, ya no es una pregunta jurídica: es <strong>política</strong>, y se decide en las Cortes.</li>
+  </ul>
+  <p class="q5"><strong>Ticket de salida:</strong> ¿qué argumento de la otra parte te ha costado más responder, y qué artículo habrías usado?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

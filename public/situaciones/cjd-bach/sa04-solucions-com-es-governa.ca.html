@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solucions · com es governa Espanya</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.page{padding:7mm 11mm 5mm}
+h1{font-size:14pt;margin:0 0 1.5mm}
+.who{grid-template-columns:1.6fr 1fr 1fr;font-size:10pt;margin:0 0 1.5mm}
+h2.ex{font-size:11pt;margin:2.2mm 0 1mm}
+p.t,li{font-size:9.4pt;line-height:1.4;margin:0 0 1.2mm}
+ol{margin:0 0 1.2mm;padding-left:5mm}
+table.g{width:100%;border-collapse:collapse;font-size:9.4pt;table-layout:fixed;margin:0 0 1.5mm}
+table.g th,table.g td{border:1.1px solid var(--cjd);padding:.8mm 1.8mm;text-align:center;height:7mm}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g td.h{background:var(--cjd-soft);color:var(--cjd);font-weight:600;text-align:left}
+.box{display:block}
+.law{border-left:4px solid var(--color-mustard);background:#f5e5bc;padding:1.6mm 4mm;font-size:9.2pt;line-height:1.45;margin:0 0 1.5mm}
+.lines div{height:6mm}
+
+h2.ex{font-size:10.8pt;margin:1.8mm 0 .8mm}
+p.t,li{font-size:9.2pt;line-height:1.36;margin:0 0 1mm}
+table.g{font-size:8.9pt;margin:0 0 1.2mm}
+table.g td,table.g th{height:5.6mm;padding:.5mm 1.5mm;line-height:1.25}
+table.g td.tl{text-align:left}
+table.tall td{height:6.2mm}
+.law{font-size:9pt;line-height:1.4;margin:0 0 1.2mm;padding:1.3mm 3.5mm}
+.lines div{height:5.8mm}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5mm;margin:0 0 1.5mm}
+.flow div{border:1.2px solid var(--cjd);padding:1.2mm 1.6mm;font-size:8.4pt;line-height:1.3}
+.flow b{display:block;color:var(--cjd);font-size:9pt}
+
+p.th{font-size:9.4pt;line-height:1.46;margin:0 0 1.6mm;text-align:justify;hyphens:auto}
+p.th b{color:var(--cjd)}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Cultura Jurídica i Democràtica · 1r BAT · solucions · no repartir</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Solucions i guia</h1><p class="t"><b>Temps:</b> 3 sessions de 55 min, dues cares per sessió. Projecta les diapositives de cada tema abans que facen els exercicis. <b>Material:</b> 3 fulls a doble cara per alumne.</p><p class="t"><b>1.</b> Corts Generals (legislatiu, Estat) · Ajuntament (municipi) · jutjat social (judicial, Estat) · Generalitat (executiu autonòmic) · Govern (executiu, Estat; les Corts autoritzen alguns tractats) · Govern (executiu, Estat).</p><p class="t"><b>2.</b> 1 F (art. 67) · 2 F, no hi ha mandat imperatiu · 3 F, dos períodes ordinaris (art. 73) · 4 F, és personal i indelegable · 5 F, les orgàniques no es poden delegar en comissió (art. 75) · 6 F, queda la Diputació Permanent (art. 78).</p><h2 class="ex">3</h2><table class="g "><tr><th style="width:18%"></th><th style="width:16.4%">Taronja</th><th style="width:16.4%">Mar</th><th style="width:16.4%">Camp</th><th style="width:16.4%">Riu</th><th style="width:16.4%">Far</th></tr><tr><td class="h">%</td><td class="tl">38 %</td><td class="tl">31 %</td><td class="tl">17 %</td><td class="tl">11 %</td><td class="tl">2 %</td></tr><tr><td class="h">÷ 1</td><td class="tl">38.000</td><td class="tl">31.000</td><td class="tl">17.000</td><td class="tl">11.000</td><td class="tl">fora</td></tr><tr><td class="h">÷ 2</td><td class="tl">19.000</td><td class="tl">15.500</td><td class="tl">8.500</td><td class="tl">5.500</td><td class="tl">fora</td></tr><tr><td class="h">÷ 3</td><td class="tl">12.667</td><td class="tl">10.333</td><td class="tl">5.667</td><td class="tl">3.667</td><td class="tl">fora</td></tr><tr><td class="h">Escons</td><td class="tl">2</td><td class="tl">2</td><td class="tl">1</td><td class="tl">0</td><td class="tl">0</td></tr></table><p class="t"><b>3 a)</b> 0 escons: passa el 3 % però amb 5 escons cal molt més. Opinió argumentada. <b>b)</b> Amb 15 escons en trauria 1: com més escons, més proporcional.</p><p class="t"><b>4 a)</b> A 3, B 1, C 0. <b>b)</b> El Congrés (proporcional). En el Senat el més votat sol acumular 3 dels 4 llocs. És el cas teòric, perquè a la pràctica es poden marcar candidats de partits diferents.</p><p class="t"><b>5 b)</b> 25 dies des del 29 de novembre: 24 de desembre de 2026. Govern en funcions (art. 101).</p><p class="t"><b>6.</b> Ordre de la llista: 5, 1, 3, 6, 4, 2.<br><b>7 a)</b> Sí, majoria simple. <b>b)</b> No: calen 176. <b>c)</b> Ratificar el text inicial per majoria absoluta, o esperar 2 mesos i aprovar-lo per majoria simple. <b>d)</b> No: la iniciativa popular no val en matèria tributària.</p><p class="t"><b>8 a)</b> 1a: 155, no arriba a 176. 2a: 155 sí contra 140 no, investida. <b>b)</b> 155 contra 195: no ix; noves propostes i, si en 2 mesos ningú té la confiança, eleccions. <b>c)</b> 176 vots (B necessita 56 més) i un candidat alternatiu; la poden presentar almenys 35 diputats.</p><p class="t"><b>9.</b> Passaport: Estat, Interior · impost estatal: Estat, Hisenda (cal norma amb rang de llei) · metges: Generalitat, sanitat · fanal: Ajuntament · salari mínim: Estat, Treball (l'aprova el Govern).</p><div class="law"><b>Ex. 5 · Dades de la nit electoral, PROVISIONALS i diferents segons el mitjà. Confirma-les abans de la sessió (web del Ministeri d’Interior o Junta Electoral Central).</b><br>Congrés: PP 132 a 134 · PSOE 116 · Vox 52 · Frente Amplio 10 a 13 (eldiario.es i Demócrata, 29 de novembre). Cap partit arriba a 176 tot sol; PP + Vox els superen.</div></div>
+
+</body>
+</html>

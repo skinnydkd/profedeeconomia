@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud01-que-em-costa-de-veritat
-title: "Guía del profesor — «¿Qué me cuesta de verdad?»"
+title: "Guía del profesor: «¿Qué me cuesta de verdad?»"
 tipo: guia
 lang: es
 estado: publicado
@@ -9,8 +9,8 @@ estado: publicado
 
 **UD1 · Economía y Emprendimiento · 4.º de ESO** · sesión completa de 55 min · trabajo **individual**
 
-Ficha del alumnado: `ud01-que-em-costa-de-veritat.pdf` —
-**4 caras = 2 hojas A4 a doble cara** por alumno. Imprimir a doble cara, borde corto.
+Ficha del alumnado: `ud01-que-em-costa-de-veritat.pdf`:
+4 caras, es decir, 2 hojas A4 a doble cara por alumno. Imprimir a doble cara, borde corto.
 El original editable es `ud01-que-em-costa-de-veritat.html`;
 los saltos de página están forzados y cada cara tiene 10 mm de margen de sobra.
 
@@ -30,9 +30,9 @@ alternativas con el coste de oportunidad calculado»): lo que hagan aquí se ret
 
 ## Cómo llevar la sesión
 
-- Repartir y **no explicar nada**. La primera caja ya dice cómo funciona. Dejadles arrancar solos:
-  la ficha está hecha para eso, y lo que os pregunten los primeros cinco minutos dice mucho.
-- Pasar por las mesas. **Lo que hay que mirar no es si aciertan**, es si escriben frases completas y
+- Repartir y **no explicar nada**: la primera caja ya dice cómo funciona. Déjales arrancar solos.
+  Lo que te pregunten los primeros cinco minutos dice mucho.
+- Pasar por las mesas. Más que si aciertan, mira si escriben frases completas y
   si en la parte 5 rellenan las dos columnas.
 - **Aviso de tiempo a la mitad** (minuto 27): «tendríais que ir por la parte 4». Sin eso, la mitad
   se queda atascada en la 2.
@@ -63,9 +63,9 @@ alternativos. Se corrige con una pregunta al margen, no con una cruz.
 | Conexión a internet | **discutible** | Hoy es condición para estudiar y para hacer trámites: defendible como N |
 | Un teléfono móvil | **discutible** | Tener uno, N defendible; que sea el último modelo, D |
 
-Los tres discutibles son **el meollo del ejercicio**: la pregunta abierta vale más que las doce
-marcas juntas. Puntúa la justificación, no la letra. Respuesta buena = usa un criterio
-(«sin esto no puedo hacer X»), no una preferencia («es que a mí me gusta»).
+Los tres discutibles son el centro del ejercicio: la pregunta abierta vale más que las doce
+marcas juntas. Puntúa la justificación, no la letra. Una respuesta buena usa un criterio
+(«sin esto no puedo hacer X») y no una preferencia («es que a mí me gusta»).
 
 **Parte 3 · Bienes y servicios.**
 
@@ -83,13 +83,13 @@ marcas juntas. Puntúa la justificación, no la letra. Respuesta buena = usa un 
 
 **Parte 4 · Sesenta euros y un sábado.** Cualquier combinación vale si **cumple los dos límites**
 (≤ 60 € y ≤ 6 h). Errores que cazar:
-- Pasarse de las 6 h pero cuadrar el dinero — el más frecuente, porque solo cuentan los euros.
+- Pasarse de las 6 h pero cuadrar el dinero. Es el más frecuente, porque solo cuentan los euros.
 - Sumar mal: hazles repasar, no se lo corrijas.
 - Dejar la b) en blanco. Esa pregunta **es** el coste de oportunidad; si no la contestan, no han hecho
   el ejercicio.
 
 Respuestas esperadas:
-- **c)** No hay una única correcta y esa es la gracia: con 60 € y 6 h, quien elige la playa y el
+- **c)** No hay una única respuesta correcta. Con 60 € y 6 h, quien elige la playa y el
   partido va sobrado de dinero y justo de tiempo; quien elige el videojuego y la camiseta, al revés. Lo que
   se evalúa es que **argumentan con sus propios números**.
 - **d)** Con 200 € la restricción que manda pasa a ser el tiempo: podrían pagarlo todo y seguir
@@ -121,15 +121,15 @@ columna es la importante**: detectar el truco sin saber qué hacer con él no si
 
 **Parte 7 · Vocabulario.** Definiciones de referencia, pero **se valora que estén con sus
 palabras**, no la literalidad:
-- **Escasez** — que no hay para todos ni para todo, y por eso hay que elegir.
-- **Recursos** — lo que tienes para conseguir cosas: dinero, tiempo, materiales, gente, conocimientos.
-- **Necesidad** — aquello que si te falta te causa un problema real.
-- **Bien** — cosa material que puedes tocar y guardar.
-- **Servicio** — acción que alguien hace para ti y que no puedes almacenar.
-- **Coste de oportunidad** — el valor de lo que dejas de hacer por tomar una decisión.
+- **Escasez**: que no hay para todos ni para todo, y por eso hay que elegir.
+- **Recursos**: lo que tienes para conseguir cosas (dinero, tiempo, materiales, gente, conocimientos).
+- **Necesidad**: aquello que, si te falta, te causa un problema real.
+- **Bien**: cosa material que puedes tocar y guardar.
+- **Servicio**: acción que alguien hace para ti y que no puedes almacenar.
+- **Coste de oportunidad**: el valor de lo que dejas de hacer para tomar una decisión.
 
 Un hueco en el vocabulario **no se penaliza igual que una definición errónea**: se les ha dicho que el hueco
-también informa, y es información de evaluación inicial para mí.
+también informa, y es información de evaluación inicial.
 
 ## Nota de uso
 

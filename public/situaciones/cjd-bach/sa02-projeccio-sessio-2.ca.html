@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Sessió 2 — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.law{border-left:4px solid var(--cjd);background:var(--cjd-soft);border-radius:0 6px 6px 0;
+  padding:3mm 6mm;margin:0 0 3mm;font-size:16pt;line-height:1.36;font-family:var(--font-serif)}
+.law small{display:block;font-family:var(--font-sans);font-size:10.5pt;color:var(--cjd-ink);
+  font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 1.2mm}
+.law.es{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.law.es small{color:var(--color-terra-deep)}
+.task{margin-top:auto;border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;
+  padding:3mm 5mm;font-size:14pt;line-height:1.4}
+.task b{color:var(--color-terra-deep)}
+.task ol{margin:1mm 0 0;padding-left:7mm}
+.vote{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:4mm 0}
+.vote div{border:2px solid var(--cjd);border-radius:6px;padding:5mm 3mm;text-align:center;
+  font-size:16pt;font-weight:600;color:var(--cjd-ink);background:var(--cjd-soft)}
+.vote span{display:block;font-family:var(--font-serif);font-size:26pt}
+table.grid{width:100%;border-collapse:collapse;font-size:14pt;line-height:1.28;table-layout:fixed}
+table.grid th,table.grid td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.grid th{background:var(--cjd);color:#fff;font-weight:600;font-size:14.5pt}
+table.grid th.es{background:var(--color-terra)}
+table.grid td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink)}
+table.grid td{height:19mm}
+table.grid td.new{background:var(--color-mustard-soft);outline:3px solid var(--color-mustard);outline-offset:-3px}
+table.grid td.done{color:var(--color-ink-mute);background:var(--color-bg-cream)}
+table.grid.small{font-size:12.5pt}
+table.grid.small td{height:16mm;padding:1.8mm 2.6mm}
+.rac-plan{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:2mm 0 4mm}
+.rac-plan div{border:2px solid var(--cjd);border-radius:6px;padding:3mm;text-align:center;font-size:14pt;
+  font-weight:600;color:var(--cjd-ink);background:var(--cjd-soft)}
+.rac-plan .mid{grid-column:1/3;border-style:dashed;background:var(--color-bg-cream);color:var(--color-ink)}
+.rac-plan small{display:block;font-weight:400;font-size:11.5pt;color:var(--color-ink-soft)}
+.stmt{font-family:var(--font-serif);font-weight:500;font-size:30pt;line-height:1.25;letter-spacing:-0.02em;
+  margin:6mm 0 0;max-width:250mm}
+.answer{margin-top:auto;border-left:5px solid var(--color-mustard);background:var(--color-mustard-soft);
+  padding:4mm 6mm;border-radius:0 6px 6px 0;font-size:16pt;line-height:1.4}
+.answer b{color:var(--color-mustard-deep);font-family:var(--font-serif);font-size:20pt}
+.guide{margin:0;padding-left:7mm;font-size:12pt;line-height:1.4}
+.guide li{margin:0 0 1.6mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.said{display:flex;flex-wrap:wrap;gap:3mm;margin:2mm 0 5mm}
+.said span{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;
+  padding:2.5mm 5mm;font-size:17pt;font-weight:600;color:var(--color-terra-deep)}
+.steps-mix{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3mm 6mm}
+.steps-mix li{border:1px solid var(--color-line);background:var(--color-bg-cream);border-radius:6px;
+  padding:3mm 4mm;font-size:14pt;line-height:1.35}
+.steps-mix b{font-family:var(--font-serif);color:var(--color-terra-deep);font-size:17pt;margin-right:2mm}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm;font-size:13.5pt;line-height:1.35}
+.flow div{border:2px solid var(--cjd);border-radius:6px;padding:2.5mm 4mm;background:var(--color-paper)}
+.flow .top{grid-column:1/3;background:var(--color-terra-soft);border-color:var(--color-terra)}
+.flow .yes{border-color:#2e5e3a;background:#e2efe5}
+.flow .no{border-color:var(--color-terra-deep)}
+.flow b{font-family:var(--font-serif);font-size:16pt;margin-right:2mm}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:2mm;margin:2mm 0 4mm}
+.pyr div{border:2px solid var(--cjd);background:var(--cjd-soft);border-radius:6px;padding:2.5mm 4mm;
+  text-align:center;font-size:14pt;color:var(--cjd-ink);font-weight:600}
+.pyr small{display:block;font-weight:400;color:var(--color-ink-soft);font-size:12pt}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Sessió 2 · Primer, Espanya (55 min)</h1>
+  <ol class="guide">
+    <li><strong>Què vau dir (5').</strong> Diapo 2. A la sessió 1 molts van pensar en la policia, els serveis socials, un advocat… La idea de hui: <strong>tenien més raó que els qui van dir «l'ONU»</strong>. Pregunta oberta: «dilluns a les 9, on va la Nadia?». Recull tres o quatre respostes, sense corregir.</li>
+    <li><strong>Copien la taula (5').</strong> Diapo 3. A la llibreta, a doble pàgina: 4 files i 4 columnes. Hui només s'omplirà la columna <strong>Espanya</strong>; les altres tres, a la sessió 3. <strong>Que la guarden: servix per a les dues sessions.</strong></li>
+    <li><strong>Cinc textos espanyols (5 × 4' = 20').</strong> Cada text té dues diapos: el text amb les preguntes en roig, i la correcció amb la casella nova en groc. Abans de passar a la correcció, pregunta a una parella què ha posat.</li>
+    <li><strong>El camí de la Nadia (10').</strong> Diapo 14: set passos desordenats. En parelles els ordenen a la llibreta (només les lletres). Diapo 15: la solució, amb les dues branques (li diuen que sí / no li contesten).</li>
+    <li><strong>La piràmide (5').</strong> Diapo 16. Enllaç amb la SA1: on va cada norma que hem llegit hui.</li>
+    <li><strong>Tancament (5').</strong> Diapos 17-18: la fila 4 d'Espanya i el tiquet d'eixida.</li>
+  </ol>
+  <p class="note"><strong>La idea que ha de quedar:</strong> a fora (ONU, Estrasburg) només s'hi pot anar <strong>després</strong> d'haver passat per Espanya. Això és la sessió 3.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 2 · sessió 2 · tota la classe · 5 minuts</p>
+  <h1>A la sessió 1, molts vau dir…</h1>
+  <div class="said"><span>la policia</span><span>els serveis socials</span><span>l'ONU</span><span>…</span></div>
+  <p class="big"><strong>Hui mirem què diu la llei espanyola.</strong> Ja us avancem que alguns teníeu més raó del que pensàveu.</p>
+  <p class="q5">Dilluns a les 9 del matí. <strong>On ha d'anar la Nadia primer de tot?</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · ara · 5 minuts</p>
+  <h1>Copia esta taula a la llibreta, a doble pàgina</h1>
+  <table class="grid"><colgroup><col style="width:22%"><col><col><col><col></colgroup><tr><th></th><th class="es">Espanya</th><th class="">ONU</th><th class="">Consell d'Europa</th><th class="">Unió Europea</th></tr><tr><td>1 · Diu que tens dret a una nacionalitat?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>2 · On es pot queixar o demanar ajuda la Nadia?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>3 · El que decidix, obliga?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>4 · Conclusió: què fa pel cas de la Nadia?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+  <p class="note"><strong>Copia la primera columna</strong> (les quatre preguntes) i els quatre títols. Hui omplim <strong>Espanya</strong>; les altres tres, a la sessió 3. <strong>No la perdes.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 1 de 5 · Espanya</p>
+  <h1>La Constitució: qui decidix qui és espanyol?</h1>
+  <div class="law es"><small>Constitució · art. 11.1</small>La nacionalidad española se adquiere, se conserva y se pierde de acuerdo con lo establecido por la ley.</div>
+  <div class="law es"><small>Constitució · art. 96.1</small>Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno. […]</div>
+  <div class="law es"><small>Constitució · art. 39.4</small>Los niños gozarán de la protección prevista en los acuerdos internacionales que velan por sus derechos.</div>
+  <div class="task"><b>Amb la parella, 2 minuts.</b> Este text va a la columna <b>Espanya</b>.<ol><li>La Constitució diu que tens <b>dret</b> a una nacionalitat? O diu que ho decidix una altra norma? Quina?</li><li>La Convenció sobre els Drets de l'Infant (CDN) és un tractat publicat al BOE. Forma part del dret espanyol? Quin article ho diu?</li></ol></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 1 de 5 · correcció</p>
+  <h1>Què heu posat? Comprova la teua taula</h1>
+  <table class="grid small"><colgroup><col style="width:22%"><col><col><col><col></colgroup><tr><th></th><th class="es">Espanya</th><th class="">ONU</th><th class="">Consell d'Europa</th><th class="">Unió Europea</th></tr><tr><td>1 · Diu que tens dret a una nacionalitat?</td><td class="new"><b>No</b>, ho decidix la llei (CE 11.1). Però la CDN hi entra (CE 96.1 i 39.4)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>2 · On es pot queixar o demanar ajuda la Nadia?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>3 · El que decidix, obliga?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>4 · Conclusió: què fa pel cas de la Nadia?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+  <p class="note">En <strong>groc</strong>, el que acabem d'omplir. Si ho tens diferent, corregix-ho.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 2 de 5 · Espanya</p>
+  <h1>L'estatut d'apàtrida: on es demana?</h1>
+  <div class="law es"><small>Llei Orgànica 4/2000, d'estrangeria · art. 34.1</small>El Ministro del Interior reconocerá la condición de apátrida a los extranjeros que manifestando que carecen de nacionalidad reúnen los requisitos previstos en la Convención sobre el Estatuto de Apátridas […].</div>
+  <div class="law es"><small>Reial decret 865/2001 · art. 2.3</small>Cuando se inicie a solicitud del interesado, ésta se dirigirá a la Oficina de Asilo y Refugio y se presentará […] ante cualquiera de las siguientes dependencias: a) Oficinas de Extranjeros. <strong>b) Comisarías de Policía.</strong> c) Oficina de Asilo y Refugio.</div>
+  <div class="task"><b>Amb la parella, 2 minuts.</b> Este text va a la columna <b>Espanya</b>.<ol><li>On pot anar la Nadia a demanar-ho? Algú va dir «la policia» a la sessió 1?</li><li>Qui ho decidix al final?</li></ol></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 2 de 5 · correcció</p>
+  <h1>Què heu posat? Comprova la teua taula</h1>
+  <table class="grid small"><colgroup><col style="width:22%"><col><col><col><col></colgroup><tr><th></th><th class="es">Espanya</th><th class="">ONU</th><th class="">Consell d'Europa</th><th class="">Unió Europea</th></tr><tr><td>1 · Diu que tens dret a una nacionalitat?</td><td class=""><b>No</b>, ho decidix la llei (CE 11.1). Però la CDN hi entra (CE 96.1 i 39.4)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>2 · On es pot queixar o demanar ajuda la Nadia?</td><td class="new"><b>Comissaria</b> de policia o oficina d'estrangeria (RD 865/2001, art. 2.3)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>3 · El que decidix, obliga?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>4 · Conclusió: què fa pel cas de la Nadia?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+  <p class="note">En <strong>groc</strong>, el que acabem d'omplir. Si ho tens diferent, corregix-ho.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 3 de 5 · Espanya</p>
+  <h1>I si li diuen que sí, què guanya?</h1>
+  <div class="law es"><small>Reial decret 865/2001 · art. 13</small>1. Los apátridas reconocidos tendrán derecho a residir en España y a desarrollar actividades laborales, profesionales y mercantiles […].<br>2. La autoridad competente expedirá […] la tarjeta acreditativa del reconocimiento de apátrida […], así como el documento de viaje […].</div>
+  <div class="task"><b>Amb la parella, 2 minuts.</b> Este text va a la columna <b>Espanya</b>.<ol><li>Recordeu els problemes de la Nadia (sessió 1): el contracte d'estiu, el viatge de final de curs. <b>Quins es resolen?</b></li><li>L'estatut d'apàtrida li dona la nacionalitat espanyola? Llig-ho bé.</li></ol></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 3 de 5 · correcció</p>
+  <h1>Què guanya la Nadia amb l'estatut</h1>
+  <ul class="steps">
+    <li><strong>Viure a Espanya legalment</strong> («residir»).</li>
+    <li><strong>Treballar</strong>: el contracte d'estiu, sí.</li>
+    <li>Una <strong>targeta</strong> que acredita qui és, i un <strong>document de viatge</strong>: ja té un paper per a ensenyar.</li>
+    <li><strong>No</strong> li dona la nacionalitat espanyola. Continua sent apàtrida, però ara <strong>consta</strong>.</li>
+  </ul>
+  <p class="note">Això no va a la taula: és el que guanya, no qui ho decidix.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 4 de 5 · Espanya</p>
+  <h1>I mentrestant? Té 17 anys</h1>
+  <div class="law es"><small>Llei Orgànica 1/1996, de protecció jurídica del menor · art. 10.2</small>Para la defensa y garantía de sus derechos el menor puede: a) Solicitar la protección y tutela de la entidad pública competente. b) Poner en conocimiento del <strong>Ministerio Fiscal</strong> las situaciones que considere que atentan contra sus derechos […]. c) Plantear sus quejas ante el <strong>Defensor del Pueblo</strong> […]. d) Solicitar los <strong>recursos sociales</strong> disponibles de las Administraciones públicas. […]</div>
+  <div class="law es"><small>Mateixa llei · art. 10.3</small>Los menores extranjeros que se encuentren en España tienen derecho a la educación, asistencia sanitaria y servicios y prestaciones sociales básicas, en las mismas condiciones que los menores españoles. […]</div>
+  <div class="task"><b>Amb la parella, 2 minuts.</b> Este text va a la columna <b>Espanya</b>.<ol><li>Quines portes té la Nadia per ser menor? Algú va dir «serveis socials»?</li><li>Com a la sessió 1: el <b>Defensor del Poble</b>, pot <b>obligar</b> o només <b>ajudar</b>? (Pista: «supervisar», CE art. 54.)</li></ol></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 4 de 5 · correcció</p>
+  <h1>Què heu posat? Comprova la teua taula</h1>
+  <table class="grid small"><colgroup><col style="width:22%"><col><col><col><col></colgroup><tr><th></th><th class="es">Espanya</th><th class="">ONU</th><th class="">Consell d'Europa</th><th class="">Unió Europea</th></tr><tr><td>1 · Diu que tens dret a una nacionalitat?</td><td class=""><b>No</b>, ho decidix la llei (CE 11.1). Però la CDN hi entra (CE 96.1 i 39.4)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>2 · On es pot queixar o demanar ajuda la Nadia?</td><td class="new"><b>Comissaria</b> o estrangeria (RD 865/2001). <b>Serveis socials</b>, Fiscal, Defensor del Poble (LO 1/1996)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>3 · El que decidix, obliga?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>4 · Conclusió: què fa pel cas de la Nadia?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+  <p class="note">En <strong>groc</strong>, el que acabem d'omplir. Si ho tens diferent, corregix-ho.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 5 de 5 · Espanya</p>
+  <h1>I si no li contesten?</h1>
+  <div class="law es"><small>Reial decret 865/2001 · art. 11.1</small>El Ministro del Interior resolverá en un plazo no superior a <strong>tres meses</strong>. Transcurrido dicho plazo sin que haya recaído resolución expresa […], ésta podrá entenderse <strong>desestimada</strong> […].</div>
+  <div class="law es"><small>Codi civil · art. 22.1 i 22.3</small>1. Para la concesión de la nacionalidad por residencia se requiere que ésta haya durado <strong>diez años</strong>. […]<br>3. En todos los casos, la residencia habrá de ser <strong>legal</strong>, continuada e inmediatamente anterior a la petición. […]</div>
+  <div class="task"><b>Amb la parella, 2 minuts.</b> Este text va a la columna <b>Espanya</b>.<ol><li>Si passen tres mesos i ningú li contesta, què vol dir? I llavors, a qui pot acudir, que sí que obliga?</li><li>Quan podria ser <b>espanyola</b>, la Nadia? Per què li cal primer l'estatut?</li></ol></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · text 5 de 5 · correcció</p>
+  <h1>Què heu posat? Comprova la teua taula</h1>
+  <table class="grid small"><colgroup><col style="width:22%"><col><col><col><col></colgroup><tr><th></th><th class="es">Espanya</th><th class="">ONU</th><th class="">Consell d'Europa</th><th class="">Unió Europea</th></tr><tr><td>1 · Diu que tens dret a una nacionalitat?</td><td class=""><b>No</b>, ho decidix la llei (CE 11.1). Però la CDN hi entra (CE 96.1 i 39.4)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>2 · On es pot queixar o demanar ajuda la Nadia?</td><td class=""><b>Comissaria</b> o estrangeria (RD 865/2001). <b>Serveis socials</b>, Fiscal, Defensor del Poble (LO 1/1996)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>3 · El que decidix, obliga?</td><td class="new"><b>Sí</b>: el Ministeri resol i els <b>tribunals</b> obliguen. El Defensor, no</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>4 · Conclusió: què fa pel cas de la Nadia?</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+  <p class="note">En <strong>groc</strong>, el que acabem d'omplir. Si ho tens diferent, corregix-ho.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · parelles · 5 minuts</p>
+  <h1>El camí de la Nadia: ordena els passos</h1>
+  <ul class="steps-mix">
+    <li><b>A</b>Recorre als tribunals espanyols.</li>
+    <li><b>B</b>Demana l'estatut d'apàtrida en una comissaria de policia.</li>
+    <li><b>C</b>Després de deu anys de residència legal, demana la nacionalitat espanyola.</li>
+    <li><b>D</b>Passen tres mesos i ningú li contesta: s'entén que li diuen que no.</li>
+    <li><b>E</b>Li reconeixen l'estatut: targeta, permís per a treballar i document de viatge.</li>
+    <li><b>F</b>Mentrestant, com que és menor, va als serveis socials i al Defensor del Poble.</li>
+    <li><b>G</b>Si els tribunals espanyols també li diuen que no, se'n va a fora: a l'ONU o a Estrasburg.</li>
+  </ul>
+  <p class="note"><strong>Pista:</strong> el camí té <strong>dues branques</strong>: una si li diuen que sí i una altra si no li contesten. Escriu només les lletres.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · solució · 5 minuts</p>
+  <h1>El camí de la Nadia</h1>
+  <div class="flow">
+    <div class="top"><b>B</b>Demana l'estatut en una comissaria. <b style="margin-left:4mm">+ F</b>Mentrestant: serveis socials i Defensor del Poble.</div>
+    <div class="yes"><b>Si li diuen que sí → E</b>Targeta, treball i document de viatge.</div>
+    <div class="no"><b>Si no li contesten → D</b>Tres mesos de silenci: és un no.</div>
+    <div class="yes"><b>→ C</b>Deu anys de residència legal i demana ser espanyola. <strong>Problema resolt.</strong></div>
+    <div class="no"><b>→ A</b>Tribunals espanyols. <b style="margin-left:2mm">→ G</b>Només si també li diuen que no: <strong>ONU o Estrasburg.</strong></div>
+  </div>
+  <p class="punch">La porta de fora només s'obri quan s'han tancat totes les d'Espanya.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · com a la SA1 · 5 minuts</p>
+  <h1>On va cada norma que hem llegit hui?</h1>
+  <div class="pyr">
+    <div style="width:42%">Constitució<small>arts. 11, 39, 96 · la fan les Corts i la vota el poble</small></div>
+    <div style="width:56%">Tractats publicats al BOE<small>Convenció dels Drets de l'Infant · entren pel 96.1</small></div>
+    <div style="width:70%">Lleis<small>LO 4/2000 d'estrangeria · LO 1/1996 del menor · Codi civil · les fan les Corts</small></div>
+    <div style="width:84%">Reglaments<small>Reial decret 865/2001 · el fa el Govern, per a desplegar la llei</small></div>
+  </div>
+  <p class="note"><strong>Pregunta:</strong> el Reial decret pot dir el contrari que la LO 4/2000? Per què? (Principi de jerarquia, SA1.)</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · tota la classe · 3 minuts</p>
+  <h1>La columna Espanya, completa</h1>
+  <table class="grid small"><colgroup><col style="width:22%"><col><col><col><col></colgroup><tr><th></th><th class="es">Espanya</th><th class="">ONU</th><th class="">Consell d'Europa</th><th class="">Unió Europea</th></tr><tr><td>1 · Diu que tens dret a una nacionalitat?</td><td class=""><b>No</b>, ho decidix la llei (CE 11.1). Però la CDN hi entra (CE 96.1 i 39.4)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>2 · On es pot queixar o demanar ajuda la Nadia?</td><td class=""><b>Comissaria</b> o estrangeria (RD 865/2001). <b>Serveis socials</b>, Fiscal, Defensor del Poble (LO 1/1996)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>3 · El que decidix, obliga?</td><td class=""><b>Sí</b>: el Ministeri resol i els <b>tribunals</b> obliguen. El Defensor, no</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td>4 · Conclusió: què fa pel cas de la Nadia?</td><td class="new"><b>La primera porta</b>, i obligatòria</td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+  <p class="note">Les altres tres columnes, a la sessió 3: <strong>què passa si Espanya li tanca totes les portes.</strong></p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · tancament · 3 minuts</p>
+  <h1>Tiquet d'eixida</h1>
+  <p class="q5" style="margin-top:6mm;font-size:17pt"><strong>Una línia a la llibreta:</strong> de la resposta que vas escriure a la sessió 1, què era encertat i què no?</p>
+  <p class="big" style="margin-top:6mm">Porta la taula a la sessió 3.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

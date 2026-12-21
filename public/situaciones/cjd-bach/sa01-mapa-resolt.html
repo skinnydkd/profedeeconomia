@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA1 · Sesiones 7-8: El mapa, ejemplo resuelto</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);
+  font-size:12.5px;line-height:1.4}
+.intro{max-width:1080px;margin:26px auto 8px;padding:0 16px;color:var(--color-ink-mute)}
+.intro h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:24px;
+  color:var(--color-ink);margin:0 0 6px}
+.sheet{max-width:1080px;margin:18px auto;background:var(--color-paper);border:1px solid var(--color-line);
+  border-radius:6px;padding:22px 26px}
+.band{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--cjd);
+  padding-bottom:6px;margin:0 0 8px;flex-wrap:wrap}
+.band .tag{font-family:var(--font-serif);font-weight:600;font-size:21px;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.band .who{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink-mute);font-weight:600}
+.band .name{margin-left:auto;font-size:12px;color:var(--color-ink-mute)}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--color-line);padding:3px 6px;vertical-align:top;text-align:left}
+th{font-family:var(--font-serif);font-weight:600;font-size:11.5px;letter-spacing:-0.01em;
+  color:var(--cjd-ink);background:var(--cjd-soft)}
+th small{font-family:var(--font-sans);font-weight:400;color:var(--color-ink-mute);font-size:10px}
+/* filled in by hand: same handwriting face as the worked row of the student sheet */
+td{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--font-sans);color:#26407a;
+  font-size:10.4px;line-height:1.3}
+td .why{display:block;color:var(--color-ink-soft)}
+td .t{display:block;font-weight:700}
+.map .c1{width:19%}.map .c2{width:51%}.map .c3{width:13%}.map .c4{width:17%}
+/* rank bands down the side, so the ordering is visible at a glance */
+.map tr.lo td:first-child{border-left:4px solid var(--cjd)}
+.map tr.ll td:first-child{border-left:4px solid #8a7fc0}
+.map tr.rg td:first-child{border-left:4px solid var(--cjd-soft)}
+.map tr.in td:first-child{border-left:4px solid var(--color-line)}
+.fr{margin-top:7px}
+.fr .c1{width:30%}.fr .c2{width:45%}.fr .c3{width:25%}
+.fr caption{caption-side:top;text-align:left;font-family:var(--font-serif);font-weight:600;font-size:13px;
+  color:var(--cjd-ink);padding:0 0 3px}
+.note{margin:6px 0 0;font-size:10.6px;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:11px}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+footer{max-width:1080px;margin:0 auto 40px;padding:10px 16px 0;font-size:12px;color:var(--color-ink-mute)}
+@page{size:A4 landscape;margin:10mm 12mm}
+@media print{
+  body{background:#fff}
+  .no-print,footer{display:none!important}
+  .sheet{margin:0;border:none;border-radius:0;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<div class="intro no-print">
+  <h1>El mapa · ejemplo resuelto</h1>
+  <p>La segunda cara de <code>fitxa-mapa-alumnat</code>, rellenada como la rellenaría un alumno de 4 en R1.
+  Una sola cara A4 apaisada. <strong>Da todas las respuestas del día de Aitana:</strong> para corregir y
+  para la sesión 9, no para proyectar antes de la entrega. Mientras hacen el mapa ya tienen la fila de ejemplo
+  de la primera cara, que no toca ningún acto.</p>
+</div>
+
+<section class="sheet">
+  <div class="band">
+    <span class="tag">Mi mapa</span>
+    <span class="who">ejemplo resuelto · los seis actos de Aitana + tres de la lista · ordenados por rango</span>
+    <span class="name">Nombre y grupo: <em>ejemplo</em></span>
+  </div>
+
+  <table class="map">
+    <tr>
+      <th class="c1">Acto del día</th>
+      <th class="c2">Norma que lo ampara, y por qué <small>· nombre completo, artículo, referencia</small></th>
+      <th class="c3">Rango</th>
+      <th class="c4">Quién la dictó</th>
+    </tr>
+    <tr class="lo">
+      <td>11:30 · Sube al grupo la foto de un compañero dormido</td>
+      <td><span class="t">Ley Orgánica 1/1982, del derecho al honor, a la intimidad y a la propia imagen, art. 7.5 · BOE-A-1982-11196</span>
+        <span class="why">Publicar la imagen de una persona es una intromisión en su derecho. Él no lo sabe, así que no ha consentido. La ley protege el derecho a la propia imagen del art. 18.1 CE.</span></td>
+      <td>Ley orgánica</td>
+      <td>Cortes Generales</td>
+    </tr>
+    <tr class="lo">
+      <td>Situación 4 · Abrirme una cuenta en una red social</td>
+      <td><span class="t">Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, art. 7.1 · BOE-A-2018-16673</span>
+        <span class="why">Tengo más de catorce años: puedo consentir yo misma que traten mis datos.</span></td>
+      <td>Ley orgánica</td>
+      <td>Cortes Generales</td>
+    </tr>
+    <tr class="ll">
+      <td>8:05 · Compra un cruasán y un agua. «IVA incluido»</td>
+      <td><span class="t">Código Civil, art. 1445 · BOE-A-1889-4763 · y Ley 37/1992, del Impuesto sobre el Valor Añadido, art. 4.Uno · BOE-A-1992-28740</span>
+        <span class="why">Es una compraventa: la panadería le da el cruasán y ella paga un precio cierto. Y lleva IVA porque quien vende es un empresario, en su actividad.</span></td>
+      <td>Ley</td>
+      <td>CC: el Gobierno (1889), por encargo de las Cortes · IVA: Cortes Generales</td>
+    </tr>
+    <tr class="ll">
+      <td>7:55 · Sube al bus y pasa la tarjeta</td>
+      <td><span class="t">Código Civil, arts. 1254 y 1091 · BOE-A-1889-4763</span>
+        <span class="why">Pasar la tarjeta es consentir: hay contrato aunque no firme nada (1254), y obliga a ella y a la empresa como una ley (1091). El contrato obliga, pero no es fuente del derecho.</span></td>
+      <td>Ley</td>
+      <td>El Gobierno (1889), por encargo de las Cortes</td>
+    </tr>
+    <tr class="ll">
+      <td>18:30 · Devuelve a una amiga los 10 € de ayer</td>
+      <td><span class="t">Código Civil, art. 1753 · BOE-A-1889-4763</span>
+        <span class="why">Quien recibe dinero en préstamo tiene que devolver «otro tanto». No importa que no firmaran nada: el contrato existe cuando las dos partes consienten (1254).</span></td>
+      <td>Ley</td>
+      <td>El Gobierno (1889), por encargo de las Cortes</td>
+    </tr>
+    <tr class="ll">
+      <td>Situación 2 · Trabajar en julio en una heladería, con dieciséis años</td>
+      <td><span class="t">Real Decreto Legislativo 2/2015, texto refundido de la Ley del Estatuto de los Trabajadores, art. 6.1 y 6.2 · BOE-A-2015-11430</span>
+        <span class="why">La prohibición es para los menores de dieciséis: con dieciséis, sí puede. Pero de noche, no (6.2).</span></td>
+      <td>Rango de ley (decreto legislativo)</td>
+      <td>El Gobierno</td>
+    </tr>
+    <tr class="rg">
+      <td>Situación 3 · Renovar el DNI</td>
+      <td><span class="t">Real Decreto 1553/2005, por el que se regula la expedición del DNI, art. 2.1 · BOE-A-2005-21163</span>
+        <span class="why">Tengo más de catorce años y vivo en España: tenerlo es obligatorio.</span></td>
+      <td>Reglamento</td>
+      <td>El Gobierno</td>
+    </tr>
+    <tr class="rg">
+      <td>8:15 · Tiene Cultura Jurídica en 1.º, y esas horas</td>
+      <td><span class="t">Decreto 108/2022, del Consell, de ordenación y currículo de Bachillerato, art. 1.1 · DOGV núm. 9404</span>
+        <span class="why">El decreto fija el currículo del bachillerato valenciano: qué materias hay en 1.º y cuántas horas. Concreta lo que dice la LOE (art. 32.1).</span></td>
+      <td>Reglamento autonómico</td>
+      <td>El Consell de la Generalitat</td>
+    </tr>
+    <tr class="in">
+      <td>8:15 · Las normas del centro, en la entrada</td>
+      <td><span class="t">Normas de organización y funcionamiento del centro</span>
+        <span class="why">Las aprueba el Consejo Escolar porque la LOE se lo encarga (art. 127.a). Obligan aunque nadie de la clase las haya votado. Es la que le toca más de cerca, y la de rango más bajo.</span></td>
+      <td>Norma interna del centro</td>
+      <td>El Consejo Escolar</td>
+    </tr>
+  </table>
+
+  <table class="fr">
+    <caption>Esto no lo regula ninguna norma jurídica</caption>
+    <tr><th class="c1">Acto</th><th class="c2">A qué obedece <small>· norma social, moral, regla de casa, decisión propia…</small></th><th class="c3">Quién la pone</th></tr>
+    <tr><td>7:40 · En la mesa no hay móvil</td><td>A una regla de casa. Obliga a Aitana, pero no es derecho.</td><td>Su madre</td></tr>
+    <tr><td>17:45 · Un hombre se salta la cola</td><td>A una norma social: respetar el turno. Quien no la cumple recibe miradas, no una sanción.</td><td>La gente, el entorno</td></tr>
+    <tr><td>20:00 · Fuera quien envíe audios de más de un minuto</td><td>A una norma votada, 24 a 2. Pero ninguna autoridad pública la hace cumplir: votarla no la hace jurídica.</td><td>Los miembros del grupo</td></tr>
+  </table>
+
+  <p class="note">Para el profesorado · también son buenas para la franja: <strong>7:10</strong> el despertador y <strong>21:15</strong>
+  la pizza (decisión propia), <strong>14:30</strong> la abuela (cortesía) y las situaciones <strong>9</strong> y <strong>10</strong>.
+  Si han elegido otras situaciones de la lista, la clave está en <code>professor.md</code>. Las franjas de color de la izquierda marcan el rango:
+  ley orgánica, ley, reglamento, norma interna.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<footer>SA 1 · El Derecho invisible · sesiones 7-8 · el mapa, ejemplo resuelto. Todas las normas y artículos salen del banco de normas.</footer>
+
+</body>
+</html>

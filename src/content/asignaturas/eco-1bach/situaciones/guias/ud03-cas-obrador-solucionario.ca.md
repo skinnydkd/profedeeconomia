@@ -12,7 +12,7 @@ slug: "asignaturas/eco-1bach/situaciones/guias/ud03-cas-obrador-solucionario.ca"
 
 ## Per què este cas
 
-L'eix no és el càlcul —això ja ho entrenen al dossier— sinó la **decisió**. Les tres opcions estan
+L'eix no és el càlcul (això ja ho entrenen al dossier), sinó la **decisió**. Les tres opcions estan
 triades perquè **en dues el senyal evident enganya**:
 
 | Decisió | El que sembla | El que és |
@@ -46,7 +46,7 @@ B = **2.100 €** · CMe = 5.900/2.000 = **2,95 €/coca**
 **c)** Marge = 2,50 €. Q* = 2.900/2,50 = **1.160 coques** = **4.640 €**.
 Marge de seguretat = (2.000 − 1.160)/2.000 = **42 %**.
 
-**d)** *Model:* «L'obrador guanya 2.100 € al mes venent 2.000 coques. Necessita'n 1.160 per a cobrir
+**d)** *Model:* «L'obrador guanya 2.100 € al mes venent 2.000 coques. En necessita 1.160 per a cobrir
 costos, o siga que li sobra un 42 % de marge abans d'entrar en pèrdues.»
 
 Esta frase és la plantilla: després de cada decisió han de poder tornar a escriure-la amb números
@@ -68,8 +68,8 @@ no si la decisió és rendible. Puja perquè hi ha més cost fix a cobrir, però
 més que el llistó.
 
 **d)** 400 / 2,50 = **160 coques**. Només necessita vendre'n 160 més per a pagar l'obertura, i
-n'espera 400: li sobra un marge de 240 coques. Eixa comparació —**el que necessita contra el que
-espera**— és el que decidix de veres.
+n'espera 400: li sobra un marge de 240 coques. Eixa comparació (**el que necessita contra el que
+espera**) és el que decidix de veres.
 
 **e)** Si continuara venent 2.000: B = 2,50 × 2.000 − 3.300 = **1.700 €**, és a dir **400 € menys**
 que ara. El risc és eixe: en el pitjor dels casos perd 400 € al mes, i en el bo en guanya 600 més.
@@ -115,14 +115,14 @@ s'estalvia **300 € al mes** (3.600 € a l'any).
 
 **d)** Perquè el punt mort és una **divisió** i ací els dos termes empitjoren en sentits contraris:
 el cost fix baixa un 6,9 % (de 2.900 a 2.700) però el marge baixa un 10 % (de 2,50 a 2,25). Com que
-el de baix cau proporcionalment més, el resultat puja. Dit senzill: **comprar la massa canvia cost
+el de baix cau proporcionalment més, el resultat puja. Dit d'una manera senzilla: **comprar la massa canvia cost
 fix per cost variable**, i cada coca deixa menys.
 
 **e)** Abans 80/2 = **40 coques per persona**; després 100/2 = **50**. Variació = (50 − 40)/40 =
 **+25 %**.
 
 **f)** Perquè **la productivitat i el benefici mesuren coses diferents**. La productivitat compara
-producció amb factors —i amb la massa comprada es fan més coques amb la mateixa gent—, però no mira
+producció amb factors (i amb la massa comprada es fan més coques amb la mateixa gent), però no mira
 el **preu** del que es compra. Pagar 0,85 € per una massa que costava 0,60 € de fer és més còmode i
 més productiu, i alhora més car. Conclusió: cap indicador decidix a soles; el que decidix és el
 **benefici**, i la productivitat només diu on es pot millorar.
@@ -149,7 +149,7 @@ Per tant **no** és bona decisió, encara que el punt mort haja baixat.
 **e)** L'estudi preveu un **15 %** de caiguda i el màxim que es pot permetre és un **13,75 %**: es
 queda just per damunt del llindar, així que la recomanació és **no pujar el preu**, o no pujar-lo
 tant. El marge d'error és tan estret (1,25 punts) que convé demanar una estimació millor abans de
-decidir. Es valora que vegen que el 15 % i el 13,75 % estan molt a prop: no és un «no» rotund, és un
+decidir. Es valora que vegen que el 15 % i el 13,75 % estan molt a prop: no és un «no» rotund, sinó un
 «no amb estes dades».
 
 ## 5 · L'informe

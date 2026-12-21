@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA1 · Apuntes: para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Same frame as projeccio-sessio-1.html. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.ap{margin:0;padding-left:7mm;font-size:15pt;line-height:1.42}
+.ap li{margin:0 0 3.5mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.ap small{display:block;font-size:13pt;color:var(--color-ink-soft)}
+.ap.tight{font-size:14pt;line-height:1.38}
+.ap.tight li{margin:0 0 2.6mm}
+.ap ul{margin:1mm 0 0;padding-left:6mm;font-size:13.5pt;list-style:disc}
+.ap ul li{margin:0 0 1mm}
+.key{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14.5pt;line-height:1.4}
+table.tipus{width:100%;border-collapse:collapse;font-size:13.5pt;line-height:1.35}
+.tipus th{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;color:var(--cjd-ink);
+  background:var(--cjd-soft);text-align:left;padding:2mm 3mm;border:1px solid var(--color-line)}
+.tipus td{padding:2mm 3mm;border:1px solid var(--color-line);vertical-align:top}
+.tipus td:first-child{font-weight:600;color:var(--color-ink-mute);width:34mm;font-size:12pt}
+.branques{display:grid;grid-template-columns:1.15fr 1fr;gap:0 10mm;flex:1}
+.branques h2,.jer h2{font-family:var(--font-serif);font-weight:600;font-size:16pt;letter-spacing:-0.02em;margin:0 0 1mm;color:var(--cjd-ink)}
+.branques .def{font-size:12.5pt;color:var(--color-ink-soft);margin:0 0 2.5mm}
+.branques ul{margin:0 0 4mm;padding-left:6mm;font-size:13.5pt;line-height:1.4}
+.branques li{margin:0 0 1mm}
+.sa{font-size:11pt;color:var(--cjd);font-weight:600;white-space:nowrap}
+.jer{display:grid;grid-template-columns:1.3fr 1fr;gap:0 9mm;flex:1}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:1.8mm}
+.pyr div{background:var(--cjd-soft);border:1px solid var(--cjd);border-radius:4px;text-align:center;
+  padding:1.8mm 3mm;font-size:12.5pt;line-height:1.3}
+.pyr div b{display:block;font-family:var(--font-serif);font-weight:600;font-size:14.5pt;color:var(--cjd-ink)}
+.pyr .l1{width:38%} .pyr .l2{width:64%} .pyr .l3{width:84%} .pyr .l4{width:100%}
+.jer p{font-size:13pt;line-height:1.4;margin:0 0 3mm}
+.llei{background:var(--color-bg);border:1px solid var(--color-line);border-left:3px solid var(--cjd);
+  border-radius:0 6px 6px 0;padding:3mm 5mm;margin:0 0 3mm}
+.llei .ref{font-size:10pt;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--cjd);margin:0 0 1.2mm}
+.llei p{margin:0;font-size:14pt;line-height:1.38;color:var(--color-ink)}
+.llei p.gloss{font-size:12.5pt;color:var(--color-ink-soft);margin-top:1.5mm}
+.arts{display:grid;grid-template-columns:1.3fr 1fr;gap:0 8mm;flex:1}
+table.art{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+.art th{font-family:var(--font-serif);font-weight:600;font-size:14pt;letter-spacing:-0.02em;color:var(--cjd-ink);
+  background:var(--cjd-soft);text-align:left;padding:1.6mm 3mm;border:1px solid var(--color-line)}
+.art td{padding:1.4mm 3mm;border:1px solid var(--color-line);vertical-align:top}
+.art td:first-child{font-weight:600;color:var(--cjd);white-space:nowrap;width:17mm}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 1/12 · 5 minutos</p>
+  <h1>Qué es el derecho</h1>
+  <ol class="ap">
+    <li><strong>Derecho</strong> (u <strong>ordenamiento jurídico</strong>): el conjunto de normas que regulan la convivencia
+      de una sociedad, que el poder público crea o reconoce y que el Estado puede hacer cumplir.</li>
+    <li><strong>Para qué sirve:</strong> para que cada uno sepa qué puede hacer, qué no, y qué pasa si no lo cumple.
+      Sin normas comunes, cada conflicto lo ganaría el más fuerte.</li>
+    <li><strong>Derecho objetivo:</strong> las normas mismas.
+      <small>Ejemplo: el Código Civil.</small></li>
+    <li><strong>Derecho subjetivo:</strong> la facultad que una norma reconoce a una persona.
+      <small>Ejemplo (7:55): Aitana tiene derecho a un asiento en el bus, y la empresa tiene derecho a cobrarle el billete.</small></li>
+  </ol>
+  <p class="key">La tercera pregunta del curso, <strong>«qué derecho protege»</strong>, habla del derecho subjetivo.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 2/12 · 6 minutos</p>
+  <h1>Tres tipos de norma</h1>
+  <table class="tipus">
+    <tr><th></th><th>Moral</th><th>Social</th><th>Jurídica</th></tr>
+    <tr><td>Quién la pone</td><td>La propia conciencia</td><td>El entorno: la familia, el grupo, la gente</td><td>El poder público, que la crea o la reconoce</td></tr>
+    <tr><td>Si no la cumples</td><td>Remordimiento</td><td>Rechazo: te regañan, te miran mal, te echan del grupo</td><td>Sanción del Estado, que la puede imponer por la fuerza: multa, tener que pagar, condena</td></tr>
+    <tr><td>En el día de Aitana</td><td>Devolver lo que te prestan, aunque nadie lo sepa</td><td>Saludar en casa de la abuela (14:30) · la norma del WhatsApp (20:00)</td><td>Las normas del centro (8:15)</td></tr>
+  </table>
+  <p class="key">Una norma no es jurídica porque obligue o porque tenga castigo (la del WhatsApp lo tiene). Es jurídica porque
+  <strong>detrás está el poder público</strong>. Y una conducta puede estar en dos columnas: devolver los 10 € (18:30) es moral y, además, jurídica.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 3/12 · 6 minutos</p>
+  <h1>Las ramas del derecho</h1>
+  <div class="branques">
+    <div>
+      <h2>Derecho público</h2>
+      <p class="def">Participa el poder público, y manda.</p>
+      <ul>
+        <li><strong>Constitucional:</strong> la organización del Estado y los derechos fundamentales <span class="sa">SA5</span></li>
+        <li><strong>Internacional público:</strong> los estados y los organismos internacionales <span class="sa">SA2 · SA4</span></li>
+        <li><strong>Administrativo:</strong> la Administración y la ciudadanía <span class="sa">SA13</span></li>
+        <li><strong>Financiero y tributario:</strong> los impuestos <span class="sa">SA10 · SA11</span></li>
+        <li><strong>Penal:</strong> los delitos y las penas <span class="sa">SA12</span></li>
+        <li><strong>Procesal:</strong> cómo se hace un juicio <span class="sa">SA14</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Derecho privado</h2>
+      <p class="def">Relaciones entre particulares, en plano de igualdad.</p>
+      <ul>
+        <li><strong>Civil:</strong> la persona, la familia, las herencias, los contratos <span class="sa">SA6 · SA7</span></li>
+        <li><strong>Mercantil:</strong> las empresas y el comercio <span class="sa">SA3</span></li>
+      </ul>
+      <h2>A medio camino</h2>
+      <ul>
+        <li><strong>Laboral:</strong> la empresa y las personas trabajadoras <span class="sa">SA8 · SA9</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="key">En el día de Aitana: el IVA del cruasán (8:05) → <strong>tributario</strong> · el billete del bus y los 10 € → <strong>civil</strong> · las normas del centro (8:15) → <strong>administrativo</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 4/12 · 6 minutos</p>
+  <h1>Las fuentes del derecho</h1>
+  <ol class="ap tight">
+    <li><strong>Fuente del derecho:</strong> de dónde nacen las normas jurídicas.</li>
+    <li><strong>Art. 1.1 CC:</strong> hay tres.
+      <ul>
+        <li><strong>La ley:</strong> toda norma escrita que dicta el poder público (Constitución, leyes, reglamentos). Es la principal.</li>
+        <li><strong>La costumbre:</strong> norma no escrita que nace de repetir una conducta que la gente considera obligatoria. Cuándo vale, lo veremos en la sesión 4.</li>
+        <li><strong>Los principios generales del derecho:</strong> las ideas de base de todo el ordenamiento. Por ejemplo, la buena fe.</li>
+      </ul></li>
+    <li><strong>La jurisprudencia no es fuente:</strong> complementa el ordenamiento con la doctrina reiterada del Tribunal Supremo (art. 1.6 CC).</li>
+    <li><strong>Obligar no es ser fuente:</strong> un contrato (el billete del bus, el préstamo de los 10 €) obliga, pero no es fuente del derecho.</li>
+  </ol>
+  <p class="key">La pregunta clave no es «¿qué dice la ley?», sino <strong>«¿quién podía dictar esto?»</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 5/12 · 8 minutos</p>
+  <h1>La jerarquía normativa</h1>
+  <div class="jer">
+    <div class="pyr">
+      <div class="l1"><b>Constitución</b>1978</div>
+      <div class="l2"><b>Leyes</b>orgánicas y ordinarias (Cortes Generales) · decretos leyes y decretos legislativos (Gobierno)</div>
+      <div class="l3"><b>Reglamentos</b>reales decretos (Gobierno) · órdenes ministeriales · ordenanzas municipales</div>
+      <div class="l4"><b>Normas internas</b>el reglamento de régimen interior del centro</div>
+    </div>
+    <div>
+      <h2>Dos reglas</h2>
+      <p><strong>Art. 9.3 CE:</strong> la Constitución garantiza la jerarquía normativa.</p>
+      <p><strong>Art. 1.2 CC:</strong> la norma de rango inferior que contradice una de rango superior no vale.</p>
+      <h2>¿Y la Comunitat Valenciana?</h2>
+      <p>Estatuto de Autonomía (una ley orgánica) → leyes de Les Corts Valencianes → decretos del Consell → órdenes de las consellerias.</p>
+      <p>Entre el Estado y la Comunidad no manda el rango, sino <strong>quién tiene la competencia</strong> (art. 149 CE).</p>
+    </div>
+  </div>
+  <p class="key"><strong>Ojo:</strong> la ley orgánica no está por encima de la ordinaria. Se distingue por la
+  <strong>materia</strong> y por la <strong>mayoría</strong> que necesita (art. 81 CE).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 6/12 · 6 minutos</p>
+  <h1>Quién puede dictar qué</h1>
+  <ol class="ap tight">
+    <li><strong>Art. 81 CE · ley orgánica.</strong> Hace falta para desarrollar los derechos fundamentales y las libertades públicas,
+      aprobar los Estatutos de Autonomía, el régimen electoral general y los demás casos que dice la Constitución.
+      Aprobarla, modificarla o derogarla exige <strong>mayoría absoluta del Congreso</strong>. El resto de las leyes son ordinarias.</li>
+    <li><strong>Art. 149.1 CE · competencia exclusiva del Estado.</strong> Por ejemplo: la legislación civil, con excepciones
+      para los derechos civiles forales (8.ª) · la Hacienda general (14.ª) · los títulos académicos y profesionales (30.ª).</li>
+    <li><strong>Art. 149.3 CE · el resto.</strong> Las materias que la Constitución no atribuye expresamente al Estado pueden
+      ser de las comunidades autónomas, según su Estatuto. El derecho estatal es siempre <strong>supletorio</strong> del de las comunidades.</li>
+  </ol>
+  <p class="key">Estado o Comunidad: no se mira quién está más arriba, sino <strong>de quién es la materia</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 7/12 · 6 minutos</p>
+  <h1>Por qué obliga una ley que no has leído</h1>
+  <ol class="ap tight">
+    <li><strong>Art. 9.3 CE:</strong> la Constitución garantiza la <strong>legalidad</strong> (los poderes públicos, sometidos a la ley),
+      la <strong>jerarquía normativa</strong> y la <strong>publicidad</strong> de las normas (se publican y todo el mundo las puede leer).</li>
+    <li><strong>Art. 9.1 CE:</strong> la ciudadanía y los poderes públicos están sometidos a la Constitución y al resto del ordenamiento.</li>
+    <li><strong>Art. 2.1 CC:</strong> una ley entra en vigor a los <strong>20 días</strong> de publicarse completa en el BOE, si ella misma no dice otra fecha.</li>
+    <li><strong>Art. 6.1 CC:</strong> la ignorancia de las leyes <strong>no excusa</strong> de cumplirlas.</li>
+  </ol>
+  <p class="key">El sistema no te exige conocer la ley: te garantiza que <strong>la podías conocer</strong>.
+  Por eso una ley secreta sería inconstitucional.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 8/12 · 6 minutos</p>
+  <h1>Dos artículos más del Código Civil</h1>
+  <div class="llei">
+    <p class="ref">Art. 2.2 CC · cuándo una ley deja de estar en vigor</p>
+    <p>Las leyes sólo se derogan por otras posteriores. […] Por la simple derogación de una ley no recobran vigencia las que ésta hubiere derogado.</p>
+    <p class="gloss">Una ley vale hasta que otra posterior la deroga. Y si se deroga la ley que había derogado a otra, la primera <strong>no vuelve</strong>.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Art. 4.1 CC · la analogía</p>
+    <p>Procederá la aplicación analógica de las normas cuando éstas no contemplen un supuesto específico, pero regulen otro semejante entre los que se aprecie identidad de razón.</p>
+    <p class="gloss">Si tu caso no está previsto, pero hay otro parecido con la <strong>misma razón</strong>, se le aplica la misma norma.</p>
+  </div>
+  <p class="key">El <strong>2.2</strong> completa el 2.1: cuándo entra en vigor una ley y cuándo deja de estarlo.
+  El <strong>4.1</strong> completa el 3.1: cómo se lee una norma y qué se hace cuando no dice nada de tu caso.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 9/12 · 6 minutos</p>
+  <h1>Qué es el BOE</h1>
+  <ol class="ap tight">
+    <li>El <strong>Boletín Oficial del Estado</strong> es el <strong>diario oficial del Estado</strong>: donde se publican
+      las leyes, las disposiciones y los actos que se tienen que publicar por obligación. Lo regula el <strong>Real decreto 181/2008</strong>.</li>
+    <li>Es <strong>electrónico</strong>, y el texto que se publica en él es <strong>oficial y auténtico</strong> (arts. 2 y 3).
+      Lo es desde el 1 de enero de 2009.</li>
+    <li>Se publica <strong>todos los días del año, excepto los domingos</strong> (art. 4.1).</li>
+    <li>Tiene <strong>cinco secciones y una más</strong> (art. 7): I Disposiciones generales · II Autoridades y personal ·
+      III Otras disposiciones · IV Administración de Justicia · V Anuncios · Sección del Tribunal Constitucional.</li>
+  </ol>
+  <p class="key">Aquí es donde se cumple la <strong>publicidad de las normas</strong> del art. 9.3 CE.
+  Una ley que no se haya publicado aquí no obliga a nadie.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 10/12 · 6 minutos</p>
+  <h1>Texto oficial y texto consolidado</h1>
+  <ol class="ap tight">
+    <li><strong>El diario del día</strong> es la publicación oficial. Cada documento lleva identificador:
+      <code>BOE-A-2026-1</code> es una disposición; <code>BOE-B-2026-1</code>, un anuncio.</li>
+    <li><strong>El texto consolidado</strong> es la norma con todos los cambios ya integrados. Es el que proyectamos en clase,
+      y el propio BOE avisa de que <strong>«es de carácter informativo y no tiene valor jurídico»</strong>: «para fines
+      jurídicos, debe consultarse la publicación oficial».</li>
+    <li>Para estudiar y para el mapa, <strong>el consolidado</strong>. Para un asunto de verdad, <strong>la publicación oficial</strong>.</li>
+    <li>Debajo de cada artículo, el BOE dice <strong>«Se modifica por…»</strong>, y desde ahí se puede abrir el
+      <strong>«Texto original»</strong>.</li>
+  </ol>
+  <p class="key">El art. 1 del Código Civil lo modificó el <strong>Decreto 1836/1974</strong>: lo que leemos es de 1974,
+  aunque el Código sea de 1889.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 11/12 · 5 minutos</p>
+  <h1>Leer y buscar una norma</h1>
+  <ol class="ap tight">
+    <li><strong>Art. 3.1 CC:</strong> las normas se interpretan según el sentido de las palabras, el contexto, los antecedentes,
+      la realidad social del momento y, sobre todo, su <strong>finalidad</strong>.</li>
+    <li><strong>Dónde se busca:</strong> en el BOE, el <strong>texto consolidado</strong>: el vigente hoy, con todos los cambios.</li>
+    <li><strong>Cómo:</strong> Ctrl+F «Artículo N» · debajo del artículo, «Seleccionar redacción» dice cuándo cambió · se lee el apartado entero.</li>
+    <li><strong>Nunca se cita un artículo de memoria.</strong> Si no está abierto, no se dice.</li>
+  </ol>
+  <p class="key">Dónde se busca: <code>boe.es/buscar/legislacion.php</code>. Cómo se cita: <strong>norma, artículo y referencia</strong>: «Código Civil, art. 1.1, BOE-A-1889-4763».</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Derecho invisible · apuntes 12/12 · 5 minutos</p>
+  <h1>Los artículos del bloque</h1>
+  <div class="arts">
+    <table class="art">
+      <tr><th colspan="2">Código Civil</th></tr>
+      <tr><td>1.1</td><td>Las tres fuentes: la ley, la costumbre y los principios generales</td></tr>
+      <tr><td>1.2</td><td>La norma inferior que contradice una superior no vale</td></tr>
+      <tr><td>1.4</td><td>Los principios generales se aplican si no hay ley ni costumbre</td></tr>
+      <tr><td>1.6</td><td>La jurisprudencia complementa el ordenamiento; no es fuente</td></tr>
+      <tr><td>1.7</td><td>Los jueces tienen que resolver siempre, con el sistema de fuentes</td></tr>
+      <tr><td>2.1</td><td>Entrada en vigor a los 20 días, si no dice otra fecha</td></tr>
+      <tr><td>2.2</td><td>Una ley solo se deroga por otra posterior</td></tr>
+      <tr><td>3.1</td><td>Cómo se interpreta una norma, y sobre todo su finalidad</td></tr>
+      <tr><td>4.1</td><td>Analogía: el caso parecido con la misma razón</td></tr>
+      <tr><td>6.1</td><td>La ignorancia de las leyes no excusa</td></tr>
+    </table>
+    <table class="art">
+      <tr><th colspan="2">Constitución</th></tr>
+      <tr><td>9.1</td><td>La ciudadanía y los poderes públicos, sometidos al ordenamiento</td></tr>
+      <tr><td>9.3</td><td>Legalidad, jerarquía normativa y publicidad de las normas</td></tr>
+      <tr><td>81</td><td>Ley orgánica: por materia y por mayoría absoluta</td></tr>
+      <tr><td>149</td><td>Competencias del Estado y de las comunidades autónomas</td></tr>
+    </table>
+  </div>
+  <p class="key">Falta uno: el <strong>art. 1.3 CC</strong>, que dice cuándo vale la costumbre. Ese llega al <strong>debate de la sesión 4</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

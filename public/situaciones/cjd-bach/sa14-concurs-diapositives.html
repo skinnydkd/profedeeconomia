@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concurso Jury Duty · para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+
+.t55{width:100%;border-collapse:collapse;font-size:16pt}
+.t55 td{border-bottom:1px solid var(--color-line);padding:2.4mm 3mm}
+.t55 td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:16%}
+.t55 td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+</style>
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:13.5pt}
+.cmp th,.cmp td{border:1px solid var(--color-line);padding:1.8mm 3mm;text-align:left;vertical-align:top}
+.cmp th{background:var(--cjd);color:#fff}
+.cmp td:first-child{font-weight:600;color:var(--cjd-ink)}
+.mid{font-size:17pt;line-height:1.45}
+</style><style>.slide h1{font-size:32pt;margin-bottom:7mm}.steps li{font-size:22pt;margin-bottom:5mm}.steps li::before{top:1.5mm}.big{font-size:22pt}.punch{font-size:28pt;margin-top:7mm}.cmp{font-size:20pt}.cmp th,.cmp td{padding:3mm 4mm}.eyebrow{font-size:12pt}</style></head>
+<body><section class="slide"><p class="eyebrow">Dos jurados</p><h1>El concurso de Jury Duty</h1><ul class="steps"><li><b>5 equipos.</b> Poned nombre a vuestro jurado y elegid <b>portavoz</b>.</li><li>Solo cuenta lo que dice la portavoz.</li><li>Seis pruebas, de tipos distintos.</li><li>Gana el jurado que sume más puntos.</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 1 · Verdad o mentira</p><h1>Afirmaciones 1 a 5</h1><ul class="steps"><li><b>1.</b> El jurado de un juicio tiene 9 miembros.</li><li><b>2.</b> Ser jurado es un derecho, pero también un deber.</li><li><b>3.</b> Cada parte puede recusar hasta 4 candidatos sin decir el motivo.</li><li><b>4.</b> Un hecho contrario al acusado se da por probado con 5 votos.</li><li><b>5.</b> Para declarar culpable a alguien hacen falta 7 votos.</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 1 · Verdad o mentira</p><h1>Afirmaciones 6 a 10</h1><ul class="steps"><li><b>6.</b> Un jurado puede levantar la mano y preguntar directamente a un testigo.</li><li><b>7.</b> La deliberación del jurado es secreta.</li><li><b>8.</b> Un jurado puede abstenerse de votar si no lo ve claro.</li><li><b>9.</b> Puede ser jurado una persona de 17 años con permiso de sus padres.</li><li><b>10.</b> El jurado tiene que explicar en qué pruebas se basa.</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 2 · Ordena el juicio</p><h1>Escribid las siete letras, de la primera a la última</h1><ul class="steps"><li><b>P.</b> El jurado lee el veredicto</li><li><b>Q.</b> Se elige el jurado</li><li><b>R.</b> Las partes hacen las conclusiones</li><li><b>S.</b> El magistrado dicta la sentencia</li><li><b>T.</b> Declaran los testigos y se presentan las pruebas</li><li><b>U.</b> El jurado se retira a deliberar</li><li><b>V.</b> Las partes hacen las alegaciones iniciales</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 3 · Dibuja</p><h1>Un turno por equipo</h1><ul class="steps"><li>Una persona <b>dibuja</b> la palabra de la tarjeta.</li><li>El resto del equipo tiene que adivinarla en <b>60 segundos</b>.</li><li>Sin hablar ni escribir letras.</li><li>Acierto: <b>2 puntos</b>. Si falla, los demás pueden <b>robar 1 punto</b>.</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 4 · ¡Protesto!</p><h1>Habla la vecina Amparo</h1><p class="big">Códigos: <b>OK</b> se puede hacer · <b>S</b> sugestiva · <b>O</b> pide opinión · <b>I</b> irrelevante</p><ul class="steps"><li><b>1.</b> «No vio a Marc coger nada, pero está segura de que es un ladrón, ¿verdad?»</li><li><b>2.</b> «¿A qué hora vio a Marc entrar en el piso?»</li><li><b>3.</b> «Marc ha tenido multas de tráfico, ¿no es cierto?»</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 4 · ¡Protesto!</p><h1>Preguntas 4 a 6</h1><ul class="steps"><li><b>4.</b> «¿Usted piensa que Laura es una mentirosa?»</li><li><b>5.</b> «Marc entró con su propia llave, ¿verdad?»</li><li><b>6.</b> «¿Qué vio desde su puerta?»</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 5 · El recuento</p><h1>Nueve jurados. ¿Qué resulta?</h1><p class="big">Contrario al acusado: <b>7</b> · Favorable: <b>5</b> · Culpable: <b>7</b> · No culpable: <b>5</b></p><table class="cmp"><tr><th></th><th>Votación</th></tr><tr><td>1</td><td>Hecho contrario al acusado: 6 sí, 3 no</td></tr><tr><td>2</td><td>Hecho contrario al acusado: 7 sí, 2 no</td></tr><tr><td>3</td><td>Hecho favorable al acusado: 5 sí, 4 no</td></tr><tr><td>4</td><td>Hecho favorable al acusado: 4 sí, 5 no</td></tr></table><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 5 · El recuento</p><h1>Votaciones 5 a 8</h1><table class="cmp"><tr><th></th><th>Votación</th></tr><tr><td>5</td><td>Culpabilidad: 7 culpable, 2 no culpable</td></tr><tr><td>6</td><td>Culpabilidad: 6 culpable, 3 no culpable</td></tr><tr><td>7</td><td>Culpabilidad: 4 culpable, 5 no culpable</td></tr><tr><td>8</td><td>Votación: 6 sí, 2 no, y una persona dice «me abstengo»</td></tr></table><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 6 · La conclusión</p><h1>Marc, el piso y la llave</h1><ul class="steps"><li>1 de octubre: Marc se va y devuelve una llave. Conserva una copia.</li><li>10 de octubre, Laura: «No vengas más sin avisarme».</li><li>11 de octubre: Marc avisa de que pasará al día siguiente. Ella no contesta.</li><li>12 de octubre, 18 h: Marc entra y coge la consola y una chaqueta.</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Prueba 6 · La conclusión</p><h1>Preparación: 3 minutos. Discurso: 1 minuto</h1><ul class="steps"><li>Sortead <b>defensa</b> o <b>acusación</b>.</li><li>Al menos <b>dos hechos</b> del caso. No se inventa nada.</li><li>Habla una sola persona.</li><li>Los otros equipos ponen 1, 2 o 3 puntos.</li></ul><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+<section class="slide"><p class="eyebrow">Veredicto</p><h1>Clasificación final</h1><p class="big">Sumad las seis pruebas.</p><p class="punch">El jurado ganador es…</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></section>
+</body>
+</html>

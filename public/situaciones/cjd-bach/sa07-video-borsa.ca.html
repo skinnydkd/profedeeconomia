@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vídeo · la borsa · Quan una empresa és una persona</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+table.v{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed;margin:0 0 1.5mm}
+table.v th,table.v td{border:1.2px solid var(--cjd);padding:1.1mm 2mm;text-align:left;vertical-align:top}
+table.v th{background:var(--cjd);color:#fff;font-weight:600}
+table.v td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+table.v.h td{height:11mm}
+.calc{font-family:var(--font-mono,monospace);font-size:10pt;line-height:1.9;background:var(--color-bg-cream,#f5edd9);border:1px solid var(--color-line);border-radius:5px;padding:1.5mm 3.5mm;margin:0 0 1.5mm}
+.calc .l{min-width:22mm}
+.lines div{height:6.8mm}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Quan una empresa és una persona · vídeo · com funciona la borsa</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Ser amo d'un trosset d'una empresa</h1><div class="who"><div><b>Nom:</b></div><div><b>Grup:</b></div></div><p class="intro">Full de visionat. Les preguntes van <b>en el mateix ordre que el vídeo</b>: ves omplint-lo mentre el veus. Els apartats 6 i 7 es fan quan s'acabe. El vídeo és de 2020, en plena COVID: els preus d'ara són uns altres.</p><h2 class="ex">0 · Abans de donar-li al play <span>un minut, a boli i sense parlar</span></h2><p class="en">Tens 1.000 € estalviats que no necessites fins d'ací a deu anys. Què en faries, i per què?</p><div class="lines"><div></div><div></div></div><h2 class="ex">1 · La floristeria d'Isabel <span>per què ven la meitat de la seua empresa?</span></h2><p class="en">Isabel té quatre floristeries que van molt bé i en vol obrir quatre més. Un inversor li dona diners a canvi de la meitat de l'empresa.</p><table class="v h"><tr><th style="width:22%"></th><th>Què posa</th><th>Què guanya</th><th>Què arrisca si va malament</th></tr><tr><td>Isabel</td><td></td><td></td><td></td></tr><tr><td>L'inversor</td><td></td><td></td><td></td></tr></table><p class="en">El vídeo diu que Isabel ven per a tindre <b>liquiditat</b>. Què vol dir? <span class="l" style="min-width:95mm"></span></p><h2 class="ex">2 · El repartiment dels beneficis <span>fes el compte</span></h2><div class="calc">La floristeria guanya 5.000 € en un any. L'inversor té la meitat: cobra <span class="l" style="min-width:22mm"></span> €<br>I si només tinguera el 20 % de l'empresa? <span class="l" style="min-width:22mm"></span> €</div><p class="en">Com es diuen els beneficis que l'empresa paga als seus amos? <span class="l" style="min-width:70mm"></span></p><h2 class="ex">3 · Per què no deixar els diners quiets? <span>la inflació</span></h2><div class="calc">Tens 10.000 € al banc. Els preus pugen un 2 % cada any.<br>Al cap d'un any, els teus 10.000 € compren el que abans valia <span class="l" style="min-width:22mm"></span> €<br>Al cap de 40 anys, segons el vídeo, compren més o menys <span class="l" style="min-width:40mm"></span></div><p class="en">Explica amb les teues paraules per què el vídeo diu que <b>guardar els diners parats també té risc</b>.</p><div class="lines"><div></div><div></div></div><div class="foot"><span>Quan una empresa és una persona · vídeo de la borsa · 1/2</span><span>Gira el full →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">Quan una empresa és una persona · vídeo · com funciona la borsa</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h2 class="ex">4 · Amo d'Apple amb una sola acció <span>i un número equivocat</span></h2><p class="en">a) Per què una empresa com Apple ha d'estar en borsa i no pot ser d'una sola persona? <span class="l" style="min-width:60mm"></span></p><div class="lines"><div></div></div><div class="calc">Apple paga 0,82 $ per acció cada trimestre (cada tres mesos).<br>Amb una acció, en un any cobres: 0,82 × <span class="l" style="min-width:10mm"></span> = <span class="l" style="min-width:22mm"></span> $</div><p class="en">b) El vídeo dona un altre número per a tot l'any. Quin? Està bé? <span class="l" style="min-width:70mm"></span></p><h2 class="ex">5 · La COVID i la borsa <span>qui puja, qui baixa i per què</span></h2><table class="v h"><tr><th style="width:22%">Empresa</th><th style="width:16%">Puja o baixa?</th><th>Per què, segons el vídeo</th></tr><tr><td>Amazon</td><td></td><td></td></tr><tr><td>Zoom</td><td></td><td></td></tr><tr><td>Els bancs digitals</td><td></td><td></td></tr><tr><td>Les aerolínies</td><td></td><td></td></tr></table><p class="en">Què vol dir que «la borsa es desploma»? <span class="l" style="min-width:105mm"></span></p><h2 class="ex">6 · Les advertències <span>en acabar el vídeo</span></h2><p class="en">El vídeo acaba amb consells per a qui vol invertir. Apunta'n <b>tres</b> amb les teues paraules.</p><p class="en" style="line-height:2.1">1) <span class="l" style="min-width:165mm"></span><br>2) <span class="l" style="min-width:165mm"></span><br>3) <span class="l" style="min-width:165mm"></span></p><h2 class="ex">7 · I la nostra SA? <span>lliga-ho amb les formes de l'empresa</span></h2><p class="en">a) La floristeria d'Isabel, amb vuit botigues, seria una SL. Apple és una SA. Per què?</p><div class="lines"><div></div><div></div></div><p class="en">b) Si la floristeria tanca amb deutes, l'inversor perd <span class="l" style="min-width:60mm"></span> , però no <span class="l" style="min-width:45mm"></span> .</p><p class="rule" style="margin-top:2.5mm"><b>Torna a l'apartat 0.</b> Llig el que vas escriure. Si ara contestares una altra cosa, escriu-la al costat amb un altre color. Si no, marca-ho amb un senyal. Les dues coses valen.</p><div class="foot"><span>Quan una empresa és una persona · vídeo de la borsa · 2/2</span><span></span></div></div>
+
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítol 3 · El creixement de l'empresa · per a projectar</title>
+<!--
+  EDMN · 2n BAT · Capítol 3 · El creixement de l'empresa
+  PER A PROJECTAR (no s'imprimix). Fletxes per a canviar de diapositiva.
+  Els casos, els textos i els exercicis són de redacció pròpia, amb empreses inventades (Súpers Marjalet, Banc Ponent,
+  Melmelades Aurora, Cafeteres Brisa, Corall Moda, etc.).
+-->
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --ok:#1f6e6e; --ok-soft:#dbeded;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);overflow:hidden}
+.deck{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;inset:0;padding:4.6vh 6vw 8.4vh;display:none;flex-direction:column;background:var(--color-bg)}
+.slide.on{display:flex}
+.eyebrow{font-size:clamp(11px,1.9vh,17px);letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-terra-deep)}
+h1,h2{font-family:var(--font-serif);letter-spacing:-.02em;font-weight:500;line-height:1.1}
+h1{font-size:clamp(28px,7vh,64px);margin:1vh 0 2.6vh}
+h2{font-size:clamp(22px,4.4vh,40px);margin:.8vh 0 2vh}
+p,li{font-size:clamp(14px,2.7vh,26px);line-height:1.42}
+.lead{font-size:clamp(16px,3.1vh,30px);max-width:62ch;color:var(--color-ink-soft)}
+.mute{color:var(--color-ink-mute)}
+.brand{position:absolute;right:6vw;top:4.4vh;font-family:var(--font-serif);font-weight:500;font-size:clamp(11px,2vh,18px);color:var(--color-ink-mute);text-transform:lowercase}
+.brand b{color:var(--color-terra);font-weight:500}.brand i{color:var(--color-mustard);font-style:normal}
+
+.grid{display:grid;gap:1.8vh 1.6vw;flex:1;min-height:0}
+.g4{grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;padding:2vh 1.4vw}
+.card h3{font-family:var(--font-serif);font-weight:600;font-size:clamp(15px,3vh,28px);letter-spacing:-.02em;color:var(--color-terra-deep);margin-bottom:.8vh}
+.card p,.card li{font-size:clamp(12px,2.35vh,22px);line-height:1.38}
+.card ul{padding-left:1.2em}
+.card .es{display:block;font-size:clamp(10px,1.7vh,15px);color:var(--color-ink-mute);font-style:italic;margin-top:.6vh}
+.card.hl{border-color:var(--color-terra);background:var(--color-terra-soft)}
+
+/* ---------- exercici de format PAU ---------- */
+.exh{display:flex;align-items:baseline;gap:1.4vw;margin-bottom:1.6vh}
+.exh h2{margin:0}
+.pts{margin-left:auto;font-weight:600;font-size:clamp(12px,2.2vh,20px);color:var(--color-ink-mute);white-space:nowrap}
+.tag{font-size:clamp(10px,1.7vh,15px);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--color-mustard-deep);background:var(--color-mustard-soft);border-radius:3px;padding:.3vh .8vw;white-space:nowrap}
+.pq{font-size:clamp(14px,2.7vh,25px);background:var(--color-paper);border:1px solid var(--color-line);border-left:6px solid var(--color-terra);border-radius:0 6px 6px 0;padding:2.2vh 1.8vw;
+  font-size:clamp(14px,2.7vh,25px);line-height:1.42}
+.pq b{font-weight:700}
+.pq ol{list-style:none;counter-reset:q;margin-top:1.2vh}
+.pq ol li{counter-increment:q;position:relative;padding-left:2.2em;margin-top:.7vh;font-size:inherit}
+.pq ol li::before{content:counter(q,lower-alpha) ")";position:absolute;left:0;font-weight:700;color:var(--color-terra-deep)}
+.pq .pp{font-size:.72em;color:var(--color-ink-mute);font-weight:600;margin-left:.4em}
+.pq table{border-collapse:collapse;margin:1vh 0}
+.pq td,.pq th{border:1px solid var(--color-line);padding:.5vh 1.2vw;font-size:.9em;text-align:center}
+.pq th{background:var(--color-bg-cream);font-size:.75em;text-transform:uppercase;letter-spacing:.04em;color:var(--color-ink-mute)}
+.tools{display:flex;gap:1vw;align-items:center;margin-top:1.8vh}
+.btn{font:inherit;font-size:clamp(12px,2.3vh,21px);font-weight:600;border-radius:6px;padding:1.1vh 1.4vw;cursor:pointer;border:2px solid var(--color-terra);background:var(--color-terra);color:#fff}
+.btn:hover{background:var(--color-terra-deep);border-color:var(--color-terra-deep)}
+.btn.ghost{background:transparent;color:var(--color-terra-deep)}
+.btn.ghost:hover{background:var(--color-terra-soft)}
+.timer{font-family:var(--font-mono);font-weight:700;font-size:clamp(16px,3.4vh,32px);color:var(--color-ink-soft);min-width:4.2em}
+.timer.end{color:var(--color-terra)}
+.exb{display:grid;grid-template-columns:1fr 1fr;gap:2vw;flex:1;min-height:0}
+.exl{min-height:0;overflow:auto}
+.sol{overflow:auto;display:flex;flex-direction:column;gap:1.1vh;min-height:0}
+.step{display:none;background:var(--ok-soft);border-left:5px solid var(--ok);border-radius:0 6px 6px 0;padding:1.4vh 1.4vw;font-size:clamp(13px,2.5vh,23px);line-height:1.38}
+.step.on{display:block}
+.step b.l{color:var(--ok);margin-right:.4em}
+.step .pt{display:block;margin-top:.5vh;font-size:.78em;font-weight:600;color:var(--color-ink-mute)}
+.step .calc{font-family:var(--font-mono);font-size:.92em}
+
+.mapa .card p,.mapa .card li{font-size:clamp(13px,2.6vh,25px);line-height:1.34}
+.mapa .card h3{font-size:clamp(17px,3.3vh,32px)}
+.dense .pq{font-size:clamp(12px,2.2vh,21px)}
+.dense .step{font-size:clamp(12px,2.1vh,20px);padding:1vh 1vw}
+.dense .sol{gap:.8vh}
+/* ---------- joc de casos reals ---------- */
+.quiz .case{background:var(--color-paper);border:1px solid var(--color-line);border-left:6px solid var(--color-mustard);border-radius:0 6px 6px 0;
+  padding:2.6vh 2vw;font-size:clamp(18px,3.5vh,34px);line-height:1.32;font-family:var(--font-serif);font-weight:500;margin-bottom:2.4vh}
+.quiz .case small{display:block;font-family:var(--font-sans);font-size:.5em;letter-spacing:.07em;text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.8vh;font-weight:600}
+.quiz .count{font-size:clamp(11px,2vh,18px);color:var(--color-ink-mute);font-weight:600;letter-spacing:.04em;margin-bottom:1.2vh}
+.opts{display:grid;gap:1.4vh 1vw}
+.opt{font:inherit;font-size:clamp(13px,2.7vh,25px);font-weight:600;color:var(--color-ink);background:var(--color-paper);border:2px solid var(--color-line);border-radius:6px;
+  padding:1.8vh 1vw;cursor:pointer;text-align:center;transition:all .18s var(--ease-soft)}
+.opt:hover{border-color:var(--color-terra);background:var(--color-terra-soft)}
+.opt.bad{background:var(--color-terra-soft);border-color:var(--color-terra);color:var(--color-terra-deep);text-decoration:line-through;cursor:default}
+.opt.good{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);cursor:default}
+.opt[disabled]{pointer-events:none}
+.fb{margin-top:2vh;background:var(--color-bg-cream);border-radius:6px;padding:1.8vh 1.6vw;font-size:clamp(14px,2.6vh,24px);line-height:1.4;min-height:9vh}
+.fb b{color:var(--ok)}
+.nxt{align-self:flex-end;margin-top:auto;font:inherit;font-weight:600;font-size:clamp(13px,2.5vh,22px);background:var(--color-terra);color:#fff;border:0;border-radius:6px;padding:1.4vh 1.8vw;cursor:pointer}
+.nxt:hover{background:var(--color-terra-deep)}
+.sum{font-family:var(--font-serif);font-size:clamp(24px,6vh,54px);font-weight:500}
+.sum small{display:block;font-family:var(--font-sans);font-size:clamp(14px,2.6vh,24px);color:var(--color-ink-mute);margin-top:1vh}
+
+/* barra de navegació */
+.nav{position:fixed;left:0;right:0;bottom:0;height:6.2vh;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;background:var(--color-bg);border-top:1px solid var(--color-line-soft);z-index:5}
+.nav button{font:inherit;font-size:clamp(11px,2vh,18px);font-weight:600;background:none;border:0;color:var(--color-ink-soft);cursor:pointer;padding:.8vh .8vw}
+.nav button:hover{color:var(--color-terra)}
+.dots{display:flex;gap:.5vw}
+.dots i{width:.9vh;height:.9vh;min-width:7px;min-height:7px;border-radius:50%;background:var(--color-line);display:block}
+.dots i.on{background:var(--color-terra)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1. portada -->
+<section class="slide on">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">EDMN · 2n de Batxillerat · Capítol 3 · El creixement de l'empresa</div>
+  <h1 style="font-size:clamp(34px,9vh,84px);margin-top:9vh">Com creix una empresa</h1>
+  <p class="lead">Practiquem la classificació del creixement amb <b>casos pràctics</b> d'empreses inventades: una marca de bicicletes, un banc, una conservera o una cadena de farmàcies.</p>
+  <div class="grid g3" style="flex:none;margin-top:5vh;max-width:78vw">
+    <div class="card"><h3>1 · Classifiquem</h3><p>Tres jocs de casos amb el mapa a la vista.</p></div>
+    <div class="card"><h3>2 · Fem-ho a la llibreta</h3><p>Preguntes de format PAU amb cronòmetre.</p></div>
+    <div class="card"><h3>3 · Resolem per passos</h3><p>Cada pas diu <b>què puntua</b>.</p></div>
+  </div>
+</section>
+
+<!-- 2. mapa -->
+<section class="slide mapa">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">El mapa del creixement</div>
+  <h2>Interna o externa, i després el tipus</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Creixement INTERN <span class="es" style="display:inline">· crecimiento interno</span></h3>
+      <p><b>Amb recursos i inversions pròpies.</b></p>
+      <p style="margin-top:1vh"><b>A) Especialització</b> (més vendes amb productes iguals o semblants als actuals)</p>
+      <ul><li>Penetració de mercat</li><li>Desenvolupament de mercat</li><li>Desenvolupament de producte</li></ul>
+      <p style="margin-top:1vh"><b>B) Diversificació</b> (l'empresa entra en productes o activitats noves)</p>
+      <ul><li>Relacionada (horitzontal)</li><li>No relacionada (heterogènia)</li><li>Vertical: endavant o enrere</li></ul></div>
+    <div class="card hl"><h3>Creixement EXTERN <span class="es" style="display:inline">· crecimiento externo</span></h3>
+      <p><b>S'alia amb empreses que ja existixen o les compra.</b></p>
+      <p style="margin-top:1vh"><b>A) Cooperació</b></p>
+      <ul><li><i>Joint venture</i> · Clúster · UTE · Càrtel (il·legal)</li></ul>
+      <p style="margin-top:1vh"><b>B) Concentració</b></p>
+      <ul><li>Participació (<i>holding</i>): una empresa matriu té el control d'altres empreses</li><li>Integració <b>horitzontal</b> (empreses del mateix sector): en la <b>fusió</b> en naix una de nova; en l'<b>absorció</b> una de les dues desapareix</li><li>Integració <b>vertical</b>: cap endavant (distribuïdors) o cap enrere (proveïdors)</li></ul></div>
+  </div>
+</section>
+
+<!-- 3. joc intern -->
+<section class="slide quiz" data-quiz="intern">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">Joc 1 · Creixement INTERN · quin tipus?</div>
+  <div class="quiz-root"></div>
+</section>
+
+<!-- 4. joc extern -->
+<section class="slide quiz" data-quiz="extern">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">Joc 2 · Creixement EXTERN · quin tipus?</div>
+  <div class="quiz-root"></div>
+</section>
+
+<!-- 5. joc subcontractació -->
+<section class="slide quiz" data-quiz="sub">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">Joc 3 · No confonguem: subcontractació o integració vertical?</div>
+  <div class="quiz-root"></div>
+</section>
+
+<!-- 6-11. exercicis -->
+<section class="slide" data-ex="e1"></section>
+<section class="slide" data-ex="e2"></section>
+<section class="slide" data-ex="e3"></section>
+<section class="slide" data-ex="e4"></section>
+<section class="slide" data-ex="e5"></section>
+<section class="slide" data-ex="e6"></section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">Següent →</button>
+</div>
+
+<script>
+/* ============ exercicis de format PAU ============ */
+const EX=[
+ {id:'e1',tag:'Creixement · estil PAU',pts:'1,5 punts',min:5,title:'Intern o extern',
+  q:'Explica en què es diferencien el <b>creixement intern</b> i el <b>creixement extern</b>. Cita <b>dues estratègies</b> de cada tipus i posa un <b>exemple</b> de cadascun.',
+  steps:[
+   ['1','<b>Intern:</b> l\'empresa creix amb <b>els seus propis recursos i inversions</b> (més capacitat, productes nous, botigues pròpies). Estratègies: <b>especialització</b> (penetració de mercat, desenvolupament de mercat o de producte) i <b>diversificació</b> (relacionada, no relacionada o vertical).','0,4'],
+   ['2','<b>Extern:</b> creix <b>aliant-se amb empreses que ja existixen o comprant-les</b>. Estratègies: <b>cooperació</b> (<i>joint venture</i>, clúster, UTE) i <b>concentració</b> (participació o integració horitzontal i vertical).','0,4'],
+   ['3','<b>Exemple intern:</b> Súpers Marjalet obri les seues primeres botigues a França (desenvolupament de mercat).','0,35'],
+   ['4','<b>Exemple extern:</b> el Banc Ponent va comprar la Caixa Rural Olivera i esta va desaparéixer (integració horitzontal per absorció).','0,35']
+  ]},
+ {id:'e2',tag:'Creixement · estil PAU',pts:'1,5 punts',min:5,title:'Horitzontal o vertical?',
+  q:'Indica i raona si els casos següents són <b>integració horitzontal</b> o <b>vertical</b> (i, si és vertical, cap <b>endavant</b> o cap <b>enrere</b>):<ol><li>El Banc Ponent compra la Caixa Rural Olivera. <span class="pp">(0,5)</span></li><li>Melmelades Aurora compra la finca de fruita que li subministrava la matèria primera. <span class="pp">(0,5)</span></li><li>Cafeteres Brisa, fabricant d\'electrodomèstics, compra la cadena de botigues que venia les seues cafeteres. <span class="pp">(0,5)</span></li></ol>',
+  steps:[
+   ['a','<b>Horitzontal.</b> Una entitat financera compra una altra: <b>mateix sector</b> i mateixa fase. És una <b>absorció</b>, perquè la Caixa Olivera deixa d\'existir.','0,5'],
+   ['b','<b>Vertical cap enrere.</b> Compra un <b>proveïdor</b> (la fruita, que és la matèria primera): controla una fase anterior de la producció.','0,5'],
+   ['c','<b>Vertical cap endavant.</b> Compra un <b>distribuïdor</b> (les botigues): controla la fase posterior, la venda al client.','0,5'],
+   ['','<span class="mute">Per a decidir-ho, pregunta\'t si l\'empresa comprada és un <b>competidor</b>, un <b>proveïdor</b> o un <b>distribuïdor</b>. Et dirà si és horitzontal, enrere o endavant.</span>','']
+  ]},
+ {id:'e3',tag:'Creixement intern · estil PAU',pts:'1 punt',min:4,title:'Quin tipus de creixement intern?',
+  q:'Indica quin tipus de <b>creixement intern</b> segueix cada empresa. Justifica la resposta.<ol><li>Súpers Marjalet obri les primeres botigues a França. <span class="pp">(0,25)</span></li><li>Begudes Fontclara llança una versió sense sucre del seu refresc de llimona per als clients que ja té. <span class="pp">(0,25)</span></li><li>Una cadena de perruqueries comença a gestionar residències per a gent gran. <span class="pp">(0,25)</span></li><li>Bicicletes Rodaire munta una fàbrica pròpia per a fer els quadres que abans comprava a un proveïdor. <span class="pp">(0,25)</span></li></ol>',
+  steps:[
+   ['a','<b>Desenvolupament de mercat</b> (especialització): el mateix negoci, un supermercat, en un mercat nou.','0,25'],
+   ['b','<b>Desenvolupament de producte</b> (especialització): producte semblant en el mateix mercat.','0,25'],
+   ['c','<b>Diversificació no relacionada</b> (heterogènia): activitat nova, sense relació amb l\'anterior.','0,25'],
+   ['d','<b>Diversificació vertical cap enrere</b>: assumix amb inversió pròpia una fase anterior, el subministrament.','0,25']
+  ]},
+ {id:'e4',tag:'Creixement · text-cas · estil PAU',pts:'2 punts',min:6,title:'El cas Corall Moda',
+  q:'<i>Corall Moda naix el 1982 amb un taller petit i una botiga en un poble de l\'interior. Des de llavors ha anat assumint cada vegada més fases del procés: el disseny, una part de la confecció, el transport i les botigues pròpies. També ha comprat altres marques, com Tramuntí Jeans, i ara té botigues en desenes de països.</i><br><br>Segons el text, quines <b>estratègies de creixement</b> ha seguit? Indica el nom i explica en què consistix cadascuna.',
+  steps:[
+   ['1','<b>Diversificació vertical</b> (creixement intern): assumix fases anteriors (disseny, confecció: <i>cap enrere</i>) i posteriors (transport i botigues pròpies: <i>cap endavant</i>).','0,6'],
+   ['2','<b>Creixement extern per participació / concentració:</b> adquirix altres marques (Tramuntí Jeans) i les controla, com un <i>holding</i>.','0,6'],
+   ['3','<b>Desenvolupament de mercat</b> (especialització, creixement intern): el mateix producte, la roba, en molts països nous.','0,6'],
+   ['','<span class="mute">Barem: cada estratègia val 0,6 (0,2 pel <b>nom</b>, 0,2 per l\'<b>explicació</b> i 0,2 per la <b>cita del text</b>). Escriure només «han crescut molt» no puntua.</span>','']
+  ]},
+ {id:'e5',tag:'Creixement · estil PAU',pts:'1 punt',min:3,title:'No és el mateix subcontractar',
+  q:'Distingeix <b>subcontractació</b> (<i>outsourcing</i>) d\'<b>integració vertical</b> i posa un exemple de cadascuna.',
+  steps:[
+   ['1','<b>Subcontractació:</b> l\'empresa encarrega a una empresa externa especialitzada una funció que li costa massa fer per ella mateixa (nòmines, màrqueting, comptabilitat, neteja…).','0,3'],
+   ['2','<b>Integració vertical:</b> l\'empresa <b>controla</b> més fases del procés, des dels subministraments fins a la venda (proveïdors, producció, distribució, botigues).','0,3'],
+   ['3','<b>Exemple de subcontractació:</b> una marca de joguets encarrega el muntatge dels seus productes a un taller extern.','0,2'],
+   ['4','<b>Exemple d\'integració vertical:</b> un fabricant de matalassos obri botigues pròpies, o Melmelades Aurora compra la finca que li subministrava la fruita.','0,2']
+  ]},
+ {id:'e6',tag:'Cooperació · estil PAU',pts:'1 punt',min:4,title:'Clúster i càrtel',
+  q:'<ol><li>Explica què és un <b>clúster</b> i posa\'n un exemple. <span class="pp">(0,5)</span></li><li>Explica què és un <b>càrtel</b> i per què és il·legal. Posa\'n un exemple. <span class="pp">(0,5)</span></li></ol>',
+  steps:[
+   ['a','<b>Clúster:</b> concentració geogràfica d\'empreses d\'una mateixa activitat que es donen serveis entre elles. <b>Exemple possible:</b> una comarca amb fabricants de sabates, adobadors de pell, tallers de maquinària i un centre tecnològic compartit.','0,5'],
+   ['b','<b>Càrtel:</b> acord entre empreses per a <b>fixar preus i repartir-se el mercat</b>. És il·legal perquè elimina la competència i perjudica el consumidor. <b>Exemple possible:</b> tres fabricants de cartó pacten els preus i l\'autoritat de competència els posa una multa.','0,5']
+  ]}
+];
+
+document.querySelectorAll('[data-ex]').forEach(sec=>{
+  const e=EX.find(x=>x.id===sec.dataset.ex);
+  if(['e1','e3','e4','e5'].includes(e.id))sec.classList.add('dense');
+  sec.innerHTML='<div class="brand"><b>p</b><i>.</i>profedeeconomia</div>'
+   +'<div class="exh"><span class="tag">'+e.tag+'</span><h2>'+e.title+'</h2><span class="pts">'+e.pts+'</span></div>'
+   +'<div class="exb"><div class="exl"><div class="pq">'+e.q+'</div>'
+   +'<div class="tools"><button class="btn ghost" data-t="'+e.min+'">⏱ '+e.min+' min</button><span class="timer">'+String(e.min).padStart(2,'0')+':00</span>'
+   +'<button class="btn" data-r>Resolució →</button></div></div>'
+   +'<div class="sol">'+e.steps.map(s=>'<div class="step">'+(s[0]?'<b class="l">'+s[0]+(/^[a-z]$/.test(s[0])?')':'.')+'</b>':'')+s[1]+(s[2]?'<span class="pt">'+s[2]+' punts</span>':'')+'</div>').join('')+'</div></div>';
+  const steps=[...sec.querySelectorAll('.step')], rb=sec.querySelector('[data-r]'), tb=sec.querySelector('[data-t]'), tm=sec.querySelector('.timer');
+  let k=0, iv=null, left=e.min*60;
+  const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  rb.onclick=()=>{
+    if(k<steps.length){steps[k++].classList.add('on'); rb.textContent=k<steps.length?'Següent pas →':'Fet ✓';}
+  };
+  tb.onclick=()=>{
+    if(iv){clearInterval(iv);iv=null;tb.textContent='⏱ '+e.min+' min';left=e.min*60;tm.textContent=fmt(left);tm.classList.remove('end');return;}
+    tb.textContent='Parar'; tm.classList.remove('end');
+    iv=setInterval(()=>{left--;tm.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;tm.classList.add('end');tb.textContent='⏱ '+e.min+' min';left=e.min*60;}},1000);
+  };
+});
+
+/* ============ joc de casos reals ============ */
+const QUIZ={
+ intern:{cols:4,opts:['Penetració de mercat','Desenv. de mercat','Desenv. de producte','Diversif. relacionada','Diversif. no relacionada','Vertical endavant','Vertical enrere'],items:[
+  {t:'<small>Begudes Fontclara</small>Llança una versió sense sucre del seu refresc de llimona, pensada per als clients que ja li compren.',a:['Desenv. de producte'],w:'<b>Desenvolupament de producte</b>: producte semblant, mateix mercat.'},
+  {t:'<small>Súpers Marjalet</small>Obri les primeres botigues a França amb diners propis.',a:['Desenv. de mercat'],w:'<b>Desenvolupament de mercat</b>: el mateix negoci en un mercat nou.'},
+  {t:'<small>Una marca de gelats</small>Reforça les campanyes de publicitat a Espanya per a vendre més gelats als clients que ja té.',a:['Penetració de mercat'],w:'<b>Penetració de mercat</b>: més vendes del mateix producte al mateix mercat.'},
+  {t:'<small>Un obrador de pasta fresca</small>Comença a fer també salses envasades, amb la mateixa cuina i els mateixos clients.',a:['Diversif. relacionada'],w:'<b>Diversificació relacionada</b> (horitzontal): producte nou que té relació amb l\'anterior.'},
+  {t:'<small>Una cadena de perruqueries</small>Comença a gestionar residències per a gent gran, un negoci que no té relació amb el seu.',a:['Diversif. no relacionada'],w:'<b>Diversificació no relacionada</b> (heterogènia): cap relació amb l\'activitat de partida.'},
+  {t:'<small>Bicicletes Rodaire</small>Munta una fàbrica pròpia per a fer els quadres de les bicicletes, que abans comprava a un proveïdor.',a:['Vertical enrere'],w:'<b>Vertical cap enrere</b>: assumix una fase anterior, el subministrament. És interna perquè ho fa amb inversió pròpia.'},
+  {t:'<small>Una marca de sabates</small>Obri botigues pròpies en lloc de vendre només a través de botigues multimarca.',a:['Vertical endavant'],w:'<b>Vertical cap endavant</b>: assumix la fase posterior, la venda al client.'}
+ ],end:'Si es fa amb <b>inversions pròpies</b>, sempre és creixement intern, també quan és vertical.'},
+ extern:{cols:4,opts:['Fusió','Absorció','Participació (holding)','Integració vertical','Joint venture','Clúster','UTE','Càrtel'],items:[
+  {t:'<small>Conserves Roqueta i Salats Mirador</small>Les dues empreses es dissolen i en naix una de nova, amb nom i junta directiva nous.',a:['Fusió'],w:'<b>Fusió</b>: de la unió naix una empresa nova. És integració <b>horitzontal</b> (mateix sector).'},
+  {t:'<small>Banc Ponent</small>Compra la Caixa Rural Olivera, que deixa d\'existir com a entitat.',a:['Absorció'],w:'<b>Absorció</b>: una empresa compra l\'altra i esta desapareix. Integració horitzontal.'},
+  {t:'<small>Grup Tecnoplà</small>Té la majoria de les accions de tres empreses de programari, que continuen funcionant amb la seua marca.',a:['Participació (holding)'],w:'<b>Participació</b>: la matriu controla les altres empreses sense que desapareguen (<i>holding</i>).'},
+  {t:'<small>Melmelades Aurora</small>Compra la finca de fruita que fins ara li venia la matèria primera.',a:['Integració vertical'],w:'<b>Integració vertical cap enrere</b>: controla un proveïdor.'},
+  {t:'<small>Cafeteres Brisa</small>Un fabricant de cafeteres compra la cadena de botigues d\'electrodomèstics que les venia.',a:['Integració vertical'],w:'<b>Integració vertical cap endavant</b>: controla la distribució i la venda.'},
+  {t:'<small>Voltia i Autos Marenys</small>Funden una empresa conjunta per a fabricar bateries per a furgonetes elèctriques.',a:['Joint venture'],w:'<b><i>Joint venture</i></b>: dues empreses cooperen i cada una aporta el que sap fer.'},
+  {t:'<small>Una comarca del calçat</small>Fabricants de sabates, adobadors de pell i tallers de maquinària s\'agrupen en la mateixa zona i comparteixen un centre tecnològic.',a:['Clúster'],w:'<b>Clúster</b>: concentració geogràfica d\'empreses amb un interés comú.'},
+  {t:'<small>Obra pública</small>Dues empreses de reformes s\'agrupen només per a rehabilitar un edifici municipal i es dissolen quan l\'acaben.',a:['UTE'],w:'<b>UTE</b> (unió temporal d\'empreses): un acord per a un projecte concret.'},
+  {t:'<small>Fabricants de cartó</small>Tres fabricants pacten els preus i es reparteixen els clients. L\'autoritat de competència els posa una multa.',a:['Càrtel'],w:'<b>Càrtel</b>: acord per a fixar preus i repartir-se el mercat. És <b>il·legal</b>.'}
+ ],end:'Mira primer si l\'empresa <b>compra o controla</b> una altra. Si és així, és concentració. Si només arriben a un acord, és cooperació.'},
+ sub:{cols:2,opts:['Subcontractació','Integració vertical'],items:[
+  {t:'Una pastisseria encarrega la gestió de les nòmines a una gestoria.',a:['Subcontractació'],w:'És una funció que no li compensa fer ella mateixa: <b>subcontractació</b> (<i>outsourcing</i>).'},
+  {t:'Una marca de joguets encarrega el muntatge dels seus productes a un taller extern.',a:['Subcontractació'],w:'Paga una altra empresa perquè faça una fase: <b>subcontractació</b>. La marca no controla el taller.'},
+  {t:'Melmelades Aurora compra la finca que li subministrava la fruita.',a:['Integració vertical'],w:'<b>Integració vertical</b>: passa a controlar una fase del procés.'},
+  {t:'Un fabricant de matalassos obri botigues pròpies.',a:['Integració vertical'],w:'<b>Integració vertical</b> cap endavant: ho fa ell mateix i en té el control.'}
+ ],end:'Quan subcontracta, l\'empresa <b>contracta</b> un servei. Quan s\'integra, <b>controla</b> la fase.'}
+};
+
+document.querySelectorAll('.quiz').forEach(sec=>{
+  const Q=QUIZ[sec.dataset.quiz], root=sec.querySelector('.quiz-root'); let i=0, first=0;
+  function draw(){
+    if(i>=Q.items.length){root.innerHTML='<div class="sum">'+first+' de '+Q.items.length+' a la primera<small>'+(Q.end||'')+'</small></div>';return;}
+    const it=Q.items[i]; let solved=false, failed=false;
+    root.innerHTML='<div class="count">Cas '+(i+1)+' de '+Q.items.length+'</div><div class="case">'+it.t+'</div>'
+      +'<div class="opts" style="grid-template-columns:repeat('+Q.cols+',1fr)"></div><div class="fb"></div>';
+    const o=root.querySelector('.opts'), fb=root.querySelector('.fb');
+    Q.opts.forEach(name=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=name;
+      b.onclick=()=>{
+        if(solved)return;
+        if(it.a.includes(name)){
+          solved=true; if(!failed)first++; b.classList.add('good');
+          fb.innerHTML='<b>'+(failed?'Ara sí.':'Correcte.')+'</b> '+it.w;
+          [...o.children].forEach(x=>x.disabled=true);
+          const n=document.createElement('button'); n.className='nxt'; n.textContent=i+1<Q.items.length?'Següent cas →':'Veure resultat →';
+          n.onclick=()=>{i++;draw()}; root.appendChild(n);
+        }else{failed=true;b.classList.add('bad');b.disabled=true;fb.innerHTML='Eixa no. Mira el mapa i busca quines empreses intervenen i què fa la protagonista.';}
+      };
+      o.appendChild(b);
+    });
+  }
+  draw();
+});
+
+/* ============ navegació ============ */
+const slides=[...document.querySelectorAll('.slide')], dots=document.getElementById('dots');
+slides.forEach(()=>dots.appendChild(document.createElement('i')));
+let cur=0;
+function go(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

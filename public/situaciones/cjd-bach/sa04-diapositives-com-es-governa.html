@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diapositivas · cómo se gobierna España</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+
+.t55{width:100%;border-collapse:collapse;font-size:16pt}
+.t55 td{border-bottom:1px solid var(--color-line);padding:2.4mm 3mm}
+.t55 td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:16%}
+.t55 td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+</style>
+<style>.slide h1{font-size:34pt;line-height:1.12;margin-bottom:4mm}.slide .eyebrow{font-size:13pt}p.le{font-size:19pt;line-height:1.45;margin:0 0 4mm}ul.b{font-size:18.5pt;line-height:1.45;padding-left:1.1em;margin:0 0 3mm}ul.b li{margin-bottom:1.6mm}p.k{font-size:17pt;line-height:1.4;border-left:5px solid var(--color-mustard);background:#f5e5bc;padding:2.5mm 5mm;margin:2mm 0 0}table.s{border-collapse:collapse;width:100%;font-size:16.5pt;line-height:1.35;margin:0 0 3mm}table.s th,table.s td{border:1.5px solid var(--cjd);padding:.35em .6em;text-align:left;vertical-align:top}table.s th{background:var(--cjd);color:#fff}</style></head>
+<body><section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>¿Quién decide lo que te afecta?</h1>
+  <p class="le">Detrás de cada trámite y de cada servicio hay alguien que ha decidido una regla, aunque no salga en las noticias.</p><ul class="b"><li>¿Cuánto cuesta renovar el pasaporte?</li><li>¿Quién decide el horario y las obras de tu instituto?</li><li>¿Quién cambia el día en que pasa el camión de la basura?</li><li>¿Quién puede decidir que un despido no es legal?</li></ul><p class="k">Antes de continuar: escribe quién crees que manda en cada caso.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>El Estado y los tres poderes</h1>
+  <p class="le">Un <b>Estado</b> puede dictar normas obligatorias para todos en un territorio y hacerlas cumplir. Es mucho poder, y por eso se reparte.</p><ul class="b"><li>Si quien hace la norma también la aplica y juzga, nadie lo puede frenar.</li><li>Cada poder tiene una función propia y <b>controla</b> a los otros.</li><li>La soberanía reside en el <b>pueblo</b> (CE, art. 1).</li></ul><p class="k">Pregunta: ¿qué pasaría si el Gobierno pudiera elegir la sentencia de un juicio?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>Quién hace qué</h1>
+  <table class="s"><tr><th>Poder</th><th>Quién lo tiene</th><th>Qué hace</th><th>Ejemplo</th></tr><tr><td>Legislativo</td><td>Cortes: Congreso y Senado</td><td>Aprueba leyes y presupuestos y controla al Gobierno (art. 66)</td><td>Aprobar una ley de educación</td></tr><tr><td>Ejecutivo</td><td>Gobierno: presidente y ministros</td><td>Dirige la política y la administración, aplica las leyes y aprueba reglamentos (art. 97)</td><td>Repartir becas</td></tr><tr><td>Judicial</td><td>Jueces y tribunales</td><td>Resuelve conflictos y hace ejecutar las sentencias; solo sometido a la ley (art. 117)</td><td>Juzgar un robo</td></tr></table><p class="k">Los jueces son independientes: el Gobierno no les puede decir cómo deben resolver.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>Tres niveles de gobierno</h1>
+  <p class="le">El territorio se organiza en municipios, provincias y comunidades autónomas (art. 137). Las <b>competencias</b> indican quién puede decidir sobre cada materia.</p><table class="s"><tr><th>Nivel</th><th>Quién decide</th><th>Gestiona, por ejemplo</th></tr><tr><td>Estado</td><td>Cortes Generales y Gobierno</td><td>Defensa, relaciones internacionales, pasaportes, grandes impuestos</td></tr><tr><td>Generalitat</td><td>Corts Valencianes, President y Consell</td><td>Colegios, institutos, sanidad, carreteras autonómicas</td></tr><tr><td>Municipio</td><td>Ayuntamiento: alcaldía y concejales</td><td>Basura, alumbrado, calles, policía local</td></tr></table><p class="k">El mismo día puedes depender de los tres: instituto, pasaporte y farola de la calle.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>Monarquía parlamentaria</h1>
+  <p class="le">Es la forma política de España (art. 1): hay un rey, pero las decisiones políticas las toman el Parlamento y el Gobierno.</p><ul class="b"><li><b>El Rey</b> es el jefe del Estado: representa, modera y firma leyes y nombramientos (arts. 56 y 62).</li><li>Sus actos necesitan el <b>refrendo</b>: la firma de otro cargo, que asume la responsabilidad.</li><li><b>La Constitución</b> está por encima de todas las normas.</li><li><b>El Tribunal Constitucional</b> puede anular una ley que la incumpla (art. 161).</li></ul><p class="k">Cadena democrática: votamos las Cortes, el Congreso elige al presidente y este elige a los ministros.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>Las Cortes: dos cámaras</h1>
+  <table class="s"><tr><th></th><th>Congreso de los Diputados</th><th>Senado</th></tr><tr><td>Quién hay</td><td>350 diputados</td><td>Senadores elegidos y senadores designados por las comunidades</td></tr><tr><td>Elección</td><td>Por provincias, con listas y reparto proporcional</td><td>4 por provincia peninsular (islas, Ceuta y Melilla, menos); cada comunidad designa 1 y 1 más por millón de habitantes</td></tr><tr><td>Papel</td><td>Inviste al presidente, puede hacerlo caer y tiene la última palabra en las leyes</td><td>Representación territorial: aprueba, enmienda o veta las leyes</td></tr><tr><td>Mandato</td><td>4 años o hasta la disolución</td><td>4 años o hasta la disolución</td></tr></table><p class="k">Nadie puede estar en las dos cámaras a la vez (art. 67).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>¿Qué hace un diputado cada semana?</h1>
+  <ul class="b"><li><b>Legisla:</b> presenta propuestas, cambia textos con enmiendas y vota.</li><li><b>Controla:</b> hace preguntas al Gobierno y le exige explicaciones.</li><li><b>Grupo parlamentario:</b> se agrupan, normalmente por partidos, para organizarse.</li><li><b>Comisiones:</b> grupos reducidos y especializados que estudian los textos.</li><li><b>Pleno:</b> la reunión de toda la cámara, donde votan todos (art. 75).</li><li><b>Calendario:</b> septiembre a diciembre y febrero a junio, más sesiones extraordinarias (art. 73).</li></ul><p class="k">El voto es personal: no se puede delegar (art. 79). Con las Cortes disueltas actúa la Diputación Permanente (art. 78).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>¿Por qué tienen protección?</h1>
+  <p class="le">Un parlamentario debe poder criticar al poder sin miedo. La protección es del <b>cargo</b>, para hacer el trabajo con libertad.</p><ul class="b"><li><b>Sin mandato imperativo:</b> legalmente nadie les obliga a votar de una manera (art. 67), aunque el partido pida disciplina.</li><li><b>Inviolabilidad:</b> no se les persigue por las opiniones expresadas en el cargo.</li><li><b>Inmunidad:</b> detención solo en flagrante delito, y hace falta permiso de la cámara para procesarlos.</li><li>Los juzga el <b>Tribunal Supremo</b> (art. 71).</li></ul><p class="k">Debate: ¿protege la democracia o da un privilegio? Da un argumento a favor y uno en contra.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>Votar el Congreso</h1>
+  <ul class="b"><li>Elecciones cada 4 años, o antes si el presidente disuelve las Cortes (art. 115).</li><li>La campaña dura <b>15 días</b> (LOREG, art. 51).</li><li>Voto universal, libre, igual, directo y secreto (art. 68).</li><li>La <b>circunscripción</b> es la provincia: cada una reparte sus diputados.</li><li>Mínimo de 2 por provincia (Ceuta y Melilla, 1); el resto, según la población (LOREG, art. 162).</li><li>Se vota una <b>lista cerrada</b> de un partido.</li></ul><p class="k">Pregunta: ¿un voto vale lo mismo en una provincia pequeña que en una grande?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>La ley d'Hondt</h1>
+  <p class="le"><b>1.</b> Fuera las listas con menos del 3 % de los votos válidos. <b>2.</b> Dividimos los votos entre 1, 2, 3... <b>3.</b> Los escaños van a los cocientes más grandes.</p><table class="s"><tr><th>3 escaños</th><th>Votos ÷ 1</th><th>Votos ÷ 2</th><th>Votos ÷ 3</th><th>Escaños</th></tr><tr><td>Partido A</td><td><b>600</b> (1.º)</td><td><b>300</b> (2.º)</td><td>200</td><td><b>2</b></td></tr><tr><td>Partido B</td><td><b>250</b> (3.º)</td><td>125</td><td>83</td><td><b>1</b></td></tr></table><p class="k">A tiene el 71 % de los votos y el 67 % de los escaños. Con pocos escaños, los partidos pequeños suelen quedarse fuera.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>El Senado: se votan personas</h1>
+  <ul class="b"><li>En una provincia peninsular hay <b>4 puestos</b>.</li><li>Cada votante marca <b>como máximo 3 candidatos</b>, del mismo partido o de partidos distintos.</li><li>Salen los 4 candidatos con más votos (LOREG, art. 166).</li><li>Si todos votan a su partido en bloque, el primer partido suele sacar 3 y el segundo, 1.</li><li>Los parlamentos autonómicos designan más senadores (art. 69).</li></ul><p class="k">Compara: en el Congreso se reparte por proporción; en el Senado ganan las personas más votadas.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>El día después</h1>
+  <ul class="b"><li><b>Escrutinio:</b> se cuentan los votos y se proclaman los electos.</li><li>El nuevo Congreso debe convocarse dentro de los <b>25 días</b> siguientes (art. 68).</li><li>El Gobierno anterior sigue <b>en funciones</b>: gestiona el día a día hasta que el nuevo tome posesión (art. 101).</li><li>Después, el Rey consulta a los grupos y comienza la investidura.</li></ul><p class="k">Las elecciones generales fueron el 29 de noviembre: ¿cuál es el último día para convocar el Congreso?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>El camino de una ley</h1>
+  <table class="s"><tr><th>Paso</th><th>Qué pasa</th></tr><tr><td>1. Iniciativa</td><td><b>Proyecto</b> si viene del Gobierno; <b>proposición</b> si viene del Congreso, del Senado, de una comunidad autónoma o de la ciudadanía</td></tr><tr><td>2. Congreso</td><td>Una comisión estudia el texto y las enmiendas; normalmente lo vota el Pleno</td></tr><tr><td>3. Senado</td><td>En 2 meses (20 días si es urgente) la aprueba, la enmienda o la veta</td></tr><tr><td>4. Congreso</td><td>Si hay cambios o veto, tiene la última palabra</td></tr><tr><td>5. Rey y BOE</td><td>El Rey la sanciona en 15 días y se publica: ya obliga</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>¿Cuántos votos hacen falta?</h1>
+  <table class="s"><tr><th>Decisión</th><th>Mayoría</th><th>Qué significa</th></tr><tr><td>Ley ordinaria</td><td>Simple</td><td>Más votos a favor que en contra</td></tr><tr><td>Ley orgánica</td><td>Absoluta</td><td>176 diputados; derechos fundamentales, estatutos, régimen electoral (art. 81)</td></tr><tr><td>Investidura</td><td>Absoluta; después, simple</td><td>1.ª y 2.ª votación</td></tr><tr><td>Moción de censura</td><td>Absoluta</td><td>176 diputados</td></tr><tr><td>Cuestión de confianza</td><td>Simple</td><td>La pide el presidente</td></tr></table><p class="k">Caso: 170 a favor, 165 en contra y 15 abstenciones. ¿Pasa si es ley ordinaria? ¿Y si es orgánica?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>Otros caminos para hacer normas</h1>
+  <ul class="b"><li><b>Decreto ley:</b> el Gobierno lo dicta en caso extraordinario y urgente. El Congreso lo debe convalidar o derogar en 30 días (art. 86).</li><li>No puede afectar a los derechos del título I ni al derecho electoral general, entre otros.</li><li><b>Iniciativa popular:</b> mínimo 500.000 firmas; no vale para leyes orgánicas, impuestos ni temas internacionales (art. 87).</li><li><b>Presupuestos:</b> los prepara el Gobierno y los aprueban las Cortes; si no llegan a tiempo, se prorrogan los anteriores (art. 134).</li></ul><p class="k">Debate: ¿por qué se limita lo que puede hacer un Gobierno por decreto?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>Investidura: elegir presidente</h1>
+  <p class="le">No votamos directamente al presidente: lo elige el <b>Congreso</b> (art. 99).</p><ul class="b"><li>El Rey propone un candidato, que explica su programa.</li><li><b>1.ª votación:</b> hace falta mayoría absoluta, 176 de 350.</li><li><b>2.ª votación, 48 horas después:</b> basta la mayoría simple, más síes que noes.</li><li>Las <b>abstenciones</b> pueden decidir la segunda votación.</li><li>Si en 2 meses nadie lo consigue, se repiten las elecciones.</li></ul><p class="k">¿Puede gobernar un partido que no ha ganado las elecciones? ¿Por qué?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>El Gobierno y los ministerios</h1>
+  <p class="le">Presidente, vicepresidencias si las hay y ministros (art. 98). El presidente los elige y el Rey los nombra. Juntos forman el <b>Consejo de Ministros</b>.</p><table class="s"><tr><th>Ministerio</th><th>Se ocupa, por ejemplo, de</th></tr><tr><td>Hacienda</td><td>Impuestos y cuentas públicas</td></tr><tr><td>Interior</td><td>Policía, tráfico, DNI y pasaporte</td></tr><tr><td>Trabajo</td><td>Relaciones laborales y salario mínimo</td></tr><tr><td>Exteriores y Defensa</td><td>Relaciones con otros países y fuerzas armadas</td></tr></table><p class="k">Aprueba proyectos de ley, decretos ley, reglamentos y la propuesta de presupuestos. Los nombres cambian con cada Gobierno.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>¿Quién controla al Gobierno?</h1>
+  <ul class="b"><li><b>Preguntas e interpelaciones</b> en las Cámaras (art. 111).</li><li><b>Moción de censura:</b> la presenta 1 de cada 10 diputados, lleva un candidato alternativo y, si tiene mayoría absoluta, cambia al presidente (art. 113).</li><li><b>Cuestión de confianza:</b> el presidente pide apoyo; si lo pierde, dimite (arts. 112 y 114).</li><li><b>Tribunales:</b> comprueban que el ejecutivo cumple la ley.</li><li><b>Ciudadanía:</b> vota, opina, se informa y se manifiesta.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+<section class="slide">
+  <p class="eyebrow">Cómo se gobierna España</p>
+  <h1>Para terminar</h1>
+  <p class="le">Ya tienes las piezas: poderes, niveles, Cortes, elecciones, leyes y Gobierno.</p><ul class="b"><li>Si pudieras cambiar <b>una</b> regla del sistema, ¿cuál elegirías?</li><li>¿A quién beneficiaría y a quién perjudicaría?</li><li>¿Bastaría una ley o habría que reformar la Constitución?</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+</body></html>

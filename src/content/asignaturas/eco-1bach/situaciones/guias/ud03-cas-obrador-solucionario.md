@@ -11,7 +11,7 @@ estado: publicado
 
 ## Por qué este caso
 
-El eje no es el cálculo —eso ya lo entrenan en el dossier— sino la **decisión**. Las tres opciones están
+El eje no es el cálculo (eso ya lo entrenan en el dossier) sino la **decisión**. Las tres opciones están
 elegidas para que **en dos la señal evidente engañe**:
 
 | Decisión | Lo que parece | Lo que es |
@@ -121,7 +121,7 @@ fijo por coste variable**, y cada coca deja menos.
 **+25 %**.
 
 **f)** Porque **la productividad y el beneficio miden cosas distintas**. La productividad compara
-producción con factores —y con la masa comprada se hacen más cocas con la misma gente—, pero no mira
+producción con factores (y con la masa comprada se hacen más cocas con la misma gente), pero no mira
 el **precio** de lo que se compra. Pagar 0,85 € por una masa que costaba 0,60 € hacer es más cómodo y
 más productivo, y a la vez más caro. Conclusión: ningún indicador decide por sí solo; lo que decide es el
 **beneficio**, y la productividad solo dice dónde se puede mejorar.

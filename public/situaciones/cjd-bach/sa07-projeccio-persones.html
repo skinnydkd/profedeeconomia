@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuándo una empresa es una persona · personas físicas y jurídicas — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>Cuándo una empresa es una persona · personas físicas y jurídicas · una sesión</h1>
+  <ol class="guide">
+    <li><strong>Por qué.</strong> La programación sitúa esta situación de aprendizaje en «personalidad física y personalidad jurídica». Hasta ahora hemos visto las sociedades; faltan la persona física y las personas jurídicas que no son empresas: asociaciones y fundaciones.</li>
+    <li><strong>Primera parte (diapositivas 2-8, 20').</strong> Qué es ser persona, la capacidad jurídica y la de obrar, y qué puedes hacer según la edad. V/F a mano alzada.</li>
+    <li><strong>Segunda parte (diapositivas 9-16, 20').</strong> Las tres familias de personas jurídicas, la asociación, la fundación, cuándo nace cada una y el Club de Ajedrez Peón. V/F.</li>
+    <li><strong>Final (15').</strong> Hacen la actividad <code>activitat-persones</code>, o la dejas para la sesión siguiente.</li>
+    <li><strong>Se copia solo</strong> lo que sale en amarillo y la tabla final.</li>
+  </ol>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · personas físicas y jurídicas</p>
+  <h1>¿Quién es «persona» para el derecho?</h1>
+  <div class="two">
+    <div class="side"><h2>Persona física</h2>
+      <p class="slogan">«Tú.»</p>
+      <p>Cada ser humano, desde que nace con vida hasta que muere.</p></div>
+    <div class="side b"><h2>Persona jurídica</h2>
+      <p class="slogan">«Una organización.»</p>
+      <p>Un grupo o un patrimonio al que el derecho trata como una persona: tiene <strong>nombre</strong>, <strong>NIF</strong>, bienes y deudas propios, firma contratos y puede ir a juicio. Una SL, una asociación, una fundación, el Ayuntamiento.</p></div>
+  </div>
+  <div class="copy"><b class="k">En el cuaderno</b><strong>Persona</strong> = quien puede tener derechos y obligaciones. Hay dos tipos: <strong>física</strong> (los seres humanos) y <strong>jurídica</strong> (las organizaciones).</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · cuándo empieza y cuándo acaba</p>
+  <h1>De nacer a morir</h1>
+  <ul class="steps">
+    <li><strong>Empieza</strong> cuando naces vivo y separado del cuerpo de tu madre. Desde ese momento ya eres persona.</li>
+    <li><strong>Se acaba</strong> con la muerte. Lo que tenías (casa, dinero, deudas) pasa a los herederos (lo veremos cuando estudiemos la herencia).</li>
+    <li>Entre medias, la ley te da derechos desde el primer día, aunque no puedas usarlos tú solo.</li>
+  </ul>
+  <p class="punch">Un bebé de dos meses puede heredar un piso. Lo que no puede es venderlo.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · dos capacidades</p>
+  <h1>Tener un derecho no es poder usarlo</h1>
+  <div class="two">
+    <div class="side"><h2>Capacidad jurídica</h2>
+      <p class="slogan">«Poder tener.»</p>
+      <p>Ser propietario, heredar, tener una cuenta, tener deudas. La tiene <strong>todo el mundo</strong>, desde que nace.</p></div>
+    <div class="side b"><h2>Capacidad de obrar</h2>
+      <p class="slogan">«Poder hacerlo tú solo.»</p>
+      <p>Comprar, vender, firmar, con validez. Es plena a los <strong>18 años</strong>. Antes, te representan tus padres, salvo en las cosas de la vida corriente de tu edad.</p></div>
+  </div>
+  <div class="copy"><b class="k">En el cuaderno</b><strong>Capacidad jurídica</strong>: tener derechos (desde que naces). <strong>Capacidad de obrar</strong>: usarlos tú solo (plena a los 18).</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · por edades</p>
+  <h1>Qué puedes hacer tú solo, y cuándo</h1>
+  <table class="t">
+    <tr><td>Siempre</td><td>Las compras de la vida corriente de tu edad: un bocadillo, una camiseta, el bus</td><td></td></tr>
+    <tr><td>14 años</td><td>Hacer testamento. Crear una asociación o hacerte socio, con el permiso de tus padres por escrito</td><td></td></tr>
+    <tr><td>16 años</td><td>Trabajar, con permiso de tus padres (de día, sin horas extra). Emanciparte, con permiso de tus padres</td><td></td></tr>
+    <tr><td>18 años</td><td>Mayoría de edad: votar, firmar cualquier contrato, pedir un préstamo, vender un piso</td><td></td></tr>
+  </table>
+  <p class="note">Antes de los 18, lo que no es de la vida corriente (un móvil a plazos, vender un piso) lo hacen tus padres en tu nombre. Para vender el piso de un menor hace falta, además, el permiso del juez.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · un paso intermedio</p>
+  <h1>La emancipación</h1>
+  <ul class="steps">
+    <li>Desde los <strong>16 años</strong>, con permiso de tus padres, te puedes emancipar. También se considera emancipado quien vive por su cuenta con el consentimiento de sus padres.</li>
+    <li>El emancipado hace su vida <strong>como un mayor de edad</strong>: alquila un piso, firma un contrato, gestiona su sueldo.</li>
+    <li><strong>Pero</strong>, hasta los 18, necesita a sus padres para pedir un <strong>préstamo</strong> o para vender un <strong>piso</strong>, un <strong>negocio</strong> o algo de <strong>mucho valor</strong>.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Más libertad: decides tu vida.</li></ul></div><div class="con"><b>En contra</b><ul><li>Las decisiones grandes todavía no son solo tuyas.</li></ul></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · compruébalo · mano alzada</p>
+  <h1>¿Verdadero o falso?</h1>
+  <ul class="vf"><li><b>1</b>Un bebé puede ser propietario de un piso.</li><li><b>2</b>Con 17 años puedes comprarte una camiseta tú solo.</li><li><b>3</b>Con 16 años puedes trabajar sin decírselo a tus padres.</li><li><b>4</b>Una persona emancipada de 17 años puede pedir un préstamo ella sola.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona física · compruébalo · respuestas</p>
+  <h1>Verdadero o falso: por qué</h1>
+  <ul class="vf"><li><b>V</b><span>Un bebé puede ser propietario de un piso. <em style="color:var(--color-ink-soft)">Tiene capacidad jurídica desde que nace. El piso lo gestionan sus padres.</em></span></li><li><b>V</b><span>Con 17 años puedes comprarte una camiseta tú solo. <em style="color:var(--color-ink-soft)">Es una compra de la vida corriente de tu edad.</em></span></li><li><b>F</b><span>Con 16 años puedes trabajar sin decírselo a tus padres. <em style="color:var(--color-ink-soft)">Hace falta su permiso, salvo que estés emancipado.</em></span></li><li><b>F</b><span>Una persona emancipada de 17 años puede pedir un préstamo ella sola. <em style="color:var(--color-ink-soft)">Hasta los 18 necesita el permiso de sus padres.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · tres familias</p>
+  <h1>Para qué se crea cada una</h1>
+  <table class="g"><tr><th></th><th>Qué es</th><th class="b">Ejemplo</th></tr>
+    <tr><td>Sociedad</td><td>Socios que ponen dinero para <strong>ganar dinero</strong> y repartírselo</td><td>Ressò, SL · Mercadona, SA</td></tr>
+    <tr><td>Asociación</td><td>Personas que se unen para un fin común, <strong>sin ganar dinero</strong></td><td>Un club, una falla, una ONG, el AMPA</td></tr>
+    <tr><td>Fundación</td><td>Un <strong>patrimonio</strong> que alguien dona para un fin de interés general. <strong>Sin socios</strong></td><td>Fundación «la Caixa», Fundación Josep Carreras</td></tr>
+  </table>
+  <p class="note">También son personas jurídicas las administraciones: el Ayuntamiento de Vilamar, la Generalitat, el Estado.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · la asociación</p>
+  <h1>Cómo se monta una asociación</h1>
+  <ul class="steps">
+    <li><strong>Quién:</strong> tres o más personas. Con más de 14 años, con permiso de los padres por escrito.</li>
+    <li><strong>Papeles:</strong> el <strong>acta fundacional</strong> (quiénes sois y qué queréis) y los <strong>estatutos</strong> (nombre, fin, cuotas, quién manda).</li>
+    <li><strong>Quién manda:</strong> la <strong>asamblea</strong> de socios decide las cosas grandes; la <strong>junta directiva</strong>, el día a día.</li>
+    <li><strong>El dinero que sobra</strong> no se reparte: se gasta en el fin.</li>
+    <li><strong>Existe desde el acta.</strong> Inscribirla en el registro de asociaciones la hace pública y protege a los socios.</li>
+  </ul>
+  <div class="copy"><b class="k">En el cuaderno</b>Asociación <strong>no inscrita</strong>: si debe dinero y no tiene, pagan los promotores con sus bienes. <strong>Inscrita</strong>: paga solo la asociación.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · la fundación</p>
+  <h1>Una fundación no tiene socios</h1>
+  <ul class="steps">
+    <li>Alguien (una persona o una empresa) pone un <strong>patrimonio</strong>, de al menos <strong>30.000 €</strong>, al servicio de un fin de <strong>interés general</strong>: investigación, cultura, ayudar a quien lo necesita.</li>
+    <li>La dirige un <strong>patronato</strong>, que tiene que cumplir la voluntad del fundador.</li>
+    <li>Nace cuando se inscribe en el <strong>Registro de Fundaciones</strong>.</li>
+    <li>Como la asociación, no reparte beneficios: todo va al fin.</li>
+  </ul>
+  <p class="punch">Asociación = personas que se unen. Fundación = dinero que alguien dona.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · cuándo nace</p>
+  <h1>¿Desde cuándo existe cada una?</h1>
+  <table class="g"><tr><th></th><th>Nace…</th><th class="b">Antes, ¿quién responde de las deudas?</th></tr>
+    <tr><td>Persona física</td><td>Cuando nace viva</td><td>—</td></tr>
+    <tr><td>Asociación</td><td>Cuando se firma el acta</td><td>Si no se inscribe, también los promotores</td></tr>
+    <tr><td>Fundación</td><td>Cuando se inscribe en el Registro de Fundaciones</td><td>Quien actúa en su nombre antes</td></tr>
+    <tr><td>SL o SA</td><td>Cuando se inscribe en el Registro Mercantil</td><td>Quien firma en su nombre antes</td></tr>
+  </table>
+  <div class="copy"><b class="k">En el cuaderno</b>Para una asociación, el registro <strong>la hace pública</strong>. Para una sociedad o una fundación, el registro <strong>la hace nacer</strong>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · un caso</p>
+  <h1>El Club de Ajedrez Peón</h1>
+  <p class="big">Cinco amigas firman el acta del <strong>Club de Ajedrez Peón</strong>, pero <strong>no lo registran</strong>. Compran tableros por <strong>600 €</strong> y el club solo tiene <strong>150</strong>.</p>
+  <div class="calc">¿Existe el club? ........... Sí, desde el acta<br>Faltan ..................... 600 − 150 = <strong>450 €</strong><br>¿Quién los paga? ........... las cinco amigas, con sus bienes</div>
+  <p class="punch">Si lo hubieran registrado, los 450 € no los pagarían ellas.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · compruébalo · mano alzada</p>
+  <h1>¿Verdadero o falso?</h1>
+  <ul class="vf"><li><b>1</b>Una asociación puede repartir los beneficios entre los socios.</li><li><b>2</b>Una fundación tiene socios que votan.</li><li><b>3</b>Una asociación existe aunque no se haya inscrito.</li><li><b>4</b>Una SL existe desde que se firma ante el notario.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Persona jurídica · compruébalo · respuestas</p>
+  <h1>Verdadero o falso: por qué</h1>
+  <ul class="vf"><li><b>F</b><span>Una asociación puede repartir los beneficios entre los socios. <em style="color:var(--color-ink-soft)">Lo que sobra se gasta en el fin.</em></span></li><li><b>F</b><span>Una fundación tiene socios que votan. <em style="color:var(--color-ink-soft)">No tiene socios: la dirige un patronato.</em></span></li><li><b>V</b><span>Una asociación existe aunque no se haya inscrito. <em style="color:var(--color-ink-soft)">Existe desde el acta. La inscripción la hace pública.</em></span></li><li><b>F</b><span>Una SL existe desde que se firma ante el notario. <em style="color:var(--color-ink-soft)">Nace cuando se inscribe en el Registro Mercantil.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cierre · en el cuaderno</p>
+  <h1>Asociación, fundación o sociedad</h1>
+  <table class="g"><tr><th></th><th>Asociación</th><th>Fundación</th><th class="b">Sociedad (SL)</th></tr>
+    <tr><td>Para qué</td><td>Fin común</td><td>Interés general</td><td>Ganar dinero</td></tr>
+    <tr><td>Quién la forma</td><td>3 o más personas</td><td>Un fundador y un patrimonio</td><td>1 o más socios</td></tr>
+    <tr><td>Nace</td><td>Con el acta</td><td>Con la inscripción</td><td>Con la inscripción</td></tr>
+    <tr><td>Lo que sobra</td><td>Va al fin</td><td>Va al fin</td><td>Se reparte entre los socios</td></tr>
+  </table>
+  <div class="copy"><b class="k">En el cuaderno</b>Copia la tabla.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

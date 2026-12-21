@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solucions SA6</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.page{padding:7mm 11mm 5mm}
+h1{font-size:14pt;margin:0 0 1.5mm}
+.who{grid-template-columns:1.6fr 1fr 1fr;font-size:10pt;margin:0 0 1.5mm}
+h2.ex{font-size:11pt;margin:2.4mm 0 1mm}
+p.t{font-size:9.4pt;line-height:1.4;margin:0 0 1.6mm}
+table.g{width:100%;border-collapse:collapse;font-size:9pt;table-layout:fixed;margin:0 0 1.5mm}
+table.g th,table.g td{border:1.1px solid var(--cjd);padding:1mm 1.8mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g td.h{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+table.ep td{height:27mm}
+.card{border:1.6px dashed var(--cjd);border-radius:6px;padding:3mm 5mm;margin:0 0 4mm;font-size:10pt;line-height:1.45;min-height:61mm}
+.card h3{font-family:var(--font-serif);font-size:13pt;color:var(--cjd);margin:0 0 1.5mm}
+.card p{margin:0 0 1.5mm}
+.lines div{height:6.4mm}
+.warn{border-left:4px solid var(--color-mustard);background:#f5e5bc;padding:1.6mm 4mm;font-size:9.4pt;line-height:1.45;margin:0 0 2mm}
+
+.page{display:flex;flex-direction:column}
+h3.ep{font-size:11pt;color:#fff;background:var(--cjd);padding:1mm 3mm;border-radius:4px;margin:2.5mm 0 1.2mm}
+.q{font-size:9.6pt;line-height:1.35;margin:1.4mm 0 0}
+.th{border-left:4px solid var(--cjd);background:var(--cjd-soft);padding:1.8mm 4mm;font-size:9.4pt;line-height:1.45;margin:0 0 2mm}
+.th p{margin:0 0 .8mm}
+.foot{margin-top:auto}
+.lines div{height:7.7mm}
+</style>
+<style>
+.page{padding:8mm 12mm 6mm}
+h1{font-size:15pt;margin:0 0 1.5mm}
+h2.ex{font-size:11.5pt;margin:3mm 0 1.3mm}
+p.t,.page ul,.page ol{font-size:10pt;line-height:1.42;margin:0 0 1.8mm}
+.page ul,.page ol{padding-left:5mm}
+.th{font-size:9.8pt;line-height:1.45}
+.law{font-family:var(--font-serif);font-size:9.6pt;line-height:1.4;border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.3mm 3mm;margin:0 0 1.6mm}
+.law b{font-family:var(--font-sans);font-size:8.6pt;color:var(--color-mustard-deep);margin-right:1.5mm}
+table.g{font-size:9.4pt}
+.bar{display:grid;grid-template-columns:1fr 1fr 1fr;margin:1mm 0 2mm;font-size:9.6pt;text-align:center;line-height:1.35}
+.bar div{border:1.5px solid var(--cjd);padding:1.6mm}
+.bar div+div{border-left:0}
+.bar b{display:block;font-family:var(--font-serif);font-size:11.5pt;color:var(--cjd)}
+.bar .x{background:var(--cjd-soft)}
+.br2{text-align:center;font-size:9pt;font-weight:600;color:var(--cjd);border:1.5px solid var(--cjd);border-bottom:0;width:66.6%;padding:.6mm}
+.lines div{height:7.4mm}
+.page{font-size:10pt}</style></head>
+<body><div class="page"><div class="top"><p class="eyebrow">SA6 · només per al professorat</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Solucions i guia (6 sessions)</h1><h2 class="ex">Com repartir les sessions</h2><table class="g"><tr><th style="width:10%">Ses.</th><th style="width:36%">Dossier</th><th style="width:54%">Diapositives i temps</th></tr><tr><td class=h>1</td><td>Cara 1: cas i opinió</td><td>Diapos 1-2. Lectura 10', taula 10', cinc línies 10', posada en comú.</td></tr><tr><td class=h>2</td><td>Cara 2: exercicis 1-3</td><td>Diapos 3-4. Teoria 15', exercicis 20', debat 10'.</td></tr><tr><td class=h>3</td><td>Cara 3: exercici 4</td><td>Diapos 5-7.</td></tr><tr><td class=h>4</td><td>Cara 4: exercicis 5 i 6</td><td>Diapos 8-9.</td></tr><tr><td class=h>5</td><td>Cara 5: junta d'hereus</td><td>Diapo 10. Grups de 5-6, puntua amb R3.</td></tr><tr><td class=h>6</td><td>Cara 6: dictamen</td><td>Diapo 11 projectada. És el producte, amb R1. Al final, tornar a les cinc línies del dia 1.</td></tr></table><h2 class="ex">Cara 1 · les tres frases: les tres són falses</h2><p class="t">Clàudia: només és igual el terç de llegítima estricta. Adrià: hi ha dos terços dels quals no es pot disposar lliurement (art. 806). Rosa: no és vídua (art. 807.3r), no té llegítima; el garatge és seu pel llegat.</p><h2 class="ex">Exercicis 1 i 2</h2><p class="t">Pere: les dues filles (807.1r). Anna: els pares (807.2n). Marta: el fill i el cònjuge vidu, que té l'usdefruit del terç de millora (807 i 834). Lluís: no hi ha hereus forçosos. Carme: els dos fills, l'adoptat igual; la parella no. Exercici 2: 30.000 € cadascun (art. 932).</p><h2 class="ex">Exercici 4</h2><table class="g"><tr><th style="width:28%">Cas</th><th style="width:24%">Cada terç</th><th style="width:24%">Mínim</th><th style="width:24%">Màxim</th></tr><tr><td class=h>A</td><td>60.000</td><td>30.000</td><td>150.000</td></tr><tr><td class=h>B</td><td>200.000</td><td>66.667</td><td>466.667</td></tr><tr><td class=h>C (nets 120.000)</td><td>40.000</td><td>10.000</td><td>90.000</td></tr><tr><td class=h>D</td><td>80.000</td><td>80.000</td><td>240.000</td></tr></table><h2 class="ex">Exercici 5 · terç 100.000 €, mínim 50.000 €</h2><p class="t"><b>A</b> es respecta. <b>B</b> no: a Mar li falten 20.000 €. <b>C</b> no: l'amiga només pot rebre el terç lliure (100.000 €), sobren 20.000 €. Cada fill cobra el seu mínim estricte, però entre els dos només reben 180.000 € i la llegítima són 200.000 €: falten 10.000 € a cadascun si la reclamen a parts iguals.</p><div class="foot"><span>Solucions</span><span>No es repartix</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">SA6 · només per al professorat</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>El cas de Vicent</h1><p class="t">Herència neta: <b>360.000 €</b>. Cada terç: <b>120.000 €</b>. Mínim de cada fill: <b>40.000 €</b>. Màxim d'un fill: 280.000 €.</p><table class="g"><tr><th style="width:14%">Persona</th><th style="width:14%">Rep</th><th style="width:40%">Imputació</th><th style="width:32%">Resultat</th></tr><tr><td class=h>Berta</td><td>240.000</td><td>40.000 d'estricta + millora i part de la lliure disposició</td><td>Vàlid (per davall de 280.000)</td></tr><tr><td class=h>Adrià</td><td>60.000</td><td>40.000 d'estricta + 20.000 de millora o lliure</td><td>Vàlid</td></tr><tr><td class=h>Clàudia</td><td>30.000</td><td>Estricta</td><td><b>Li falten 10.000 €</b></td></tr><tr><td class=h>Rosa</td><td>30.000</td><td>Lliure disposició (llegat)</td><td>El testament el dona dins del terç lliure</td></tr></table><p class="t"><b>Comprovació:</b> per damunt de l'estricta es repartixen 200.000 (Berta) + 20.000 (Adrià) + 30.000 (Rosa) = 250.000 €, i només se'n poden repartir 240.000. Sobren els 10.000 € que li falten a Clàudia.</p><p class="t"><b>Catalunya:</b> llegítima 1/4 = 90.000 €, 30.000 € per fill: Clàudia estaria cobrada i el testament valdria tal com està.</p><div class="warn">Si pregunten <b>qui posa els 10.000 €</b>: l'art. 820 diu que primer es reduïxen els llegats, a prorrata. Això podria tocar el garatge de Rosa i, segons com es qualifique el pis de Berta, també el pis. És una qüestió tècnica que no he resolt i que el dossier no demana: val que diguen quant falta, qui ho pot demanar i amb quin article.</div><h2 class="ex">Font</h2><p class="t">Codi Civil, arts. 14, 667, 806-808, 813, 815, 817, 818, 820, 823, 834, 932 i 1056, comprovats al BOE (BOE-A-1889-4763). L'art. 451-5 del Codi Civil de Catalunya ve del material anterior de la SA6 i no l'he tornat a comprovar.</p><div class="foot"><span>Solucions</span><span>No es repartix</span></div></div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA1 · Sessió 3 — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Same frame as projeccio-sessio-1.html. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.question{font-family:var(--font-serif);font-weight:500;font-size:22pt;letter-spacing:-0.02em;
+  line-height:1.3;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:4mm 6mm;border-radius:0 6px 6px 0;margin:0 0 6mm}
+.question strong{color:var(--color-terra-deep);font-weight:600}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:15.5pt;line-height:1.4;margin:0 0 3.2mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.steps small{display:block;font-size:12.5pt;color:var(--color-ink-mute);line-height:1.35}
+code{font-family:var(--font-mono);font-size:.8em;background:var(--color-bg-cream);padding:0 1.5mm;border-radius:3px}
+.llei{background:var(--color-bg);border:1px solid var(--color-line);border-left:3px solid var(--cjd);
+  border-radius:0 6px 6px 0;padding:3mm 5mm;margin:0 0 3.5mm}
+.llei .ref{font-size:10pt;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--cjd);margin:0 0 1.2mm}
+.llei p{margin:0;font-size:15pt;line-height:1.4;color:var(--color-ink)}
+.llei p.boe{font-size:11.5pt;color:var(--color-ink-mute);margin-top:2mm}
+.llei.sm p:not(.ref){font-size:13.5pt;line-height:1.35}
+mark{background:var(--color-mustard-soft);color:inherit;padding:0 1mm;border-radius:2px}
+.task{margin-top:auto;margin-bottom:4mm;background:var(--cjd-soft);border-radius:6px;padding:3mm 5mm}
+.task h2{font-family:var(--font-serif);font-weight:600;font-size:13pt;letter-spacing:-0.02em;margin:0 0 1.5mm;color:var(--cjd-ink)}
+.task ol{margin:0;padding-left:6mm;font-size:14pt;line-height:1.42}
+.task p{margin:0;font-size:14pt;line-height:1.42}
+.rule{margin-top:auto;margin-bottom:4mm;font-size:14pt;border-top:1px solid var(--color-line);padding-top:3mm}
+.punch{font-family:var(--font-serif);font-weight:500;font-size:21pt;letter-spacing:-0.02em;line-height:1.35;
+  color:var(--color-ink);max-width:245mm;margin:4mm 0 6mm}
+.punch strong{color:var(--color-terra-deep);font-weight:600}
+.note{font-size:13pt;color:var(--color-ink-mute);line-height:1.45;margin:0}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">SA 1 · El Dret invisible · sessió 3 · 5 minuts</p>
+  <h1>Dels apunts al BOE</h1>
+  <p class="question">La pregunta no és «què diu la llei?».<br>És <strong>«qui podia dictar això?»</strong></p>
+  <ul class="steps">
+    <li>Traieu la llibreta: la <strong>classificació de la sessió 1</strong> i els <strong>apunts</strong>.</li>
+    <li>Hui obrim al BOE els articles que vam copiar, i tanquem els <strong>desacords de la sessió 1</strong>.</li>
+    <li>A cada resposta, <strong>la frase de l'article que ho diu</strong>, en castellà.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · en pantalla · 5 minuts</p>
+  <h1>Com s'obri una llei</h1>
+  <ul class="steps">
+    <li>Al BOE, el <strong>text consolidat</strong>: el vigent hui, amb tots els canvis.
+      <small>Constitució <code>boe.es/buscar/act.php?id=BOE-A-1978-31229</code> · Codi Civil <code>boe.es/buscar/act.php?id=BOE-A-1889-4763</code></small></li>
+    <li><strong>Ctrl+F</strong> i «Artículo 6». No Google.
+      <small>A la Constitució el primer resultat és l'índex de dalt: clica'l i et porta a l'article.</small></li>
+    <li>Davall de l'article, <strong>«Seleccionar redacción»</strong>: quan va canviar per última vegada.</li>
+    <li>Es llig l'apartat <strong>sencer</strong>, en castellà. Després es tradueix.</li>
+  </ul>
+  <p class="rule"><strong>Cap número d'article de memòria.</strong> Si no està obert, no es diu.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · en parelles · 8 minuts</p>
+  <h1>Constitució, art. 9</h1>
+  <div class="llei">
+    <p class="ref">Art. 9.3 CE</p>
+    <p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
+  </div>
+  <div class="llei">
+    <p class="ref">Art. 9.1 CE</p>
+    <p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
+  </div>
+  <div class="task">
+    <h2>A la llibreta</h2>
+    <ol>
+      <li>Als apunts teniu <strong>tres garanties</strong> de l'art. 9.3. Copieu les paraules exactes del text que les diuen.</li>
+      <li>Art. 9.1: <strong>qui</strong> està sotmés a la Constitució? Copieu les paraules exactes.</li>
+    </ol>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · en parelles · 10 minuts</p>
+  <h1>Codi Civil, art. 1.1</h1>
+  <div class="llei">
+    <p class="ref">Art. 1.1 CC</p>
+    <p>Las fuentes del ordenamiento jurídico español son <mark>la ley</mark>, <mark>la costumbre</mark> y <mark>los principios generales del derecho</mark>.</p>
+    <p class="boe">Al BOE, davall de l'article: «Se modifica por el Decreto 1836/1974». Esta redacció és de 1974, no de 1889.</p>
+  </div>
+  <div class="task">
+    <h2>Torneu a la classificació de la sessió 1</h2>
+    <ol>
+      <li>La norma del grup de WhatsApp (<strong>20:00</strong>) i el bitllet del bus (<strong>7:55</strong>): són alguna de les tres fonts? Justifiqueu-ho amb el text.</li>
+      <li>Si un moment us sembla <strong>costum</strong>, apunteu-lo a part. El costum té condicions, i les veurem a la sessió 4.</li>
+    </ol>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · tota la classe · 5 minuts</p>
+  <h1>Codi Civil, art. 1.2</h1>
+  <div class="llei">
+    <p class="ref">Art. 1.2 CC</p>
+    <p>Carecerán de validez las disposiciones que contradigan otra de rango superior.</p>
+  </div>
+  <div class="task">
+    <h2>Pregunta</h2>
+    <p>Les normes del centre (<strong>8:15</strong>) no les ha votades ningú de la classe, i la del WhatsApp sí.
+    Si una norma del centre contradiguera una llei, <strong>quina valdria</strong>? Per què?</p>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · en parelles · 9 minuts</p>
+  <h1>La foto i l'IVA: qui ho pot dictar?</h1>
+  <div class="llei sm">
+    <p class="ref">Art. 18.1 CE · dins de «De los derechos fundamentales y de las libertades públicas»</p>
+    <p>Se garantiza el derecho al honor, a la intimidad personal y familiar y a la propia imagen.</p>
+  </div>
+  <div class="llei sm">
+    <p class="ref">Art. 81.1 CE</p>
+    <p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
+  </div>
+  <div class="llei sm">
+    <p class="ref">Art. 149.1 CE</p>
+    <p>El Estado tiene competencia exclusiva sobre las siguientes materias: […] 14.ª Hacienda general y Deuda del Estado.</p>
+  </div>
+  <div class="task">
+    <h2>A la llibreta</h2>
+    <ol>
+      <li>La foto del company (<strong>11:30</strong>): quin <strong>tipus de llei</strong> regula el dret a la pròpia imatge, i qui l'aprova?</li>
+      <li>L'IVA del croissant (<strong>8:05</strong>): el pot decidir la Generalitat, o <strong>només l'Estat</strong>?</li>
+    </ol>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · en parelles · 8 minuts</p>
+  <h1>«Si no m'he llegit cap llei, com em pot obligar?»</h1>
+  <div class="llei sm">
+    <p class="ref">Art. 9.3 CE</p>
+    <p>La Constitución garantiza […] <mark>la publicidad de las normas</mark> […]</p>
+  </div>
+  <div class="llei sm">
+    <p class="ref">Art. 2.1 CC</p>
+    <p>Las leyes entrarán en vigor a los <mark>veinte días</mark> de su completa publicación en el «Boletín Oficial del Estado», si en ellas no se dispone otra cosa.</p>
+  </div>
+  <div class="llei sm">
+    <p class="ref">Art. 6.1 CC</p>
+    <p>La <mark>ignorancia de las leyes no excusa</mark> de su cumplimiento.</p>
+  </div>
+  <div class="task">
+    <h2>A la llibreta</h2>
+    <ol>
+      <li>Contesteu la pregunta en <strong>tres frases</strong>, una per text, en este ordre.</li>
+      <li>I una llei que <strong>no s'haguera publicat mai</strong>?</li>
+    </ol>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · tancament · 5 minuts</p>
+  <h1>El dia d'Aitana</h1>
+  <p class="punch">Funciona no perquè ella sàpiga dret, sinó perquè les normes estan <strong>publicades</strong> i <strong>ordenades</strong>.</p>
+  <div class="task">
+    <h2>A la llibreta</h2>
+    <p>Quins desacords de la sessió 1 hem <strong>tancat</strong> hui, i quins queden <strong>oberts</strong>.</p>
+  </div>
+  <p class="note">Sessió 4: debat sobre el costum (Codi Civil, art. 1.3).</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

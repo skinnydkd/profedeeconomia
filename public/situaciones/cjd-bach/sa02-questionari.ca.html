@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Qüestionari de repàs · Fronteres de paper</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --measure-prose:66ch; --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);
+  font-family:var(--font-sans);font-size:16px;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 60px}
+header h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:30px;line-height:1.1;margin:0 0 6px}
+header p{margin:0 0 4px;color:var(--color-ink-mute);font-size:15px;max-width:var(--measure-prose)}
+.bar{position:sticky;top:0;z-index:5;background:var(--color-bg);border-bottom:1px solid var(--color-line);
+  padding:10px 0 8px;margin:18px 0 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.track{flex:1;height:7px;background:var(--color-line-soft);border-radius:4px;overflow:hidden;min-width:160px}
+.fill{height:100%;width:0;background:var(--cjd);transition:width .35s var(--ease-soft)}
+.count{font-size:14px;color:var(--color-ink-mute);font-weight:600;white-space:nowrap}
+h2{font-family:var(--font-serif);font-weight:600;font-size:19px;letter-spacing:-0.02em;
+  margin:30px 0 12px;color:var(--cjd-ink);border-bottom:2px solid var(--cjd-soft);padding-bottom:5px}
+.q{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;
+  padding:18px 22px;margin:0 0 14px}
+.q > p{margin:0 0 12px;max-width:var(--measure-prose)}
+.q .n{font-family:var(--font-serif);font-weight:600;color:var(--cjd);margin-right:7px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;font:inherit;font-size:15px;color:var(--color-ink);background:var(--color-bg);
+  border:1px solid var(--color-line);border-radius:6px;padding:9px 14px;cursor:pointer;
+  transition:background .18s var(--ease-soft),border-color .18s var(--ease-soft)}
+.opt:hover:not(:disabled){background:var(--cjd-soft);border-color:var(--cjd)}
+.opt:disabled{cursor:default}
+.opt.ok{background:#e8f3e8;border-color:#4a7a4a}
+.opt.no{background:var(--color-terra-soft);border-color:var(--color-terra)}
+.fb{display:none;margin:12px 0 0;padding:11px 15px;border-radius:0 6px 6px 0;font-size:15px;
+  background:var(--color-bg-cream);border-left:3px solid var(--color-mustard)}
+.fb.show{display:block}
+.fb b{color:var(--cjd-ink)}
+.grp{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;padding:18px 22px;margin:0 0 14px}
+.grp > p{margin:0 0 12px;max-width:var(--measure-prose)}
+.grp .n{font-family:var(--font-serif);font-weight:600;color:var(--cjd);margin-right:7px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--color-line-soft)}
+.row:first-of-type{border-top:none}
+.row span{font-size:15px}
+select,input[type=text]{font:inherit;font-size:15px;color:var(--color-ink);background:var(--color-bg);
+  border:1px solid var(--color-line);border-radius:6px;padding:6px 10px;max-width:100%}
+select:focus,input[type=text]:focus{outline:2px solid var(--cjd);outline-offset:1px}
+select.ok,input.ok{background:#e8f3e8;border-color:#4a7a4a}
+select.no,input.no{background:var(--color-terra-soft);border-color:var(--color-terra)}
+.fill-q{padding:6px 0;border-top:1px solid var(--color-line-soft);font-size:15px}
+.fill-q:first-of-type{border-top:none}
+.fill-q input{width:9em;margin:0 4px}
+.check{font:inherit;font-size:15px;font-weight:600;color:var(--color-paper);background:var(--cjd);
+  border:none;border-radius:6px;padding:8px 18px;margin:12px 0 0;cursor:pointer}
+.check:hover{background:var(--cjd-ink);filter:brightness(1.1)}
+details{margin:8px 0 0;font-size:15px}
+details summary{cursor:pointer;color:var(--cjd-ink);font-weight:600}
+details p{margin:8px 0 0;padding:11px 15px;background:var(--color-bg-cream);
+  border-left:3px solid var(--color-mustard);border-radius:0 6px 6px 0;max-width:var(--measure-prose)}
+.open p.enun{margin:0 0 6px}
+.res{display:none;background:var(--cjd-soft);border:1px solid var(--cjd);border-radius:6px;
+  padding:20px 24px;margin:26px 0 0}
+.res.show{display:block}
+.res h3{font-family:var(--font-serif);font-weight:600;font-size:22px;margin:0 0 6px;color:var(--cjd-ink)}
+.res p{margin:0;max-width:var(--measure-prose)}
+footer{max-width:820px;margin:0 auto;padding:16px;font-size:13px;color:var(--color-ink-mute);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-serif);font-weight:500}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+.lines{display:none}
+.key,.box,.p-only{display:none}
+@page{size:A4;margin:14mm}
+@media print{
+  body{background:#fff;font-size:10.3px;line-height:1.33}
+  .wrap{max-width:none;padding:0}
+  .bar,.res,footer,.fb,.check,details,.q .lines{display:none!important}
+  header h1{font-size:18px;margin:0 0 2px}
+  header p{font-size:9.6px;margin:0 0 2px;max-width:none}
+  h2{font-size:11.5px;margin:8px 0 3px;padding-bottom:2px;break-after:avoid}
+  .q,.grp{border:none;border-top:1px solid var(--color-line);border-radius:0;
+    padding:3px 0 1px;margin:0;break-inside:avoid}
+  .q > p,.grp > p{margin:0 0 2px;max-width:none}
+  .opts{gap:0}
+  .opt{background:none;border:none;padding:0 0 0 2px;font-size:10.3px;line-height:1.3}
+  .opt::before{content:"\25FB  "}
+  /* true/false takes one line instead of two */
+  .vf .opts{flex-direction:row;gap:18px}
+  .row{padding:0;border-top:none;grid-template-columns:1fr 18px;gap:4px}
+  .row span{font-size:10.3px;border-bottom:1px dotted var(--color-line)}
+  /* a select is unanswerable on paper: hide it and leave a box for the letter */
+  select{display:none}
+  .box{display:inline-block;width:16px;height:12px;border:1px solid var(--color-ink-mute);
+    border-radius:2px;vertical-align:-1px}
+  .key{display:block;columns:2;column-gap:8mm;margin:0 0 3px;padding-left:15px;
+    font-size:10px;list-style:upper-alpha}
+  .key li{margin:0 0 1px;break-inside:avoid}
+  .p-only{display:inline}
+  input[type=text]{border:none;border-bottom:1px solid var(--color-ink-mute);border-radius:0;
+    padding:0;background:none;min-width:5.5em;font-size:10.3px}
+  .fill-q{padding:1px 0;border-top:none;font-size:10.3px}
+  /* the writing lines print as full-width rules, not as rows of underscores */
+  .open .lines{display:block;height:14px;margin:0 0 3px;color:transparent;overflow:hidden;
+    border-bottom:1px solid var(--color-line)}
+  input::placeholder{color:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Qüestionari de repàs · Fronteres de paper</h1>
+  <p>Preguntes sobre els apunts de la SA 2, de cinc classes: tria, vertader o fals, emparella, ordena i completa. En pantalla es corregix sol i explica per què. Les tres últimes són per escriure i no es corregixen soles.</p>
+  <p><strong>Es contesta en paper i s'entrega.</strong></p>
+  <p><strong>Nom i grup:</strong> ______________________________</p>
+</header>
+
+<div class="bar">
+  <span class="count" id="prog">0 / 38</span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <span class="count" id="score">Encertades: 0</span>
+</div>
+
+<h2>1 · El dret internacional i la nacionalitat</h2>
+
+<div class="q" data-ok="1">
+  <p><span class="n">1.</span> Com queda obligat un estat per un tractat?</p>
+  <div class="opts">
+    <button class="opt">Quan l'ONU l'aprova per majoria.</button>
+    <button class="opt">Quan el firma i després el ratifica o s'hi adherix.</button>
+    <button class="opt">Només si el firmen tots els estats del món.</button>
+  </div>
+  <p class="fb">No hi ha un parlament del món. Un estat queda obligat quan <b>accepta</b> el tractat: el firma i després el <b>ratifica</b> o s'hi <b>adherix</b>.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="2">
+  <p><span class="n">2.</span> Una persona, pot fer valdre un tractat davant d'un organisme internacional?</p>
+  <div class="opts">
+    <button class="opt">No: el dret internacional només és cosa d'estats.</button>
+    <button class="opt">Sí, i es pot queixar de qualsevol estat davant de l'ONU.</button>
+    <button class="opt">Sí, però només quan un tractat li obri la porta.</button>
+  </div>
+  <p class="fb">Els subjectes són els estats, les organitzacions que creen i la persona, que <b>només pot queixar-se quan un tractat li obri la porta</b>.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">3.</span> Què és la nacionalitat?</p>
+  <div class="opts">
+    <button class="opt">El vincle jurídic entre una persona i un estat.</button>
+    <button class="opt">El lloc on has nascut.</button>
+    <button class="opt">El país on vius i tens la residència.</button>
+  </div>
+  <p class="fb">És un <b>vincle jurídic</b>, i cada estat decidix, amb la seua pròpia llei, qui és nacional seu. Per això la Nadia pot haver nascut en un estat i no ser-ne nacional.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="2">
+  <p><span class="n">4.</span> Qui és apàtrida, segons la Convenció de 1954?</p>
+  <div class="opts">
+    <button class="opt">Qui ha fugit del seu país per una persecució.</button>
+    <button class="opt">Qui no té passaport.</button>
+    <button class="opt">Qui no és considerat nacional seu per cap estat, conforme a la seua legislació.</button>
+  </div>
+  <p class="fb">Art. <b>1.1 de la Convenció sobre l'Estatut dels Apàtrides</b>, que el RD 865/2001 reproduïx. Qui fuig d'una persecució és <b>refugiat</b>: són dos estatuts distints.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">5.</span> Espanya reconeix a algú l'estatut d'apàtrida. Què li dona?</p>
+  <div class="opts">
+    <button class="opt">La nacionalitat espanyola.</button>
+    <button class="opt">Papers per a residir i treballar a Espanya, i un document de viatge.</button>
+    <button class="opt">La nacionalitat de l'estat on va nàixer.</button>
+  </div>
+  <p class="fb">L'estatut <b>reconeix la situació</b>, però no et fa nacional de cap estat. Estatut d'apàtrida i nacionalitat són dues coses distintes.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<h2>2 · Declaració, tractat i frontisses</h2>
+
+<div class="q" data-ok="0">
+  <p><span class="n">6.</span> La Declaració Universal dels Drets Humans és…</p>
+  <div class="opts">
+    <button class="opt">Una resolució de l'Assemblea General de l'ONU, del 10 de desembre de 1948.</button>
+    <button class="opt">Un tractat que Espanya va ratificar el 1948.</button>
+    <button class="opt">Una llei espanyola publicada al BOE.</button>
+  </div>
+  <p class="fb">És una <b>declaració</b>: la va aprovar l'Assemblea General i no es ratifica. Un <b>tractat</b> és un acord escrit entre estats i obliga qui el ratifica.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">7.</span> Com entra a Espanya un tractat com el Pacte Internacional de Drets Civils i Polítics?</p>
+  <div class="opts">
+    <button class="opt">Per l'art. 10.2 CE, només com a guia per a interpretar.</button>
+    <button class="opt">Per l'art. 96.1 CE: una vegada publicat oficialment, forma part de l'ordenament intern.</button>
+    <button class="opt">No entra: el dret internacional queda fora d'Espanya.</button>
+  </div>
+  <p class="fb">Art. <b>96.1 CE</b>. Un tractat publicat al BOE és dret espanyol, i un jutjat d'ací el pot aplicar.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="2">
+  <p><span class="n">8.</span> I la Declaració Universal, per on entra?</p>
+  <div class="opts">
+    <button class="opt">Per l'art. 96.1 CE, com els tractats.</button>
+    <button class="opt">Per cap: no té cap efecte a Espanya.</button>
+    <button class="opt">Per l'art. 10.2 CE: els drets de la Constitució s'interpreten de conformitat amb ella.</button>
+  </div>
+  <p class="fb">Art. <b>10.2 CE</b>. No s'hi publica com a norma, però els drets de la Constitució es lligen a la llum de la Declaració i dels tractats.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">9.</span> Què és un protocol?</p>
+  <div class="opts">
+    <button class="opt">Les normes de cortesia entre estats.</button>
+    <button class="opt">Un tractat que en completa un altre, amb firma i data d'entrada en vigor pròpies.</button>
+    <button class="opt">L'índex d'un tractat.</button>
+  </div>
+  <p class="fb">Un estat pot ser part del tractat i <b>no del protocol</b>. Per això no basta saber que Espanya és part del Pacte: cal saber si ho és del Protocol.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">10.</span> Quin article de la Constitució nomena expressament els apàtrides?</p>
+  <div class="opts">
+    <button class="opt">L'art. 13.4, quan parla del dret d'asil.</button>
+    <button class="opt">L'art. 96.1, quan parla dels tractats.</button>
+    <button class="opt">Cap: la Constitució no en parla.</button>
+  </div>
+  <p class="fb">Art. <b>13.4 CE</b>: «La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España».</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<h2>3 · La porta</h2>
+
+<div class="q" data-ok="2">
+  <p><span class="n">11.</span> Un tractat reconeix un dret. Vol dir que ja te'n pots queixar davant d'un organisme internacional?</p>
+  <div class="opts">
+    <button class="opt">Sí: si el dret hi és, la queixa també.</button>
+    <button class="opt">Sí, davant de l'ONU, que vigila tots els tractats.</button>
+    <button class="opt">No: la porta l'obri un altre text, i l'estat l'ha d'haver acceptada.</button>
+  </div>
+  <p class="fb">Reconéixer un dret no és donar una manera de reclamar-lo. Per al Pacte, la porta és el <b>Protocol Facultatiu</b>; per a la Convenció dels Drets de l'Infant, el <b>Tercer Protocol</b>.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">12.</span> Què vol dir «esgotar els recursos interns»?</p>
+  <div class="opts">
+    <button class="opt">Gastar-se tots els diners en advocats.</button>
+    <button class="opt">Passar primer per les vies de l'estat, amb els seus tribunals.</button>
+    <button class="opt">Presentar la queixa a tots els organismes internacionals alhora.</button>
+  </div>
+  <p class="fb">Cap organisme internacional és la primera porta: la primera és sempre la de l'estat. Ho diuen l'art. <b>2</b> del Protocol del Pacte i l'art. <b>7.e</b> del Tercer Protocol.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">13.</span> Algú porta el mateix assumpte al Comitè de Drets Humans i al Tribunal d'Estrasburg alhora. Què passa?</p>
+  <div class="opts">
+    <button class="opt">No es pot: una porta, no totes.</button>
+    <button class="opt">Els dos se'l miren, i val la resolució més favorable.</button>
+    <button class="opt">Els dos organismes es reunixen per a decidir junts.</button>
+  </div>
+  <p class="fb">El Protocol del Pacte (art. <b>5.2.a</b>) i el Tercer Protocol (art. <b>7.d</b>) no admeten un assumpte que ja s'estiga examinant en un altre procediment internacional.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="2">
+  <p><span class="n">14.</span> Contra quin estat es pot presentar una comunicació davant d'un comitè de l'ONU?</p>
+  <div class="opts">
+    <button class="opt">Contra qualsevol estat del món.</button>
+    <button class="opt">Contra l'estat on vas nàixer, siga quin siga.</button>
+    <button class="opt">Contra un estat que siga part del protocol, si estàs sota la seua jurisdicció.</button>
+  </div>
+  <p class="fb">Les dues condicions són als textos de la porta: l'estat ha d'haver acceptat el protocol, i la persona ha d'estar <b>sota la seua jurisdicció</b>.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<h2>4 · Els tres sistemes</h2>
+
+<div class="q" data-ok="1">
+  <p><span class="n">15.</span> Què produïx un comitè de l'ONU quan examina una comunicació?</p>
+  <div class="opts">
+    <button class="opt">Una sentència que l'estat ha d'executar.</button>
+    <button class="opt">Un dictamen, amb recomanacions.</button>
+    <button class="opt">Una condemna a l'estat.</button>
+  </div>
+  <p class="fb">Tercer Protocol, art. <b>10.5</b>. L'estat l'ha de considerar i contestar en sis mesos (art. 11.1), però darrere no hi ha ningú que l'execute. Un comitè no «condemna».</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">16.</span> El Tribunal Europeu de Drets Humans, a Estrasburg, és…</p>
+  <div class="opts">
+    <button class="opt">El tribunal del Consell d'Europa, creat pel Conveni Europeu de Drets Humans.</button>
+    <button class="opt">El tribunal de la Unió Europea.</button>
+    <button class="opt">Un comitè de l'ONU.</button>
+  </div>
+  <p class="fb">El Consell d'Europa <b>no és la UE</b>: és una altra organització, amb més estats. El tribunal de la UE és el de <b>Luxemburg</b>.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="2">
+  <p><span class="n">17.</span> Què dicta el Tribunal d'Estrasburg?</p>
+  <div class="opts">
+    <button class="opt">Un dictamen, sense cap força.</button>
+    <button class="opt">Una recomanació al Govern.</button>
+    <button class="opt">Una sentència, que els estats es comprometen a acatar.</button>
+  </div>
+  <p class="fb">Art. <b>46.1 CEDH</b>. El Comitè de Ministres en vigila el compliment (art. 46.2).</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">18.</span> A qui obliga la Carta dels Drets Fonamentals de la UE?</p>
+  <div class="opts">
+    <button class="opt">A tots els estats d'Europa, en qualsevol assumpte.</button>
+    <button class="opt">A la Unió, i als estats membres només quan apliquen el dret de la Unió.</button>
+    <button class="opt">Només a la Comissió Europea.</button>
+  </div>
+  <p class="fb">Art. <b>51.1</b>. I el 51.2 remata que la Carta no amplia el que pot fer la Unió. Abans de fer-la servir, la pregunta és sempre: això és matèria de la Unió?</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<h2>5 · Vertader o fals</h2>
+
+<div class="q vf" data-ok="1">
+  <p><span class="n">19.</span> La Declaració Universal dels Drets Humans es publica al BOE com a norma, igual que un tractat.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">No s'hi publica com a norma. Entra per l'art. <b>10.2 CE</b>, per a interpretar els drets.</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="1">
+  <p><span class="n">20.</span> Apàtrida i refugiat són el mateix estatut.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">Refugiat és qui fuig d'una persecució; apàtrida, qui cap estat considera seu. Poden coincidir, però són <b>dos estatuts</b> amb procediments distints.</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="1">
+  <p><span class="n">21.</span> Si Espanya és part del Pacte, automàticament ho és també del seu Protocol Facultatiu.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">El protocol és <b>un altre tractat</b>, amb la seua firma. Un estat pot ser part de l'un i no de l'altre.</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="0">
+  <p><span class="n">22.</span> Un protocol pot entrar en vigor per a Espanya anys després que el tractat que completa.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">El Pacte és al BOE des de 1977; el seu Protocol Facultatiu està en vigor per a Espanya des del <b>25-4-1985</b>.</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="0">
+  <p><span class="n">23.</span> Abans d'anar a un organisme internacional, s'han d'esgotar els recursos de l'estat.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">És la regla, amb una excepció: si els recursos s'allarguen injustificadament o no poden reparar res (Tercer Protocol, art. <b>7.e</b>).</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="1">
+  <p><span class="n">24.</span> La Convenció sobre l'Estatut dels Apàtrides crea un comitè on una persona es pot queixar.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">No en crea cap. Les controvèrsies són <b>entre estats</b>, davant de la Cort Internacional de Justícia (art. 34).</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<h2>6 · Emparella l'article amb el que diu</h2>
+
+<div class="grp">
+  <p><span class="n">25.</span> Tria per a cada article el que diu. Sis encerts possibles.<span class="p-only"> Escriu al quadre la <strong>lletra</strong> de la frase que li correspon.</span></p>
+  <ol class="key">
+    <li>El dictamen, amb recomanacions</li>
+    <li>Tota persona té dret a una nacionalitat</li>
+    <li>Els tractats publicats formen part del dret intern</li>
+    <li>La demanda individual davant del Tribunal d'Estrasburg</li>
+    <li>Qui és apàtrida</li>
+    <li>Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats</li>
+  </ol>
+    <div class="row"><span><strong>Constitució, art. 96.1</strong></span><select data-ans="Els tractats publicats formen part del dret intern"><option value=""></option><option>El dictamen, amb recomanacions</option><option>Tota persona té dret a una nacionalitat</option><option>Els tractats publicats formen part del dret intern</option><option>La demanda individual davant del Tribunal d'Estrasburg</option><option>Qui és apàtrida</option><option>Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Constitució, art. 10.2</strong></span><select data-ans="Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats"><option value=""></option><option>El dictamen, amb recomanacions</option><option>Tota persona té dret a una nacionalitat</option><option>Els tractats publicats formen part del dret intern</option><option>La demanda individual davant del Tribunal d'Estrasburg</option><option>Qui és apàtrida</option><option>Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Declaració Universal, art. 15</strong></span><select data-ans="Tota persona té dret a una nacionalitat"><option value=""></option><option>El dictamen, amb recomanacions</option><option>Tota persona té dret a una nacionalitat</option><option>Els tractats publicats formen part del dret intern</option><option>La demanda individual davant del Tribunal d'Estrasburg</option><option>Qui és apàtrida</option><option>Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Convenció de 1954, art. 1.1</strong></span><select data-ans="Qui és apàtrida"><option value=""></option><option>El dictamen, amb recomanacions</option><option>Tota persona té dret a una nacionalitat</option><option>Els tractats publicats formen part del dret intern</option><option>La demanda individual davant del Tribunal d'Estrasburg</option><option>Qui és apàtrida</option><option>Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Tercer Protocol, art. 10.5</strong></span><select data-ans="El dictamen, amb recomanacions"><option value=""></option><option>El dictamen, amb recomanacions</option><option>Tota persona té dret a una nacionalitat</option><option>Els tractats publicats formen part del dret intern</option><option>La demanda individual davant del Tribunal d'Estrasburg</option><option>Qui és apàtrida</option><option>Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Conveni Europeu, art. 34</strong></span><select data-ans="La demanda individual davant del Tribunal d&#x27;Estrasburg"><option value=""></option><option>El dictamen, amb recomanacions</option><option>Tota persona té dret a una nacionalitat</option><option>Els tractats publicats formen part del dret intern</option><option>La demanda individual davant del Tribunal d'Estrasburg</option><option>Qui és apàtrida</option><option>Els drets de la Constitució es lligen a la llum de la Declaració i dels tractats</option></select><b class="box"></b></div>
+  <button class="check">Comprova</button>
+  <p class="fb">Si te'n falla algun, busca'l a la taula «Els articles del bloc» dels apunts.</p>
+</div>
+
+<h2>7 · Ordena el camí</h2>
+
+<div class="grp">
+  <p><span class="n">31.</span> Una persona que viu a Espanya creu que li han vulnerat un dret de la Convenció dels Drets de l'Infant. Posa <strong>1</strong> al primer pas i <strong>4</strong> a l'últim.<span class="p-only"> Escriu el número al quadre.</span></p>
+    <div class="row"><span>Presentar una comunicació al Comitè dels Drets de l'Infant</span><select data-ans="3"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option></select><b class="box"></b></div>
+    <div class="row"><span>Demanar-ho a l'Administració espanyola</span><select data-ans="1"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option></select><b class="box"></b></div>
+    <div class="row"><span>El Comitè emet un dictamen i l'estat contesta en sis mesos</span><select data-ans="4"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option></select><b class="box"></b></div>
+    <div class="row"><span>Recórrer als tribunals espanyols</span><select data-ans="2"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option></select><b class="box"></b></div>
+  <button class="check">Comprova</button>
+  <p class="fb">La primera porta és sempre la de l'estat. Al Comitè s'hi arriba amb els recursos interns esgotats (Tercer Protocol, art. <b>7.e</b>), i l'estat contesta el dictamen en sis mesos (art. <b>11.1</b>).</p>
+</div>
+
+<h2>8 · Completa</h2>
+
+<div class="grp">
+  <p><span class="n">35.</span> Una paraula o un número a cada buit.</p>
+    <div class="fill-q">La Declaració Universal la va aprovar l'Assemblea General de l'ONU el 10 de desembre de <input type="text" data-ans="1948" placeholder="…">.</div>
+    <div class="fill-q">Els tractats publicats oficialment entren a l'ordenament espanyol per l'article <input type="text" data-ans="96.1|art. 96.1|article 96.1" placeholder="…"> de la Constitució.</div>
+    <div class="fill-q">El Tribunal Europeu de Drets Humans té la seu a <input type="text" data-ans="Estrasburg" placeholder="…">.</div>
+    <div class="fill-q">Un comitè de l'ONU no dicta una sentència: emet un <input type="text" data-ans="dictamen" placeholder="…">, amb recomanacions.</div>
+  <button class="check">Comprova</button>
+  <p class="fb">Els quatre estan als apunts: la Declaració, les frontisses i els sistemes 1 i 2.</p>
+</div>
+
+<h2>9 · Per escriure</h2>
+
+<div class="grp open">
+  <p class="enun"><span class="n">39.</span> Un company diu: «Si la Nadia no és de cap país, Espanya l'ha de fer espanyola.» Respon-li amb <strong>dos articles</strong>.</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <details><summary>Veure una resposta possible</summary><p>No. Espanya reconeix l'<b>estatut d'apàtrida</b> (RD 865/2001, art. <b>1.1</b>), que dona papers per a residir i treballar i un document de viatge, però no la nacionalitat. I el Pacte (art. <b>24.3</b>) i la Convenció dels Drets de l'Infant (art. <b>7</b>) parlen del dret a <b>adquirir</b> una nacionalitat, però no diuen quin estat l'ha de donar.</p></details>
+</div>
+
+<div class="grp open">
+  <p class="enun"><span class="n">40.</span> Explica la diferència entre un <strong>dictamen</strong> i una <strong>sentència</strong>, i digues qui dicta cadascun.</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <details><summary>Veure una resposta possible</summary><p>Un comitè de l'ONU emet un <b>dictamen</b> amb recomanacions (Tercer Protocol, art. <b>10.5</b>): l'estat l'ha de considerar i contestar en sis mesos (art. <b>11.1</b>), però ningú no l'executa. El Tribunal d'Estrasburg dicta una <b>sentència</b>, que els estats es comprometen a acatar (CEDH, art. <b>46.1</b>), i el Comitè de Ministres en vigila el compliment (46.2).</p></details>
+</div>
+
+<div class="grp open">
+  <p class="enun"><span class="n">41.</span> «Espanya ha firmat el Pacte de Drets Civils i Polítics, així que qualsevol persona se'n pot queixar a l'ONU.» Què li falta a esta frase? Digues <strong>dues condicions</strong>.</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <details><summary>Veure una resposta possible</summary><p>Li falta <b>la porta</b>: el Pacte reconeix el dret, però la queixa l'obri el <b>Protocol Facultatiu</b> (art. <b>1</b>), del qual Espanya és part des del 25-4-1985. Condicions: estar <b>sota la jurisdicció</b> d'Espanya (art. 1) i haver <b>esgotat els recursos interns</b> (art. 2). També val: que el mateix assumpte no estiga en un altre procediment internacional (art. 5.2.a).</p></details>
+</div>
+
+<div class="res" id="res">
+  <h3 id="resTitle">Fet</h3>
+  <p id="resText"></p>
+</div>
+
+</div>
+
+<footer>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+  <span>SA 2 · Fronteres de paper · repàs dels apunts. S'entrega en paper.</span>
+</footer>
+
+<script>
+// One click per question: mark the chosen option, reveal the feedback, update the counters.
+(function () {
+  var qs = [].slice.call(document.querySelectorAll('.q'));
+  var fields = [].slice.call(document.querySelectorAll('[data-ans]'));
+  var total = qs.length + fields.length;
+  var answered = 0, hits = 0;
+
+  function norm(v) {
+    return (v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+  }
+  function update() {
+    prog.textContent = answered + ' / ' + total;
+    fill.style.width = (answered / total * 100) + '%';
+    score.textContent = 'Encertades: ' + hits;
+    if (answered === total) {
+      document.getElementById('resTitle').textContent = hits + ' de ' + total;
+      document.getElementById('resText').textContent = hits === total
+        ? 'Totes. Els apunts els tens.'
+        : 'Torna a les que has fallat i busca l’article als apunts abans de repetir-les.';
+      res.classList.add('show');
+    }
+  }
+  var prog = document.getElementById('prog');
+  var fill = document.getElementById('fill');
+  var score = document.getElementById('score');
+  var res = document.getElementById('res');
+
+  qs.forEach(function (q) {
+    var ok = parseInt(q.dataset.ok, 10);
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    opts.forEach(function (opt, i) {
+      opt.addEventListener('click', function () {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        opts.forEach(function (o) { o.disabled = true; });
+        opts[ok].classList.add('ok');
+        if (i !== ok) opt.classList.add('no'); else hits++;
+        q.querySelector('.fb').classList.add('show');
+        answered++;
+        update();
+      });
+    });
+  });
+
+  // Matching, ordering and fill-in blocks: one «Comprova» button per block.
+  [].slice.call(document.querySelectorAll('.check')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var grp = btn.parentNode;
+      [].slice.call(grp.querySelectorAll('[data-ans]')).forEach(function (el) {
+        if (el.dataset.done || !norm(el.value)) return;
+        var ok = el.dataset.ans.split('|').some(function (a) { return norm(a) === norm(el.value); });
+        el.dataset.done = '1';
+        el.classList.add(ok ? 'ok' : 'no');
+        el.disabled = true;
+        answered++;
+        if (ok) hits++;
+      });
+      grp.querySelector('.fb').classList.add('show');
+      update();
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -13,9 +13,9 @@ No se reparte al alumnado. Acompaña al dossier de repaso (4 páginas). Economí
 
 No es un resumen ni un dossier de ejercicios más: esos ya están (los resúmenes y los dossiers de ejercicios de «Elegir es renunciar» y de «¿Quién decide qué se produce?»).
 
-Es el puente entre estudiar y examinarse: **qué entra**, **recall activo** (el apartado 4) y **un
-simulacro con el formato exacto del control** (el apartado 6). Pensado para la sesión anterior al
-control, o para darlo para casa con el solucionario de los apartados 4 y 6 retenido hasta que
+Hace de puente entre estudiar y examinarse: **qué entra**, **práctica de recuperación** (el apartado 4) y **un
+simulacro con el formato exacto del control** (el apartado 6). Está pensado para la sesión anterior al
+control, o para hacerlo en casa. En ese caso, el solucionario de los apartados 4 y 6 no se da hasta que
 lo hayan hecho.
 
 Los datos numéricos del apartado 6 son **distintos** de los del control y de los del dossier
@@ -27,7 +27,7 @@ de FPP de «Elegir es renunciar» (trigo/tomate), a propósito: memorizar result
 |---|---|
 | 15 min | Apartados 1 y 2 en voz alta. Que marquen las casillas que **no** saben hacer; esa lista es su plan de estudio |
 | 10 min | Apartado 3, el mapa. Proyéctalo y que expliquen ellos cada fila |
-| 15 min | Apartado 4 individual y en silencio. Después puesta en común de dónde han fallado |
+| 15 min | Apartado 4 individual y en silencio. Después puesta en común de los errores |
 | casa | Apartado 6 entero, cronometrado |
 | 10 min (sesión siguiente) | Corrección del apartado 6 con este solucionario |
 
@@ -54,7 +54,7 @@ lo que se busca es que aparezca **el elemento clave que va en negrita**.
 | Macroeconomía | Rama que estudia la economía **en conjunto**: PIB, inflación, paro, crecimiento de un país |
 | Las tres preguntas | **Qué** producir, **cómo** producirlo y **para quién** producirlo. Toda economía las tiene que contestar |
 | Economía mixta | Sistema que combina **mercado e intervención del Estado**. Hoy todas las economías del mundo lo son |
-| Mano invisible | Metáfora de Adam Smith: cada uno buscando su interés, los **precios** coordinan el mercado sin que nadie lo planifique |
+| Mano invisible | Metáfora de Adam Smith: si cada uno busca su interés, los **precios** coordinan el mercado sin que nadie lo planifique |
 | FPP | Curva que muestra las combinaciones **máximas** de dos bienes que se pueden producir con unos recursos y una tecnología dados. Es el dibujo de la escasez |
 | Crecimiento económico | **Aumento de la producción** de bienes y servicios de un país a lo largo del tiempo. Se mide con la variación del PIB y desplaza la FPP hacia fuera |
 | Desarrollo | Mejora de las **condiciones de vida** de la gente: salud, educación, igualdad, sostenibilidad. Se mide con el IDH, no solo con el PIB |

@@ -47,7 +47,7 @@ una decisió real amb pressupost tancat, calcular-ne el cost d'oportunitat i jus
 
 - Qui va més lent perd la pantalla anterior. Si et passa amb molts, **comparteix el PDF amb l'alumnat** perquè el
   puguen obrir al mòbil i recuperar el que els falta al final.
-- Ves per les taules. El que has de mirar no és si encerten: **si a la part 3 escriuen les operacions**
+- Passa per les taules. El que has de mirar no és si encerten: **si a la part 3 escriuen les operacions**
   i **si la FPP té els eixos amb nom**.
 - Sessió següent: obri amb la **3d** (els 14 estius) i la **4d** (per què el cost creix). Són les dues
   preguntes on més es veu qui ha entés el cost d'oportunitat.
@@ -56,8 +56,8 @@ una decisió real amb pressupost tancat, calcular-ne el cost d'oportunitat i jus
 
 ### Part 1 · Rics i també escassos
 
-- **1a** Resposta bona: un recurs escàs que no són diners — temps, salut, atenció, no poder estar
-  en dos llocs alhora. Error a caçar: «no li falta res».
+- **1a** Resposta bona: un recurs escàs que no siguen diners (temps, salut, atenció, no poder estar
+  en dos llocs alhora). Error a caçar: «no li falta res».
 - **1b** Oberta. Val qualsevol recurs justificat (temps, son, energia, atenció). «Diners» no s'accepta.
 
 ### Part 2 · No tots els béns són iguals
@@ -75,7 +75,7 @@ una decisió real amb pressupost tancat, calcular-ne el cost d'oportunitat i jus
   consum; si serveix per a produir o prestar un servei que es ven, és de capital.
 - **2c** Sí: quan passa a ser escassa respecte del que es vol. Casos vàlids: una contaminació que
   obliga a tractar-la, una platja amb aforament o accés de pagament, l'aigua que una dessalinitzadora
-  fa potable (la que ix ja és un bé econòmic). Error típic: «no, perquè n'hi ha molta» — confon quantitat
+  fa potable (la que ix ja és un bé econòmic). Error típic: «no, perquè n'hi ha molta», que confon quantitat
   amb escassetat.
 
 ### Part 3 · El juliol, calculat
@@ -116,7 +116,7 @@ Errors a caçar:
 - **4f** Recursos ociosos o mal usats: algú no ve o arriba tard, falta pa o fil, desorganització
   (dos fent la mateixa tasca, esperes), o els ràpids fent polseres posats a fer entrepans.
 - **4g** La màquina millora **només** els entrepans: E es desplaça a la dreta i A queda igual, així que
-  la FPP **gira cap enfora sobre A**. Si falten tres companys hi ha menys hores de treball i la FPP es
+  la FPP **gira cap a fora sobre A**. Si falten tres companys hi ha menys hores de treball i la FPP es
   desplaça **sencera cap a dins**. Error típic: moure-la sencera en el primer cas.
 
 ### Part 5 · Qui decideix per tu
@@ -146,14 +146,14 @@ perquè «és una predicció».
 
 Definicions de referència. **Es valora que siguen amb les seues paraules**, no la literalitat:
 
-- **Escassetat** — no hi ha prou recursos per a tot el que es vol alhora, i per això cal triar.
-- **Bé econòmic** — escàs; aconseguir-lo costa alguna cosa.
-- **Bé de capital** — serveix per a produir altres béns o serveis.
-- **Cost d'oportunitat** — el valor de la millor alternativa a què renuncies en triar.
-- **FPP** — les combinacions màximes de dos béns que es poden produir amb tots els recursos i la
+- **Escassetat**: no hi ha prou recursos per a tot el que es vol alhora, i per això cal triar.
+- **Bé econòmic**: escàs; aconseguir-lo costa alguna cosa.
+- **Bé de capital**: serveix per a produir altres béns o serveis.
+- **Cost d'oportunitat**: el valor de la millor alternativa a què renuncies en triar.
+- **FPP**: les combinacions màximes de dos béns que es poden produir amb tots els recursos i la
   tecnologia que hi ha.
-- **Eficiència** — traure el màxim dels recursos que tens: estar sobre la frontera.
-- **Economia normativa** — afirmacions sobre com hauria de ser l'economia; depenen de valors.
+- **Eficiència**: traure el màxim dels recursos que tens: estar sobre la frontera.
+- **Economia normativa**: afirmacions sobre com hauria de ser l'economia; depenen de valors.
 
 Un buit **no es penalitza igual que una definició errònia**: és informació d'avaluació inicial.
 La **7b** és oberta i no es corregeix.

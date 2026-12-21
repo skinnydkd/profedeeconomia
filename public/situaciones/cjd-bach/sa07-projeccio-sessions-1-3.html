@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuándo una empresa es una persona · Sesiones 1-3 · las formas de la empresa — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>Cuándo una empresa es una persona · sesiones 1-3 · el caso y las formas, desde el negocio</h1>
+  <ol class="guide">
+    <li><strong>Enfoque.</strong> El alumnado es el emprendedor. La pregunta es <strong>qué forma le conviene a este negocio</strong>, no qué dice la ley. La ley aparece como regla en palabras llanas. No hay hoja de artículos.</li>
+    <li><strong>Sesión 1 (diapositivas 2-5).</strong> Ressò, las seis preguntas de cualquier emprendedor y la idea clave: <strong>o la empresa eres tú, o es otra «persona»</strong>.</li>
+    <li><strong>Sesión 2 (diapositivas 6-14).</strong> Autónomo, comunidad de bienes y SL, siempre con la misma pregunta: <strong>si va mal, ¿quién pierde qué?</strong> Incluye el matiz de los 3.000 € y el aval del banco. V/F a mano alzada.</li>
+    <li><strong>Sesión 3 (diapositivas 15-24).</strong> SA, cooperativa y sociedad laboral, quién manda, la tabla, la elección para Ressò y la cuenta de un mal verano. V/F.</li>
+    <li><strong>Se copia solo</strong> lo que sale en amarillo («En el cuaderno») y las dos tablas. El resto se comenta.</li>
+  </ol>
+  <p class="note">Las cifras de trámites e impuestos son <strong>orientativas</strong> y están redondeadas para que se entiendan: no son para memorizar. Si preguntan, di que las cuotas de autónomo y los tipos del Impuesto sobre Sociedades cambian casi cada año.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona</p>
+  <h1>Ressò: dos amigos, una idea</h1>
+  <p class="big"><strong>Nil</strong> (19 años) y <strong>Rita</strong> (20) quieren alquilar y montar <strong>equipos de sonido y luces</strong> para fiestas de calle, bodas y fallas de la comarca.</p>
+  <ul class="steps">
+    <li>El equipo cuesta <strong>6.000 €</strong>. Nil pone <strong>2.000</strong> y Rita <strong>1.000</strong>. Los otros <strong>3.000</strong> los piden al banco.</li>
+    <li>Rita trabaja media jornada en un supermercado y tiene un coche pagado. Nil vive con sus padres.</li>
+    <li>Ya tienen nombre: <strong>Ressò</strong>. Pero no saben cómo «montarlo»: ¿Nil autónomo? ¿Los dos juntos? ¿Una empresa?</li>
+  </ul>
+  <p class="punch">Hoy no elegimos todavía. Primero, qué hay que preguntarse.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 1 · antes de elegir</p>
+  <h1>Seis preguntas que se hace cualquier emprendedor</h1>
+  <table class="t">
+    <tr><td>1 · ¿Cuántos somos?</td><td>Solo, con un amigo, con veinte compañeros de trabajo…</td><td></td></tr>
+    <tr><td>2 · ¿Cuánto dinero ponemos?</td><td>Unos cientos de euros o una furgoneta de 25.000.</td><td></td></tr>
+    <tr><td>3 · Si va mal…</td><td>…¿qué perdemos? ¿Solo lo que hemos puesto, o también el coche y el sueldo?</td><td></td></tr>
+    <tr><td>4 · ¿Quién manda?</td><td>Uno, todos por igual, o según lo que ha puesto cada uno.</td><td></td></tr>
+    <tr><td>5 · Papeles y costes</td><td>Cuánto cuesta abrirla, cuánto tardamos y quién lleva las cuentas.</td><td></td></tr>
+    <tr><td>6 · Impuestos</td><td>Cómo pagamos por los beneficios.</td><td></td></tr>
+  </table>
+  <div class="copy"><b class="k">En el cuaderno</b>Las seis preguntas: <strong>socios · dinero · riesgo · quién manda · papeles · impuestos</strong>. Cada forma jurídica responde de una manera.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 1 · la idea clave</p>
+  <h1>¿La empresa eres tú, o es otra «persona»?</h1>
+  <div class="two">
+    <div class="side"><h2>Sin sociedad</h2>
+      <p class="slogan">«La empresa soy yo.»</p>
+      <p>El negocio va con tu DNI, tu cuenta y tu firma. <strong>Las deudas del negocio son deudas tuyas.</strong></p></div>
+    <div class="side b"><h2>Con sociedad</h2>
+      <p class="slogan">«Nace una persona nueva.»</p>
+      <p>La sociedad tiene <strong>nombre</strong> (Ressò, SL), <strong>NIF</strong>, cuenta y deudas <strong>propios</strong>. Los socios son sus propietarios, pero no son ella.</p></div>
+  </div>
+  <div class="copy"><b class="k">En el cuaderno</b><strong>Persona física</strong> = tú. <strong>Persona jurídica</strong> = una sociedad, que tiene sus bienes y sus deudas.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 1 · para pensar</p>
+  <h1>Búscalo en la calle</h1>
+  <p class="big">De camino a casa, mira los rótulos, los tiques y las facturas. Detrás del nombre aparece la forma.</p>
+  <table class="g"><tr><th>En el tique pone…</th><th>Quiere decir…</th></tr>
+    <tr><td>Un nombre y un DNI</td><td>Autónomo: la empresa es esa persona.</td></tr>
+    <tr><td>«…, CB»</td><td>Comunidad de bienes: dos o más, sin crear una persona nueva.</td></tr>
+    <tr><td>«…, SL» o «SLU»</td><td>Sociedad limitada (unipersonal si solo tiene un socio).</td></tr>
+    <tr><td>«…, SA»</td><td>Sociedad anónima: Mercadona, SA; Inditex, SA.</td></tr>
+    <tr><td>«…, Coop. V.»</td><td>Cooperativa valenciana: Consum, Coop. V.</td></tr>
+  </table>
+  <p class="note">Para la próxima sesión: trae un tique o una foto de un rótulo con la forma.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · solo</p>
+  <h1>El autónomo: empezar mañana</h1>
+  <ul class="steps">
+    <li><strong>Cómo se hace:</strong> alta en Hacienda y en la Seguridad Social. Se hace en línea, en un día, sin notario.</li>
+    <li><strong>Dinero para empezar:</strong> no hace falta poner nada.</li>
+    <li><strong>Cada mes:</strong> paga una cuota a la Seguridad Social según lo que gana (el primer año, reducida).</li>
+    <li><strong>Impuestos:</strong> paga IRPF por lo que gana. Cuanto más gana, mayor porcentaje.</li>
+    <li><strong>Ejemplos:</strong> la peluquera del barrio, el fontanero, la profesora de refuerzo.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Rápido, barato y sencillo.</li><li>Manda él, sin consultar a nadie.</li></ul></div><div class="con"><b>En contra</b><ul><li>Si va mal, responde con <strong>todo</strong> lo que tiene y tendrá.</li><li>Si gana mucho, el IRPF sube mucho.</li></ul></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · si va mal</p>
+  <h1>Marta, autónoma: la floristería cierra</h1>
+  <div class="calc">Deudas de la floristería ........ 10.000 €<br>Vende todo lo que hay en la tienda ..  4.000 €<br>Faltan ...........................  <strong>6.000 €</strong></div>
+  <p class="big" style="margin-top:4mm">¿Quién paga los 6.000 €? <strong>Marta.</strong> Con sus ahorros, su coche y el sueldo de los próximos años si encuentra otro trabajo.</p>
+  <p class="punch">El autónomo no tiene ninguna protección: el negocio y su vida son el mismo bolsillo.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · dos o más, sin sociedad</p>
+  <h1>La comunidad de bienes: el bar de los hermanos</h1>
+  <ul class="steps">
+    <li>Dos hermanos abren un bar. Firman un <strong>contrato entre ellos</strong>: quién pone qué y cómo se reparten las ganancias. El rótulo dice «Bar Los Hermanos, <strong>CB</strong>».</li>
+    <li><strong>Papeles:</strong> sencillos, sin capital mínimo. Cada uno es autónomo y paga IRPF por su parte.</li>
+    <li><strong>Si va mal:</strong> no hay ninguna persona nueva que pague. <strong>Pagan ellos</strong>, con lo que tienen.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Barata y rápida para empezar entre dos.</li><li>Se reparte como quieran.</li></ul></div><div class="con"><b>En contra</b><ul><li>El mismo riesgo que el autónomo, multiplicado por dos.</li><li>Si uno se va, hay que deshacerla y volver a empezar.</li></ul></div></div>
+  <p class="note">La <strong>sociedad civil</strong> es parecida. También existen la sociedad colectiva y la comanditaria, pero hoy casi no se crean.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · nace una persona nueva</p>
+  <h1>La SL: la forma de la mayoría de los negocios pequeños</h1>
+  <ul class="steps">
+    <li><strong>Cómo se hace:</strong> unos estatutos, una firma ante <strong>notario</strong> y la inscripción en el <strong>Registro Mercantil</strong>. Una gestoría lo hace en unos días; cuesta unos cientos de euros.</li>
+    <li><strong>Socios:</strong> uno o más. Con un solo socio es una <strong>SLU</strong> (unipersonal).</li>
+    <li><strong>Dinero para empezar (capital):</strong> desde <strong>1 €</strong>. Cada socio recibe <strong>participaciones</strong> según lo que pone.</li>
+    <li><strong>Si va mal:</strong> paga la SL con lo que tiene. <strong>Los socios pierden lo que han puesto, no el piso.</strong></li>
+    <li><strong>Impuestos:</strong> Impuesto sobre Sociedades, un porcentaje fijo sobre el beneficio (en general, el 25 %; menos para las empresas nuevas).</li>
+    <li><strong>Cada año:</strong> contabilidad y cuentas en el Registro. Casi siempre, con gestoría.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · el matiz</p>
+  <h1>Una SL de un euro no es un escudo total</h1>
+  <p class="big">Si una SL tiene <strong>menos de 3.000 €</strong> de capital y cierra con deudas, los socios pagan lo que falte <strong>hasta llegar a 3.000 €</strong>, entre todos.</p>
+  <div class="calc">Pan y Miel, SL · capital 1 €<br>Cierra y le faltan ....... 5.000 €<br>Los socios pagan hasta .. 3.000 − 1 = <strong>2.999 €</strong><br>Se queda sin cobrar ..... <strong>2.001 €</strong></div>
+  <div class="copy"><b class="k">En el cuaderno</b>SL con capital <strong>de 3.000 € o más</strong>: los socios no pagan las deudas. SL con <strong>menos</strong>: si cierra, pagan hasta completar 3.000 €.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · la trampa del banco</p>
+  <h1>¿Y si el banco pide un aval?</h1>
+  <div class="two">
+    <div class="side"><h2>Lo que espera Ressò</h2>
+      <p>«Somos una SL. Si va mal, el banco cobra de la sociedad.»</p></div>
+    <div class="side b"><h2>Lo que pasa a menudo</h2>
+      <p>A una SL nueva y sin bienes, el banco le dice: «De acuerdo, pero <strong>Nil y Rita avalan</strong> el préstamo». Si la SL no paga, <strong>pagan ellos</strong>.</p></div>
+  </div>
+  <div class="copy"><b class="k">En el cuaderno</b><strong>Aval</strong> = prometer que pagarás tú si el otro no paga. La SL protege frente a proveedores y clientes; frente al banco que te ha hecho avalar, <strong>no</strong>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · compruébalo · mano alzada</p>
+  <h1>¿Verdadero o falso?</h1>
+  <ul class="vf"><li><b>1</b>Una autónoma tiene su patrimonio separado del del negocio.</li><li><b>2</b>Una SL es una «persona» distinta de sus socios: tiene nombre, NIF, cuenta y deudas propios.</li><li><b>3</b>Hoy se puede crear una SL con 1 € de capital.</li><li><b>4</b>Si el banco te hace avalar el préstamo de tu SL y la SL no paga, pagas tú.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · compruébalo · respuestas</p>
+  <h1>Verdadero o falso: por qué</h1>
+  <ul class="vf"><li><b>F</b><span>Una autónoma tiene su patrimonio separado del del negocio. <em style="color:var(--color-ink-soft)">La empresa es ella: las deudas del negocio son deudas suyas.</em></span></li><li><b>V</b><span>Una SL es una «persona» distinta de sus socios: tiene nombre, NIF, cuenta y deudas propios. <em style="color:var(--color-ink-soft)">Por eso el proveedor cobra de la SL, no de los socios.</em></span></li><li><b>V</b><span>Hoy se puede crear una SL con 1 € de capital. <em style="color:var(--color-ink-soft)">Desde 2022. Pero si cierra con deudas, los socios responden hasta 3.000 € entre todos.</em></span></li><li><b>V</b><span>Si el banco te hace avalar el préstamo de tu SL y la SL no paga, pagas tú. <em style="color:var(--color-ink-soft)">El aval es una promesa personal: para esa deuda, la SL no te protege.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 2 · cierre</p>
+  <h1>Autónomo o SL: el resumen</h1>
+  <table class="g"><tr><th></th><th>Autónomo (o CB)</th><th class="b">SL</th></tr>
+    <tr><td>Abrirla</td><td>En un día, sin notario</td><td>Notario y Registro: unos días y unos cientos de euros</td></tr>
+    <tr><td>Dinero para empezar</td><td>Ninguno</td><td>Desde 1 €</td></tr>
+    <tr><td>Si va mal</td><td class="no">Pagas con todo lo que tienes</td><td>Pierdes lo que has puesto (con el matiz de los 3.000 y de los avales)</td></tr>
+    <tr><td>Impuestos</td><td>IRPF: sube con lo que ganas</td><td>Impuesto sobre Sociedades: un % fijo</td></tr>
+  </table>
+  <div class="copy"><b class="k">En el cuaderno</b>Copia la tabla.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · para crecer mucho</p>
+  <h1>La SA: la forma de las empresas grandes</h1>
+  <ul class="steps">
+    <li><strong>Dinero para empezar:</strong> al menos <strong>60.000 €</strong>, y el primer día hay que pagar una cuarta parte.</li>
+    <li>El capital se divide en <strong>acciones</strong>, que en general se pueden vender a cualquiera.</li>
+    <li>Puede <strong>cotizar en bolsa</strong>: cualquier persona puede comprar un trocito.</li>
+    <li><strong>Si va mal:</strong> como en la SL, los accionistas pierden lo que han puesto.</li>
+    <li><strong>Ejemplos:</strong> Mercadona, SA · Inditex, SA · Iberdrola, SA.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Puede reunir mucho dinero de mucha gente.</li><li>Entrar y salir es fácil: compras o vendes acciones.</li></ul></div><div class="con"><b>En contra</b><ul><li>Hace falta mucho capital para empezar.</li><li>Más papeles y más controles que una SL.</li></ul></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · todos iguales</p>
+  <h1>La cooperativa: un socio, un voto</h1>
+  <ul class="steps">
+    <li><strong>Quién manda:</strong> la asamblea, y <strong>cada socio tiene un voto</strong>, ponga lo que ponga.</li>
+    <li><strong>Para qué:</strong> para trabajar juntos o para vender o comprar juntos. El beneficio se reparte según lo que <strong>trabaja o aporta</strong> cada socio.</li>
+    <li><strong>Si va mal:</strong> los socios pierden lo que han puesto.</li>
+    <li><strong>Ejemplos:</strong> Consum, Coop. V. (supermercados) y las cooperativas agrícolas de la alcachofa y los cítricos de la comarca.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Democrática: nadie compra el control.</li><li>Buena para hacer fuerza entre pequeños.</li></ul></div><div class="con"><b>En contra</b><ul><li>Las decisiones son más lentas.</li><li>Cuesta más atraer inversores que solo ponen dinero.</li></ul></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · la empresa de los trabajadores</p>
+  <h1>La sociedad laboral</h1>
+  <ul class="steps">
+    <li>Es una <strong>SL o una SA</strong> en la que <strong>la mayoría del capital es de los trabajadores</strong> fijos.</li>
+    <li>Nadie puede tener más de un tercio del capital: que no mande uno solo.</li>
+    <li><strong>Cuándo se usa:</strong> cuando el dueño se jubila o la empresa cierra y los trabajadores se la quedan para salvar sus puestos de trabajo.</li>
+  </ul>
+  <div class="copy"><b class="k">En el cuaderno</b><strong>Cooperativa</strong>: un socio, un voto. <strong>Laboral</strong>: SL o SA, pero la mayoría es de los trabajadores.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · quién manda</p>
+  <h1>Quién decide y qué pasa si un socio se va</h1>
+  <table class="g"><tr><th></th><th>Quién decide</th><th class="b">Si un socio se va</th></tr>
+    <tr><td>Autónomo</td><td>Él</td><td>—</td></tr>
+    <tr><td>CB</td><td>Lo que diga el contrato entre ellos</td><td>Hay que deshacerla o hacer una nueva</td></tr>
+    <tr><td>SL</td><td>La <strong>junta de socios</strong> vota según las participaciones. El <strong>administrador</strong> lleva el día a día</td><td>Vende las participaciones. Los demás socios tienen preferencia</td></tr>
+    <tr><td>SA</td><td>La junta de accionistas, según las acciones</td><td>Vende las acciones</td></tr>
+    <tr><td>Cooperativa</td><td>La asamblea: un socio, un voto</td><td>Se va y recupera su aportación</td></tr>
+  </table>
+  <p class="note"><strong>Socio ≠ administrador.</strong> El socio es propietario; el administrador dirige. Pueden ser la misma persona, o no.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · la tabla · en el cuaderno</p>
+  <h1>Seis formas, las seis preguntas</h1>
+  <table class="g" style="font-size:12pt"><tr><th></th><th>Socios</th><th>Dinero para empezar</th><th class="b">Si va mal</th><th>Impuestos</th></tr>
+    <tr><td>Autónomo</td><td>1</td><td>Ninguno</td><td class="no">Paga con todo</td><td>IRPF</td></tr>
+    <tr><td>Comunidad de bienes</td><td>2 o más</td><td>Ninguno</td><td class="no">Pagan con todo</td><td>IRPF de cada socio</td></tr>
+    <tr><td>SL</td><td>1 o más</td><td>Desde 1 €</td><td>Pierden lo que han puesto*</td><td>Impuesto sobre Sociedades</td></tr>
+    <tr><td>SA</td><td>1 o más</td><td>60.000 €</td><td>Pierden lo que han puesto</td><td>Impuesto sobre Sociedades</td></tr>
+    <tr><td>Cooperativa</td><td>Varios</td><td>Lo que fijen los estatutos</td><td>Pierden lo que han puesto</td><td>Impuesto sobre Sociedades</td></tr>
+    <tr><td>Sociedad laboral</td><td>Varios trabajadores</td><td>Como SL o SA</td><td>Pierden lo que han puesto</td><td>Impuesto sobre Sociedades</td></tr>
+  </table>
+  <p class="note">* Si la SL tiene menos de 3.000 € de capital, hasta 3.000 entre todos. Y, siempre, lo que hayan avalado.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · la tabla · en el cuaderno</p>
+  <h1>Para quién es cada forma</h1>
+  <table class="g"><tr><th></th><th>Es para…</th><th class="b">Ejemplo</th></tr>
+    <tr><td>Autónomo</td><td>Quien empieza solo, con poco riesgo y poco dinero</td><td>Peluquera, fontanero</td></tr>
+    <tr><td>Comunidad de bienes</td><td>Dos o más que empiezan en pequeño y rápido</td><td>El bar de los hermanos</td></tr>
+    <tr><td>SL</td><td>Negocios pequeños y medianos que quieren proteger el patrimonio de los socios</td><td>Una tienda, un taller, ¿Ressò?</td></tr>
+    <tr><td>SA</td><td>Empresas grandes que necesitan mucho dinero</td><td>Mercadona, Inditex</td></tr>
+    <tr><td>Cooperativa</td><td>Grupos que quieren decidir a partes iguales</td><td>Consum, la cooperativa agrícola</td></tr>
+    <tr><td>Sociedad laboral</td><td>Trabajadores que se quedan su empresa</td><td>La fábrica que se salva</td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · volvemos al caso</p>
+  <h1>Y Ressò, ¿qué debería elegir?</h1>
+  <table class="g"><tr><th></th><th>A favor</th><th class="b">En contra</th></tr>
+    <tr><td>Nil y Rita, autónomos en una CB</td><td>Empiezan mañana y sin gastar en notario</td><td>Si va mal, Rita puede perder el coche</td></tr>
+    <tr><td>Ressò, SL con 3.000 € de capital</td><td>Si va mal, pierden lo que han puesto</td><td>Notario, Registro y gestoría. Y el banco puede pedir aval</td></tr>
+  </table>
+  <p class="big" style="margin-top:4mm">Voto a mano alzada: ¿<strong>CB</strong> o <strong>SL</strong>? Quien vote tiene que decir <strong>una razón de negocio</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · la cuenta</p>
+  <h1>Un verano de lluvia: Ressò cierra</h1>
+  <p class="big">Llueve todo el verano, se cancelan las fiestas y Ressò cierra. Venden el equipo y pagan lo que pueden. Aún faltan <strong>3.500 €</strong>: <strong>2.000</strong> del préstamo del banco y <strong>1.500</strong> al proveedor de luces.</p>
+  <table class="g"><tr><th>Si eran…</th><th>Nil y Rita pagan</th><th class="b">Quién pierde</th></tr>
+    <tr><td>Una CB</td><td class="no">3.500 €, con lo que tienen</td><td>Nadie más: pagan ellos</td></tr>
+    <tr><td>Una SL, sin aval</td><td>0 €</td><td>El banco pierde 2.000 y el proveedor 1.500</td></tr>
+    <tr><td>Una SL con aval al banco</td><td>2.000 € (el préstamo)</td><td>El proveedor pierde 1.500</td></tr>
+  </table>
+  <p class="punch">La forma no cambia que el negocio vaya bien o mal. Cambia <strong>quién pierde</strong> cuando va mal.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · compruébalo · mano alzada</p>
+  <h1>¿Verdadero o falso?</h1>
+  <ul class="vf"><li><b>1</b>En una cooperativa, quien pone más dinero tiene más votos.</li><li><b>2</b>Una SA puede vender acciones a cualquiera y cotizar en bolsa.</li><li><b>3</b>Una comunidad de bienes protege el piso de los socios.</li><li><b>4</b>En una SL, quien lleva el día a día es el administrador, que puede ser uno de los socios.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 3 · compruébalo · respuestas</p>
+  <h1>Verdadero o falso: por qué</h1>
+  <ul class="vf"><li><b>F</b><span>En una cooperativa, quien pone más dinero tiene más votos. <em style="color:var(--color-ink-soft)">Un socio, un voto.</em></span></li><li><b>V</b><span>Una SA puede vender acciones a cualquiera y cotizar en bolsa. <em style="color:var(--color-ink-soft)">Por eso es la forma de las empresas grandes.</em></span></li><li><b>F</b><span>Una comunidad de bienes protege el piso de los socios. <em style="color:var(--color-ink-soft)">No crea ninguna persona nueva: cada socio responde con lo que tiene.</em></span></li><li><b>V</b><span>En una SL, quien lleva el día a día es el administrador, que puede ser uno de los socios. <em style="color:var(--color-ink-soft)">La junta de socios decide las cosas grandes; el administrador, el día a día.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

@@ -8,19 +8,47 @@ const require = createRequire(import.meta.url);
 const { filePatterns } = require('../../src/lib/situaciones-forbidden.json');
 const FORBIDDEN = filePatterns.map((p) => new RegExp(p, 'i'));
 
-export const MATERIAS = { 'economia-4eso': 'eco-4eso', 'economia-1bat': 'eco-1bach' };
+export const MATERIAS = {
+  'economia-4eso': 'eco-4eso',
+  'economia-1bat': 'eco-1bach',
+  'edmn-2bat': 'edmn-2bach',
+  'cultura-juridica-1bat': 'cjd-bach',
+};
 const PUBLISHABLE_DIRS = new Set(['unitats', 'activitats', 'avaluacio']);
 const PRUNABLE = ['public/situaciones/', 'public/downloads/situaciones/', 'src/content/asignaturas/'];
 const GUIA_RE = /-(GUIA|SOLUCIONARI)\.md$/;
 
 export const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
-/** `ud01-02-x` -> [1, 2]; `ud01-x` -> [1]. Without a filename prefix, falls back to the parent dir under `unitats/`. */
+// EDMN files that carry neither a ud/sa prefix nor a unit folder. Keyed by file name without extension;
+// the value is the SA where programacio-aula-12sa.md lists them (a battery/one-pager spans a whole
+// evaluation: it sits in the last SA of the 1a/2a evaluation and in SA10 for the 3a).
+const UNIDADES_SIN_PREFIJO = {
+  'repas-1bat-fitxa-calcul': [5],
+  'bateria-practica-pau-1a-avaluacio': [5],
+  'bateria-teoria-pau-1a-avaluacio': [5],
+  'one-pagers-2bach-1ev': [5],
+  'bateria-practica-pau-2a-avaluacio': [9],
+  'bateria-teoria-pau-2a-avaluacio': [9],
+  'one-pagers-2bach-2ev': [9],
+  'bateria-practica-pau-3a-avaluacio': [10],
+  'bateria-teoria-pau-3a-avaluacio': [10],
+  'one-pagers-2bach-3ev': [10],
+};
+const PROFESSOR_RE = /^unitats\/sa(\d+)-[^/]+\/professor\.md$/;
+const posix = (p) => p.split('\\').join('/');
+
+/**
+ * `ud01-02-x` -> [1, 2]; `sa01-sa02`, `resum-sa01-sa02` -> [1, 2]; `ud01-x` / `sa07-x` -> [n].
+ * Without a filename prefix, falls back to the parent dir under `unitats/`, then to UNIDADES_SIN_PREFIJO.
+ */
 export function unidadesDe(relPath) {
-  const parts = relPath.split('\\').join('/').split('/');
-  const re = /^ud(\d+)(?:-(\d+)(?=-|\.|$))?/;
-  const m = parts.at(-1).match(re) ?? (parts[0] === 'unitats' && parts.length >= 3 ? parts[1].match(re) : null);
-  return m ? [m[1], m[2]].filter(Boolean).map(Number) : [];
+  const parts = posix(relPath).split('/');
+  const re = /^(?:resum-)?(?:ud|sa)(\d+)(?:-(?:sa)?(\d+)(?=-|\.|$))?/;
+  const name = parts.at(-1);
+  const m = name.match(re) ?? (parts[0] === 'unitats' && parts.length >= 3 ? parts[1].match(re) : null);
+  if (m) return [m[1], m[2]].filter(Boolean).map(Number);
+  return UNIDADES_SIN_PREFIJO[name.replace(/\.[^.]+$/, '')] ?? [];
 }
 
 /** relPath is relative to the subject dir (e.g. `unitats/ud01-x/a.html`). */
@@ -30,12 +58,22 @@ export function isPublishable(relPath) {
 }
 
 export function guiaTipo(fileName) {
+  if (PROFESSOR_RE.test(posix(fileName))) return 'guia'; // CJD: unitats/saNN-<slug>/professor.md is the SA's teacher guide
   const m = fileName.match(GUIA_RE);
   return m ? (m[1] === 'GUIA' ? 'guia' : 'solucionario') : null;
 }
 
+/**
+ * File stem without -GUIA/-SOLUCIONARI. Under `unitats/saNN-<slug>/` a stem without ud/sa prefix gets `saNN-`
+ * (CJD repeats names across SA); `professor.md` is `saNN-guia-docente`. Eco ids are unchanged.
+ */
 export function materialId(fileName) {
-  return path.posix.basename(fileName.split('\\').join('/')).replace(/-(GUIA|SOLUCIONARI)(?=\.md$)/, '').replace(/\.[^.]+$/, '');
+  const p = posix(fileName);
+  const prof = p.match(PROFESSOR_RE);
+  if (prof) return `sa${prof[1]}-guia-docente`;
+  const id = path.posix.basename(p).replace(/-(GUIA|SOLUCIONARI)(?=\.md$)/, '').replace(/\.[^.]+$/, '');
+  const dir = p.split('/')[0] === 'unitats' && p.split('/')[1]?.match(/^sa(\d+)-/);
+  return dir && !/^(ud|sa)\d/.test(id) ? `sa${dir[1]}-${id}` : id;
 }
 
 export function groupMaterials(relPaths) {

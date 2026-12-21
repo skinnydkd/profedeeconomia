@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dilemas — sesión 1 — Economía · 1.º de Bachillerato</title>
+<title>Dilemas (sesión 1) Economía · 1.º de Bachillerato</title>
 <style>@font-face{font-family:"Fraunces";font-style:normal;font-weight:300 700;font-display:swap;src:url("/fonts/fraunces-latin-normal.woff2") format("woff2")}@font-face{font-family:"Fraunces";font-style:italic;font-weight:300 700;font-display:swap;src:url("/fonts/fraunces-latin-italic.woff2") format("woff2")}</style>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -133,21 +133,21 @@
 
 <script>
 // ─────────────────────────────────────────────────────────────────
-// Banc de 10 dilemes per a la sessió 1 d'Economia de 1r de BAT.
-// Res del que es projecta és una instrucció per al professor: això va
-// a les notes (tecla N). En pantalla, només el que llig l'alumnat.
+// Bank of 10 dilemmas for session 1 of 1st-year Baccalaureate Economics.
+// Nothing that is projected is an instruction for the teacher: that goes
+// in the notes (key N). On screen, only what the students read.
 // ─────────────────────────────────────────────────────────────────
-let TOTAL = 0;              // assistents
-const VOTS = {};            // clau -> [comptes per opció]
-const NUM = {};             // números solts (aigua, joc del pot comú)
-const FETS = new Set();     // dilemes que s'han arribat a projectar
+let TOTAL = 0;              // attendees
+const VOTS = {};            // key -> [counts per option]
+const NUM = {};             // loose numbers (water, common pot game)
+const FETS = new Set();     // dilemmas that have been projected
 
 const n = (x, d = 1) => x.toFixed(d).replace('.', ',');
 const nn = x => n(x).replace(',0', '');
 const suma = a => a.reduce((s, v) => s + (+v || 0), 0);
 const pc = (part, tot) => tot ? Math.round(part / tot * 100) : null;
 
-// ── els vots. `ok` només on hi ha resposta correcta de veres ─────
+// ── votes. `ok` only where there is a really correct answer ─────
 const VOT = {
   concert: { etiqueta:'¿Cuánto te ha costado el concierto gratis?',
              opcions:['Nada, era gratis', '20 €', '40 €', '60 €'], ok:1 },
@@ -173,7 +173,7 @@ const SCREENS = [
 { center:true, html:`<div class="kicker">Economía · 1.º de Bachillerato · Elegir es renunciar</div> <h1>Dilemas</h1> <p class="dim">Ninguno va de dinero.<br>Todos son de economía.</p>`,
   note:`Nombre, materia y adelante. La presentación formal del curso, la sesión que viene. Teclas <b>1…9 y 0</b> para saltar de dilema: elige sobre la marcha según cómo vaya el grupo.` },
 
-// ═══════════ OBERTURA ═══════════
+// ═══════════ OPENING ═══════════
 { bloc:'obertura', center:true, html:`<h2>Levántate si…</h2> <p class="dim">Te levantas o te quedas sentado.</p> <div class="camp">¿Cuántos sois hoy? <input type="number" min="1" placeholder="30" onchange="TOTAL=+this.value||0"></div>`,
   note:`Escribe los asistentes y <b>Enter</b>: se usa en el retrato final y en el juego del dilema 10. Cuatro frases, rápidas. No comentes ninguna respuesta todavía.` },
 
@@ -191,7 +191,7 @@ const SCREENS = [
   html:`<h2>${txt}</h2>`
 })),
 
-// ═══════════ 1 · EL CONCERT ═══════════
+// ═══════════ 1 · THE CONCERT ═══════════
 { bloc:'d1', dilema:1, vot:'concert', timer:60, html:`<div class="cas"> <p class="step">Te <b>regalan</b> una entrada para un concierto del sábado. No la puedes vender ni cambiar.</p> <p class="step">Esa misma noche toca <b>el grupo que más te gusta</b>. La entrada vale <b class="terra">40 €</b> y tú, como máximo, pagarías <b class="terra">60 €</b> por verlos.</p> <p class="step">Eliges el concierto gratis.</p> </div> <p class="step pregunta">¿Cuánto te ha costado?</p>`,
   note:`Revela línea a línea y deja que aparezca el voto. Que quede claro que 60 € es <b>el máximo que pagarías</b>, no el precio. Votan todos, una sola opción, y escribes los cuatro recuentos. <b>Aquí aprendes nombres</b>: pide a tres personas de respuestas distintas su nombre y por qué han votado eso, y deja que discutan. No digas todavía cuál es la buena.` },
 
@@ -204,7 +204,7 @@ const SCREENS = [
 { bloc:'d1', center:true, html:`<h1 style="font-size:clamp(1.7rem,4.6vw,3.4rem)" class="eco">Coste de oportunidad</h1> <p>El valor de lo que dejas de hacer<br>cuando eliges otra cosa.</p> <p class="step small">Esta pregunta se hizo en un congreso de <b>economistas profesionales</b>. La gran mayoría la falló.</p>`,
   note:`Ferraro y Taylor (2005), «Do Economists Recognize an Opportunity Cost When They See One?». <b>Comprueba el porcentaje exacto antes de decirlo en voz alta</b>; lo que es seguro es que la mayoría la falló.` },
 
-// ═══════════ 2 · EL FESTIVAL ═══════════
+// ═══════════ 2 · THE FESTIVAL ═══════════
 { bloc:'d2', dilema:2, vot:'festival', html:`<div class="cas"> <p class="step">Hace dos meses pagaste <b class="terra">30 €</b> por la entrada de un festival. <b>No se devuelven</b> ni se pueden revender.</p> <p class="step">Llega el día. Llueve, estás agotado y sabes que lo pasarás <b>mejor quedándote en casa</b>.</p> </div>`,
   note:`Que decidan honestamente, no «lo que toca decir». La trampa es emocional, no lógica. Suele ganar «voy igualmente».` },
 
@@ -214,7 +214,7 @@ const SCREENS = [
 { bloc:'d2', html:`<h2>Dos reglas que parecen contrarias.</h2> <table> <thead><tr><th>El concierto</th><th>El festival</th></tr></thead> <tbody><tr> <td class="step"><b>Cuenta</b> lo que has renunciado, aunque no lo hayas pagado.</td> <td class="step"><b>No cuentes</b> lo que ya has pagado, si no lo puedes recuperar.</td> </tr><tr> <td class="step"><b class="eco">Coste de oportunidad</b></td> <td class="step"><b class="terra">Coste hundido</b></td> </tr></tbody> </table> <p class="step">Las dos dicen lo mismo: <b>solo cuenta lo que todavía puedes cambiar.</b></p>`,
   note:`Si hoy solo se les tiene que quedar una cosa, que sea esta pantalla.` },
 
-// ═══════════ 3 · EL GEL ═══════════
+// ═══════════ 3 · THE ICE ═══════════
 { bloc:'d3', dilema:3, vot:'gel', html:`<div class="cas"> <p class="step">Una nevada deja al pueblo <b>tres días sin luz</b>.</p> <p class="step">La única tienda abierta tiene <b class="terra">40 sacos de hielo</b> y en el pueblo hay <b class="terra">200 familias</b> con la nevera llena.</p> <p class="step">Normalmente el saco vale <b>2 €</b>.</p> </div>`,
   note:`Dilema que enciende el aula. Deja que se escape la palabra «especular». No hay opción correcta: las cuatro tienen víctimas, y esa es la lección.` },
 
@@ -224,7 +224,7 @@ const SCREENS = [
 { bloc:'d3', center:true, html:`<h2>Un precio no es una etiqueta.</h2> <p class="step">Hace dos trabajos a la vez: <b class="eco">reparte</b> lo que hay y <b class="eco">avisa</b> de que falta.</p> <p class="step">Por eso cuesta tanto discutirlos: <b>las cuatro opciones dejaban a alguien fuera.</b></p>`,
   note:`Vuelve a «La lonja de pescado» y a «¿En qué se gasta el dinero público?» (cuándo y por qué interviene el Estado). Casos reales por si salen: mascarillas en 2020, entradas revendidas, alquileres.` },
 
-// ═══════════ 4 · L'AIGUA ═══════════
+// ═══════════ 4 · THE WATER ═══════════
 { bloc:'d4', dilema:4, vot:'valor', center:true, html:`<p class="pregunta">Un vaso de agua o tu móvil.</p>`,
   note:`Tres segundos. Casi todos dirán el móvil; es lo que interesa para el contraste.` },
 
@@ -234,7 +234,7 @@ const SCREENS = [
 { bloc:'d4', center:true, html:`<h2>El vaso es el mismo.</h2> <h2 class="step">Lo que ha cambiado sois <span class="eco">vosotros</span>.</h2> <p class="step">El valor no vive dentro de las cosas. Depende de <b>cuántas tienes ya</b> y de <b>qué te falta ahora</b>.</p> <p class="step small">Por eso el agua, imprescindible, vale poco; y un diamante, que no sirve para nada esencial, vale mucho. No comparamos el agua con los diamantes: comparamos <b class="terra">el vaso siguiente</b> con <b class="terra">el diamante siguiente</b>.</p>`,
   note:`Aquí nace el razonamiento <b>marginal</b>, que es la manera de pensar de todo el curso: no decidimos «todo o nada», decidimos <b>la unidad siguiente</b>. Paradoja del valor → «La lonja de pescado».` },
 
-// ═══════════ 5 · ENTREPANS I BATUTS ═══════════
+// ═══════════ 5 · SANDWICHES AND SHAKES ═══════════
 { bloc:'d5', dilema:5, vot:'faena', html:`<div class="cas"> <p class="step">Montad un puesto. Tenéis <b>una hora</b> cada uno y queréis de las dos cosas.</p> <p class="step"><b class="eco">Tú</b>, en una hora: <b>12 bocadillos</b> o <b>6 batidos</b>.</p> <p class="step"><b class="terra">Yo</b>, en una hora: <b>4 bocadillos</b> o <b>20 batidos</b>.</p> </div>`,
   note:`Que vean que cada uno es mejor en una cosa. La tentación es la opción A, «media hora de cada», que suena justa. Deja que calculen si quieren.` },
 
@@ -244,7 +244,7 @@ const SCREENS = [
 { bloc:'d5', center:true, html:`<h2>Cada uno hace aquello<br>que le cuesta menos dejar de hacer.</h2> <p class="step">Esto es todo lo que hay detrás del comercio entre países.</p>`,
   note:`Enlace con «De aquí al mundo». Ejemplo de casa: un pueblo no fabrica todo lo que consume; vende lo que le cuesta menos hacer y compra el resto.` },
 
-// ═══════════ 6 · ARA O DESPRÉS ═══════════
+// ═══════════ 6 · NOW OR LATER ═══════════
 { bloc:'d6', dilema:6, vot:'temps', html:`<div class="cas"> <p class="step">Te dejo elegir, y no hay trampa: el dinero llega seguro.</p> <p class="step" style="font-family:var(--font-serif);font-weight:600"> <b class="eco">10 €</b> ahora mismo &nbsp;·&nbsp; o &nbsp;<b class="terra">12 €</b> dentro de un mes.</p> </div>`,
   note:`Insiste en que no hay riesgo: si no, estarían votando sobre la confianza y no sobre el tiempo. Suele ganar «ahora», y es defendible.` },
 
@@ -254,7 +254,7 @@ const SCREENS = [
 { bloc:'d6', center:true, html:`<h2>Quien ha elegido los <span class="eco">10 € ahora</span><br>no se ha equivocado.</h2> <p class="step">Pero ha pagado un precio por la prisa. <b class="terra">Ese precio tiene nombre: interés.</b></p> <p class="step small">Es lo mismo que te cobra un banco cuando te deja dinero y lo mismo que te paga cuando se lo dejas tú.</p>`,
   note:`No ridiculices a los que eligen «ahora»: la impaciencia no es estupidez, y a menudo el dinero hace falta hoy. Sistema financiero → «Mi primera hipoteca».` },
 
-// ═══════════ 7 · SEGUR O SORT ═══════════
+// ═══════════ 7 · INSURANCE OR LUCK ═══════════
 { bloc:'d7', dilema:7, vot:'risc', html:`<div class="cas"> <p class="step">Dos opciones, y tampoco hay trampa.</p> <p class="step"><b class="eco">A</b> · <b>50 €</b> seguros, ahora.</p> <p class="step"><b class="terra">B</b> · Lanzamos una moneda: cara, <b>120 €</b>; cruz, <b>nada</b>.</p> </div>`,
   note:`Que vote todo el mundo antes de calcular nada. La mayoría elige los 50 €.` },
 
@@ -264,7 +264,7 @@ const SCREENS = [
 { bloc:'d7', center:true, html:`<h2>Pagáis por no arriesgaros.</h2> <p class="step">Esos <b class="eco">10 €</b> de diferencia son, exactamente, lo que cobra una aseguradora.</p> <p class="step small">Tú le das cada año un poco más de lo que te costaría de media el accidente. Ella se lleva la diferencia; tú te llevas dormir tranquilo.</p>`,
   note:`Aversión al riesgo. Enlace con «Mi primera hipoteca». Pregunta que funciona: «¿quién tiene seguro en casa? Pues ya estáis pagando por no arriesgaros».` },
 
-// ═══════════ 8 · LA MULTA ═══════════
+// ═══════════ 8 · THE FINE ═══════════
 { bloc:'d8', dilema:8, vot:'multa', html:`<div class="cas"> <p class="step">En unas escuelas infantiles, algunos padres llegaban tarde a recoger a los niños y las maestras tenían que quedarse.</p> <p class="step">Para evitarlo, pusieron una <b class="terra">multa</b> por cada retraso.</p> </div>`,
   note:`Es un estudio real. Déjales votar sin pistas: casi nadie acierta.` },
 
@@ -274,7 +274,7 @@ const SCREENS = [
 { bloc:'d8', center:true, html:`<h2>Una norma no solo prohíbe.</h2> <p class="step">Cambia <b class="eco">lo que la gente cree que está comprando.</b></p> <p class="step small">Por eso diseñar un impuesto, una subvención o una sanción no es nunca solo poner un número.</p>`,
   note:`Incentivos y efectos no deseados → «¿En qué se gasta el dinero público?». Ejemplos: la bolsa de plástico de pago, las tasas de residuos, los puntos del carnet.` },
 
-// ═══════════ 9 · L'ÚLTIMA PLAÇA ═══════════
+// ═══════════ 9 · THE LAST SEAT ═══════════
 { bloc:'d9', dilema:9, vot:'plaza', timer:90, html:`<div class="cas"> <p class="step">Queda <b>una plaza</b> en una actividad que queréis todos.</p> <p class="step">Cinco personas la quieren y todas tienen los mismos derechos.</p> </div> <p class="step pregunta">¿Quién se la queda?</p>`,
   note:`Cambia el ejemplo por uno real del centro si tienes. Escribe los cinco recuentos: <b>es el voto que más dice del grupo</b>. Busca dos que hayan votado cosas opuestas y deja que discutan; tú no arbitras, solo reformulas.` },
 
@@ -284,7 +284,7 @@ const SCREENS = [
 { bloc:'d9', center:true, html:`<h2>Los otros dilemas tenían<br>una respuesta <span class="eco">comprobable</span>.</h2> <h2 class="step">Este, <span class="terra">no</span>.</h2> <p class="step">Ningún dato del mundo dice qué regla es la justa. Esto no quiere decir que dé igual: quiere decir que es una <b>decisión de valores</b>.</p> <p class="step small">Economía <b class="eco">positiva</b>: qué pasa y por qué. Se comprueba.<br> Economía <b class="terra">normativa</b>: qué deberíamos hacer. Se discute.</p>`,
   note:`Saberes básicos 1.4. Se entiende ahora porque lo acaban de sufrir: han votado y nadie podía ganar la discusión con datos. <b>Positiva no quiere decir cierta</b>, quiere decir contrastable.` },
 
-// ═══════════ 10 · EL POT COMÚ ═══════════
+// ═══════════ 10 · THE COMMON POT ═══════════
 { bloc:'d10', dilema:10, interactiu:'regles', html:'',
   note:`Lee las reglas en voz alta y comprueba que lo han entendido antes de votar. <b>No prometes nada que cuente para la nota.</b> Puntos simbólicos y nada más.` },
 
@@ -300,7 +300,7 @@ const SCREENS = [
 { bloc:'d10', center:true, html:`<h2>Lo que te conviene a ti<br>no es lo que nos conviene a todos.</h2> <p class="step">Coger 5 siempre era mejor <b>para ti</b>. Si todos lo pensábamos, todos nos quedábamos a cero.</p> <p class="step">Lo único que ha cambiado entre las dos rondas ha sido <b class="eco">poder hablar</b>.</p> <p class="step small">Pasa igual con la pesca, el agua de un acuífero, los impuestos o el clima.</p>`,
   note:`«¿En qué se gasta el dinero público?» y «Una propuesta para 2030». Ejemplo de casa: <b>la lonja y las cuotas de pesca</b>. Si alguien dice «pues que lo vigile alguien», acaban de inventar un regulador.` },
 
-// ═══════════ TANCAMENT ═══════════
+// ═══════════ CLOSING ═══════════
 { bloc:'tanca', interactiu:'retrat', html:'',
   note:`El grupo en números, producido por ellos: economía positiva hecha en el aula. Sin recuentos, salta.` },
 
@@ -311,13 +311,13 @@ const SCREENS = [
   note:`Frase de cierre. No añadas nada después.` },
 ];
 
-// ── títols de la barra ───────────────────────────────────────────
+// ── title bar ───────────────────────────────────────────
 const NOM = { obertura:'Apertura', tanca:'Cierre',
   d1:'1 · A qué renuncias', d2:'2 · Qué tienes que ignorar', d3:'3 · Qué hace un precio',
   d4:'4 · La unidad siguiente', d5:'5 · Repartirse el trabajo', d6:'6 · Ahora o después',
   d7:'7 · Decidir sin saber', d8:'8 · Qué provoca una norma',
   d9:'9 · Cómo se reparte', d10:'10 · Juntos o cada uno' };
-// Per al recap final: què era cada dilema i on torna.
+// For the final recap: what each dilemma was and where it comes back.
 const MAPA = {
   d1:['El concierto', 'A qué renuncias', '¿Cuánto cuesta producir?'],
   d2:['El festival', 'Qué tienes que ignorar', '¿Cuánto cuesta producir?'],
@@ -331,7 +331,7 @@ const MAPA = {
   d10:['El bote común', 'Juntos o cada uno', '¿En qué se gasta el dinero público?'],
 };
 
-// ── estat i render ───────────────────────────────────────────────
+// ── state and render ───────────────────────────────────────────────
 let i = 0, step = 0, secs = 0, running = false, tick = null;
 const $ = id => document.getElementById(id);
 const passos = () => $('stage').querySelectorAll('.step').length;
@@ -340,7 +340,7 @@ function render(mantenirPas) {
   const s = SCREENS[i];
   $('stage').className = s.center ? 'center' : '';
   $('stage').innerHTML = s.interactiu ? INTERACTIUS[s.interactiu]() : s.html;
-  // El vot s'afig a la mateixa pantalla de l'enunciat i es revela l'últim.
+  // The vote is added to the same screen as the prompt and revealed last.
   if (s.vot) $('stage').insertAdjacentHTML('beforeend', vistaVot(s.vot));
   if (s.compta) afegirRecompte(s.compta);
   if (s.bloc && MAPA[s.bloc]) FETS.add(s.bloc);
@@ -350,15 +350,15 @@ function render(mantenirPas) {
   $('bloc').textContent = NOM[s.bloc] || '';
   $('pos').textContent = (i + 1) + '/' + SCREENS.length;
   $('progress').firstElementChild.style.width = ((i + 1) / SCREENS.length * 100) + '%';
-  $('notes').innerHTML = s.note || '<span class="dim">— sin notas —</span>';
+  $('notes').innerHTML = s.note || '<span class="dim"> (sin notas)</span>';
   resetTimer(s.timer);
 }
 function pintaPassos() {
   $('stage').querySelectorAll('.step').forEach((el, k) => el.classList.toggle('on', k < step));
 }
 function avanca(d) {
-  // La dreta revela el pas següent i, quan no en queden, canvia de pantalla.
-  // L'esquerra SEMPRE salta a la pantalla anterior sencera.
+  // Right reveals the next step and, when none are left, changes screen.
+  // Left ALWAYS jumps back to the whole previous screen.
   if (d > 0 && step < passos()) { step++; return pintaPassos(); }
   vesA(i + d, d < 0);
 }
@@ -373,7 +373,7 @@ function alDilema(num) {
   if (k >= 0) { i = k; step = 0; render(); }
 }
 
-// ── vots ─────────────────────────────────────────────────────────
+// ── votes ─────────────────────────────────────────────────────────
 function vistaVot(clau) {
   const v = VOT[clau];
   VOTS[clau] = VOTS[clau] || v.opcions.map(() => null);
@@ -394,14 +394,14 @@ function afegirRecompte(clau) {
     value="${VOTS[clau][0] ?? ''}" placeholder="—">`;
   $('stage').appendChild(d);
 }
-// Un sol lloc on es guarden els números que escriu el professor.
+// A single place that stores the numbers the teacher types.
 $('stage').addEventListener('change', e => {
   const el = e.target;
   if (el.dataset.vot) VOTS[el.dataset.vot][+el.dataset.k] = +el.value;
   else if (el.dataset.num) { NUM[el.dataset.num] = +el.value; render(true); }
 });
 
-// ── pantalles interactives ───────────────────────────────────────
+// ── interactive screens ───────────────────────────────────────
 const camp = (clau, etiqueta) => `<span class="camp">${etiqueta}
   <input type="number" min="0" data-num="${clau}" value="${NUM[clau] ?? ''}" placeholder="—"></span>`;
 
@@ -503,7 +503,7 @@ const INTERACTIUS = {
       <p class="small">Se puede comprobar, se puede discutir y se podría volver a medir en junio. Economía positiva, y la habéis producido vosotros.</p>`;
   },
 
-  // Només els dilemes que s'han projectat de veres.
+  // Only the dilemmas that were actually projected.
   recap() {
     const fets = Object.keys(MAPA).filter(k => FETS.has(k));
     if (!fets.length) return `<h2 class="dim">Todavía no habéis hecho ningún dilema.</h2>`;
@@ -516,7 +516,7 @@ const INTERACTIUS = {
   },
 };
 
-// ── cronòmetre ───────────────────────────────────────────────────
+// ── timer ───────────────────────────────────────────────────
 function resetTimer(t) {
   clearInterval(tick); running = false; secs = t || 0;
   $('clock').classList.toggle('hidden', !t);
@@ -537,7 +537,7 @@ function toggleTimer() {
   if (running) tick = setInterval(() => { secs--; paint(); }, 1000);
 }
 
-// ── tecles ───────────────────────────────────────────────────────
+// ── keys ───────────────────────────────────────────────────────
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.target.blur(); return; }
   const dins = /INPUT|TEXTAREA/.test(e.target.tagName);
@@ -560,7 +560,7 @@ $('stage').addEventListener('click', e => {
 
 render();
 
-// ── autocomprovació (obri la consola si toques res) ──────────────
+// ── self-check (open the console if you touch anything) ──────────────
 console.assert(SCREENS.every(s => s.html || s.vot || s.interactiu), 'pantalla sin contenido');
 console.assert(Object.keys(MAPA).every(k => SCREENS.some(s => s.bloc === k)),
   'un dilema del recap no tiene pantallas');

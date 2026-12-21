@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quan una empresa és una persona · Sessions 1-3 · les formes de l'empresa — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Quan una empresa és una persona · sessions 1-3 · el cas i les formes, des del negoci</h1>
+  <ol class="guide">
+    <li><strong>Enfocament.</strong> L'alumnat és l'emprenedor. La pregunta és <strong>quina forma li convé a este negoci</strong>, no què diu la llei. La llei apareix com a regla en paraules planeres. No hi ha full d'articles.</li>
+    <li><strong>Sessió 1 (diapos 2-5).</strong> Ressò, les sis preguntes de qualsevol emprenedor i la idea clau: <strong>o l'empresa ets tu, o és una altra «persona»</strong>.</li>
+    <li><strong>Sessió 2 (diapos 6-14).</strong> Autònom, comunitat de béns i SL, sempre amb la mateixa pregunta: <strong>si va malament, qui perd què?</strong> Inclou el matís dels 3.000 € i l'aval del banc. V/F a mà alçada.</li>
+    <li><strong>Sessió 3 (diapos 15-24).</strong> SA, cooperativa i societat laboral, qui mana, la taula, la tria per a Ressò i el compte d'un estiu dolent. V/F.</li>
+    <li><strong>Es copia només</strong> el que ix en groc («A la llibreta») i les dues taules. La resta es comenta.</li>
+  </ol>
+  <p class="note">Les xifres de tràmits i impostos són <strong>orientatives</strong> i estan arrodonides perquè s'entenguen: no són per a memoritzar. Si pregunten, digues que les quotes d'autònom i els tipus de l'Impost sobre Societats canvien quasi cada any.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona</p>
+  <h1>Ressò: dos amics, una idea</h1>
+  <p class="big"><strong>Nil</strong> (19 anys) i <strong>Rita</strong> (20) volen llogar i muntar <strong>equips de so i llums</strong> per a festes de carrer, bodes i falles de la comarca.</p>
+  <ul class="steps">
+    <li>L'equip costa <strong>6.000 €</strong>. Nil posa <strong>2.000</strong> i Rita <strong>1.000</strong>. Els altres <strong>3.000</strong> els demanen al banc.</li>
+    <li>Rita treballa mitja jornada en un supermercat i té un cotxe pagat. Nil viu amb els pares.</li>
+    <li>Ja tenen nom: <strong>Ressò</strong>. Però no saben com «muntar-ho»: Nil autònom? Els dos junts? Una empresa?</li>
+  </ul>
+  <p class="punch">Hui no triem encara. Primer, què cal preguntar-se.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 1 · abans de triar</p>
+  <h1>Sis preguntes que es fa qualsevol emprenedor</h1>
+  <table class="t">
+    <tr><td>1 · Quants som?</td><td>Sol, amb un amic, amb vint companys de faena…</td><td></td></tr>
+    <tr><td>2 · Quants diners posem?</td><td>Uns centenars d'euros o una furgoneta de 25.000.</td><td></td></tr>
+    <tr><td>3 · Si va malament…</td><td>…què perdem? Només el que hem posat, o també el cotxe i el sou?</td><td></td></tr>
+    <tr><td>4 · Qui mana?</td><td>Un, tots igual, o segons el que ha posat cadascú.</td><td></td></tr>
+    <tr><td>5 · Papers i costos</td><td>Quant costa obrir-la, quant tardem i qui porta els comptes.</td><td></td></tr>
+    <tr><td>6 · Impostos</td><td>Com paguem pels beneficis.</td><td></td></tr>
+  </table>
+  <div class="copy"><b class="k">A la llibreta</b>Les sis preguntes: <strong>socis · diners · risc · qui mana · papers · impostos</strong>. Cada forma jurídica hi respon d'una manera.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 1 · la idea clau</p>
+  <h1>L'empresa ets tu, o és una altra «persona»?</h1>
+  <div class="two">
+    <div class="side"><h2>Sense societat</h2>
+      <p class="slogan">«L'empresa sóc jo.»</p>
+      <p>El negoci va amb el teu DNI, el teu compte i la teua firma. <strong>Els deutes del negoci són deutes teus.</strong></p></div>
+    <div class="side b"><h2>Amb societat</h2>
+      <p class="slogan">«Naix una persona nova.»</p>
+      <p>La societat té <strong>nom</strong> (Ressò, SL), <strong>NIF</strong>, compte i deutes <strong>propis</strong>. Els socis en són els propietaris, però no són ella.</p></div>
+  </div>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Persona física</strong> = tu. <strong>Persona jurídica</strong> = una societat, que té els seus béns i els seus deutes.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 1 · per a pensar</p>
+  <h1>Busca-ho al carrer</h1>
+  <p class="big">De camí a casa, mira els rètols, els tiquets i les factures. Darrere del nom apareix la forma.</p>
+  <table class="g"><tr><th>Al tiquet diu…</th><th>Vol dir…</th></tr>
+    <tr><td>Un nom i un DNI</td><td>Autònom: l'empresa és eixa persona.</td></tr>
+    <tr><td>«…, CB»</td><td>Comunitat de béns: dos o més, sense crear una persona nova.</td></tr>
+    <tr><td>«…, SL» o «SLU»</td><td>Societat limitada (unipersonal si només té un soci).</td></tr>
+    <tr><td>«…, SA»</td><td>Societat anònima: Mercadona, SA; Inditex, SA.</td></tr>
+    <tr><td>«…, Coop. V.»</td><td>Cooperativa valenciana: Consum, Coop. V.</td></tr>
+  </table>
+  <p class="note">Per a la sessió que ve: porta un tiquet o una foto d'un rètol amb la forma.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · sol</p>
+  <h1>L'autònom: començar demà</h1>
+  <ul class="steps">
+    <li><strong>Com es fa:</strong> alta a Hisenda i a la Seguretat Social. Es fa en línia, en un dia, sense notari.</li>
+    <li><strong>Diners per a començar:</strong> no cal posar-ne cap.</li>
+    <li><strong>Cada mes:</strong> paga una quota a la Seguretat Social segons el que guanya (el primer any, reduïda).</li>
+    <li><strong>Impostos:</strong> paga IRPF pel que guanya. Com més guanya, més percentatge.</li>
+    <li><strong>Exemples:</strong> la perruquera del barri, el fontaner, la professora de repàs.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Ràpid, barat i senzill.</li><li>Mana ell, sense haver de consultar ningú.</li></ul></div><div class="con"><b>En contra</b><ul><li>Si va malament, respon amb <strong>tot</strong> el que té i tindrà.</li><li>Si guanya molt, l'IRPF puja molt.</li></ul></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · si va malament</p>
+  <h1>Marta, autònoma: la floristeria tanca</h1>
+  <div class="calc">Deutes de la floristeria ........ 10.000 €<br>Ven tot el que hi ha a la botiga ..  4.000 €<br>Falten ............................  <strong>6.000 €</strong></div>
+  <p class="big" style="margin-top:4mm">Qui paga els 6.000 €? <strong>Marta.</strong> Amb els seus estalvis, el seu cotxe, i el sou dels pròxims anys si troba una altra faena.</p>
+  <p class="punch">L'autònom no té cap protecció: el negoci i la seua vida són la mateixa butxaca.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · dos o més, sense societat</p>
+  <h1>La comunitat de béns: el bar dels germans</h1>
+  <ul class="steps">
+    <li>Dos germans obrin un bar. Firmen un <strong>contracte entre ells</strong>: qui posa què i com es repartixen els guanys. El rètol diu «Bar Els Germans, <strong>CB</strong>».</li>
+    <li><strong>Papers:</strong> senzills, sense capital mínim. Cadascú és autònom i paga IRPF per la seua part.</li>
+    <li><strong>Si va malament:</strong> no hi ha cap persona nova que pague. <strong>Paguen ells</strong>, amb el que tenen.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Barat i ràpid per a començar a dos.</li><li>Es repartix com vulguen.</li></ul></div><div class="con"><b>En contra</b><ul><li>El mateix risc que l'autònom, multiplicat per dos.</li><li>Si un se'n va, cal desfer-ho i tornar a començar.</li></ul></div></div>
+  <p class="note">La <strong>societat civil</strong> és semblant. També hi ha la societat col·lectiva i la comanditària, però hui quasi no se'n creen.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · naix una persona nova</p>
+  <h1>La SL: la forma de la majoria de negocis xicotets</h1>
+  <ul class="steps">
+    <li><strong>Com es fa:</strong> uns estatuts, una firma davant del <strong>notari</strong> i la inscripció al <strong>Registre Mercantil</strong>. Una gestoria ho fa en uns dies; costa uns centenars d'euros.</li>
+    <li><strong>Socis:</strong> un o més. Amb un sol soci és una <strong>SLU</strong> (unipersonal).</li>
+    <li><strong>Diners per a començar (capital):</strong> des d'<strong>1 €</strong>. Cada soci rep <strong>participacions</strong> segons el que posa.</li>
+    <li><strong>Si va malament:</strong> paga la SL amb el que té. <strong>Els socis perden el que hi han posat, no el pis.</strong></li>
+    <li><strong>Impostos:</strong> Impost sobre Societats, un percentatge fix sobre el benefici (en general, el 25 %; menys per a les empreses noves).</li>
+    <li><strong>Cada any:</strong> comptabilitat i comptes al Registre. Quasi sempre, amb gestoria.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · el matís</p>
+  <h1>Una SL d'un euro no és un escut total</h1>
+  <p class="big">Si una SL té <strong>menys de 3.000 €</strong> de capital i tanca amb deutes, els socis paguen el que falte <strong>fins a arribar a 3.000 €</strong>, entre tots.</p>
+  <div class="calc">Pa i Mel, SL · capital 1 €<br>Tanca i li falten ........ 5.000 €<br>Els socis paguen fins a .. 3.000 − 1 = <strong>2.999 €</strong><br>Es queda sense cobrar .... <strong>2.001 €</strong></div>
+  <div class="copy"><b class="k">A la llibreta</b>SL amb capital <strong>de 3.000 € o més</strong>: els socis no paguen els deutes. SL amb <strong>menys</strong>: si tanca, paguen fins a completar 3.000 €.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · la trampa del banc</p>
+  <h1>I si el banc demana un aval?</h1>
+  <div class="two">
+    <div class="side"><h2>El que espera Ressò</h2>
+      <p>«Som una SL. Si va malament, el banc cobra de la societat.»</p></div>
+    <div class="side b"><h2>El que passa sovint</h2>
+      <p>A una SL nova i sense béns, el banc li diu: «D'acord, però <strong>Nil i Rita avalen</strong> el préstec». Si la SL no paga, <strong>paguen ells</strong>.</p></div>
+  </div>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Aval</strong> = prometre que pagaràs tu si l'altre no paga. La SL protegix davant de proveïdors i clients; davant del banc que t'ha fet avalar, <strong>no</strong>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · comprova-ho · mà alçada</p>
+  <h1>Vertader o fals?</h1>
+  <ul class="vf"><li><b>1</b>Una autònoma té el seu patrimoni separat del del negoci.</li><li><b>2</b>Una SL és una «persona» distinta dels seus socis: té nom, NIF, compte i deutes propis.</li><li><b>3</b>Hui es pot crear una SL amb 1 € de capital.</li><li><b>4</b>Si el banc et fa avalar el préstec de la teua SL, i la SL no paga, pagues tu.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · comprova-ho · respostes</p>
+  <h1>Vertader o fals: per què</h1>
+  <ul class="vf"><li><b>F</b><span>Una autònoma té el seu patrimoni separat del del negoci. <em style="color:var(--color-ink-soft)">L'empresa és ella: els deutes del negoci són deutes seus.</em></span></li><li><b>V</b><span>Una SL és una «persona» distinta dels seus socis: té nom, NIF, compte i deutes propis. <em style="color:var(--color-ink-soft)">Per això el proveïdor cobra de la SL, no dels socis.</em></span></li><li><b>V</b><span>Hui es pot crear una SL amb 1 € de capital. <em style="color:var(--color-ink-soft)">Des de 2022. Però si tanca amb deutes, els socis responen fins a 3.000 € entre tots.</em></span></li><li><b>V</b><span>Si el banc et fa avalar el préstec de la teua SL, i la SL no paga, pagues tu. <em style="color:var(--color-ink-soft)">L'aval és una promesa personal: per a eixe deute, la SL no et protegix.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 2 · tancament</p>
+  <h1>Autònom o SL: el resum</h1>
+  <table class="g"><tr><th></th><th>Autònom (o CB)</th><th class="b">SL</th></tr>
+    <tr><td>Obrir-la</td><td>En un dia, sense notari</td><td>Notari i Registre: uns dies i uns centenars d'euros</td></tr>
+    <tr><td>Diners per a començar</td><td>Cap</td><td>Des d'1 €</td></tr>
+    <tr><td>Si va malament</td><td class="no">Pagues amb tot el que tens</td><td>Perds el que has posat (amb el matís dels 3.000 i dels avals)</td></tr>
+    <tr><td>Impostos</td><td>IRPF: puja amb el que guanyes</td><td>Impost sobre Societats: un % fix</td></tr>
+  </table>
+  <div class="copy"><b class="k">A la llibreta</b>Copia la taula.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · per a créixer molt</p>
+  <h1>La SA: la forma de les empreses grans</h1>
+  <ul class="steps">
+    <li><strong>Diners per a començar:</strong> almenys <strong>60.000 €</strong>, i el primer dia se n'ha de pagar una quarta part.</li>
+    <li>El capital es dividix en <strong>accions</strong>, que en general es poden vendre a qualsevol.</li>
+    <li>Pot <strong>cotitzar en borsa</strong>: qualsevol persona pot comprar-ne un trosset.</li>
+    <li><strong>Si va malament:</strong> com en la SL, els accionistes perden el que han posat.</li>
+    <li><strong>Exemples:</strong> Mercadona, SA · Inditex, SA · Iberdrola, SA.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Pot reunir molts diners de molta gent.</li><li>Entrar i eixir és fàcil: compres o vens accions.</li></ul></div><div class="con"><b>En contra</b><ul><li>Cal molt de capital per a començar.</li><li>Més papers i més controls que una SL.</li></ul></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · tots iguals</p>
+  <h1>La cooperativa: un soci, un vot</h1>
+  <ul class="steps">
+    <li><strong>Qui mana:</strong> l'assemblea, i <strong>cada soci té un vot</strong>, pose el que pose.</li>
+    <li><strong>Per a què:</strong> per a treballar junts o per a vendre o comprar junts. El benefici es repartix segons el que <strong>treballa o porta</strong> cada soci.</li>
+    <li><strong>Si va malament:</strong> els socis perden el que hi han posat.</li>
+    <li><strong>Exemples:</strong> Consum, Coop. V. (supermercats) i les cooperatives agrícoles de la carxofa i els cítrics de la comarca.</li>
+  </ul>
+  <div class="pc"><div class="pro"><b>A favor</b><ul><li>Democràtica: ningú compra el control.</li><li>Bona per a fer força entre xicotets.</li></ul></div><div class="con"><b>En contra</b><ul><li>Les decisions són més lentes.</li><li>Costa més atraure inversors que només posen diners.</li></ul></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · l'empresa dels treballadors</p>
+  <h1>La societat laboral</h1>
+  <ul class="steps">
+    <li>És una <strong>SL o una SA</strong> on <strong>la majoria del capital és dels treballadors</strong> fixos.</li>
+    <li>Ningú pot tindre més d'un terç del capital: que no mane un de sol.</li>
+    <li><strong>Quan s'usa:</strong> quan l'amo es jubila o l'empresa tanca, i els treballadors se la queden per a salvar els seus llocs de treball.</li>
+  </ul>
+  <div class="copy"><b class="k">A la llibreta</b><strong>Cooperativa</strong>: un soci, un vot. <strong>Laboral</strong>: SL o SA, però la majoria és dels treballadors.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · qui mana</p>
+  <h1>Qui decidix i què passa si un soci se'n va</h1>
+  <table class="g"><tr><th></th><th>Qui decidix</th><th class="b">Si un soci se'n va</th></tr>
+    <tr><td>Autònom</td><td>Ell</td><td>—</td></tr>
+    <tr><td>CB</td><td>El que diga el contracte entre ells</td><td>Cal desfer-la o fer-ne una de nova</td></tr>
+    <tr><td>SL</td><td>La <strong>junta de socis</strong> vota segons les participacions. L'<strong>administrador</strong> porta el dia a dia</td><td>Ven les participacions. Els altres socis tenen preferència</td></tr>
+    <tr><td>SA</td><td>La junta d'accionistes, segons les accions</td><td>Ven les accions</td></tr>
+    <tr><td>Cooperativa</td><td>L'assemblea: un soci, un vot</td><td>Se'n va i recupera la seua aportació</td></tr>
+  </table>
+  <p class="note"><strong>Soci ≠ administrador.</strong> El soci és propietari; l'administrador dirigix. Poden ser la mateixa persona, o no.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · la taula · a la llibreta</p>
+  <h1>Sis formes, les sis preguntes</h1>
+  <table class="g" style="font-size:12pt"><tr><th></th><th>Socis</th><th>Diners per a començar</th><th class="b">Si va malament</th><th>Impostos</th></tr>
+    <tr><td>Autònom</td><td>1</td><td>Cap</td><td class="no">Paga amb tot</td><td>IRPF</td></tr>
+    <tr><td>Comunitat de béns</td><td>2 o més</td><td>Cap</td><td class="no">Paguen amb tot</td><td>IRPF de cada soci</td></tr>
+    <tr><td>SL</td><td>1 o més</td><td>Des d'1 €</td><td>Perden el que han posat*</td><td>Impost sobre Societats</td></tr>
+    <tr><td>SA</td><td>1 o més</td><td>60.000 €</td><td>Perden el que han posat</td><td>Impost sobre Societats</td></tr>
+    <tr><td>Cooperativa</td><td>Diversos</td><td>El que fixen els estatuts</td><td>Perden el que han posat</td><td>Impost sobre Societats</td></tr>
+    <tr><td>Societat laboral</td><td>Diversos treballadors</td><td>Com SL o SA</td><td>Perden el que han posat</td><td>Impost sobre Societats</td></tr>
+  </table>
+  <p class="note">* Si la SL té menys de 3.000 € de capital, fins a 3.000 entre tots. I, sempre, el que hagen avalat.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · la taula · a la llibreta</p>
+  <h1>Per a qui és cada forma</h1>
+  <table class="g"><tr><th></th><th>És per a…</th><th class="b">Exemple</th></tr>
+    <tr><td>Autònom</td><td>Qui comença sol, amb poc risc i pocs diners</td><td>Perruquera, fontaner</td></tr>
+    <tr><td>Comunitat de béns</td><td>Dos o més que comencen xicotet i ràpid</td><td>El bar dels germans</td></tr>
+    <tr><td>SL</td><td>Negocis xicotets i mitjans que volen protegir el patrimoni dels socis</td><td>Una botiga, un taller, Ressò?</td></tr>
+    <tr><td>SA</td><td>Empreses grans que necessiten molts diners</td><td>Mercadona, Inditex</td></tr>
+    <tr><td>Cooperativa</td><td>Grups que volen decidir a parts iguals</td><td>Consum, la cooperativa agrícola</td></tr>
+    <tr><td>Societat laboral</td><td>Treballadors que es queden la seua empresa</td><td>La fàbrica que es salva</td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · tornem al cas</p>
+  <h1>I Ressò, què hauria de triar?</h1>
+  <table class="g"><tr><th></th><th>A favor</th><th class="b">En contra</th></tr>
+    <tr><td>Nil i Rita, autònoms en una CB</td><td>Comencen demà i sense gastar en notari</td><td>Si va malament, Rita pot perdre el cotxe</td></tr>
+    <tr><td>Ressò, SL amb 3.000 € de capital</td><td>Si va malament, perden el que han posat</td><td>Notari, Registre i gestoria. I el banc pot demanar aval</td></tr>
+  </table>
+  <p class="big" style="margin-top:4mm">Vot a mà alçada: <strong>CB</strong> o <strong>SL</strong>? Qui vote ha de dir <strong>una raó de negoci</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · el compte</p>
+  <h1>Un estiu de pluja: Ressò tanca</h1>
+  <p class="big">Plou tot l'estiu, es cancel·len les festes i Ressò tanca. Venen l'equip i paguen el que poden. Encara falten <strong>3.500 €</strong>: <strong>2.000</strong> del préstec del banc i <strong>1.500</strong> al proveïdor de llums.</p>
+  <table class="g"><tr><th>Si eren…</th><th>Nil i Rita paguen</th><th class="b">Qui perd</th></tr>
+    <tr><td>Una CB</td><td class="no">3.500 €, amb el que tenen</td><td>Ningú més: paguen ells</td></tr>
+    <tr><td>Una SL, sense aval</td><td>0 €</td><td>El banc perd 2.000 i el proveïdor 1.500</td></tr>
+    <tr><td>Una SL amb aval al banc</td><td>2.000 € (el préstec)</td><td>El proveïdor perd 1.500</td></tr>
+  </table>
+  <p class="punch">La forma no canvia que el negoci vaja bé o mal. Canvia <strong>qui perd</strong> quan va mal.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · comprova-ho · mà alçada</p>
+  <h1>Vertader o fals?</h1>
+  <ul class="vf"><li><b>1</b>En una cooperativa, qui posa més diners té més vots.</li><li><b>2</b>Una SA pot vendre accions a qualsevol i cotitzar en borsa.</li><li><b>3</b>Una comunitat de béns protegix el pis dels socis.</li><li><b>4</b>En una SL, qui porta el dia a dia és l'administrador, que pot ser un dels socis.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sessió 3 · comprova-ho · respostes</p>
+  <h1>Vertader o fals: per què</h1>
+  <ul class="vf"><li><b>F</b><span>En una cooperativa, qui posa més diners té més vots. <em style="color:var(--color-ink-soft)">Un soci, un vot.</em></span></li><li><b>V</b><span>Una SA pot vendre accions a qualsevol i cotitzar en borsa. <em style="color:var(--color-ink-soft)">Per això és la forma de les empreses grans.</em></span></li><li><b>F</b><span>Una comunitat de béns protegix el pis dels socis. <em style="color:var(--color-ink-soft)">No crea cap persona nova: cada soci respon amb el que té.</em></span></li><li><b>V</b><span>En una SL, qui porta el dia a dia és l'administrador, que pot ser un dels socis. <em style="color:var(--color-ink-soft)">La junta de socis decidix les coses grans; l'administrador, el dia a dia.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoja del banco · Cuándo una empresa es una persona</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+table.o{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.o th,table.o td{border:1px solid var(--color-line);padding:.6mm 1.5mm;text-align:left;vertical-align:middle;height:18mm}
+table.o th{background:var(--cjd-soft);color:var(--cjd);font-weight:600;height:auto}
+table.o td.n{font-weight:600;color:var(--cjd);width:7%;text-align:center}
+table.o td.dec{font-size:8.6pt;line-height:1.9;width:21%}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Cuándo una empresa es una persona · simulación · el comité de crédito</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Hoja del banco · ¿concedemos el préstamo?</h1><div class="who"><div><b>Grupo del comité:</b></div><div><b>Fecha:</b></div></div><p class="intro">Mientras un grupo presenta, apuntad y decidid. <b>Concedido</b>: proyecto claro, ponen dinero y la forma tiene sentido. <b>Con aval</b>: convence, pero la sociedad no tiene bienes: si no paga, pagan los socios. <b>Denegado</b>: no saben decir quién paga, o la forma no encaja.</p><table class="o"><tr><th class="n" style="width:7%">Grupo</th><th style="width:24%">Negocio y forma</th><th>¿Tiene sentido la forma? Por qué</th><th>Si va mal, ¿quién pierde qué?</th><th style="width:21%">Decisión</th></tr><tr><td class="n">1</td><td></td><td></td><td></td><td class="dec"><span class="box"></span>Concedido<br><span class="box"></span>Con aval<br><span class="box"></span>Denegado</td></tr><tr><td class="n">2</td><td></td><td></td><td></td><td class="dec"><span class="box"></span>Concedido<br><span class="box"></span>Con aval<br><span class="box"></span>Denegado</td></tr><tr><td class="n">3</td><td></td><td></td><td></td><td class="dec"><span class="box"></span>Concedido<br><span class="box"></span>Con aval<br><span class="box"></span>Denegado</td></tr><tr><td class="n">4</td><td></td><td></td><td></td><td class="dec"><span class="box"></span>Concedido<br><span class="box"></span>Con aval<br><span class="box"></span>Denegado</td></tr><tr><td class="n">5</td><td></td><td></td><td></td><td class="dec"><span class="box"></span>Concedido<br><span class="box"></span>Con aval<br><span class="box"></span>Denegado</td></tr><tr><td class="n">6</td><td></td><td></td><td></td><td class="dec"><span class="box"></span>Concedido<br><span class="box"></span>Con aval<br><span class="box"></span>Denegado</td></tr><tr><td class="n">7</td><td></td><td></td><td></td><td class="dec"><span class="box"></span>Concedido<br><span class="box"></span>Con aval<br><span class="box"></span>Denegado</td></tr><tr><td class="n">8</td><td></td><td></td><td></td><td class="dec"><span class="box"></span>Concedido<br><span class="box"></span>Con aval<br><span class="box"></span>Denegado</td></tr></table><p class="en" style="margin-top:3mm;line-height:2.1"><b>El proyecto más seguro para el banco:</b> el del grupo <span class="l" style="min-width:12mm"></span> , porque <span class="l" style="min-width:110mm"></span> .<br><b>Una pregunta que hemos hecho:</b> <span class="l" style="min-width:150mm"></span></p><p class="rule"><b>No votéis la idea más divertida: votad si devolverán el dinero y quién pagará si no.</b> Entregad la hoja al terminar.</p></div>
+
+</body>
+</html>

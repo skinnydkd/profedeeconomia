@@ -1,7 +1,7 @@
 ---
 asignatura: eco-1bach
 material: apunts-mercat
-title: "Apunts «El mercat: oferta, demanda i elasticitat» — solucionari i guia"
+title: "Apunts «El mercat: oferta, demanda i elasticitat»: solucionari i guia"
 tipo: solucionario
 lang: ca
 estado: publicado
@@ -22,11 +22,11 @@ Complement de «La llotja de peix»: els apunts de teoria i els exercicis del me
 | Incidència d'un impost i pèrdua d'eficiència | «Per què hi ha quatre elèctriques i trenta fleques?» |
 | Suma horitzontal de demandes individuals | no entra a 1r |
 
-Si algun grup va sobrat, l'àmpliació natural és **l'impost per unitat**: ja tenen l'àlgebra feta i és
+Si algun grup va sobrat, l'ampliació natural és **l'impost per unitat**: ja tenen l'àlgebra feta i és
 el millor exemple de desplaçament de l'oferta.
 
 **Una dada que s'ha de repassar cada curs:** el **salari mínim interprofessional** (als apunts hi ha el
-del 2026, 1.221 € en 14 pagues, RD 126/2026). La resta de números són inventats i triats perquè isquen
+del 2026, 1.221 € en 14 pagues, RD 126/2026, i el de 2027, 1.286 €, RD 1013/2026). La resta de números són inventats i triats perquè isquen
 rodons.
 
 ---
@@ -81,7 +81,7 @@ el que més costa; no l'encabisques en una sessió per a guanyar temps.
   això són rectes.
 - **b)** **Q<sub>d</sub> = 120 − 10P** i **Q<sub>s</sub> = 20P**.
 - **c)** A 5 €: Q<sub>d</sub> = 120 − 50 = **70** ✔ · Q<sub>s</sub> = 20 · 5 = **100** ✔
-- **d)** Les dues rectes es creuen a (80, 4). *L'error que ve de sèrie: posar el 120 a l'eix vertical.
+- **d)** Les dues rectes es creuen a (80, 4). *L'error típic: posar el 120 a l'eix vertical.
   L'eix vertical és el preu; el 120 són dotzenes i va a l'horitzontal.*
 
 ## 2 · L'equilibri, amb les fórmules
@@ -109,8 +109,8 @@ el que més costa; no l'encabisques en una sessió per a guanyar temps.
 | 7. Es preveu que estarà més cara | ✔ | | dreta | ↑ | ↑ |
 | 8. Obrin dues cooperatives més | | ✔ | dreta | ↓ | ↑ |
 
-El **6 és la trampa**, i la que més es falla. Canviar el preu del bé no desplaça res: mou **damunt** de
-la corba. A 5 € sobrarien 30 dotzenes i el preu tornaria a baixar cap a 4 €.
+El **6 és la trampa**, i el que més es falla. Canviar el preu del bé no desplaça cap corba: ens movem
+**per damunt** de la corba. A 5 € sobrarien 30 dotzenes i el preu tornaria a baixar cap a 4 €.
 
 **Amb números.** 120 − 10P = 20P − 30 → 150 = 30P → **P\* = 5 €** i **Q\* = 70 dotzenes**.
 Comprovació: 20 · 5 − 30 = 70 ✔ El preu puja 1 € (+25 %) i la quantitat baixa 10 dotzenes (−12,5 %).
@@ -178,7 +178,7 @@ Comprovació: 20 · 5 − 30 = 70 ✔ El preu puja 1 € (+25 %) i la quantitat 
 - **c)** Amb el mínim de 6 €: Q<sub>d</sub> = 60 i Q<sub>s</sub> = 120 → **en sobren 60**. Es venen
   **60 dotzenes**, també menys que les 80 de l'equilibri.
 - **d)** Un **preu màxim** només té efecte si es posa **per davall** de l'equilibri; un **preu mínim**,
-  només si es posa **per damunt**. Si no, la norma existix però no mossega.
+  només si es posa **per damunt**. Si no, la norma existix però no té cap efecte.
 - **e)** **No canviaria res.** 7 € està per damunt dels 4 € d'equilibri. És l'apartat que separa qui ha
   entés la regla de qui ha memoritzat «topall → escassetat».
 
@@ -188,7 +188,7 @@ Comprovació: 20 · 5 − 30 = 70 ✔ El preu puja 1 € (+25 %) i la quantitat 
    la demanda sencera.
 2. Si tothom en vol comprar més, la demanda es desplaça a la dreta i el preu **puja**, no baixa.
 3. Són **percentatges**: si el preu puja un **1 %**, la quantitat baixa un **2 %**. Mai unitats.
-4. Al revés: fa que n'arribe **menys**. A eixe preu se'n demanda molt i se n'ofereix poc, i només es
+4. Al revés: fa que n'arribe **menys**. A eixe preu se'n demanda molt i se n'oferix poc, i només es
    ven el que hi ha.
 5. L'excedent del consumidor és la **diferència** entre el que estaven disposats a pagar i el que han
    pagat, no el total gastat.
@@ -196,13 +196,13 @@ Comprovació: 20 · 5 − 30 = 70 ✔ El preu puja 1 € (+25 %) i la quantitat 
 
 ## 11 · Llig la gràfica i escriu la notícia
 
-- **Mercat A · carxofa.** S'ha mogut la **demanda cap a la dreta**: **P ↑ i Q ↑**. Serveix qualsevol
+- **Mercat A · carxofa.** S'ha mogut la **demanda cap a la dreta**: **P ↑ i Q ↑**. Servix qualsevol
   titular que faça que a cada preu se'n vulga comprar més: un programa de cuina, un estudi sobre la
   salut, pujada de renda, encariment d'un substitutiu.
 - **Mercat B · oli d'oliva.** S'ha mogut l'**oferta cap a l'esquerra**: **P ↑ i Q ↓**. Titular:
   sequera, gelada, pujada del cost de l'energia.
 
-El que es corregix ací **no és el titular, és la coherència**: si han dit «demanda a la dreta», el
+Ací no es corregix el titular sinó **la coherència**: si han dit «demanda a la dreta», el
 titular ha de parlar dels **compradors**. L'error freqüent és escriure «puja el preu de l'oli» com a
 causa, quan és el resultat.
 
@@ -215,12 +215,12 @@ causa, quan és el resultat.
 - **Ompliran la taula de l'exercici 5 amb la calculadora i no entendran el resultat.** Un −0,5 no és
   una resposta: la resposta és «si el preu puja un 10 %, la quantitat baixa un 5 %». Exigix la frase
   sempre, no només el número.
-- **Confondran pendent i elasticitat.** És l'error número u i torna a «Per què hi ha quatre elèctriques i trenta fleques?». La vacuna és la taula de
-  l'exercici 5: mateixa recta, quatre elasticitats diferents. Que la calculen ells.
+- **Confondran pendent i elasticitat.** És l'error més freqüent i torna a eixir en «Per què hi ha quatre elèctriques i trenta fleques?». Per a
+  evitar-lo, la taula de l'exercici 5: mateixa recta, quatre elasticitats diferents. Que la calculen ells.
 - **Oblidaran que es ven la menor de les dues quantitats.** Apareix a l'exercici 2e i al 9a. Una sola
   frase: *el mercat no pot vendre el que no existix ni comprar el que ningú vol.*
-- **Es menjaran el pas 5 de l'equilibri.** La comprovació en l'altra equació és el que els salva de
-  lliurar un disbarat, i costa deu segons.
+- **Se saltaran el pas 5 de l'equilibri.** La comprovació en l'altra equació els evita entregar un
+  disbarat, i costa deu segons.
 - **A l'exercici 3 marcaran una corba al cas 6.** Deixa que ho facen i corregix-ho en comú: és el
   moment en què s'entén la diferència entre moure's per la corba i moure la corba.
 

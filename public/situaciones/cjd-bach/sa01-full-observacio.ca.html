@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA1 · Sessions 5-6 — Full d'observació amb rúbrica R3</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --measure-prose:66ch;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);
+  font-family:var(--font-sans);font-size:14px;line-height:1.5}
+.intro{max-width:860px;margin:28px auto 10px;padding:0 12px;
+  color:var(--color-ink-mute);font-size:14px}
+.intro h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:24px;color:var(--color-ink);margin:0 0 8px}
+.sheet{max-width:860px;margin:22px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:30px 36px}
+.band{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--cjd);
+  padding-bottom:9px;margin:0 0 16px;flex-wrap:wrap}
+.band .tag{font-family:var(--font-serif);font-weight:600;font-size:24px;
+  letter-spacing:-0.02em;color:var(--cjd-ink)}
+.band .who{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--color-ink-mute);font-weight:600}
+h2{font-family:var(--font-serif);font-weight:600;font-size:15px;letter-spacing:-0.02em;
+  margin:20px 0 7px;color:var(--color-ink)}
+p{margin:0 0 9px;max-width:var(--measure-prose)}
+.lead{font-size:13.5px;color:var(--color-ink-soft)}
+
+/* identification line: name is written on paper, never kept in the repo */
+.id{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 4px;font-size:13px;
+  color:var(--color-ink-mute)}
+.id span{flex:1 1 210px;border-bottom:1px solid var(--color-line);padding:2px 0 12px}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.roles b{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--color-ink-mute);align-self:center;margin-right:2px}
+.roles span{font-size:12.5px;background:var(--color-bg-soft);border-radius:4px;
+  padding:3px 10px;color:var(--color-ink-soft)}
+
+table{width:100%;border-collapse:collapse;margin:0 0 6px}
+th,td{border:1px solid var(--color-line);padding:6px 8px;vertical-align:top;text-align:left}
+th{font-family:var(--font-serif);font-weight:600;font-size:13px;letter-spacing:-0.02em;
+  color:var(--cjd-ink);background:var(--cjd-soft)}
+/* rubric grid: descriptors are dense on purpose, it is filled in while the plenary runs */
+.rub td,.rub th{font-size:10.5px;line-height:1.32}
+.rub .crit{font-size:12.5px;font-weight:600;width:112px;color:var(--color-ink)}
+.rub .crit i{display:block;font-style:normal;font-weight:400;font-size:11px;
+  color:var(--color-ink-mute);margin-top:2px}
+.rub .pts{width:42px;background:var(--color-bg-cream)}
+.rub th.n{width:23%;text-align:center}
+.tot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 0;
+  font-size:13px;color:var(--color-ink-soft)}
+.tot b{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink)}
+.tot .box{display:inline-block;min-width:54px;border:1px solid var(--cjd);
+  border-radius:4px;padding:4px 10px;background:var(--color-paper)}
+
+.log td{height:26px}
+.log .m{width:46px}
+.log .a{width:74px;text-align:center}
+.log .d{width:82px;text-align:center}
+
+.note{background:var(--cjd-soft);border:1px solid var(--cjd);border-radius:6px;
+  padding:10px 16px;margin:16px 0 0}
+.note p{margin:0;font-size:13px}
+.lines{margin:6px 0 0}
+.lines div{border-bottom:1px solid var(--color-line);height:24px}
+.rule{border-top:1px solid var(--color-line);margin:18px 0 0;padding:12px 0 0;
+  font-size:13px;color:var(--color-ink-mute)}
+footer{max-width:860px;margin:0 auto 40px;padding:14px 12px 0;
+  font-size:12px;color:var(--color-ink-mute);display:flex;
+  justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-serif);font-weight:500}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:13px}
+  .no-print{display:none!important}
+  .sheet{margin:0;border:none;border-radius:0;padding:0;max-width:none;
+    page-break-after:always;break-after:page}
+  .sheet:last-of-type{page-break-after:auto;break-after:auto}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="intro no-print">
+  <h1>Full d'observació · simulació de les sessions 5-6</h1>
+  <p>Dues pàgines: la rúbrica R3 i el registre. <strong>Una còpia per a cada persona que observa.</strong>
+  S'òmpli <strong>durant</strong> la sessió, no després, i s'entrega al final. A la SA1 la simulació no
+  puntua: es reparteix la rúbrica perquè la llegisquen abans que compte.</p>
+</div>
+
+<section class="sheet">
+  <div class="band">
+    <span class="tag">Full d'observació</span>
+    <span class="who">El ple de Vinalgorfa · rúbrica R3</span>
+  </div>
+
+  <div class="id">
+    <span>Nom</span><span>Grup</span><span>Data</span>
+  </div>
+  <div class="roles">
+    <b>Part que observes</b>
+    <span>Alcaldia</span><span>Secretaria</span><span>Direcció de l'institut</span>
+    <span>Usuaris de la pista</span><span>Sanitat de la Generalitat</span>
+  </div>
+
+  <h2>La rúbrica</h2>
+  <p class="lead">Encercla el quadre que li correspon a la part que observes i escriu els punts a la
+  dreta, <strong>ja multiplicats pel pes</strong>. Un criteri sense quadre encerclat no compta.</p>
+
+  <table class="rub">
+    <tr>
+      <th>Criteri</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="pts">Punts</th>
+    </tr>
+    <tr>
+      <td class="crit">Fonamentació normativa del rol<i>pes ×2</i></td>
+      <td>Actua sense base normativa</td>
+      <td>Cita normes que no toquen</td>
+      <td>Cita la norma correcta de manera genèrica</td>
+      <td>Cita la norma correcta i l'aplica al que està passant en la simulació</td>
+      <td class="pts"></td>
+    </tr>
+    <tr>
+      <td class="crit">Fidelitat al rol<i>pes ×1</i></td>
+      <td>No assumeix el paper</td>
+      <td>Assumeix el paper però actua fora de les seues facultats</td>
+      <td>Es manté dins de les facultats del rol</td>
+      <td>Es manté dins del rol i coneix els seus límits i els de les altres parts</td>
+      <td class="pts"></td>
+    </tr>
+    <tr>
+      <td class="crit">Procediment<i>pes ×1</i></td>
+      <td>Ignora l'ordre de la sessió</td>
+      <td>Necessita ser dirigit contínuament</td>
+      <td>Seguix el procediment amb alguna indicació</td>
+      <td>Conduïx la seua part del procediment sense ajuda</td>
+      <td class="pts"></td>
+    </tr>
+    <tr>
+      <td class="crit">Registre i llenguatge<i>pes ×1</i></td>
+      <td>Registre col·loquial</td>
+      <td>Barreja registres</td>
+      <td>Registre adequat amb imprecisions terminològiques</td>
+      <td>Registre i terminologia jurídica precisos, llenguatge inclusiu</td>
+      <td class="pts"></td>
+    </tr>
+  </table>
+
+  <div class="tot">
+    <b>Suma</b> <span class="box"></span> <span>de 15</span>
+    <b style="margin-left:14px">Nota</b> <span class="box"></span>
+    <span>= (suma ÷ 15) × 10</span>
+  </div>
+
+  <div class="note">
+    <p><strong>A la SA1 això no puntua.</strong> La simulació d'esta situació d'aprenentatge es fa
+    sense nota: tens la rúbrica davant per a saber com es mirarà a partir de la SA2. El que sí que
+    compta hui és <strong>que entregues este full</strong>, com a participació.</p>
+  </div>
+
+  <p class="rule"><strong>El teu límit:</strong> no intervens, ni per a corregir un error.
+  L'apuntes al dors i el portes al retorn.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="sheet">
+  <div class="band">
+    <span class="tag">El registre</span>
+    <span class="who">El ple de Vinalgorfa · què has de mirar</span>
+  </div>
+
+  <h2>Qui afirma sense article</h2>
+  <p class="lead">Cada vegada que algú done una cosa per bona sense dir de quina norma ix, una fila.
+  Anota també <strong>si algú li demana «article?»</strong>. Això és la meitat de l'exercici.</p>
+  <table class="log">
+    <tr>
+      <th class="m">Min.</th><th>Qui ho diu</th><th>Què afirma</th>
+      <th class="a">Cita article?</th><th class="d">Li'l demanen?</th>
+    </tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>La secretaria</h2>
+  <p class="lead">Hi ha algú, dins de l'ajuntament, l'ofici del qual és dir «això no es pot».
+  Observa-la durant tota la sessió, encara que tu observes una altra part.</p>
+  <table>
+    <tr><td>L'informe arriba <strong>abans</strong> de la votació o <strong>després</strong>?</td><td style="width:160px"></td></tr>
+    <tr><td>El ple la deixa <strong>acabar</strong>?</td><td></td></tr>
+    <tr><td>Quin article invoca?</td><td></td></tr>
+    <tr><td>El ple vota <strong>igual</strong> que si ella no haguera parlat?</td><td></td></tr>
+  </table>
+
+  <h2>Per al retorn</h2>
+  <p class="lead">Dues coses, i les dues es diuen en veu alta al final de la sessió 6.</p>
+  <p style="margin:0 0 2px"><strong>Un article que s'ha deixat de citar i que hauria anat bé:</strong></p>
+  <div class="lines"><div></div><div></div></div>
+  <p style="margin:10px 0 2px"><strong>Una cosa que has apuntat i no has pogut dir:</strong></p>
+  <div class="lines"><div></div><div></div></div>
+
+  <p class="rule">La regla que no es negocia: qualsevol part pot demanar <strong>«article?»</strong>
+  en qualsevol moment. Qui ha afirmat una cosa ha de trobar l'article; si no el troba, l'afirmació decau.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<footer>
+  <span>SA 1 · El Dret invisible · sessions 5-6 · rol 6 de 6</span>
+  <span>Rúbrica reproduïda d'<code>avaluacio/rubriques/r3-simulacio.md</code>.</span>
+</footer>
+
+</body>
+</html>

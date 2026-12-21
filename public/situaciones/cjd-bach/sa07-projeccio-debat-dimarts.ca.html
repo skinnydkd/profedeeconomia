@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quan una empresa és una persona · el debat, sessió del debat — per a projectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:3mm}
+.pair div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 5mm;background:var(--cjd-soft);font-size:15pt;line-height:1.4}
+.pair div b{display:block;font-family:var(--font-serif);font-size:19pt;color:var(--cjd-ink);margin-bottom:1mm}
+.pair div.b{border-color:var(--color-terra);background:var(--color-terra-soft)}.pair div.b b{color:var(--color-terra-deep)}
+.pair ul{margin:1mm 0 0;padding-left:5mm}.pair li{margin:0 0 1mm}
+.myth{list-style:none;margin:0;padding:0}
+.myth li{border-bottom:1px solid var(--color-line);padding:2mm 0;font-size:14.5pt;line-height:1.35}
+.myth li b{color:var(--color-terra-deep)}
+.big2{font-size:21pt;line-height:1.45;margin:0 0 3mm}
+table.g.sm{font-size:15pt}
+table.g.sm td{padding:2mm 3mm}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>Sessió del debat (55 min) · 16 alumnes, 8 parelles</h1>
+  <ol class="guide">
+    <li><strong>Abans (5').</strong> Obri <code>debat-eina.html</code> (guarda el sorteig de la sessió de preparació). Marca els absents. Cadascú treu la fitxa signada.</li>
+    <li><strong>4 rondes de 8'.</strong> El mateix guió de la diapo 5: 4' de debat + 2 preguntes del públic + 1' de vot. L'eina porta el cronòmetre i diu el nom de qui parla.</li>
+    <li><strong>Vot lliure i tancament (8').</strong> Diapos 11-12.</li>
+    <li><strong>Marge (6').</strong> Recull les targetes de jutge i les preguntes que no s'hagen fet.</li>
+  </ol>
+  <p class="note"><strong>Puntuació individual (R2):</strong> persona 1 → Fonamentació ×2, Estructura, Respecte del rol; persona 2 → Rèplica ×2, Fonamentació, Respecte del rol. Nota = suma / 12 × 10. És una adaptació per a parelles de <code>r2-debat.md</code>, que dividix per 15.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Només per al professor · no projectar</p>
+  <h1>R2 adaptada · per a puntuar en directe</h1>
+  <table class="r">
+    <tr><th>Criteri</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><td>Fonamentació</td><td>Cap dada ni exemple</td><td>Dada errònia o que no ve al cas</td><td>Dada correcta, sense lligar-la a Ressò</td><td>Dada correcta i què vol dir per a Nil i Rita</td></tr>
+    <tr><td>Estructura</td><td>Opinió sense estructura</td><td>Afirmació sense suport</td><td>Afirmació amb suport, sense conclusió</td><td>Afirmació, dada i «per tant» lligat al cas</td></tr>
+    <tr><td>Rèplica</td><td>No respon</td><td>Repetix el seu argument</td><td>Respon de manera genèrica</td><td>Respon l'argument concret amb una dada</td></tr>
+    <tr><td>Respecte del rol</td><td>Abandona la posició</td><td>La barreja amb l'opinió pròpia</td><td>La manté amb alguna fuga</td><td>La defensa bé, la compartisca o no</td></tr>
+  </table>
+  <p class="note">Persona 1: Fonamentació ×2 + Estructura + Respecte = 12. Persona 2: Rèplica ×2 + Fonamentació + Respecte = 12. Nota = suma / 12 × 10.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat</p>
+  <h1>La pregunta de hui</h1>
+  <p class="q">«Per a muntar Ressò: autònoms en una CB, o una SL?»</p>
+  <p class="big">Nil posa 2.000 €, Rita 1.000 € i el banc en deixa 3.000. Què els convé més?</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · normes</p>
+  <h1>Les normes de hui</h1>
+  <ul class="steps">
+    <li><strong>Tothom parla una vegada</strong>, amb el paper que va sortir al sorteig.</li>
+    <li><strong>Tothom és jutge</strong> a totes les rondes i omple la targeta.</li>
+    <li><strong>Preguntes del públic:</strong> sortegem dos noms per ronda. A qui li toca, llig la pregunta que va escriure.</li>
+    <li><strong>No s'interromp.</strong> Quan et toca, parles; quan no, escoltes i apuntes.</li>
+  </ul>
+  <p class="note">Defensar la postura que t'ha tocat, encara que no la compartisques, també puntua.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · cada ronda</p>
+  <h1>Una ronda: 7 minuts</h1>
+  <table class="t">
+    <tr><td>1 · Obri</td><td>L'equip que marca la ronda: persona 1, argument i dada</td><td>1'15"</td></tr>
+    <tr><td>2 · Contesta</td><td>L'altre equip: persona 1, argument i dada</td><td>1'15"</td></tr>
+    <tr><td>3 · Rèplica</td><td>Persona 2 de qui ha contestat</td><td>45"</td></tr>
+    <tr><td>4 · Rèplica</td><td>Persona 2 de qui va obrir</td><td>45"</td></tr>
+    <tr><td>5 · Públic</td><td>Dues preguntes sortejades, dos minuts</td><td>2'</td></tr>
+    <tr><td>6 · Vot</td><td>Cadascú apunta a la targeta qui ha guanyat i per què</td><td>1'</td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · la targeta de jutge</p>
+  <h1>Mentre escoltes, apuntes</h1>
+  <ul class="steps">
+    <li>Qui ha guanyat la ronda: <strong>A · CB</strong> o <strong>B · SL</strong>.</li>
+    <li><strong>Per què:</strong> una dada que has sentit. Si no n'hi ha cap, escriu que no n'ha dit cap.</li>
+    <li>Al final del dia: <strong>què triaries tu per a Ressò</strong> i per què.</li>
+  </ul>
+  <p class="note">És a la part de darrere de la teua fitxa. La recull el professor.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · ronda 1 de 4</p>
+  <h1>Quant costa començar?</h1>
+  <p class="q">Ronda 1: Quant costa començar?</p>
+  <p class="big">Obri l'equip <strong>A</strong> (CB). Contesta B (SL).</p>
+  <p class="note">Els noms i el cronòmetre, a <code>debat-eina.html</code>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · ronda 2 de 4</p>
+  <h1>I si va malament?</h1>
+  <p class="q">Ronda 2: I si va malament?</p>
+  <p class="big">Obri l'equip <strong>B</strong> (SL). Contesta A (CB).</p>
+  <p class="note">Els noms i el cronòmetre, a <code>debat-eina.html</code>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · ronda 3 de 4</p>
+  <h1>Papers i impostos?</h1>
+  <p class="q">Ronda 3: Papers i impostos?</p>
+  <p class="big">Obri l'equip <strong>A</strong> (CB). Contesta B (SL).</p>
+  <p class="note">Els noms i el cronòmetre, a <code>debat-eina.html</code>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · ronda 4 de 4</p>
+  <h1>Clients i socis</h1>
+  <p class="q">Ronda 4: Clients i socis</p>
+  <p class="big">Obri l'equip <strong>B</strong> (SL). Contesta A (CB).</p>
+  <p class="note">Els noms i el cronòmetre, a <code>debat-eina.html</code>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · tancament</p>
+  <h1>I ara, tu què triaries?</h1>
+  <p class="big">Ara vota el que penses de veres, no el que t'ha tocat: <strong>CB</strong> o <strong>SL</strong>? Alça la mà, i cadascú explica en una frase per què.</p>
+  <p class="big">No hi ha una resposta única. Depén de <strong>quant arrisquen</strong>, de <strong>quants diners</strong> mouen i de <strong>quant pensen créixer</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Quan una empresa és una persona · el debat · tancament</p>
+  <h1>Què ens emportem</h1>
+  <div class="copy"><b class="k">A la llibreta</b>La <strong>CB</strong> és barata i ràpida, però els deutes són teus. La <strong>SL</strong> protegix els teus béns (amb dues excepcions: l'aval i la regla dels 3.000 €), però costa notari, Registre i papers cada any. Es tria pensant en <strong>qui perd què si va malament</strong>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

@@ -20,7 +20,7 @@ raonar amb una paraula.
 ## 1 · Cinc anys d'una economia
 
 - **a)** 2022 **+5,0 %** · 2023 **+2,0 %** · 2024 **−2,0 %** · 2025 **+4,0 %**.
-- **b)** El **2024**: la taxa és negativa, l'economia produeix menys que l'any anterior.
+- **b)** El **2024**: la taxa és negativa, l'economia produïx menys que l'any anterior.
 - **c)** (1.091,6 − 1.000) / 1.000 = **+9,2 %**. No és la suma (5 + 2 − 2 + 4 = 9) perquè cada taxa
   s'aplica sobre una base diferent: el 4 % del 2025 es calcula sobre 1.049,6, no sobre 1.000. Amb taxes
   xicotetes la suma s'hi acosta, però no coincidix.
@@ -42,9 +42,9 @@ raonar amb una paraula.
 - **b)** 100 × 1,07¹⁰ = **196,72**: gairebé el doble, que confirma els 10 anys de la regla (l'exacte és
   10,2).
 - **c)** En una vida laboral de 40 anys, l'economia del 7 % dobla **quatre vegades** (×16) i la del 2 %,
-  **una** (×2). La diferència no és de cinc punts: al final l'economia del 7 % és 8 vegades més gran que la del 2 % (16 / 2).
-- **d)** Un país pobre que creix de pressa pot atrapar-ne un de ric en una generació, i
-  unes dècimes de creixement sostingut importen més que un any bo aïllat. En comparar països rics i en desenvolupament, el que compta és el ritme sostingut, no la xifra d'un any.
+  **una** (×2). Cinc punts de diferència donen ×16 contra ×2.
+- **d)** Permet explicar per què un país pobre que creix de pressa pot atrapar-ne un de ric en una generació, i
+  per què dècimes de creixement sostingut importen més que un any bo aïllat.
 
 ## 4 · La taula dels tres sistemes
 
@@ -54,7 +54,7 @@ raonar amb una paraula.
 | Propietat | Privada | Pública o col·lectiva | Privada amb sector públic fort |
 | Què coordina | Els **preus** | El **pla** i l'administració | Preus + regulació, impostos i transferències |
 | Punt fort | Eficiència, innovació, llibertat | Orientar recursos a objectius col·lectius; menys desigualtat | Combina incentius i correcció |
-| Punt feble | Desigualtat, cicles, fallides de mercat | Falta d'informació i d'incentius: escassetat | És qüestió de grau; cada intervenció té efectes |
+| Punt feble | Desigualtat, cicles, fallades de mercat | Falta d'informació i d'incentius: escassetat | És qüestió de grau; cada intervenció té efectes |
 | Exemple | Cap de pur; els EUA s'hi acosten | URSS, Corea del Nord | Espanya, Alemanya, el Japó |
 
 - **b)** Oberta. La resposta forta és **«què coordina les decisions»**: d'ací ixen tots els altres punts,
@@ -67,11 +67,11 @@ raonar amb una paraula.
   políticament.
 - **b)** A prioritza **eficiència** (i, de fons, llibertat). B prioritza **equitat**.
 - **c)** Positives: A, «quan un producte escasseja, el preu puja»; B, «una família sense ingressos no
-  expressa cap demanda». Normatives: B ho diu obertament —«és una decisió política que algú ha de
-  prendre»—; **en A la part normativa està amagada**: del fet que els plans arriben tard, se'n dedueix
-  que no s'ha d'intervindre, i eixa deducció ja és un judici de valor. *Qui ho detecta, té l'excel·lent.*
+  expressa cap demanda». Normatives: B ho diu obertament («és una decisió política que algú ha de
+  prendre»); **en A la part normativa està amagada**: del fet que els plans arriben tard, se'n dedueix
+  que no s'ha d'intervindre, i eixa deducció ja és un judici de valor. *Qui ho detecta té l'excel·lent.*
 - **d)** A defensa el mercat; B, la intervenció pública. Cap dels dos demana un sistema pur: A no diu que
-  no hi haja d'haver regles i B parla d'**alguns** béns —salut, educació, habitatge—, no de tota
+  no hi haja d'haver regles i B parla d'**alguns** béns (salut, educació, habitatge), no de tota
   l'economia. Els dos descriuen, de fet, economies mixtes amb el pèndol en llocs diferents.
 - **e)** Es valora que el tercer text **no diga «una miqueta de cada»**: ha de dir en quins béns mana el
   mercat, en quins el sector públic i amb quin instrument.
@@ -129,7 +129,7 @@ justifiquen; el que no s'accepta és posar «redistribuir» a tot.
 
 | | | Per què |
 |---|---|---|
-| 1 | **Fals** | El PIB és un total: pot créixer i que molta gent estiga pitjor, segons com es reparteix. |
+| 1 | **Fals** | El PIB és un total: pot créixer mentre molta gent està pitjor, segons com es repartix. |
 | 2 | **Fals** | Decidixen milions de persones alhora a través dels preus. Que no hi haja **un** decisor no vol dir que no decidisca ningú. |
 | 3 | **Fals** | El problema va ser d'**informació i incentius**, no de capacitat de les persones. |
 | 4 | **Fals, tal com està dit** | Ho és perquè combina mercat amb intervenció pública: regulació, impostos, béns públics i estabilització. Tindre empreses públiques n'és una peça, no la definició. |

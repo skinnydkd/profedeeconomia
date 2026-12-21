@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulo 3 · El crecimiento de la empresa · para proyectar</title>
+<!--
+  EDMN · 2.º Bach. · Capítulo 3 · El crecimiento de la empresa
+  PARA PROYECTAR (no se imprime). Flechas para cambiar de diapositiva.
+  Los casos, los textos y los ejercicios son de redacción propia, con empresas inventadas (Súpers Marjalet, Banco Poniente,
+  Mermeladas Aurora, Cafeteras Brisa, Corall Moda, etc.).
+-->
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --ok:#1f6e6e; --ok-soft:#dbeded;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);overflow:hidden}
+.deck{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;inset:0;padding:4.6vh 6vw 8.4vh;display:none;flex-direction:column;background:var(--color-bg)}
+.slide.on{display:flex}
+.eyebrow{font-size:clamp(11px,1.9vh,17px);letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-terra-deep)}
+h1,h2{font-family:var(--font-serif);letter-spacing:-.02em;font-weight:500;line-height:1.1}
+h1{font-size:clamp(28px,7vh,64px);margin:1vh 0 2.6vh}
+h2{font-size:clamp(22px,4.4vh,40px);margin:.8vh 0 2vh}
+p,li{font-size:clamp(14px,2.7vh,26px);line-height:1.42}
+.lead{font-size:clamp(16px,3.1vh,30px);max-width:62ch;color:var(--color-ink-soft)}
+.mute{color:var(--color-ink-mute)}
+.brand{position:absolute;right:6vw;top:4.4vh;font-family:var(--font-serif);font-weight:500;font-size:clamp(11px,2vh,18px);color:var(--color-ink-mute);text-transform:lowercase}
+.brand b{color:var(--color-terra);font-weight:500}.brand i{color:var(--color-mustard);font-style:normal}
+
+.grid{display:grid;gap:1.8vh 1.6vw;flex:1;min-height:0}
+.g4{grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;padding:2vh 1.4vw}
+.card h3{font-family:var(--font-serif);font-weight:600;font-size:clamp(15px,3vh,28px);letter-spacing:-.02em;color:var(--color-terra-deep);margin-bottom:.8vh}
+.card p,.card li{font-size:clamp(12px,2.35vh,22px);line-height:1.38}
+.card ul{padding-left:1.2em}
+.card .es{display:block;font-size:clamp(10px,1.7vh,15px);color:var(--color-ink-mute);font-style:italic;margin-top:.6vh}
+.card.hl{border-color:var(--color-terra);background:var(--color-terra-soft)}
+
+/* ---------- exercici de format PAU ---------- */
+.exh{display:flex;align-items:baseline;gap:1.4vw;margin-bottom:1.6vh}
+.exh h2{margin:0}
+.pts{margin-left:auto;font-weight:600;font-size:clamp(12px,2.2vh,20px);color:var(--color-ink-mute);white-space:nowrap}
+.tag{font-size:clamp(10px,1.7vh,15px);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--color-mustard-deep);background:var(--color-mustard-soft);border-radius:3px;padding:.3vh .8vw;white-space:nowrap}
+.pq{font-size:clamp(14px,2.7vh,25px);background:var(--color-paper);border:1px solid var(--color-line);border-left:6px solid var(--color-terra);border-radius:0 6px 6px 0;padding:2.2vh 1.8vw;
+  font-size:clamp(14px,2.7vh,25px);line-height:1.42}
+.pq b{font-weight:700}
+.pq ol{list-style:none;counter-reset:q;margin-top:1.2vh}
+.pq ol li{counter-increment:q;position:relative;padding-left:2.2em;margin-top:.7vh;font-size:inherit}
+.pq ol li::before{content:counter(q,lower-alpha) ")";position:absolute;left:0;font-weight:700;color:var(--color-terra-deep)}
+.pq .pp{font-size:.72em;color:var(--color-ink-mute);font-weight:600;margin-left:.4em}
+.pq table{border-collapse:collapse;margin:1vh 0}
+.pq td,.pq th{border:1px solid var(--color-line);padding:.5vh 1.2vw;font-size:.9em;text-align:center}
+.pq th{background:var(--color-bg-cream);font-size:.75em;text-transform:uppercase;letter-spacing:.04em;color:var(--color-ink-mute)}
+.tools{display:flex;gap:1vw;align-items:center;margin-top:1.8vh}
+.btn{font:inherit;font-size:clamp(12px,2.3vh,21px);font-weight:600;border-radius:6px;padding:1.1vh 1.4vw;cursor:pointer;border:2px solid var(--color-terra);background:var(--color-terra);color:#fff}
+.btn:hover{background:var(--color-terra-deep);border-color:var(--color-terra-deep)}
+.btn.ghost{background:transparent;color:var(--color-terra-deep)}
+.btn.ghost:hover{background:var(--color-terra-soft)}
+.timer{font-family:var(--font-mono);font-weight:700;font-size:clamp(16px,3.4vh,32px);color:var(--color-ink-soft);min-width:4.2em}
+.timer.end{color:var(--color-terra)}
+.exb{display:grid;grid-template-columns:1fr 1fr;gap:2vw;flex:1;min-height:0}
+.exl{min-height:0;overflow:auto}
+.sol{overflow:auto;display:flex;flex-direction:column;gap:1.1vh;min-height:0}
+.step{display:none;background:var(--ok-soft);border-left:5px solid var(--ok);border-radius:0 6px 6px 0;padding:1.4vh 1.4vw;font-size:clamp(13px,2.5vh,23px);line-height:1.38}
+.step.on{display:block}
+.step b.l{color:var(--ok);margin-right:.4em}
+.step .pt{display:block;margin-top:.5vh;font-size:.78em;font-weight:600;color:var(--color-ink-mute)}
+.step .calc{font-family:var(--font-mono);font-size:.92em}
+
+.mapa .card p,.mapa .card li{font-size:clamp(13px,2.6vh,25px);line-height:1.34}
+.mapa .card h3{font-size:clamp(17px,3.3vh,32px)}
+.dense .pq{font-size:clamp(12px,2.2vh,21px)}
+.dense .step{font-size:clamp(12px,2.1vh,20px);padding:1vh 1vw}
+.dense .sol{gap:.8vh}
+/* ---------- joc de casos reals ---------- */
+.quiz .case{background:var(--color-paper);border:1px solid var(--color-line);border-left:6px solid var(--color-mustard);border-radius:0 6px 6px 0;
+  padding:2.6vh 2vw;font-size:clamp(18px,3.5vh,34px);line-height:1.32;font-family:var(--font-serif);font-weight:500;margin-bottom:2.4vh}
+.quiz .case small{display:block;font-family:var(--font-sans);font-size:.5em;letter-spacing:.07em;text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.8vh;font-weight:600}
+.quiz .count{font-size:clamp(11px,2vh,18px);color:var(--color-ink-mute);font-weight:600;letter-spacing:.04em;margin-bottom:1.2vh}
+.opts{display:grid;gap:1.4vh 1vw}
+.opt{font:inherit;font-size:clamp(13px,2.7vh,25px);font-weight:600;color:var(--color-ink);background:var(--color-paper);border:2px solid var(--color-line);border-radius:6px;
+  padding:1.8vh 1vw;cursor:pointer;text-align:center;transition:all .18s var(--ease-soft)}
+.opt:hover{border-color:var(--color-terra);background:var(--color-terra-soft)}
+.opt.bad{background:var(--color-terra-soft);border-color:var(--color-terra);color:var(--color-terra-deep);text-decoration:line-through;cursor:default}
+.opt.good{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);cursor:default}
+.opt[disabled]{pointer-events:none}
+.fb{margin-top:2vh;background:var(--color-bg-cream);border-radius:6px;padding:1.8vh 1.6vw;font-size:clamp(14px,2.6vh,24px);line-height:1.4;min-height:9vh}
+.fb b{color:var(--ok)}
+.nxt{align-self:flex-end;margin-top:auto;font:inherit;font-weight:600;font-size:clamp(13px,2.5vh,22px);background:var(--color-terra);color:#fff;border:0;border-radius:6px;padding:1.4vh 1.8vw;cursor:pointer}
+.nxt:hover{background:var(--color-terra-deep)}
+.sum{font-family:var(--font-serif);font-size:clamp(24px,6vh,54px);font-weight:500}
+.sum small{display:block;font-family:var(--font-sans);font-size:clamp(14px,2.6vh,24px);color:var(--color-ink-mute);margin-top:1vh}
+
+/* barra de navegació */
+.nav{position:fixed;left:0;right:0;bottom:0;height:6.2vh;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;background:var(--color-bg);border-top:1px solid var(--color-line-soft);z-index:5}
+.nav button{font:inherit;font-size:clamp(11px,2vh,18px);font-weight:600;background:none;border:0;color:var(--color-ink-soft);cursor:pointer;padding:.8vh .8vw}
+.nav button:hover{color:var(--color-terra)}
+.dots{display:flex;gap:.5vw}
+.dots i{width:.9vh;height:.9vh;min-width:7px;min-height:7px;border-radius:50%;background:var(--color-line);display:block}
+.dots i.on{background:var(--color-terra)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1. portada -->
+<section class="slide on">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">EDMN · 2.º de Bachillerato · Capítulo 3 · El crecimiento de la empresa</div>
+  <h1 style="font-size:clamp(34px,9vh,84px);margin-top:9vh">Cómo crece una empresa</h1>
+  <p class="lead">Practicamos la clasificación del crecimiento con <b>casos prácticos</b> de empresas inventadas: una marca de bicicletas, un banco, una conservera o una cadena de farmacias.</p>
+  <div class="grid g3" style="flex:none;margin-top:5vh;max-width:78vw">
+    <div class="card"><h3>1 · Clasificamos</h3><p>Tres juegos de casos con el mapa a la vista.</p></div>
+    <div class="card"><h3>2 · Lo hacemos en el cuaderno</h3><p>Preguntas de formato PAU con cronómetro.</p></div>
+    <div class="card"><h3>3 · Resolvemos por pasos</h3><p>Cada paso dice <b>qué puntúa</b>.</p></div>
+  </div>
+</section>
+
+<!-- 2. mapa -->
+<section class="slide mapa">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">El mapa del crecimiento</div>
+  <h2>Interno o externo, y después el tipo</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Crecimiento INTERNO</h3>
+      <p><b>Con recursos e inversiones propios.</b></p>
+      <p style="margin-top:1vh"><b>A) Especialización</b> (más ventas con productos iguales o parecidos a los actuales)</p>
+      <ul><li>Penetración de mercado</li><li>Desarrollo de mercado</li><li>Desarrollo de producto</li></ul>
+      <p style="margin-top:1vh"><b>B) Diversificación</b> (la empresa entra en productos o actividades nuevos)</p>
+      <ul><li>Relacionada (horizontal)</li><li>No relacionada (heterogénea)</li><li>Vertical: hacia delante o hacia atrás</li></ul></div>
+    <div class="card hl"><h3>Crecimiento EXTERNO</h3>
+      <p><b>Se alía con empresas que ya existen o las compra.</b></p>
+      <p style="margin-top:1vh"><b>A) Cooperación</b></p>
+      <ul><li><i>Joint venture</i> · Clúster · UTE · Cártel (ilegal)</li></ul>
+      <p style="margin-top:1vh"><b>B) Concentración</b></p>
+      <ul><li>Participación (<i>holding</i>): una empresa matriz tiene el control de otras empresas</li><li>Integración <b>horizontal</b> (empresas del mismo sector): en la <b>fusión</b> nace una nueva; en la <b>absorción</b> una de las dos desaparece</li><li>Integración <b>vertical</b>: hacia delante (distribuidores) o hacia atrás (proveedores)</li></ul></div>
+  </div>
+</section>
+
+<!-- 3. juego interno -->
+<section class="slide quiz" data-quiz="intern">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">Juego 1 · Crecimiento INTERNO · ¿qué tipo?</div>
+  <div class="quiz-root"></div>
+</section>
+
+<!-- 4. juego externo -->
+<section class="slide quiz" data-quiz="extern">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">Juego 2 · Crecimiento EXTERNO · ¿qué tipo?</div>
+  <div class="quiz-root"></div>
+</section>
+
+<!-- 5. juego subcontratación -->
+<section class="slide quiz" data-quiz="sub">
+  <div class="brand"><b>p</b><i>.</i>profedeeconomia</div>
+  <div class="eyebrow">Juego 3 · No confundamos: ¿subcontratación o integración vertical?</div>
+  <div class="quiz-root"></div>
+</section>
+
+<!-- 6-11. ejercicios -->
+<section class="slide" data-ex="e1"></section>
+<section class="slide" data-ex="e2"></section>
+<section class="slide" data-ex="e3"></section>
+<section class="slide" data-ex="e4"></section>
+<section class="slide" data-ex="e5"></section>
+<section class="slide" data-ex="e6"></section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">Siguiente →</button>
+</div>
+
+<script>
+/* ============ ejercicios de formato PAU ============ */
+const EX=[
+ {id:'e1',tag:'Crecimiento · estilo PAU',pts:'1,5 puntos',min:5,title:'Interno o externo',
+  q:'Explica en qué se diferencian el <b>crecimiento interno</b> y el <b>crecimiento externo</b>. Cita <b>dos estrategias</b> de cada tipo y pon un <b>ejemplo</b> de cada uno.',
+  steps:[
+   ['1','<b>Interno:</b> la empresa crece con <b>sus propios recursos e inversiones</b> (más capacidad, productos nuevos, tiendas propias). Estrategias: <b>especialización</b> (penetración de mercado, desarrollo de mercado o de producto) y <b>diversificación</b> (relacionada, no relacionada o vertical).','0,4'],
+   ['2','<b>Externo:</b> crece <b>aliándose con empresas que ya existen o comprándolas</b>. Estrategias: <b>cooperación</b> (<i>joint venture</i>, clúster, UTE) y <b>concentración</b> (participación o integración horizontal y vertical).','0,4'],
+   ['3','<b>Ejemplo interno:</b> Súpers Marjalet abre sus primeras tiendas en Francia (desarrollo de mercado).','0,35'],
+   ['4','<b>Ejemplo externo:</b> el Banco Poniente compró la Caja Rural Olivera y esta desapareció (integración horizontal por absorción).','0,35']
+  ]},
+ {id:'e2',tag:'Crecimiento · estilo PAU',pts:'1,5 puntos',min:5,title:'¿Horizontal o vertical?',
+  q:'Indica y razona si los casos siguientes son <b>integración horizontal</b> o <b>vertical</b> (y, si es vertical, hacia <b>delante</b> o hacia <b>atrás</b>):<ol><li>El Banco Poniente compra la Caja Rural Olivera. <span class="pp">(0,5)</span></li><li>Mermeladas Aurora compra la finca de fruta que le suministraba la materia prima. <span class="pp">(0,5)</span></li><li>Cafeteras Brisa, fabricante de electrodomésticos, compra la cadena de tiendas que vendía sus cafeteras. <span class="pp">(0,5)</span></li></ol>',
+  steps:[
+   ['a','<b>Horizontal.</b> Una entidad financiera compra otra: <b>mismo sector</b> y misma fase. Es una <b>absorción</b>, porque la Caja Olivera deja de existir.','0,5'],
+   ['b','<b>Vertical hacia atrás.</b> Compra a un <b>proveedor</b> (la fruta, que es la materia prima): controla una fase anterior de la producción.','0,5'],
+   ['c','<b>Vertical hacia delante.</b> Compra a un <b>distribuidor</b> (las tiendas): controla la fase posterior, la venta al cliente.','0,5'],
+   ['','<span class="mute">Para decidirlo, pregúntate si la empresa comprada es un <b>competidor</b>, un <b>proveedor</b> o un <b>distribuidor</b>. Te dirá si es horizontal, hacia atrás o hacia delante.</span>','']
+  ]},
+ {id:'e3',tag:'Crecimiento interno · estilo PAU',pts:'1 punto',min:4,title:'¿Qué tipo de crecimiento interno?',
+  q:'Indica qué tipo de <b>crecimiento interno</b> sigue cada empresa. Justifica la respuesta.<ol><li>Súpers Marjalet abre las primeras tiendas en Francia. <span class="pp">(0,25)</span></li><li>Bebidas Fontclara lanza una versión sin azúcar de su refresco de limón para los clientes que ya tiene. <span class="pp">(0,25)</span></li><li>Una cadena de peluquerías empieza a gestionar residencias para personas mayores. <span class="pp">(0,25)</span></li><li>Bicicletas Rodaire monta una fábrica propia para hacer los cuadros que antes compraba a un proveedor. <span class="pp">(0,25)</span></li></ol>',
+  steps:[
+   ['a','<b>Desarrollo de mercado</b> (especialización): el mismo negocio, un supermercado, en un mercado nuevo.','0,25'],
+   ['b','<b>Desarrollo de producto</b> (especialización): producto parecido en el mismo mercado.','0,25'],
+   ['c','<b>Diversificación no relacionada</b> (heterogénea): actividad nueva, sin relación con la anterior.','0,25'],
+   ['d','<b>Diversificación vertical hacia atrás</b>: asume con inversión propia una fase anterior, el suministro.','0,25']
+  ]},
+ {id:'e4',tag:'Crecimiento · texto-caso · estilo PAU',pts:'2 puntos',min:6,title:'El caso Corall Moda',
+  q:'<i>Corall Moda nace en 1982 con un taller pequeño y una tienda en un pueblo del interior. Desde entonces ha ido asumiendo cada vez más fases del proceso: el diseño, una parte de la confección, el transporte y las tiendas propias. También ha comprado otras marcas, como Tramuntí Jeans, y ahora tiene tiendas en decenas de países.</i><br><br>Según el texto, ¿qué <b>estrategias de crecimiento</b> ha seguido? Indica el nombre y explica en qué consiste cada una.',
+  steps:[
+   ['1','<b>Diversificación vertical</b> (crecimiento interno): asume fases anteriores (diseño, confección: <i>hacia atrás</i>) y posteriores (transporte y tiendas propias: <i>hacia delante</i>).','0,6'],
+   ['2','<b>Crecimiento externo por participación / concentración:</b> adquiere otras marcas (Tramuntí Jeans) y las controla, como un <i>holding</i>.','0,6'],
+   ['3','<b>Desarrollo de mercado</b> (especialización, crecimiento interno): el mismo producto, la ropa, en muchos países nuevos.','0,6'],
+   ['','<span class="mute">Baremo: cada estrategia vale 0,6 (0,2 por el <b>nombre</b>, 0,2 por la <b>explicación</b> y 0,2 por la <b>cita del texto</b>). Escribir solo «han crecido mucho» no puntúa.</span>','']
+  ]},
+ {id:'e5',tag:'Crecimiento · estilo PAU',pts:'1 punto',min:3,title:'Subcontratar no es lo mismo',
+  q:'Distingue <b>subcontratación</b> (<i>outsourcing</i>) de <b>integración vertical</b> y pon un ejemplo de cada una.',
+  steps:[
+   ['1','<b>Subcontratación:</b> la empresa encarga a una empresa externa especializada una función que le cuesta demasiado hacer por sí misma (nóminas, marketing, contabilidad, limpieza…).','0,3'],
+   ['2','<b>Integración vertical:</b> la empresa <b>controla</b> más fases del proceso, desde los suministros hasta la venta (proveedores, producción, distribución, tiendas).','0,3'],
+   ['3','<b>Ejemplo de subcontratación:</b> una marca de juguetes encarga el montaje de sus productos a un taller externo.','0,2'],
+   ['4','<b>Ejemplo de integración vertical:</b> un fabricante de colchones abre tiendas propias, o Mermeladas Aurora compra la finca que le suministraba la fruta.','0,2']
+  ]},
+ {id:'e6',tag:'Cooperación · estilo PAU',pts:'1 punto',min:4,title:'Clúster y cártel',
+  q:'<ol><li>Explica qué es un <b>clúster</b> y pon un ejemplo. <span class="pp">(0,5)</span></li><li>Explica qué es un <b>cártel</b> y por qué es ilegal. Pon un ejemplo. <span class="pp">(0,5)</span></li></ol>',
+  steps:[
+   ['a','<b>Clúster:</b> concentración geográfica de empresas de una misma actividad que se prestan servicios entre ellas. <b>Ejemplo posible:</b> una comarca con fabricantes de zapatos, curtidores de piel, talleres de maquinaria y un centro tecnológico compartido.','0,5'],
+   ['b','<b>Cártel:</b> acuerdo entre empresas para <b>fijar precios y repartirse el mercado</b>. Es ilegal porque elimina la competencia y perjudica al consumidor. <b>Ejemplo posible:</b> tres fabricantes de cartón pactan los precios y la autoridad de competencia les pone una multa.','0,5']
+  ]}
+];
+
+document.querySelectorAll('[data-ex]').forEach(sec=>{
+  const e=EX.find(x=>x.id===sec.dataset.ex);
+  if(['e1','e3','e4','e5'].includes(e.id))sec.classList.add('dense');
+  sec.innerHTML='<div class="brand"><b>p</b><i>.</i>profedeeconomia</div>'
+   +'<div class="exh"><span class="tag">'+e.tag+'</span><h2>'+e.title+'</h2><span class="pts">'+e.pts+'</span></div>'
+   +'<div class="exb"><div class="exl"><div class="pq">'+e.q+'</div>'
+   +'<div class="tools"><button class="btn ghost" data-t="'+e.min+'">⏱ '+e.min+' min</button><span class="timer">'+String(e.min).padStart(2,'0')+':00</span>'
+   +'<button class="btn" data-r>Resolución →</button></div></div>'
+   +'<div class="sol">'+e.steps.map(s=>'<div class="step">'+(s[0]?'<b class="l">'+s[0]+(/^[a-z]$/.test(s[0])?')':'.')+'</b>':'')+s[1]+(s[2]?'<span class="pt">'+s[2]+' puntos</span>':'')+'</div>').join('')+'</div></div>';
+  const steps=[...sec.querySelectorAll('.step')], rb=sec.querySelector('[data-r]'), tb=sec.querySelector('[data-t]'), tm=sec.querySelector('.timer');
+  let k=0, iv=null, left=e.min*60;
+  const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  rb.onclick=()=>{
+    if(k<steps.length){steps[k++].classList.add('on'); rb.textContent=k<steps.length?'Siguiente paso →':'Hecho ✓';}
+  };
+  tb.onclick=()=>{
+    if(iv){clearInterval(iv);iv=null;tb.textContent='⏱ '+e.min+' min';left=e.min*60;tm.textContent=fmt(left);tm.classList.remove('end');return;}
+    tb.textContent='Parar'; tm.classList.remove('end');
+    iv=setInterval(()=>{left--;tm.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;tm.classList.add('end');tb.textContent='⏱ '+e.min+' min';left=e.min*60;}},1000);
+  };
+});
+
+/* ============ juego de casos reales ============ */
+const QUIZ={
+ intern:{cols:4,opts:['Penetración de mercado','Desarr. de mercado','Desarr. de producto','Diversif. relacionada','Diversif. no relacionada','Vertical hacia delante','Vertical hacia atrás'],items:[
+  {t:'<small>Bebidas Fontclara</small>Lanza una versión sin azúcar de su refresco de limón, pensada para los clientes que ya le compran.',a:['Desarr. de producto'],w:'<b>Desarrollo de producto</b>: producto parecido, mismo mercado.'},
+  {t:'<small>Súpers Marjalet</small>Abre las primeras tiendas en Francia con dinero propio.',a:['Desarr. de mercado'],w:'<b>Desarrollo de mercado</b>: el mismo negocio en un mercado nuevo.'},
+  {t:'<small>Una marca de helados</small>Refuerza las campañas de publicidad en España para vender más helados a los clientes que ya tiene.',a:['Penetración de mercado'],w:'<b>Penetración de mercado</b>: más ventas del mismo producto en el mismo mercado.'},
+  {t:'<small>Un obrador de pasta fresca</small>Empieza a hacer también salsas envasadas, con la misma cocina y los mismos clientes.',a:['Diversif. relacionada'],w:'<b>Diversificación relacionada</b> (horizontal): producto nuevo que tiene relación con el anterior.'},
+  {t:'<small>Una cadena de peluquerías</small>Empieza a gestionar residencias para personas mayores, un negocio que no tiene relación con el suyo.',a:['Diversif. no relacionada'],w:'<b>Diversificación no relacionada</b> (heterogénea): ninguna relación con la actividad de partida.'},
+  {t:'<small>Bicicletas Rodaire</small>Monta una fábrica propia para hacer los cuadros de las bicicletas, que antes compraba a un proveedor.',a:['Vertical hacia atrás'],w:'<b>Vertical hacia atrás</b>: asume una fase anterior, el suministro. Es interna porque lo hace con inversión propia.'},
+  {t:'<small>Una marca de zapatos</small>Abre tiendas propias en lugar de vender solo a través de tiendas multimarca.',a:['Vertical hacia delante'],w:'<b>Vertical hacia delante</b>: asume la fase posterior, la venta al cliente.'}
+ ],end:'Si se hace con <b>inversiones propias</b>, siempre es crecimiento interno, también cuando es vertical.'},
+ extern:{cols:4,opts:['Fusión','Absorción','Participación (holding)','Integración vertical','Joint venture','Clúster','UTE','Cártel'],items:[
+  {t:'<small>Conservas Roqueta y Salazones Mirador</small>Las dos empresas se disuelven y nace una nueva, con nombre y junta directiva nuevos.',a:['Fusión'],w:'<b>Fusión</b>: de la unión nace una empresa nueva. Es integración <b>horizontal</b> (mismo sector).'},
+  {t:'<small>Banco Poniente</small>Compra la Caja Rural Olivera, que deja de existir como entidad.',a:['Absorción'],w:'<b>Absorción</b>: una empresa compra a la otra y esta desaparece. Integración horizontal.'},
+  {t:'<small>Grupo Tecnoplà</small>Tiene la mayoría de las acciones de tres empresas de software, que siguen funcionando con su marca.',a:['Participación (holding)'],w:'<b>Participación</b>: la matriz controla a las demás empresas sin que desaparezcan (<i>holding</i>).'},
+  {t:'<small>Mermeladas Aurora</small>Compra la finca de fruta que hasta ahora le vendía la materia prima.',a:['Integración vertical'],w:'<b>Integración vertical hacia atrás</b>: controla a un proveedor.'},
+  {t:'<small>Cafeteras Brisa</small>Un fabricante de cafeteras compra la cadena de tiendas de electrodomésticos que se las vendía.',a:['Integración vertical'],w:'<b>Integración vertical hacia delante</b>: controla la distribución y la venta.'},
+  {t:'<small>Voltia y Autos Marenys</small>Fundan una empresa conjunta para fabricar baterías para furgonetas eléctricas.',a:['Joint venture'],w:'<b><i>Joint venture</i></b>: dos empresas cooperan y cada una aporta lo que sabe hacer.'},
+  {t:'<small>Una comarca del calzado</small>Fabricantes de zapatos, curtidores de piel y talleres de maquinaria se agrupan en la misma zona y comparten un centro tecnológico.',a:['Clúster'],w:'<b>Clúster</b>: concentración geográfica de empresas con un interés común.'},
+  {t:'<small>Obra pública</small>Dos empresas de reformas se agrupan solo para rehabilitar un edificio municipal y se disuelven cuando lo terminan.',a:['UTE'],w:'<b>UTE</b> (unión temporal de empresas): un acuerdo para un proyecto concreto.'},
+  {t:'<small>Fabricantes de cartón</small>Tres fabricantes pactan los precios y se reparten los clientes. La autoridad de competencia les pone una multa.',a:['Cártel'],w:'<b>Cártel</b>: acuerdo para fijar precios y repartirse el mercado. Es <b>ilegal</b>.'}
+ ],end:'Mira primero si la empresa <b>compra o controla</b> a otra. Si es así, es concentración. Si solo llegan a un acuerdo, es cooperación.'},
+ sub:{cols:2,opts:['Subcontratación','Integración vertical'],items:[
+  {t:'Una pastelería encarga la gestión de las nóminas a una gestoría.',a:['Subcontratación'],w:'Es una función que no le compensa hacer a ella misma: <b>subcontratación</b> (<i>outsourcing</i>).'},
+  {t:'Una marca de juguetes encarga el montaje de sus productos a un taller externo.',a:['Subcontratación'],w:'Paga a otra empresa para que haga una fase: <b>subcontratación</b>. La marca no controla el taller.'},
+  {t:'Mermeladas Aurora compra la finca que le suministraba la fruta.',a:['Integración vertical'],w:'<b>Integración vertical</b>: pasa a controlar una fase del proceso.'},
+  {t:'Un fabricante de colchones abre tiendas propias.',a:['Integración vertical'],w:'<b>Integración vertical</b> hacia delante: lo hace él mismo y tiene el control.'}
+ ],end:'Cuando subcontrata, la empresa <b>contrata</b> un servicio. Cuando se integra, <b>controla</b> la fase.'}
+};
+
+document.querySelectorAll('.quiz').forEach(sec=>{
+  const Q=QUIZ[sec.dataset.quiz], root=sec.querySelector('.quiz-root'); let i=0, first=0;
+  function draw(){
+    if(i>=Q.items.length){root.innerHTML='<div class="sum">'+first+' de '+Q.items.length+' a la primera<small>'+(Q.end||'')+'</small></div>';return;}
+    const it=Q.items[i]; let solved=false, failed=false;
+    root.innerHTML='<div class="count">Caso '+(i+1)+' de '+Q.items.length+'</div><div class="case">'+it.t+'</div>'
+      +'<div class="opts" style="grid-template-columns:repeat('+Q.cols+',1fr)"></div><div class="fb"></div>';
+    const o=root.querySelector('.opts'), fb=root.querySelector('.fb');
+    Q.opts.forEach(name=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=name;
+      b.onclick=()=>{
+        if(solved)return;
+        if(it.a.includes(name)){
+          solved=true; if(!failed)first++; b.classList.add('good');
+          fb.innerHTML='<b>'+(failed?'Ahora sí.':'Correcto.')+'</b> '+it.w;
+          [...o.children].forEach(x=>x.disabled=true);
+          const n=document.createElement('button'); n.className='nxt'; n.textContent=i+1<Q.items.length?'Siguiente caso →':'Ver resultado →';
+          n.onclick=()=>{i++;draw()}; root.appendChild(n);
+        }else{failed=true;b.classList.add('bad');b.disabled=true;fb.innerHTML='Esa no. Mira el mapa y busca qué empresas intervienen y qué hace la protagonista.';}
+      };
+      o.appendChild(b);
+    });
+  }
+  draw();
+});
+
+/* ============ navegación ============ */
+const slides=[...document.querySelectorAll('.slide')], dots=document.getElementById('dots');
+slides.forEach(()=>dots.appendChild(document.createElement('i')));
+let cur=0;
+function go(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

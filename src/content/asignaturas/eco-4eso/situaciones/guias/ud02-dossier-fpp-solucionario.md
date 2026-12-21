@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud02-dossier-fpp
-title: "Solucionario — Dossier de ejercicios: la FPP"
+title: "Solucionario: dossier de ejercicios de la FPP"
 tipo: solucionario
 lang: es
 estado: publicado
@@ -11,7 +11,10 @@ estado: publicado
 (A4, 3 páginas). **Se contesta sobre la misma hoja**: hay que imprimirlo por alumno.
 
 > **Dónde va.** La FPP entra en la SA 2 («De dónde sale lo que consumimos»), cuando se ve cómo se desplaza la frontera.
-> Por eso el archivo lleva el prefijo `ud02`.
+> Por eso el archivo lleva el prefijo `ud02`. En el libro web está en el **capítulo 1** («La economía: escasez,
+> elección y coste de oportunidad»), apartado «La frontera de posibilidades de producción», que también
+> explica el desplazamiento de la frontera.
+
 >
 > Hay una **versión de 1.º de Bachillerato** del mismo dossier, con más ejercicios y comparación de
 > costes constantes y crecientes: el dossier de FPP de 1.º de Bachillerato.
@@ -23,13 +26,13 @@ estado: publicado
 Dos sesiones: la primera hasta el ejercicio 3 (el ejemplo resuelto se lee en voz alta y se hace el 1 juntos
 en la pizarra); la segunda, del 4 al 7. El ejercicio 5 es el que mejor se corrige proyectado.
 
-El **error más repetido** es dar el coste de oportunidad en euros o decir «15 cajas» sin decir de qué.
+El **error** más repetido es dar el coste de oportunidad en euros o decir «15 cajas» sin decir de qué.
 Se corrige desde el primer día: **siempre en unidades del otro bien**.
 
 ## Ejercicio 1 · El pueblo de tu zona
 
 a) Curva descendente que pasa por los seis puntos, de A (0, 100) a F (50, 0).
-b) De **E** (40 alcachofas, 45 pescado) a **C** (20, 85): renuncia a **20 cajas de alcachofas** y gana 40
+b) De **E** (40 cajas de alcachofas, 45 de pescado) a **C** (20, 85): renuncia a **20 cajas de alcachofas** y gana 40
 cajas de pescado. El coste de oportunidad son **20 cajas de alcachofas**.
 c) (25, 90) → **inalcanzable** (queda por encima de la curva: entre C y D el máximo ronda las 77 cajas
 de pescado). (30, 65) → **ineficiente** (D da 70 con las mismas 30 alcachofas). (40, 45) → **eficiente**,
@@ -41,12 +44,12 @@ organizada o barcas sin salir. **Con los mismos recursos se podría producir má
 
 a) Una **recta**.
 b) Cada 2 folios de matemáticas le cuestan **3 folios de historia** (1,5 por folio), y **siempre lo
-mismo**: por eso es una recta y no una curva. *Aquí es donde se ve la diferencia con el ejercicio 1.*
+mismo**: por eso es una recta y no una curva. *Aquí se ve la diferencia con el ejercicio 1.*
 c) (3, 4) queda **dentro**: es ineficiente, le sobra tiempo (se distrae, mira el móvil). (5, 9) queda
 **fuera**: **inalcanzable** esa tarde.
 d) Cualquier cosa que amplíe lo que puede hacer con el mismo tiempo: mejor técnica de estudio, apuntes
 claros, haber dormido, silencio y móvil fuera, o una explicación previa que le ahorre tiempo. Eso
-**desplaza la frontera**; estudiar más horas también, pero el enunciado pide no quitarse de dormir.
+**desplaza la frontera**. Estudiar más horas también, pero el enunciado pide no quitar horas de sueño.
 
 ## Ejercicio 3 · En el quiosco con 2 €
 
@@ -77,7 +80,7 @@ a) **Hacia fuera, toda la curva**: más recursos (capital y trabajo).
 b) **Hacia dentro**: se pierden recursos, la empresa puede producir menos de todo.
 c) **Pivota**: el máximo de **sillas** aumenta y el de **mesas se queda igual**, porque la mejora
 solo afecta a un bien. La curva gira sobre el punto del eje de las mesas.
-*Error que cazar:* dibujar en c) un desplazamiento paralelo. Es el apartado que distingue a quien lo ha entendido.
+*Error que cazar:* dibujar en c) un desplazamiento paralelo. Este apartado distingue a quien lo ha entendido.
 
 ## Ejercicio 6 · El presupuesto del ayuntamiento
 

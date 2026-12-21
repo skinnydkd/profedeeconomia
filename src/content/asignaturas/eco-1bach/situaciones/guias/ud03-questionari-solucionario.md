@@ -29,7 +29,7 @@ factor productivo porque **aumenta lo que una hora de trabajo es capaz de produc
 la misma máquina no producen lo mismo si una sabe usarla y la otra no.
 
 **3.** Es la relación que dice **qué cantidad máxima de producto** se obtiene con cada combinación de
-factores, dada la tecnología. Va en **unidades físicas** —horas, kilos, máquinas— porque es una
+factores, dada la tecnología. Va en **unidades físicas** (horas, kilos, máquinas) porque es una
 relación **técnica**: no depende de los precios. Cuando ponemos precios ya no hablamos de producción, sino de costes.
 
 **4.** A **corto plazo** al menos un factor es **fijo** (normalmente la instalación); a **largo plazo**
@@ -40,7 +40,7 @@ eléctrica, diez años.
 **5.** El **producto marginal** del trabajo es lo que aporta **el último trabajador contratado**. La ley
 de los rendimientos decrecientes dice que, llegado un punto, cada unidad adicional de un factor variable aporta
 **menos que la anterior**. Solo tiene sentido a corto plazo **porque necesita que haya un factor fijo**:
-si todo se puede ampliar a la vez —más gente y más máquinas y más local—, el problema desaparece.
+si todo se puede ampliar a la vez (más gente y más máquinas y más local), el problema desaparece.
 
 **6.** No. Es fijo **solo a corto plazo**, mientras no se pueda cambiar la instalación. A largo plazo
 se puede no renovar el alquiler, vender la maquinaria o mudarse: por eso se dice que **a largo plazo
@@ -66,7 +66,7 @@ económicamente ineficiente si usa mucho de un factor que es caro. **Al revés n
 es técnicamente ineficiente, siempre hay otro que hace lo mismo con menos, y por tanto más barato.
 
 **11.** Producción obtenida por unidad de factor empleado: normalmente **producción / horas de trabajo**. Se
-puede producir más contratando más gente y mantener la misma productividad —o incluso bajarla—:
+puede producir más contratando más gente y mantener la misma productividad (o incluso bajarla):
 **producir más es una cuestión de cantidad; ser más productivo, de rendimiento**.
 
 **12.** Por ejemplo: **formación** de los trabajadores (mejora el capital humano), **más o mejor
@@ -78,7 +78,7 @@ variables altos se ahorra casi todo el coste; la de costes fijos sigue pagando e
 y las nóminas fijas. Tiene un **punto muerto más alto** y menos margen de maniobra.
 
 **14.** El **ingreso** es todo lo que entra por las ventas. El **beneficio contable** es ingresos menos
-costes explícitos —los que se pagan—. El **beneficio económico** resta además los **costes implícitos**: aquello
+costes explícitos (los que se pagan). El **beneficio económico** resta además los **costes implícitos**: aquello
 a lo que se renuncia. Quien deja un trabajo de 1.500 € al mes tiene un coste implícito de **18.000 € al año**;
 si su negocio le deja 15.000 € de beneficio contable, el beneficio económico es **−3.000 €** y, en
 términos económicos, le convenía más el trabajo anterior. *Es el coste de oportunidad de «Elegir es renunciar».*

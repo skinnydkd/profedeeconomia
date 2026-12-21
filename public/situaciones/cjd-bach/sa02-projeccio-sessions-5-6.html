@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA2 · Sesiones 5-6 · simulación — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.script{margin:0;padding:0;list-style:none}
+.script li{border-left:4px solid var(--cjd);background:var(--color-paper);border:1px solid var(--color-line);border-left-width:4px;border-left-color:var(--cjd);
+  border-radius:0 6px 6px 0;padding:2mm 4mm;margin:0 0 2.5mm;font-size:15pt;line-height:1.4}
+.script.b li{border-left-color:var(--color-terra)}
+.script li b.who{display:block;font-size:10pt;letter-spacing:.05em;text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.script li q{font-family:var(--font-serif);quotes:"«" "»"}
+.rolegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.rolegrid div{border:2px solid var(--cjd);border-radius:6px;padding:3mm;background:var(--cjd-soft);font-size:12.5pt;line-height:1.35}
+.rolegrid div.b{border-color:var(--color-terra);background:var(--color-terra-soft)}
+.rolegrid b{display:block;font-family:var(--font-serif);font-size:15pt;margin-bottom:1mm}
+.answer{border:2px solid var(--cjd);background:var(--cjd-soft);border-radius:6px;padding:3mm 5mm;font-size:16pt;line-height:1.45}
+.dict{border:2px solid var(--cjd);border-radius:6px;padding:3mm 5mm;font-size:13.5pt;line-height:1.75;background:var(--color-paper)}
+.dict u{text-decoration:none;border-bottom:1.5px solid var(--color-ink-mute);display:inline-block;min-width:45mm}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>Sesiones 5 y 6 · la simulación · puntúa, R3</h1>
+  <ol class="guide">
+    <li><strong>Roles (sesión 5, 3').</strong> Sorteo: <strong>equipo Nadia</strong> (3-4), <strong>equipo España</strong> (3-4), <strong>relatoría</strong> (2: una persona lleva el reloj y la otra escribe el dictamen) y <strong>miembros del Comité</strong> (el resto). Cada miembro de las partes dice al menos una intervención del guion: así puedes puntuarlo.</li>
+    <li><strong>Presentación (7').</strong> Diapos 3-7: el caso, la puerta, quién es quién y las reglas.</li>
+    <li><strong>Preparación (10').</strong> Diapos 8-11: el guion de cada parte, 2-3 minutos cada uno. Cada persona copia <strong>su intervención</strong> en el cuaderno. Los miembros del Comité copian una pregunta (diapo 11) y preparan la página del cuaderno (diapo 7).</li>
+    <li><strong>Vista de la sesión 5 (25').</strong> Diapo 12: el orden y los tiempos. Vota el Comité (diapo 13).</li>
+    <li><strong>Sesión 6 (50').</strong> Preparación del fondo (diapos 14-16, 8'), vista (diapo 17, 22'), votación (diapo 18), dictamen leído por la relatoría (diapo 19) y devolución (diapo 20): qué frase te ha convencido y quién la ha dicho.</li>
+    <li><strong>Evaluación:</strong> R3 para las partes y la relatoría. Los miembros del Comité te enseñan la página del cuaderno al final de la sesión 6 (participación).</li>
+  </ol>
+  <p class="note"><strong>La clave jurídica:</strong> en la sesión 5, el argumento más fuerte es el de España (no ha ido a los tribunales, art. 7.e). Nadia tiene el «salvo»: siete meses de silencio cuando el plazo es de tres. El voto no se corrige; se corrige el artículo.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>R3 · qué miras en cada parte</h1>
+  <ul class="steps">
+    <li><strong>Equipo Nadia y equipo España:</strong> cada persona dice su intervención con <strong>el artículo</strong> y lo une al caso. Responde a las preguntas del Comité. No se sale de su papel.</li>
+    <li><strong>Relatoría:</strong> lleva el tiempo, da la palabra, pide «¿artículo?» cuando hace falta y lee un dictamen completo. Dice «dictamen» y «recomienda», <strong>nunca</strong> «sentencia» ni «condena».</li>
+    <li><strong>Miembros del Comité:</strong> hacen una pregunta y votan con un artículo (en el cuaderno).</li>
+  </ul>
+  <p class="note">Rúbrica completa: <code>avaluacio/rubriques/r3-simulacio.md</code>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">SA 2 · sesiones 5 y 6 · la simulación</p>
+  <h1>Nadia presenta una queja ante la ONU</h1>
+  <p class="big">Ya conoces el caso: Nadia tiene 17 años, vive en Vilamar y ningún estado la considera nacional suyo.</p>
+  <div class="answer" style="margin-top:2mm"><b>Hecho nuevo.</b> En <strong>marzo</strong> pidió a España el <strong>estatuto de apátrida</strong> (RD 865/2001). Han pasado <strong>siete meses</strong> y no le han contestado. <strong>No ha acudido a los tribunales.</strong> Ahora, en su nombre, se envía una queja contra España al <strong>Comité de los Derechos del Niño</strong> de la ONU.</div>
+  <p class="note">Nadia es inventada. El Comité, los artículos y el procedimiento, no.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesiones 5 y 6 · la puerta y las dos preguntas</p>
+  <h1>Por qué este Comité, y qué tiene que decidir</h1>
+  <div class="law" style="border-left:4px solid var(--cjd);background:var(--cjd-soft);padding:3mm 5mm;border-radius:0 6px 6px 0;font-family:var(--font-serif);font-size:14pt;margin:0 0 4mm">
+    <small style="display:block;font-family:var(--font-sans);font-size:10pt;font-weight:600;color:var(--cjd)">TERCER PROTOCOLO DE LA CDN · ART. 5.1 · LA PUERTA</small>
+    Las comunicaciones podrán ser presentadas por, o en nombre de, personas […] sujetas a la jurisdicción de un Estado parte que afirmen ser víctimas de una violación por el Estado parte de cualquiera de los derechos enunciados en […] la Convención.</div>
+  <ul class="steps">
+    <li><strong>Sesión 5 · admisibilidad:</strong> ¿puede el Comité examinarlo <strong>ya</strong>, o Nadia tiene que agotar antes la vía de España? (art. 7.e)</li>
+    <li><strong>Sesión 6 · el fondo:</strong> ¿ha cumplido España el derecho de Nadia a <strong>adquirir una nacionalidad</strong>? (Convención, art. 7)</li>
+  </ul>
+  <p class="note">España es parte del Protocolo desde el 14-4-2014 y Nadia vive bajo jurisdicción española: por eso la queja va contra España.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesiones 5 y 6 · quién es quién</p>
+  <h1>Cuatro papeles</h1>
+  <div class="rolegrid">
+    <div><b>Equipo Nadia</b>Presenta la queja y la defiende. Quiere que el Comité la admita y que recomiende a España resolver el estatuto.</div>
+    <div class="b"><b>Equipo España</b>Responde por el estado. Quiere que la queja no se admita, porque Nadia no ha agotado la vía de España.</div>
+    <div><b>Relatoría</b>Dirige la vista, lleva el reloj y escribe el dictamen. <strong>No opina y no vota.</strong></div>
+    <div><b>Miembros del Comité</b>El resto de la clase. Escuchan, apuntan, preguntan y <strong>votan</strong>, en el cuaderno.</div>
+  </div>
+  <p class="note" style="margin-top:4mm">Cada persona de los equipos dice <strong>al menos una intervención</strong>. Los guiones ya están escritos: tenéis que entenderlos y decirlos con vuestras palabras.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesiones 5 y 6 · las reglas</p>
+  <h1>Dos reglas y un aviso</h1>
+  <ul class="steps">
+    <li><strong>«¿Artículo?»</strong> Cualquier persona puede pedirlo en cualquier momento. Quien ha afirmado algo tiene que decir el artículo. Si no lo encuentra, la afirmación no cuenta.</li>
+    <li><strong>Dictamen, no sentencia.</strong> El Comité <strong>recomienda</strong>; no condena ni obliga como un tribunal. España lo tiene que considerar y contestar en seis meses (Tercer Protocolo, art. 11.1).</li>
+    <li><strong>Aviso:</strong> en la realidad, el Comité examina las quejas por escrito y en sesión privada. Aquí lo hacemos de viva voz para que se vea quién dice qué.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesiones 5 y 6 · miembros del Comité · en el cuaderno, 3 minutos</p>
+  <h1>Tu página del Comité</h1>
+  <div class="dict" style="line-height:1.6">
+  <b>Miembro del Comité de los Derechos del Niño · queja de Nadia contra España</b><br>
+  <b>1. Mi pregunta</b> (a Nadia / a España): <u style="min-width:120mm"></u><br>
+  <b>2. Voto de la sesión 5.</b> ¿Es admisible la queja? Sí / No, porque <u style="min-width:90mm"></u><br>
+  &nbsp;&nbsp;&nbsp;El artículo <u style="min-width:20mm"></u> de <u style="min-width:50mm"></u> dice <u style="min-width:60mm"></u><br>
+  <b>3. Voto de la sesión 6.</b> ¿Ha hecho efectivo España el art. 7 de la Convención? Sí / No, porque <u style="min-width:55mm"></u><br>
+  &nbsp;&nbsp;&nbsp;El artículo <u style="min-width:20mm"></u> de <u style="min-width:50mm"></u> dice <u style="min-width:60mm"></u><br>
+  <b>4. Recomendación.</b> El Comité recomienda a España que <u style="min-width:110mm"></u></div>
+  <p class="note" style="margin-top:3mm">Copia solo los <strong>títulos 1-4</strong> y deja espacio. Lo rellenas durante la vista. <strong>Vota con artículo:</strong> un voto sin artículo no vale. Al final de la sesión 6 se lo enseñas al profesor.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 5 · preparación · equipo Nadia · 3 minutos</p>
+  <h1>Guion de Nadia · admisibilidad</h1>
+  <ul class="script"><li><b class="who">Nadia · 1</b>El Comité puede recibir esta queja por el <b>art. 5.1 del Tercer Protocolo</b>: Nadia vive bajo jurisdicción española y España es parte. Y tiene 17 años: para la Convención es una niña (<b>art. 1</b>).</li><li><b class="who">Nadia · 2</b>España dirá que no hemos ido a los tribunales. Es verdad. Pero el <b>art. 7.e</b> tiene un «<b>salvo</b>»: «salvo que la tramitación de esos recursos se <b>prolongue injustificadamente</b>».</li><li><b class="who">Nadia · 3</b>El propio reglamento español dice que el Ministro «resolverá en un plazo no superior a <b>tres meses</b>» (<b>RD 865/2001, art. 11.1</b>). Han pasado <b>siete</b>. Eso es alargarlo sin justificación.</li><li><b class="who">Nadia · 4 · réplica</b>Cada mes de espera es un mes más sin ningún papel. Por tanto, pedimos que el Comité <b>admita la queja ahora</b>.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 5 · preparación · equipo España · 3 minutos</p>
+  <h1>Guion de España · admisibilidad</h1>
+  <ul class="script b"><li><b class="who">España · 1</b>Una pregunta a la parte contraria: <b>¿habéis acudido a los tribunales españoles?</b> La respuesta es que no.</li><li><b class="who">España · 2</b>El <b>art. 7.e del Tercer Protocolo</b> dice que el Comité declarará inadmisible la queja que se presente «sin que se hayan <b>agotado todos los recursos internos</b>».</li><li><b class="who">España · 3</b>Pasados tres meses sin respuesta, la solicitud «podrá entenderse <b>desestimada</b>» (<b>RD 865/2001, art. 11.1</b>). Desde ese momento, Nadia <b>podía acudir a los tribunales</b>. No lo ha hecho.</li><li><b class="who">España · 4 · réplica</b>Reconocemos que siete meses son demasiados. Pero la vía que señala el Protocolo sigue abierta en España. Por tanto, pedimos que la queja sea <b>inadmisible</b>.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 5 · preparación · relatoría · 2 minutos</p>
+  <h1>Guion de la relatoría</h1>
+  <ul class="script"><li><b class="who">Para abrir la vista</b><q>Se abre la vista de la queja presentada en nombre de N. contra España. El Comité puede recibirla por el art. 5.1 del Tercer Protocolo: Nadia está bajo jurisdicción española y España es parte. Hoy se decide si es admisible. Tiene la palabra la representación de Nadia.</q></li>
+  <li><b class="who">Durante la vista</b>Dad y quitad la palabra con el reloj. Si alguien dice «sentencia» o «condena», lo corregís: <q>Es un dictamen: recomienda, no obliga (art. 11.1).</q></li>
+  <li><b class="who">Para cerrar</b><q>Pasamos a la votación.</q> Contad los votos y apuntadlos para el dictamen.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 5 · preparación · miembros del Comité · 2 minutos</p>
+  <h1>Preguntas para el Comité: elige una</h1>
+  <ul class="script"><li>A Nadia: ¿por qué no habéis ido a los tribunales, si ya podíais?</li><li>A España: ¿por qué no habéis contestado en tres meses, como dice vuestro reglamento?</li><li>A Nadia: ¿cuánto tiempo tendría que esperar aún, si la enviamos a los tribunales?</li><li>A España: ¿reconocéis que siete meses es más de lo que dice el art. 11.1?</li><li>A cualquiera de las partes: ¿se ha llevado la queja también a otro organismo internacional? (art. 7.d)</li></ul>
+  <p class="note">Cópiala en el cuaderno. También puedes inventar otra.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 5 · la vista · en directo</p>
+  <h1>Admisibilidad: ¿puede el Comité examinarlo ya?</h1>
+  <ul class="live"><li><span>La relatoría abre la vista</span><span>1'</span></li><li><span>Equipo <strong>Nadia</strong> · intervenciones 1, 2 y 3</span><span>5'</span></li><li><span>Equipo <strong>España</strong> · intervenciones 1, 2 y 3</span><span>5'</span></li><li><span>Preguntas de los miembros del Comité</span><span>7'</span></li><li><span>Réplicas: Nadia 4, España 4</span><span>3'</span></li><li><span>Votación</span><span>3'</span></li></ul>
+  <p class="note">Cualquiera puede decir <strong>«¿artículo?»</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 5 · votación</p>
+  <h1>Vota en el cuaderno</h1>
+  <p class="q" style="font-size:24pt">¿Es admisible la queja? (Tercer Protocolo, art. 7.e)</p>
+  <ul class="steps"><li>Escribe <strong>Sí</strong> o <strong>No</strong> en el cuaderno, y escribe <strong>por qué, con artículo</strong>.</li>
+  <li>Mano alzada. La relatoría cuenta y apunta el resultado.</li>
+  <li>Sea cual sea el resultado, en la sesión 6 pasamos al fondo: en esta simulación se practican las dos preguntas.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 6 · preparación · equipo Nadia · 3 minutos</p>
+  <h1>Guion de Nadia · el fondo</h1>
+  <ul class="script"><li><b class="who">Nadia · 1</b>El <b>art. 7.1 de la Convención</b> dice que todo niño tiene derecho «a <b>adquirir una nacionalidad</b>». Nadia no tiene ninguna.</li><li><b class="who">Nadia · 2</b>El <b>art. 7.2</b> dice que los estados «<b>velarán</b>» por este derecho, «<b>sobre todo cuando el niño resultara de otro modo apátrida</b>». Es exactamente el caso de Nadia.</li><li><b class="who">Nadia · 3</b>Velar no es dejar una solicitud siete meses en un cajón. El reglamento dice tres (<b>RD 865/2001, art. 11.1</b>).</li><li><b class="who">Nadia · 4 · qué pedimos</b>No pedimos que la hagan española. Pedimos que el Comité recomiende a España <b>resolver ya el estatuto de apátrida</b>: tarjeta para residir y trabajar y documento de viaje (<b>RD 865/2001, art. 13.2</b>).</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 6 · preparación · equipo España · 3 minutos</p>
+  <h1>Guion de España · el fondo</h1>
+  <ul class="script b"><li><b class="who">España · 1</b>España no se ha quedado parada: tiene un reglamento para reconocer a los apátridas, según la Convención de 1954 (<b>RD 865/2001, art. 1.1</b>). La solicitud de Nadia está dentro.</li><li><b class="who">España · 2</b>El <b>art. 7.2 de la Convención</b> dice que los estados velan «de conformidad con su <b>legislación nacional</b>». Nuestra legislación tiene un procedimiento, y se está aplicando.</li><li><b class="who">España · 3</b>Ningún artículo obliga a España a <b>darle la nacionalidad española</b>. La Convención habla de <b>una</b> nacionalidad, no de cuál.</li><li><b class="who">España · 4 · réplica</b>Reconocemos el retraso. Pero un retraso no es negar el derecho: la puerta de España sigue abierta. Por tanto, España <b>no ha incumplido</b> el art. 7.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 6 · preparación · miembros del Comité · 2 minutos</p>
+  <h1>Preguntas para el Comité: elige una</h1>
+  <ul class="script"><li>A España: si el procedimiento se está aplicando, ¿por qué no hay respuesta en siete meses?</li><li>A Nadia: ¿por qué no pedís directamente la nacionalidad española?</li><li>A España: ¿qué haríais si el Comité os recomienda resolver en un mes?</li><li>A Nadia: ¿qué le cambiaría el estatuto? (art. 13.2)</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 6 · la vista · en directo</p>
+  <h1>El fondo: ¿ha cumplido España el art. 7?</h1>
+  <ul class="live"><li><span>La relatoría abre: «Pasamos al fondo»</span><span>1'</span></li><li><span>Equipo <strong>Nadia</strong> · intervenciones 1, 2 y 3</span><span>5'</span></li><li><span>Equipo <strong>España</strong> · intervenciones 1, 2 y 3</span><span>5'</span></li><li><span>Preguntas de los miembros del Comité</span><span>7'</span></li><li><span>Últimas palabras: Nadia 4, España 4</span><span>3'</span></li><li><span>Votación</span><span>3'</span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 6 · votación</p>
+  <h1>Vota en el cuaderno</h1>
+  <p class="q" style="font-size:24pt">¿Ha hecho efectivo España el art. 7 de la Convención en el caso de Nadia?</p>
+  <ul class="steps"><li>Escribe <strong>Sí</strong> o <strong>No</strong> en el cuaderno, y escribe <strong>por qué, con artículo</strong>.</li>
+  <li>Escribe <strong>una recomendación concreta</strong> a España.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 6 · la relatoría lee el dictamen</p>
+  <h1>Dictamen del Comité de los Derechos del Niño</h1>
+  <div class="dict">
+  <b>1. Competencia.</b> El Comité puede examinar esta queja por el art. 5.1 del Tercer Protocolo, porque <u></u>.<br>
+  <b>2. Admisibilidad.</b> Por <u style="min-width:12mm"></u> votos contra <u style="min-width:12mm"></u>, la declara admisible / inadmisible (art. 7.e), porque <u></u>.<br>
+  <b>3. Fondo.</b> Por <u style="min-width:12mm"></u> votos contra <u style="min-width:12mm"></u>, considera que España ha / no ha hecho efectivo el art. 7 de la Convención, porque <u></u>.<br>
+  <b>4. Recomendación.</b> <u style="min-width:150mm"></u><br>
+  <b>5.</b> España dará «la debida consideración» a este dictamen y contestará por escrito en seis meses (art. 11.1).</div>
+  <p class="note">La relatoría lo ha copiado en el cuaderno y lo ha rellenado durante la vista. <strong>Dictamen</strong>, no sentencia.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Sesión 6 · devolución · 5 minutos</p>
+  <h1>¿Qué ha pasado de verdad?</h1>
+  <ul class="steps">
+    <li><strong>¿Qué frase te ha convencido, y quién la ha dicho?</strong> (no lo que has votado)</li>
+    <li>El argumento más fuerte de la admisibilidad lo tenía <strong>España</strong>: la puerta de España todavía estaba abierta. Por eso el camino empieza siempre aquí.</li>
+    <li>Y aunque el Comité le dé la razón a Nadia, el resultado es un <strong>dictamen</strong>: España lo tiene que considerar y contestar, pero nadie lo ejecuta como una sentencia.</li>
+  </ul>
+  <p class="punch">El Comité reconoce el derecho, pero no lo puede imponer. Por eso el primer paso siempre es España.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

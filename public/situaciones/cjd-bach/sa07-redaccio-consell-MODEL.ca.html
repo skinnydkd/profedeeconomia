@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model · un consell per a un emprenedor · Quan una empresa és una persona</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:0 0 2.5mm}
+.cc{border:1.5px solid var(--cjd);border-radius:6px;padding:2mm 3.5mm;background:var(--cjd-soft);font-size:9.6pt;line-height:1.42}
+.cc.b{border-color:var(--color-terra);background:var(--color-terra-soft)}
+.cc b.h{display:block;font-family:var(--font-serif);font-size:11pt;color:var(--cjd)}.cc.b b.h{color:var(--color-terra-deep)}
+.cc p{margin:0 0 1mm}
+.cc ul{margin:.5mm 0 0;padding-left:4mm}
+table.p{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed;margin:0 0 2mm}
+table.p th,table.p td{border:1.2px solid var(--cjd);padding:1.2mm 2mm;text-align:left;vertical-align:top}
+table.p th{background:var(--cjd);color:#fff;font-weight:600}
+table.p td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600;width:27%}
+table.p td{height:22mm}
+.words{display:flex;flex-wrap:wrap;gap:1.5mm;margin:0 0 2.5mm}
+.words span{border:1px solid var(--cjd);border-radius:10px;padding:0 3mm;font-size:9.4pt;color:var(--cjd);background:var(--color-paper)}
+.chk{border:1.5px solid var(--color-mustard);border-radius:6px;background:#f5e5bc;padding:2mm 4mm;font-size:9.6pt;line-height:1.6;margin-top:auto;margin-bottom:9mm}
+.lines div{height:7.4mm}
+.sol{color:#2e6b3a}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Quan una empresa és una persona · redacció individual</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Model i criteris · Un consell per a un emprenedor</h1><p class="intro">Has vist emprenedors explicant el seu negoci. Ara ets <b>l'assessor o assessora</b>. Tria <b>un</b> dels dos casos i escriu-li un consell: <b>què faries tu en el seu lloc i per què</b>. La fitxa té dues cares: la preparació (davant) i la redacció (darrere).</p><h2 class="ex">1 · Tria un cas <span>marca el teu</span></h2><div class="cases"><div class="cc"><b class="h">Cas A · Irene</b><p>Treballa <b>sola</b> com a comercial: busca clients per a altres empreses i cobra una quota al mes (400, 750 o 1.200 €). L'any passat va facturar <b>40.000 €</b> i enguany unes <b>50.000 €</b>. Dos clients li paguen 1.200 € al mes.</p><p>Abans va obrir una botiga d'esports amb la seua parella; <b>va tancar als pocs dies</b> per la pandèmia.</p><p><b>Ara vol créixer:</b> contractar una persona i firmar contractes més grans. Suposem que té un pis i un cotxe al seu nom.</p></div><div class="cc b"><b class="h">Cas B · Hugo</b><p>Fa un any va muntar, amb <b>un altre soci</b>, una granja de cabres de llet. Hugo hi va posar <b>60.000 €</b>. Ara en munyen 220 i facturen uns <b>17.000 € al mes</b>, tot venut a una indústria làctia.</p><p><b>Vol comprar més cabres</b> i té tres camins:</p><ul><li>un <b>inversor</b> posa 40.000 € i rep 6.000 € cada any;</li><li>un <b>préstec del banc</b> de 50.000 €;</li><li>fer entrar un <b>soci nou</b>.</li></ul></div></div><p class="en" style="margin:0 0 2mm"><span class="box" style="margin-left:0"></span> Cas A · Irene &nbsp;&nbsp;&nbsp; <span class="box"></span> Cas B · Hugo &nbsp;&nbsp;&nbsp; <span class="box"></span> Un altre emprenedor dels vídeos: <span class="l" style="min-width:55mm"></span></p><h2 class="ex">2 · Prepara-ho abans d'escriure <span>notes, no frases senceres</span></h2><table class="p"><tr><th>Pregunta</th><th>La meua resposta</th></tr><tr><td>Quina forma jurídica o quin camí li recomano?</td><td></td></tr><tr><td>Dues raons de negoci</td><td></td></tr><tr><td>Si va malament, qui perd què? <span style="font-weight:400">(amb una xifra)</span></td><td></td></tr><tr><td>Què li diria que vigile?</td><td></td></tr></table><p class="en" style="margin:0 0 1mm"><b>Paraules que has d'usar (almenys 4):</b></p><div class="words"><span>responsabilitat</span><span>soci</span><span>capital</span><span>aval</span><span>impostos</span><span>participacions</span><span>risc</span><span>préstec</span></div><div class="foot"><span>Quan una empresa és una persona · redacció individual · 1/2</span><span>Gira el full →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">Quan una empresa és una persona · redacció individual</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h2 class="ex">3 · El teu consell <span>model</span></h2><p class="en sol"><b>Cas A · model.</b> «Irene, de moment et convé seguir com a autònoma: factures 50.000 €, treballes sola i no tens ni empleats ni grans contractes, i una SL et costaria notari, Registre i comptabilitat cada any. Però vigila que com a autònoma <b>respons amb tot el que tens</b>, el pis i el cotxe: si un contracte gros va malament, el deute és teu. Si contractes algú o si els clients són empreses grans, passa a una SL: així <b>perds com a màxim el que hi has posat</b>. Pensa que una persona amb 30.000 € de sou, més un 32 % de Seguretat Social a càrrec de l'empresa, costa uns 39.600 € l'any, i amb els 28.800 € dels dos clients no te n'ix. Compte, però: un banc et demanarà un <b>aval</b> i llavors tornaràs a respondre personalment.»</p><p class="en sol"><b>Cas B · model.</b> «Hugo, ja sou dos socis i teniu cabres a l'empresa: us convé una SL, perquè si falla, no hi perdeu el pis. Per a comprar cabres, jo triaria el <b>préstec del banc</b>: no fas entrar ningú i només has de tornar els diners i els interessos. L'inversor de 40.000 € que cobra 6.000 € l'any és un 15 %: és car i cobra encara que l'any vaja malament. Un <b>soci nou</b> et dona diners i no els has de tornar, però <b>cedixes part de la propietat i dels vots</b>. Si el banc et demana <b>aval</b>, penseu-ho bé: paguen els socis.»</p><h2 class="ex">Criteris <span>0 a 3 cada un · total sobre 12</span></h2><table class="p"><tr><th>Criteri</th><th>3 punts</th></tr><tr><td>Recomanació</td><td>Tria un camí clar i l'encaixa amb el cas (no «depén» sense triar)</td></tr><tr><td>Raons de negoci</td><td>Dues raons concretes: risc, diners, socis, papers o impostos; no «perquè m'agrada»</td></tr><tr><td>Qui perd què</td><td>Diu qui respon i amb què, amb una xifra del cas</td></tr><tr><td>Vocabulari i redacció</td><td>4 paraules ben usades, text clar i ordenat</td></tr></table><p class="note">No es puntua que coincidisca amb el model: es puntua que la recomanació estiga bé argumentada. Xifres del cas: 2 × 1.200 × 12 = 28.800 €; 30.000 + 32 % = 39.600 €; 6.000 ÷ 40.000 = 15 %.</p><div class="foot"><span>Quan una empresa és una persona · redacció individual · 2/2</span><span></span></div></div>
+
+</body>
+</html>

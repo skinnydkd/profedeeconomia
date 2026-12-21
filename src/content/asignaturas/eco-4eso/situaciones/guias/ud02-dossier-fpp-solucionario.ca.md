@@ -1,7 +1,7 @@
 ---
 asignatura: eco-4eso
 material: ud02-dossier-fpp
-title: "Solucionari — Dossier d'exercicis: la FPP"
+title: "Solucionari: dossier d'exercicis de la FPP"
 tipo: solucionario
 lang: ca
 estado: publicado
@@ -12,7 +12,9 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud02-dossier-fpp-solucionario.ca"
 (A4, 3 pàgines). **Es contesta sobre el mateix full**: cal imprimir-lo per alumne.
 
 > **On va.** La FPP entra a la SA 2 («D'on ix el que consumim»), quan es veu com es desplaça la frontera.
-> Per això el fitxer va amb el prefix `ud02`.
+> Per això el fitxer va amb el prefix `ud02`. Al llibre web és al **capítol 1** («L'economia: escassetat,
+> elecció i cost d'oportunitat»), apartat «La frontera de possibilitats de producció», que també
+> explica el desplaçament de la frontera.
 >
 > Hi ha una **versió de 1r de Batxillerat** del mateix dossier, amb més exercicis i comparació de
 > costos constants i creixents: el dossier de FPP de 1r BAT.
@@ -24,13 +26,13 @@ slug: "asignaturas/eco-4eso/situaciones/guias/ud02-dossier-fpp-solucionario.ca"
 Dues sessions: la primera fins a l'exercici 3 (l'exemple resolt es llig en veu alta i es fa l'1 junts
 a la pissarra); la segona, del 4 al 7. L'exercici 5 és el que millor es corregeix projectat.
 
-El **error més repetit** és donar el cost d'oportunitat en euros o dir «15 caixes» sense dir de què.
+L'**error més repetit** és donar el cost d'oportunitat en euros o dir «15 caixes» sense dir de què.
 Es corregeix des del primer dia: **sempre en unitats de l'altre bé**.
 
 ## Exercici 1 · El poble de la teua zona
 
 a) Corba descendent que passa pels sis punts, de A (0, 100) a F (50, 0).
-b) De **E** (40 carxofes, 45 peix) a **C** (20, 85): renuncia a **20 caixes de carxofa** i guanya 40
+b) De **E** (40 caixes de carxofa, 45 de peix) a **C** (20, 85): renuncia a **20 caixes de carxofa** i guanya 40
 caixes de peix. El cost d'oportunitat són **20 caixes de carxofa**.
 c) (25, 90) → **inassolible** (queda per damunt de la corba: entre C i D el màxim ronda les 77 caixes
 de peix). (30, 65) → **ineficient** (D dona 70 amb les mateixes 30 carxofes). (40, 45) → **eficient**,
@@ -42,12 +44,12 @@ organitzada o barques sense eixir. **Amb els mateixos recursos es podria produir
 
 a) Una **recta**.
 b) Cada 2 folis de matemàtiques li costen **3 folis d'història** (1,5 per foli), i **sempre el
-mateix**: per això és una recta i no una corba. *Ací és on es veu la diferència amb l'exercici 1.*
+mateix**: per això és una recta i no una corba. *Ací es veu la diferència amb l'exercici 1.*
 c) (3, 4) queda **dins**: és ineficient, li sobra temps (es distrau, mira el mòbil). (5, 9) queda
 **fora**: **inassolible** eixa vesprada.
 d) Qualsevol cosa que amplie el que pot fer amb el mateix temps: millor tècnica d'estudi, apunts
 clars, haver dormit, silenci i mòbil fora, o una explicació prèvia que li estalvie temps. Això
-**desplaça la frontera**; estudiar més hores també, però l'enunciat demana no llevar-se de dormir.
+**desplaça la frontera**. Estudiar més hores també, però l'enunciat demana no llevar hores de son.
 
 ## Exercici 3 · Al quiosc amb 2 €
 
@@ -78,7 +80,7 @@ a) **Cap enfora, tota la corba**: més recursos (capital i treball).
 b) **Cap endins**: es perden recursos, l'empresa pot produir menys de tot.
 c) **Pivota**: el màxim de **cadires** augmenta i el de **taules es queda igual**, perquè la millora
 només afecta un bé. La corba gira sobre el punt de l'eix de les taules.
-*Error a caçar:* dibuixar en c) un desplaçament paral·lel. És l'apartat que distingeix qui ho ha entés.
+*Error a caçar:* dibuixar en c) un desplaçament paral·lel. Este apartat distingix qui ho ha entés.
 
 ## Exercici 6 · El pressupost de l'ajuntament
 

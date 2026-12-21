@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concurso Jury Duty · guía</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.page{padding:7mm 11mm 5mm}
+h1{font-size:14pt;margin:0 0 1.5mm}
+.who{grid-template-columns:1.6fr 1fr 1fr;font-size:10pt;margin:0 0 1.5mm}
+h2.ex{font-size:11pt;margin:2.4mm 0 1mm}
+p.t{font-size:9.4pt;line-height:1.4;margin:0 0 1.6mm}
+table.g{width:100%;border-collapse:collapse;font-size:9pt;table-layout:fixed;margin:0 0 1.5mm}
+table.g th,table.g td{border:1.1px solid var(--cjd);padding:1mm 1.8mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g td.h{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+table.ep td{height:27mm}
+.card{border:1.6px dashed var(--cjd);border-radius:6px;padding:3mm 5mm;margin:0 0 4mm;font-size:10pt;line-height:1.45;min-height:61mm}
+.card h3{font-family:var(--font-serif);font-size:13pt;color:var(--cjd);margin:0 0 1.5mm}
+.card p{margin:0 0 1.5mm}
+.lines div{height:6.4mm}
+.warn{border-left:4px solid var(--color-mustard);background:#f5e5bc;padding:1.6mm 4mm;font-size:9.4pt;line-height:1.45;margin:0 0 2mm}
+
+.page{display:flex;flex-direction:column}
+h3.ep{font-size:11pt;color:#fff;background:var(--cjd);padding:1mm 3mm;border-radius:4px;margin:2.5mm 0 1.2mm}
+.q{font-size:9.6pt;line-height:1.35;margin:1.4mm 0 0}
+.th{border-left:4px solid var(--cjd);background:var(--cjd-soft);padding:1.8mm 4mm;font-size:9.4pt;line-height:1.45;margin:0 0 2mm}
+.th p{margin:0 0 .8mm}
+.foot{margin-top:auto}
+.lines div{height:7.7mm}
+</style>
+<style>
+.page{padding:8mm 12mm 6mm}
+h1{font-size:15pt;margin:0 0 1.5mm}
+h2.ex{font-size:11.5pt;margin:3mm 0 1.3mm}
+p.t,.page ul,.page ol{font-size:10pt;line-height:1.42;margin:0 0 1.8mm}
+.page ul,.page ol{padding-left:5mm}
+.th{font-size:9.8pt;line-height:1.45}
+.law{font-family:var(--font-serif);font-size:9.6pt;line-height:1.4;border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.3mm 3mm;margin:0 0 1.6mm}
+.law b{font-family:var(--font-sans);font-size:8.6pt;color:var(--color-mustard-deep);margin-right:1.5mm}
+table.g{font-size:9.4pt}
+.bar{display:grid;grid-template-columns:1fr 1fr 1fr;margin:1mm 0 2mm;font-size:9.6pt;text-align:center;line-height:1.35}
+.bar div{border:1.5px solid var(--cjd);padding:1.6mm}
+.bar div+div{border-left:0}
+.bar b{display:block;font-family:var(--font-serif);font-size:11.5pt;color:var(--cjd)}
+.bar .x{background:var(--cjd-soft)}
+.br2{text-align:center;font-size:9pt;font-weight:600;color:var(--cjd);border:1.5px solid var(--cjd);border-bottom:0;width:66.6%;padding:.6mm}
+.lines div{height:7.4mm}
+
+.bx{display:inline-block;width:5.2mm;height:5.2mm;border:1.2px solid var(--cjd);vertical-align:-1mm;margin:0 1mm}
+.eq{display:grid;grid-template-columns:1.1fr 1.6fr 1.3fr;gap:3mm;font-size:10pt;margin:0 0 2mm}
+.eq div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.pts{text-align:right;font-weight:600;color:var(--cjd);font-size:10pt;margin:0 0 2mm}
+.ctab{width:100%;border-collapse:collapse;table-layout:fixed}.ct{border:1px dashed #8a7a66;height:44mm;text-align:center;vertical-align:middle;padding:3mm}.ct b{display:block;font-family:var(--font-serif);font-size:20pt;color:var(--cjd)}.ct i{display:block;margin-top:1.5mm;font-size:11pt;font-style:normal;color:var(--color-ink-soft)}.ct small{display:block;margin-top:3mm;font-size:8.5pt;color:var(--color-ink-mute)}
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:44mm;gap:0}
+.card{box-sizing:border-box;border:1px dashed #8a7a66;padding:4mm;height:44mm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card b{font-family:var(--font-serif);font-size:20pt;color:var(--cjd)}
+.card i{font-size:11pt;color:var(--color-ink-soft);display:block;margin-top:1.5mm;font-style:normal}
+.card small{display:block;margin-top:3mm;font-size:8.5pt;color:var(--color-ink-mute)}
+</style></head>
+<body><div class="page"><div class="top"><p class="eyebrow">CJD · 1.º Bach. · Dos jurados · Concurso</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Guía del concurso · Jury Duty</h1><p class="t"><b>5 equipos</b> de 3-4 personas (16 alumnos: 3+3+3+3+4). Cada equipo tiene un <b>nombre de jurado</b> y una <b>portavoz</b>: solo cuenta la respuesta que dice la portavoz. Dura unos <b>55 minutos</b> (si vas justo, quita la prueba 4). Cada equipo tiene una hoja (la hoja de equipo, 5 copias, a doble cara) y tú tienes las diapositivas y las tarjetas de mímica.</p><table class="g"><tr><th style="width:6%">#</th><th style="width:24%">Prueba</th><th style="width:12%">Tiempo</th><th style="width:58%">Cómo se hace y se puntúa</th></tr><tr><td class=h>1</td><td>Verdad o mentira</td><td>8'</td><td>Lee cada afirmación y los equipos marcan V o F en la hoja. 1 punto por acierto. Máximo 10.</td></tr><tr><td class=h>2</td><td>Ordena el juicio</td><td>5'</td><td>Escriben las siete letras. 1 punto por lugar acertado; <b>+2</b> al primer equipo que acabe bien. Máximo 7 (+2).</td></tr><tr><td class=h>3</td><td>Dibuja</td><td>12'</td><td>Pictionary con robo. Un turno por equipo (1 min): una persona dibuja en la pizarra la palabra de la tarjeta y, si el resto del equipo la adivina, ganan 2 puntos. Si no la aciertan, cada uno de los otros equipos puede apuntar una respuesta en la hoja, y el primero que acierte gana 1 punto. Ninguna tarjeta repetida.</td></tr><tr><td class=h>4</td><td>¡Protesto!</td><td>8'</td><td>Seis preguntas a una testigo, código OK/S/O/I. 1 punto cada una. Máximo 6.</td></tr><tr><td class=h>5</td><td>El recuento</td><td>7'</td><td>Ocho votaciones de un jurado de 9 personas. 1 punto por acierto. Máximo 8.</td></tr><tr><td class=h>6</td><td>La conclusión</td><td>15'</td><td>3' de preparación y 5 × 1' de discurso (sorteo de defensa o acusación). Los otros 4 equipos ponen 1-3 puntos. Máximo 12.</td></tr></table><h2 class="ex">Puntuación máxima: 45 (+2 de bonificación)</h2><p class="t"><b>Empate:</b> una tarjeta extra de dibujo por equipo empatado, 1 minuto. <b>Pizarra:</b> una columna por equipo y una fila por prueba. Sumad al final de cada prueba, con la portavoz diciendo en voz alta cuántos puntos tiene el equipo.</p><h2 class="ex">Soluciones · pruebas 1 y 2</h2><table class="g"><tr><th style="width:6%"></th><th style="width:66%">Afirmación</th><th style="width:14%">Respuesta</th></tr><tr><td class=h>1</td><td>El jurado de un juicio tiene 9 miembros.</td><td>V</td></tr><tr><td class=h>2</td><td>Ser jurado es un derecho, pero también un deber.</td><td>V</td></tr><tr><td class=h>3</td><td>Cada parte puede recusar hasta 4 candidatos sin decir el motivo.</td><td>V</td></tr><tr><td class=h>4</td><td>Un hecho contrario al acusado se da por probado con 5 votos.</td><td>F</td></tr><tr><td class=h>5</td><td>Para declarar culpable a alguien hacen falta 7 votos.</td><td>V</td></tr><tr><td class=h>6</td><td>Un jurado puede levantar la mano y preguntar directamente a un testigo.</td><td>F</td></tr><tr><td class=h>7</td><td>La deliberación del jurado es secreta.</td><td>V</td></tr><tr><td class=h>8</td><td>Un jurado puede abstenerse de votar si no lo ve claro.</td><td>F</td></tr><tr><td class=h>9</td><td>Puede ser jurado una persona de 17 años con permiso de sus padres.</td><td>F</td></tr><tr><td class=h>10</td><td>El jurado tiene que explicar en qué pruebas se basa.</td><td>V</td></tr></table><p class="t"><b>Correcciones:</b> 4 → hacen falta 7 (art. 59). 6 → por escrito y a través del magistrado (art. 46). 8 → nadie puede abstenerse. 9 → hay que ser mayor de edad (arts. 6 y 8 de la LO 5/1995). <b>Prueba 2:</b> Q V T R U P S.</p><div class="foot"><span>Concurso Jury Duty · guía · página 1</span><span>Da la vuelta a la hoja →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">CJD · 1.º Bach. · Dos jurados · Concurso</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Guía · soluciones de las pruebas 4, 5 y 6</h1><h2 class="ex">Prueba 4 · ¡Protesto!</h2><table class="g"><tr><th style="width:6%"></th><th style="width:66%">Pregunta</th><th style="width:14%">Código</th></tr><tr><td class=h>1</td><td>«No vio a Marc coger nada, pero está segura de que es un ladrón, ¿verdad?»</td><td>S</td></tr><tr><td class=h>2</td><td>«¿A qué hora vio a Marc entrar en el piso?»</td><td>OK</td></tr><tr><td class=h>3</td><td>«Marc ha tenido multas de tráfico, ¿no es cierto?»</td><td>I</td></tr><tr><td class=h>4</td><td>«¿Usted piensa que Laura es una mentirosa?»</td><td>O</td></tr><tr><td class=h>5</td><td>«Marc entró con su propia llave, ¿verdad?»</td><td>S</td></tr><tr><td class=h>6</td><td>«¿Qué vio desde su puerta?»</td><td>OK</td></tr></table><p class="t">1 y 5 son <b>sugestivas</b> (la pregunta ya dice qué hay que contestar). 3 es <b>irrelevante</b> (las multas no tienen nada que ver con el caso). 4 pide una <b>opinión</b>, no un hecho que vio. 2 y 6 son correctas. Es una prueba de sentido común sobre cómo se pregunta a un testigo: no hay un artículo concreto. Si alguien discute, admite el argumento razonado.</p><h2 class="ex">Prueba 5 · El recuento</h2><table class="g"><tr><th style="width:6%"></th><th style="width:56%">Votación</th><th style="width:38%">Resultado</th></tr><tr><td class=h>1</td><td>Hecho contrario al acusado: 6 sí, 3 no</td><td>no probado</td></tr><tr><td class=h>2</td><td>Hecho contrario al acusado: 7 sí, 2 no</td><td>probado</td></tr><tr><td class=h>3</td><td>Hecho favorable al acusado: 5 sí, 4 no</td><td>probado</td></tr><tr><td class=h>4</td><td>Hecho favorable al acusado: 4 sí, 5 no</td><td>no probado</td></tr><tr><td class=h>5</td><td>Culpabilidad: 7 culpable, 2 no culpable</td><td>culpable</td></tr><tr><td class=h>6</td><td>Culpabilidad: 6 culpable, 3 no culpable</td><td>ninguno de los dos: se sigue deliberando</td></tr><tr><td class=h>7</td><td>Culpabilidad: 4 culpable, 5 no culpable</td><td>no culpable</td></tr><tr><td class=h>8</td><td>Votación: 6 sí, 2 no, y una persona dice «me abstengo»</td><td>no vale: nadie puede abstenerse</td></tr></table><p class="t">Reglas: arts. 59 y 60 de la LO 5/1995 (9 jurados; contrario al acusado, 7; favorable, 5; culpable, 7; no culpable, 5). En la votación 6, ninguna cifra llega: se sigue deliberando. La 8 es una trampa: nadie puede abstenerse.</p><h2 class="ex">Prueba 6 · La conclusión</h2><p class="t">El caso es el del piso (el de la hoja del jurado y las tarjetas de rol). Hechos que pueden usar: el 1 de octubre Marc se fue y devolvió una llave, pero conservó una copia; el contrato está solo a nombre de Laura y Marc había pagado octubre; el 10 Laura le escribió «No vengas más sin avisarme»; el 11 Marc avisó de que pasaría al día siguiente (sin respuesta); el 12, a las 18 h, entró y cogió la consola y una chaqueta; Laura llegó a las 20 h. <b>No tiene respuesta correcta</b>: se valora que use hechos del caso y no se invente ninguno. Sortea quién hace defensa y quién acusación (por ejemplo, 3 equipos de defensa y 2 de acusación) e invierte la proporción la vez siguiente.</p><p class="t"><b>Fuentes:</b> LO 5/1995, del Tribunal del Jurado (arts. 6, 8, 40, 46, 55, 59, 60, 61); mismo caso y reglas que la guía de la SA y el cuaderno. Las palabras de la prueba 3 son objetos fáciles de dibujar, muchos del caso de Marc. <b>No comprobado:</b> que el orden de la prueba 2 coincida punto por punto con la fase real (es la versión simplificada de la serie y del cuaderno).</p><div class="foot"><span>Concurso Jury Duty · guía · página 2</span><span></span></div></div>
+</body>
+</html>

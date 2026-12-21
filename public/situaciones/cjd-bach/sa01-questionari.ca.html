@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA1 · Qüestionari de repàs · El Dret invisible</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --measure-prose:66ch; --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);
+  font-family:var(--font-sans);font-size:16px;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 60px}
+header h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;
+  font-size:30px;line-height:1.1;margin:0 0 6px}
+header p{margin:0 0 4px;color:var(--color-ink-mute);font-size:15px;max-width:var(--measure-prose)}
+.bar{position:sticky;top:0;z-index:5;background:var(--color-bg);border-bottom:1px solid var(--color-line);
+  padding:10px 0 8px;margin:18px 0 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.track{flex:1;height:7px;background:var(--color-line-soft);border-radius:4px;overflow:hidden;min-width:160px}
+.fill{height:100%;width:0;background:var(--cjd);transition:width .35s var(--ease-soft)}
+.count{font-size:14px;color:var(--color-ink-mute);font-weight:600;white-space:nowrap}
+h2{font-family:var(--font-serif);font-weight:600;font-size:19px;letter-spacing:-0.02em;
+  margin:30px 0 12px;color:var(--cjd-ink);border-bottom:2px solid var(--cjd-soft);padding-bottom:5px}
+.q{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;
+  padding:18px 22px;margin:0 0 14px}
+.q > p{margin:0 0 12px;max-width:var(--measure-prose)}
+.q .n{font-family:var(--font-serif);font-weight:600;color:var(--cjd);margin-right:7px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;font:inherit;font-size:15px;color:var(--color-ink);background:var(--color-bg);
+  border:1px solid var(--color-line);border-radius:6px;padding:9px 14px;cursor:pointer;
+  transition:background .18s var(--ease-soft),border-color .18s var(--ease-soft)}
+.opt:hover:not(:disabled){background:var(--cjd-soft);border-color:var(--cjd)}
+.opt:disabled{cursor:default}
+.opt.ok{background:#e8f3e8;border-color:#4a7a4a}
+.opt.no{background:var(--color-terra-soft);border-color:var(--color-terra)}
+.fb{display:none;margin:12px 0 0;padding:11px 15px;border-radius:0 6px 6px 0;font-size:15px;
+  background:var(--color-bg-cream);border-left:3px solid var(--color-mustard)}
+.fb.show{display:block}
+.fb b{color:var(--cjd-ink)}
+.grp{background:var(--color-paper);border:1px solid var(--color-line);border-radius:6px;padding:18px 22px;margin:0 0 14px}
+.grp > p{margin:0 0 12px;max-width:var(--measure-prose)}
+.grp .n{font-family:var(--font-serif);font-weight:600;color:var(--cjd);margin-right:7px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--color-line-soft)}
+.row:first-of-type{border-top:none}
+.row span{font-size:15px}
+select,input[type=text]{font:inherit;font-size:15px;color:var(--color-ink);background:var(--color-bg);
+  border:1px solid var(--color-line);border-radius:6px;padding:6px 10px;max-width:100%}
+select:focus,input[type=text]:focus{outline:2px solid var(--cjd);outline-offset:1px}
+select.ok,input.ok{background:#e8f3e8;border-color:#4a7a4a}
+select.no,input.no{background:var(--color-terra-soft);border-color:var(--color-terra)}
+.fill-q{padding:6px 0;border-top:1px solid var(--color-line-soft);font-size:15px}
+.fill-q:first-of-type{border-top:none}
+.fill-q input{width:9em;margin:0 4px}
+.check{font:inherit;font-size:15px;font-weight:600;color:var(--color-paper);background:var(--cjd);
+  border:none;border-radius:6px;padding:8px 18px;margin:12px 0 0;cursor:pointer}
+.check:hover{background:var(--cjd-ink);filter:brightness(1.1)}
+details{margin:8px 0 0;font-size:15px}
+details summary{cursor:pointer;color:var(--cjd-ink);font-weight:600}
+details p{margin:8px 0 0;padding:11px 15px;background:var(--color-bg-cream);
+  border-left:3px solid var(--color-mustard);border-radius:0 6px 6px 0;max-width:var(--measure-prose)}
+.open p.enun{margin:0 0 6px}
+.res{display:none;background:var(--cjd-soft);border:1px solid var(--cjd);border-radius:6px;
+  padding:20px 24px;margin:26px 0 0}
+.res.show{display:block}
+.res h3{font-family:var(--font-serif);font-weight:600;font-size:22px;margin:0 0 6px;color:var(--cjd-ink)}
+.res p{margin:0;max-width:var(--measure-prose)}
+footer{max-width:820px;margin:0 auto;padding:16px;font-size:13px;color:var(--color-ink-mute);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-serif);font-weight:500}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+.lines{display:none}
+.key,.box,.p-only{display:none}
+@page{size:A4;margin:14mm}
+@media print{
+  body{background:#fff;font-size:10.3px;line-height:1.33}
+  .wrap{max-width:none;padding:0}
+  .bar,.res,footer,.fb,.check,details,.q .lines{display:none!important}
+  header h1{font-size:18px;margin:0 0 2px}
+  header p{font-size:9.6px;margin:0 0 2px;max-width:none}
+  h2{font-size:11.5px;margin:8px 0 3px;padding-bottom:2px;break-after:avoid}
+  .q,.grp{border:none;border-top:1px solid var(--color-line);border-radius:0;
+    padding:3px 0 1px;margin:0;break-inside:avoid}
+  .q > p,.grp > p{margin:0 0 2px;max-width:none}
+  .opts{gap:0}
+  .opt{background:none;border:none;padding:0 0 0 2px;font-size:10.3px;line-height:1.3}
+  .opt::before{content:"\25FB  "}
+  /* true/false takes one line instead of two */
+  .vf .opts{flex-direction:row;gap:18px}
+  .row{padding:0;border-top:none;grid-template-columns:1fr 18px;gap:4px}
+  .row span{font-size:10.3px;border-bottom:1px dotted var(--color-line)}
+  /* a select is unanswerable on paper: hide it and leave a box for the letter */
+  select{display:none}
+  .box{display:inline-block;width:16px;height:12px;border:1px solid var(--color-ink-mute);
+    border-radius:2px;vertical-align:-1px}
+  .key{display:block;columns:2;column-gap:8mm;margin:0 0 3px;padding-left:15px;
+    font-size:10px;list-style:upper-alpha}
+  .key li{margin:0 0 1px;break-inside:avoid}
+  .p-only{display:inline}
+  input[type=text]{border:none;border-bottom:1px solid var(--color-ink-mute);border-radius:0;
+    padding:0;background:none;min-width:5.5em;font-size:10.3px}
+  .fill-q{padding:1px 0;border-top:none;font-size:10.3px}
+  /* the writing lines print as full-width rules, not as rows of underscores */
+  .open .lines{display:block;height:14px;margin:0 0 3px;color:transparent;overflow:hidden;
+    border-bottom:1px solid var(--color-line)}
+  input::placeholder{color:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Qüestionari de repàs · El Dret invisible</h1>
+  <p>Preguntes sobre els apunts de la SA 1, de cinc classes: tria, vertader o fals, emparella,
+  ordena i completa. Es corregix sol i explica per què. Les tres últimes són per escriure i no es
+  corregixen soles. Es pot repetir: no puntua.</p>
+  <p><strong>Nom i grup:</strong> ______________________________</p>
+</header>
+
+<div class="bar">
+  <span class="count" id="prog">0 / 38</span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <span class="count" id="score">Encertades: 0</span>
+</div>
+
+<h2>1 · Què és el dret</h2>
+
+<div class="q" data-ok="1">
+  <p><span class="n">1.</span> Al grup de WhatsApp de la classe voten, 24 a favor i 2 en contra, que qui envie àudios llargs queda fora del grup. Eixa norma, és jurídica?</p>
+  <div class="opts">
+    <button class="opt">Sí: l'ha votada una majoria molt clara.</button>
+    <button class="opt">No: darrere no hi ha cap poder públic que la puga fer complir.</button>
+    <button class="opt">Sí: té una sanció, que és quedar fora del grup.</button>
+  </div>
+  <p class="fb">Votar una norma no la fa jurídica, i tindre càstig, tampoc. El que la fa jurídica és que <b>la dicte o la reconega el poder públic</b> i que l'Estat la puga fer complir.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="2">
+  <p><span class="n">2.</span> «Aitana té dret a un seient al bus.» De què estem parlant?</p>
+  <div class="opts">
+    <button class="opt">D'una norma social.</button>
+    <button class="opt">Del dret objectiu: el conjunt de normes.</button>
+    <button class="opt">D'un dret subjectiu: el que una norma li reconeix a una persona.</button>
+  </div>
+  <p class="fb">El <b>dret objectiu</b> són les normes; el <b>dret subjectiu</b>, el poder que una norma et reconeix. La tercera pregunta del curs, «quin dret protegix», va d'això.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">3.</span> Una norma que et fa sentir remordiment si no la complixes, però que no la posa ningú de fora, és una norma…</p>
+  <div class="opts">
+    <button class="opt">Moral.</button>
+    <button class="opt">Social.</button>
+    <button class="opt">Jurídica.</button>
+  </div>
+  <p class="fb">La <b>moral</b> la posa la pròpia consciència. La <b>social</b> la posa l'entorn i es paga amb rebuig. La <b>jurídica</b> la posa el poder públic. Una mateixa conducta pot ser moral i jurídica alhora.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">4.</span> Dos particulars discutixen per un contracte de lloguer. De quina branca del dret és este assumpte?</p>
+  <div class="opts">
+    <button class="opt">Dret administratiu, perquè és una qüestió d'habitatge.</button>
+    <button class="opt">Dret civil, que és dret privat.</button>
+    <button class="opt">Dret penal, si algú no paga.</button>
+  </div>
+  <p class="fb">El <b>dret civil</b> regula les relacions entre particulars en pla d'igualtat: la persona, la família, les herències i els contractes. Hi tornarem a la SA7.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<h2>2 · Les fonts i la jerarquia</h2>
+
+<div class="q" data-ok="2">
+  <p><span class="n">5.</span> Segons l'art. 1.1 del Codi Civil, quines són les fonts del dret espanyol?</p>
+  <div class="opts">
+    <button class="opt">La Constitució, les lleis i els reglaments.</button>
+    <button class="opt">La llei, la jurisprudència i els contractes.</button>
+    <button class="opt">La llei, el costum i els principis generals del dret.</button>
+  </div>
+  <p class="fb">Són tres: <b>la llei, el costum i els principis generals del dret</b>. La Constitució, les lleis i els reglaments són tots «llei» en sentit ampli: normes escrites del poder públic.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">6.</span> Una sentència del Tribunal Suprem, és font del dret?</p>
+  <div class="opts">
+    <button class="opt">Sí: el que diu un jutge és llei.</button>
+    <button class="opt">No: la jurisprudència complementa l'ordenament, però no el crea.</button>
+    <button class="opt">Sí, però només si la dicta un jutjat del poble.</button>
+  </div>
+  <p class="fb">Art. <b>1.6 CC</b>: la jurisprudència <b>complementa</b> l'ordenament amb la doctrina que, de manera <b>reiterada</b>, establix el <b>Tribunal Suprem</b>. Ni crea dret, ni una sentència sola és jurisprudència.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">7.</span> Passes la targeta al bus i queda fet un contracte de transport. Eixe contracte…</p>
+  <div class="opts">
+    <button class="opt">T'obliga, però no és font del dret.</button>
+    <button class="opt">És font del dret, perquè crea obligacions.</button>
+    <button class="opt">No t'obliga, perquè no l'has firmat.</button>
+  </div>
+  <p class="fb">Obligar i ser font del dret són dues coses distintes. L'art. 1.1 CC <b>no nomena els contractes</b>: obliguen perquè una llei els dona eixa força.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="2">
+  <p><span class="n">8.</span> El reglament de règim intern d'un centre diu una cosa que contradiu una llei. Què passa?</p>
+  <div class="opts">
+    <button class="opt">Val el reglament, perquè és la norma més pròxima.</button>
+    <button class="opt">Valen les dues, i tria el centre.</button>
+    <button class="opt">No val el reglament: és una norma de rang inferior.</button>
+  </div>
+  <p class="fb">Art. <b>1.2 CC</b>: «Carecerán de validez las disposiciones que contradigan otra de rango superior». La jerarquia normativa la garantix l'art. 9.3 CE.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">9.</span> Què distingix una llei orgànica d'una d'ordinària?</p>
+  <div class="opts">
+    <button class="opt">Que l'orgànica està un esglaó per damunt en la piràmide.</button>
+    <button class="opt">La matèria de què tracta i la majoria que necessita per a aprovar-se.</button>
+    <button class="opt">Que l'orgànica la dicta el Govern i l'ordinària, les Corts.</button>
+  </div>
+  <p class="fb">Art. <b>81 CE</b>: són orgàniques les de desenvolupament dels drets fonamentals, els Estatuts d'Autonomia i el règim electoral general, i exigixen <b>majoria absoluta del Congrés</b>. No és una jerarquia pura.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">10.</span> L'Estat i una comunitat autònoma discutixen qui pot regular una matèria. Com es resol?</p>
+  <div class="opts">
+    <button class="opt">Es mira de qui és la competència, amb l'art. 149 CE.</button>
+    <button class="opt">Mana sempre l'Estat, que està més amunt.</button>
+    <button class="opt">Mana sempre la comunitat, que està més a prop.</button>
+  </div>
+  <p class="fb">Entre l'Estat i una comunitat no decidix el rang, sinó la <b>competència</b>. L'art. <b>149.1 CE</b> diu què és exclusiu de l'Estat i el <b>149.3</b>, que la resta pot ser de les comunitats segons el seu Estatut.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<h2>3 · Per què obliga una llei</h2>
+
+<div class="q" data-ok="2">
+  <p><span class="n">11.</span> Una llei es publica al BOE el dia 1 i no diu res sobre quan entra en vigor. El dia 10, obliga?</p>
+  <div class="opts">
+    <button class="opt">Sí: des que es publica ja obliga.</button>
+    <button class="opt">No: fins que no la llija cadascú, no obliga.</button>
+    <button class="opt">No: hi entra als vint dies de la publicació completa.</button>
+  </div>
+  <p class="fb">Art. <b>2.1 CC</b>: les lleis entren en vigor als <b>vint dies</b> de la publicació completa al BOE, <b>si elles no disposen una altra cosa</b>. Moltes en fixen una altra data.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">12.</span> «Jo no sabia que existia eixa llei.» Servix d'excusa?</p>
+  <div class="opts">
+    <button class="opt">Sí, si de veres no l'has llegida mai.</button>
+    <button class="opt">No: la ignorància de les lleis no excusa de complir-les.</button>
+    <button class="opt">Sí, mentres no te l'hagen notificada.</button>
+  </div>
+  <p class="fb">Art. <b>6.1 CC</b>. El sistema no t'exigix conéixer la llei: et garantix que <b>la podies conéixer</b>, perquè està publicada (art. 9.3 CE). Per això una llei secreta seria inconstitucional.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="2">
+  <p><span class="n">13.</span> La llei B va derogar la llei A. Anys després es deroga la llei B. Torna a estar en vigor la A?</p>
+  <div class="opts">
+    <button class="opt">Sí: en desaparéixer la B, recupera vigència.</button>
+    <button class="opt">Sí, però només durant vint dies.</button>
+    <button class="opt">No: per la simple derogació d'una llei no recupera vigència la que ella havia derogat.</button>
+  </div>
+  <p class="fb">Art. <b>2.2 CC</b>. Les lleis només es deroguen per altres de posteriors, i la derogació no ressuscita el que ja estava derogat.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">14.</span> Un cas no està previst en cap norma, però n'hi ha una que regula un cas molt semblant, amb la mateixa raó de fons. Què es pot fer?</p>
+  <div class="opts">
+    <button class="opt">Aplicar eixa norma per analogia.</button>
+    <button class="opt">Res: si no està escrit, no hi ha resposta.</button>
+    <button class="opt">Inventar una norma nova per al cas.</button>
+  </div>
+  <p class="fb">Art. <b>4.1 CC</b>: l'aplicació analògica procedix quan la norma no preveu un supòsit específic però en regula un de semblant «entre los que se aprecie identidad de razón».</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">15.</span> Algú diu que un article «es pot entendre de dues maneres». Amb què es resol?</p>
+  <div class="opts">
+    <button class="opt">Amb el que va dir el professor.</button>
+    <button class="opt">Amb l'art. 3.1 CC: el sentit de les paraules, el context, els antecedents, la realitat social i, sobretot, la finalitat.</button>
+    <button class="opt">Amb el que pense la majoria de la classe.</button>
+  </div>
+  <p class="fb">Interpretar no és opinar. L'art. <b>3.1 CC</b> dona els criteris, i el que més pesa és <b>l'esperit i la finalitat</b> de la norma.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<h2>4 · El BOE</h2>
+
+<div class="q" data-ok="2">
+  <p><span class="n">16.</span> Què és el text consolidat d'una llei?</p>
+  <div class="opts">
+    <button class="opt">El text tal com es va publicar el primer dia.</button>
+    <button class="opt">Un resum oficial de la llei.</button>
+    <button class="opt">La llei amb tots els canvis ja integrats. És informatiu i no té valor jurídic.</button>
+  </div>
+  <p class="fb">El BOE ho avisa a cada fitxa: «es de carácter informativo y no tiene valor jurídico… para fines jurídicos, debe consultarse la publicación oficial». Per a estudiar, el consolidat; per a un assumpte de veritat, el diari oficial.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="0">
+  <p><span class="n">17.</span> Cada quant es publica el BOE?</p>
+  <div class="opts">
+    <button class="opt">Tots els dies de l'any, excepte els diumenges.</button>
+    <button class="opt">De dilluns a divendres, com les oficines.</button>
+    <button class="opt">Només quan hi ha una llei nova.</button>
+  </div>
+  <p class="fb">Ho diu l'art. 4.1 del <b>Reial decret 181/2008</b>, que ordena el diari oficial. Des de l'1 de gener de 2009, l'edició electrònica és la <b>oficial i autèntica</b>.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<div class="q" data-ok="1">
+  <p><span class="n">18.</span> Quina d'estes citacions val per a un treball de la matèria?</p>
+  <div class="opts">
+    <button class="opt">«Ho diu el Codi Civil.»</button>
+    <button class="opt">«Codi Civil, art. 1.1, BOE-A-1889-4763.»</button>
+    <button class="opt">«Ho he llegit en una pàgina d'apunts d'internet.»</button>
+  </div>
+  <p class="fb">Una citació completa porta <b>norma, article i referència oficial</b> que es puga comprovar. És el criteri 6.1, i puntua a la rúbrica R1.</p>
+  <p class="lines">Resposta: ______________________________________________________________</p>
+</div>
+
+<h2>5 · Vertader o fals</h2>
+<div class="q vf" data-ok="1">
+  <p><span class="n">19.</span> El BOE es publica tots els dies de l'any, inclosos els diumenges.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">Es publica tots els dies <b>excepte els diumenges</b> (art. 4.1 del RD 181/2008).</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="1">
+  <p><span class="n">20.</span> El text consolidat que projectem a classe és el text oficial de la llei.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">No ho és. El BOE avisa que és informatiu i que, per a fins jurídics, s'ha de consultar la publicació oficial.</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="1">
+  <p><span class="n">21.</span> Una llei aprovada però no publicada al BOE ja obliga tothom.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">No: la Constitució garantix la <b>publicitat de les normes</b> (art. 9.3 CE), i la llei entra en vigor després de publicar-se (art. 2.1 CC).</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="1">
+  <p><span class="n">22.</span> Els principis generals del dret s'apliquen encara que hi haja una llei que regule el cas.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">Art. <b>1.4 CC</b>: s'apliquen <b>en defecte</b> de llei o costum.</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="0">
+  <p><span class="n">23.</span> El reglament de règim intern d'un institut és una norma jurídica.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">Sí: el dicta el centre perquè una norma superior li dona eixa capacitat. És la de rang més baix, i obliga igual.</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<div class="q vf" data-ok="1">
+  <p><span class="n">24.</span> Una sola sentència del Tribunal Suprem ja és jurisprudència.</p>
+  <div class="opts">
+    <button class="opt">Vertader</button>
+    <button class="opt">Fals</button>
+  </div>
+  <p class="fb">Art. <b>1.6 CC</b>: ha de ser doctrina establida <b>de manera reiterada</b>.</p>
+  <p class="lines">V / F: ____________</p>
+</div>
+
+<h2>6 · Emparella l'article amb el que diu</h2>
+
+<div class="grp">
+  <p><span class="n">25.</span> Tria per a cada article el que diu. Sis encerts possibles.<span class="p-only"> Escriu al quadre la <strong>lletra</strong> de la frase que li correspon.</span></p>
+  <ol class="key">
+    <li>La ignorància de les lleis no excusa</li>
+    <li>Llei orgànica: per matèria i per majoria absoluta</li>
+    <li>Entra en vigor als vint dies de la publicació completa</li>
+    <li>Legalitat, jerarquia normativa i publicitat de les normes</li>
+    <li>Una llei només es deroga per una altra de posterior</li>
+    <li>L'analogia: el cas semblant amb la mateixa raó</li>
+  </ol>
+    <div class="row"><span><strong>Codi Civil, art. 2.1</strong></span><select data-ans="Entra en vigor als vint dies de la publicació completa"><option value=""></option><option>Entra en vigor als vint dies de la publicació completa</option><option>Una llei només es deroga per una altra de posterior</option><option>L'analogia: el cas semblant amb la mateixa raó</option><option>La ignorància de les lleis no excusa</option><option>Legalitat, jerarquia normativa i publicitat de les normes</option><option>Llei orgànica: per matèria i per majoria absoluta</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Codi Civil, art. 2.2</strong></span><select data-ans="Una llei només es deroga per una altra de posterior"><option value=""></option><option>Entra en vigor als vint dies de la publicació completa</option><option>Una llei només es deroga per una altra de posterior</option><option>L'analogia: el cas semblant amb la mateixa raó</option><option>La ignorància de les lleis no excusa</option><option>Legalitat, jerarquia normativa i publicitat de les normes</option><option>Llei orgànica: per matèria i per majoria absoluta</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Codi Civil, art. 4.1</strong></span><select data-ans="L'analogia: el cas semblant amb la mateixa raó"><option value=""></option><option>Entra en vigor als vint dies de la publicació completa</option><option>Una llei només es deroga per una altra de posterior</option><option>L'analogia: el cas semblant amb la mateixa raó</option><option>La ignorància de les lleis no excusa</option><option>Legalitat, jerarquia normativa i publicitat de les normes</option><option>Llei orgànica: per matèria i per majoria absoluta</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Codi Civil, art. 6.1</strong></span><select data-ans="La ignorància de les lleis no excusa"><option value=""></option><option>Entra en vigor als vint dies de la publicació completa</option><option>Una llei només es deroga per una altra de posterior</option><option>L'analogia: el cas semblant amb la mateixa raó</option><option>La ignorància de les lleis no excusa</option><option>Legalitat, jerarquia normativa i publicitat de les normes</option><option>Llei orgànica: per matèria i per majoria absoluta</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Constitució, art. 9.3</strong></span><select data-ans="Legalitat, jerarquia normativa i publicitat de les normes"><option value=""></option><option>Entra en vigor als vint dies de la publicació completa</option><option>Una llei només es deroga per una altra de posterior</option><option>L'analogia: el cas semblant amb la mateixa raó</option><option>La ignorància de les lleis no excusa</option><option>Legalitat, jerarquia normativa i publicitat de les normes</option><option>Llei orgànica: per matèria i per majoria absoluta</option></select><b class="box"></b></div>
+    <div class="row"><span><strong>Constitució, art. 81</strong></span><select data-ans="Llei orgànica: per matèria i per majoria absoluta"><option value=""></option><option>Entra en vigor als vint dies de la publicació completa</option><option>Una llei només es deroga per una altra de posterior</option><option>L'analogia: el cas semblant amb la mateixa raó</option><option>La ignorància de les lleis no excusa</option><option>Legalitat, jerarquia normativa i publicitat de les normes</option><option>Llei orgànica: per matèria i per majoria absoluta</option></select><b class="box"></b></div>
+  <button class="check">Comprova</button>
+  <p class="fb">Si te'n falla algun, busca'l a la taula «Els articles del bloc» dels apunts.</p>
+</div>
+
+<h2>7 · Ordena la piràmide</h2>
+
+<div class="grp">
+  <p><span class="n">31.</span> Posa <strong>1</strong> a la norma de més rang i <strong>4</strong> a la de menys.<span class="p-only"> Escriu el número al quadre.</span></p>
+    <div class="row"><span>Reglament de règim intern del centre</span><select data-ans="4"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option></select><b class="box"></b></div>
+    <div class="row"><span>Llei orgànica i llei ordinària</span><select data-ans="2"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option></select><b class="box"></b></div>
+    <div class="row"><span>Constitució</span><select data-ans="1"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option></select><b class="box"></b></div>
+    <div class="row"><span>Reglaments: reial decret, ordre, ordenança municipal</span><select data-ans="3"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option></select><b class="box"></b></div>
+  <button class="check">Comprova</button>
+  <p class="fb">La de baix que contradiu la de dalt no val (art. <b>1.2 CC</b>). Entre l'Estat i una comunitat autònoma, en canvi, no mana el rang, sinó la competència.</p>
+</div>
+
+<h2>8 · Completa</h2>
+
+<div class="grp">
+  <p><span class="n">35.</span> Una paraula o un número a cada buit.</p>
+    <div class="fill-q">Les lleis entren en vigor als <input type="text" data-ans="20|vint" placeholder="…"> dies de la publicació completa al BOE, si no diuen una altra cosa.</div>
+    <div class="fill-q">Les tres fonts del dret són la llei, el <input type="text" data-ans="costum|el costum" placeholder="…"> i els principis generals del dret.</div>
+    <div class="fill-q">L'article <input type="text" data-ans="1.2|art. 1.2|article 1.2" placeholder="…"> del Codi Civil diu que la norma de rang inferior que contradiu una de superior no val.</div>
+    <div class="fill-q">Per a aprovar una llei orgànica fa falta majoria <input type="text" data-ans="absoluta" placeholder="…"> del Congrés.</div>
+  <button class="check">Comprova</button>
+  <p class="fb">Els quatre estan als apunts: arts. 2.1, 1.1 i 1.2 del Codi Civil i art. 81 de la Constitució.</p>
+</div>
+
+<h2>9 · Per escriure</h2>
+
+<div class="grp open">
+  <p class="enun"><span class="n">39.</span> Un amic et diu: «Esta llei a mi no me l'apliquen, perquè jo no sabia que existia.» Contesta-li amb <strong>dos articles</strong>.</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <details><summary>Veure una resposta possible</summary><p>Art. <b>9.3 CE</b>: les normes es publiquen, i per això les <b>podies</b> conéixer. Art. <b>6.1 CC</b>: la ignorància de les lleis no excusa de complir-les. Si vols rematar-ho, art. <b>2.1 CC</b>: entra en vigor als vint dies de publicar-se.</p></details>
+</div>
+
+<div class="grp open">
+  <p class="enun"><span class="n">40.</span> Trobes una pàgina d'apunts que diu que l'article 1 del Codi Civil és de 1889. Com ho comproves al BOE, i què hi trobaràs?</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <details><summary>Veure una resposta possible</summary><p>S'obri el text consolidat del Codi Civil i es busca l'article 1. <b>Davall de l'article</b> posa «Se modifica por el Decreto 1836/1974», i des d'allí es pot obrir el <b>«Texto original»</b> de 1889. El Codi és de 1889; la redacció que llegim, de 1974.</p></details>
+</div>
+
+<div class="grp open">
+  <p class="enun"><span class="n">41.</span> Un company diu que «el que diu el jutge és llei». Respon-li amb un article, i digues les tres paraules que has de subratllar.</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <p class="lines">_______________________________________________________________________________</p>
+  <details><summary>Veure una resposta possible</summary><p>Art. <b>1.6 CC</b>. Les tres paraules: <b>complementa</b> (no crea), <b>reiterada</b> (una sentència sola no basta) i <b>Tribunal Suprem</b> (no qualsevol jutjat).</p></details>
+</div>
+
+<div class="res" id="res">
+  <h3 id="resTitle">Fet</h3>
+  <p id="resText"></p>
+</div>
+
+</div>
+
+<footer>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+  <span>SA 1 · El Dret invisible · repàs dels apunts. No puntua.</span>
+</footer>
+
+<script>
+// One click per question: mark the chosen option, reveal the feedback, update the counters.
+(function () {
+  var qs = [].slice.call(document.querySelectorAll('.q'));
+  var fields = [].slice.call(document.querySelectorAll('[data-ans]'));
+  var total = qs.length + fields.length;
+  var answered = 0, hits = 0;
+
+  function norm(v) {
+    return (v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+  }
+  function update() {
+    prog.textContent = answered + ' / ' + total;
+    fill.style.width = (answered / total * 100) + '%';
+    score.textContent = 'Encertades: ' + hits;
+    if (answered === total) {
+      document.getElementById('resTitle').textContent = hits + ' de ' + total;
+      document.getElementById('resText').textContent = hits === total
+        ? 'Totes. Els apunts els tens.'
+        : 'Torna a les que has fallat i busca l’article als apunts abans de repetir-les.';
+      res.classList.add('show');
+    }
+  }
+  var prog = document.getElementById('prog');
+  var fill = document.getElementById('fill');
+  var score = document.getElementById('score');
+  var res = document.getElementById('res');
+
+  qs.forEach(function (q) {
+    var ok = parseInt(q.dataset.ok, 10);
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    opts.forEach(function (opt, i) {
+      opt.addEventListener('click', function () {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        opts.forEach(function (o) { o.disabled = true; });
+        opts[ok].classList.add('ok');
+        if (i !== ok) opt.classList.add('no'); else hits++;
+        q.querySelector('.fb').classList.add('show');
+        answered++;
+        update();
+      });
+    });
+  });
+
+  // Matching, ordering and fill-in blocks: one «Comprova» button per block.
+  [].slice.call(document.querySelectorAll('.check')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var grp = btn.parentNode;
+      [].slice.call(grp.querySelectorAll('[data-ans]')).forEach(function (el) {
+        if (el.dataset.done || !norm(el.value)) return;
+        var ok = el.dataset.ans.split('|').some(function (a) { return norm(a) === norm(el.value); });
+        el.dataset.done = '1';
+        el.classList.add(ok ? 'ok' : 'no');
+        el.disabled = true;
+        answered++;
+        if (ok) hits++;
+      });
+      grp.querySelector('.fb').classList.add('show');
+      update();
+    });
+  });
+})();
+</script>
+</body>
+</html>

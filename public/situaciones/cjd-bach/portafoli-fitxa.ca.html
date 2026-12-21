@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafoli 1a avaluació · CJD 1r BAT</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.page{padding:8mm 12mm 6mm}
+h1{font-size:14pt;margin:0 0 1.5mm}
+.who{grid-template-columns:1.6fr 1fr 1fr;font-size:10pt;margin:0 0 1.5mm}
+.intro{font-size:9.4pt;margin:0 0 1.5mm;line-height:1.38}
+h2.ex{font-size:11.2pt;margin:2.4mm 0 1mm}
+table.k{width:100%;border-collapse:collapse;font-size:9.2pt;table-layout:fixed;margin:0 0 1.5mm}
+table.k th,table.k td{border:1.1px solid var(--cjd);padding:.8mm 2mm;text-align:left;vertical-align:middle}
+table.k th{background:var(--cjd);color:#fff;font-weight:600}
+table.k td.c{text-align:center;width:12%}
+table.k td.sa{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+table.k td{height:6.4mm}
+.fr{border:1.5px solid var(--cjd);border-radius:6px;padding:1.4mm 3.5mm;margin:0 0 2mm;font-size:9.4pt;line-height:1.5}
+.fr h3{font-family:var(--font-serif);font-size:10.5pt;color:var(--cjd);margin:0}
+.lines div{height:5.8mm}
+.model{border-left:4px solid var(--color-mustard);background:#f5e5bc;padding:2mm 4mm;font-size:9.2pt;line-height:1.5;margin:0 0 2mm}
+.model code{font-family:var(--font-mono,monospace);font-size:8.6pt}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Cultura Jurídica i Democràtica · 1r BAT · portafoli · 1a entrega</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>Portafoli jurídic · tancament de la 1a avaluació</h1><div class="who"><div><b>Nom:</b></div><div><b>Grup:</b></div><div><b>Data:</b></div></div><p class="intro">Hui tanquem l'avaluació amb el <b>portafoli</b>. Té tres coses: <b>que hi siga tot</b>, <b>que es veja com he canviat</b> i <b>que estiga ordenat i citat</b>. Al final de l'hora ho entregues en paper, amb este full a dalt.</p><h2 class="ex">1 · Què hi ha dins <span>marca i numera les pàgines</span></h2><table class="k"><tr><th>Producte</th><th class="c">Ho tinc</th><th class="c">Corregit</th><th class="c">Pàg.</th></tr><tr><td class="sa" colspan="4">La situació «El Dret invisible»</td></tr><tr><td>Resposta inicial de la sessió 1 (el full plegat)</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Mapa de les fonts del dret</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Qüestionari de repàs de la situació «El Dret invisible»</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Entrada del diari de sentències</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td class="sa" colspan="4">La situació «Fronteres de paper»</td></tr><tr><td>Resposta inicial de la sessió 1</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Producte de la situació «Fronteres de paper» (dossier o escrit)</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Qüestionari breu de la situació «Fronteres de paper»</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Entrada del diari de sentències</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td class="sa" colspan="4">La situació «Quan una empresa és una persona»</td></tr><tr><td>Resposta inicial de la sessió 1</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Dossier de formes jurídiques</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Activitat de les formes (la taula)</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Activitat de persones físiques i jurídiques</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Redacció: un consell per a un emprenedor</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Qüestionari i simulacre de la prova</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td>Entrada del diari de sentències</td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr><tr><td class="sa" colspan="4">Altres coses que vull posar</td></tr><tr><td></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"><span class="box" style="margin:0"></span></td><td class="c"></td></tr></table><h2 class="ex">2 · El que falta o està malament <span>ho arreglo hui</span></h2><div class="lines"><div></div><div></div><div></div><div></div></div><div class="foot"><span>Portafoli · 1a avaluació · 1/2</span><span>Gira el full →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">Cultura Jurídica i Democràtica · 1r BAT · portafoli · 1a entrega</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h2 class="ex" style="margin-top:0">3 · Com he canviat <span>compara amb la resposta inicial de la sessió 1</span></h2><div class="fr"><h3>La situació «El Dret invisible»</h3>Al principi pensava que <span class="l" style="min-width:110mm"></span><br>Ara sé que <span class="l" style="min-width:140mm"></span><br>Un error que he corregit: <span class="l" style="min-width:115mm"></span></div><div class="fr"><h3>La situació «Fronteres de paper»</h3>Al principi pensava que <span class="l" style="min-width:110mm"></span><br>Ara sé que <span class="l" style="min-width:140mm"></span><br>Un error que he corregit: <span class="l" style="min-width:115mm"></span></div><div class="fr"><h3>La situació «Quan una empresa és una persona»</h3>Al principi pensava que <span class="l" style="min-width:110mm"></span><br>Ara sé que <span class="l" style="min-width:140mm"></span><br>Un error que he corregit: <span class="l" style="min-width:115mm"></span></div><h2 class="ex">4 · Com es cita</h2><div class="model">Sempre igual: <b>norma, article i referència</b>. Una notícia: <b>mitjà, data i enllaç</b>.<br><code>Codi civil, art. 1.1, BOE-A-1889-4763</code> &nbsp;·&nbsp; <code>Constitució espanyola, art. 9.3</code><br><code>Diari (mitjà), 12-11-2026, enllaç</code></div><h2 class="ex">5 · Em pose nota <span>0 a 3 · la teua professora o professor la posa després</span></h2><table class="k"><tr><th style="width:22%">Criteri</th><th style="width:12%">La meua nota</th><th>Per què</th></tr><tr><td>Completesa</td><td></td><td></td></tr><tr><td>Evolució visible</td><td></td><td></td></tr><tr><td>Ordre i citació</td><td></td><td></td></tr></table><div class="foot"><span>Portafoli · 1a avaluació · 2/2</span><span></span></div></div>
+
+</body>
+</html>

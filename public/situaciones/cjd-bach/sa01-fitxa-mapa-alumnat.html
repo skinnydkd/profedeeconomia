@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA1 · Sesiones 7-8: El mapa, ficha para el alumnado</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);
+  font-size:12.5px;line-height:1.4}
+.intro{max-width:1080px;margin:26px auto 8px;padding:0 16px;color:var(--color-ink-mute)}
+.intro h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:24px;
+  color:var(--color-ink);margin:0 0 6px}
+.sheet{max-width:1080px;margin:18px auto;background:var(--color-paper);border:1px solid var(--color-line);
+  border-radius:6px;padding:22px 26px}
+.band{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--cjd);
+  padding-bottom:6px;margin:0 0 10px;flex-wrap:wrap}
+.band .tag{font-family:var(--font-serif);font-weight:600;font-size:21px;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.band .who{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink-mute);font-weight:600}
+.band .name{margin-left:auto;font-size:12px;color:var(--color-ink-mute)}
+h2{font-family:var(--font-serif);font-weight:600;font-size:14.5px;letter-spacing:-0.02em;
+  margin:0 0 6px;color:var(--color-ink)}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+/* Aitana's day, one line per moment */
+.day{margin:0;padding:0;list-style:none}
+.day li{display:grid;grid-template-columns:40px 1fr;gap:6px;padding:3px 0;border-bottom:1px solid var(--color-line-soft);font-size:11.8px}
+.day li b{font-family:var(--font-serif);font-weight:600;color:var(--cjd)}
+.day li.reg{background:var(--cjd-soft)}
+.note{font-size:11px;color:var(--color-ink-mute);margin:6px 0 0}
+/* the ten situations, same numbering as the norm bank so the key matches */
+.sit{margin:0;padding-left:20px;columns:2;column-gap:18px;font-size:11.4px}
+.sit li{margin:0 0 2px;break-inside:avoid}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--color-line);padding:4px 6px;vertical-align:top;text-align:left}
+th{font-family:var(--font-serif);font-weight:600;font-size:11.5px;letter-spacing:-0.01em;
+  color:var(--cjd-ink);background:var(--cjd-soft)}
+.ex td{font-size:11.2px;background:var(--color-paper)}
+.ex td.hand{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--font-sans);color:#26407a}
+.ex .why{display:block;margin-top:3px;color:var(--color-ink-soft)}
+.rules{margin:10px 0 0;padding-left:17px;font-size:11.6px}
+.rules li{margin:0 0 3px}
+.rules strong{color:var(--color-ink)}
+/* the blank map: rows must leave room for two handwritten lines */
+.map td{height:13.4mm}
+.map .c1{width:21%}.map .c2{width:47%}.map .c3{width:15%}.map .c4{width:17%}
+.map th small,.fr th small{font-family:var(--font-sans);font-weight:400;color:var(--color-ink-mute);font-size:10px}
+.fr{margin-top:8px}
+.fr td{height:8.2mm}
+.fr .c1{width:30%}.fr .c2{width:45%}.fr .c3{width:25%}
+.fr caption{caption-side:top;text-align:left;font-family:var(--font-serif);font-weight:600;font-size:13px;
+  color:var(--cjd-ink);padding:0 0 3px}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:11px}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+footer{max-width:1080px;margin:0 auto 40px;padding:10px 16px 0;font-size:12px;color:var(--color-ink-mute)}
+@page{size:A4 landscape;margin:11mm 12mm}
+@media print{
+  body{background:#fff}
+  .no-print,footer{display:none!important}
+  .sheet{margin:0;border:none;border-radius:0;padding:0;max-width:none;page-break-after:always;break-after:page}
+  .sheet:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="intro no-print">
+  <h1>El mapa · ficha para el alumnado</h1>
+  <p>A4 apaisado a doble cara, <strong>una por alumno</strong>. La primera cara es para consultar:
+  el día de Aitana y una fila hecha de ejemplo. La segunda es el mapa, que se entrega al final de la
+  sesión 8. Las normas salen del banco de normas (uno por pareja).</p>
+</div>
+
+<section class="sheet">
+  <div class="band">
+    <span class="tag">El mapa del derecho de un día cualquiera</span>
+    <span class="who">SA 1 · El Derecho invisible · sesiones 7-8 · para consultar</span>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>El día de Aitana</h2>
+      <ul class="day">
+        <li><b>7:10</b><span>Suena el despertador. Lo ha puesto ella; si se queda en la cama, perderá el bus.</span></li>
+        <li><b>7:40</b><span>En la mesa no hay móvil. La regla la puso su madre.</span></li>
+        <li class="reg"><b>7:55</b><span>Sube al bus y pasa la tarjeta. No firma nada, pero tiene derecho a un asiento y a llegar, y la empresa, a cobrarle.</span></li>
+        <li class="reg"><b>8:05</b><span>Compra un cruasán y un agua en la panadería: 2,40 €. El ticket dice «IVA incluido».</span></li>
+        <li class="reg"><b>8:15</b><span>Entra en el instituto. En la entrada están las normas del centro, que no ha votado nadie de la clase.</span></li>
+        <li class="reg"><b>8:15</b><span>Tiene clase de Cultura Jurídica porque alguien decidió qué materias se cursan en 1.º y cuántas horas.</span></li>
+        <li class="reg"><b>11:30</b><span>Hace una foto a un compañero dormido y la sube al grupo de la clase. Él no lo sabe.</span></li>
+        <li><b>14:30</b><span>En casa de la abuela saluda a todos y no se levanta de la mesa hasta que se levanta la abuela.</span></li>
+        <li><b>17:45</b><span>Un hombre se salta la cola del supermercado. Nadie le dice nada; todos lo miran mal.</span></li>
+        <li class="reg"><b>18:30</b><span>Devuelve a una amiga los 10 € que le dejó ayer. No firmaron nada.</span></li>
+        <li><b>20:00</b><span>El grupo de WhatsApp de la clase ha votado, 24 a 2, que quien envíe audios de más de un minuto, fuera.</span></li>
+        <li><b>21:15</b><span>Para cenar elige la pizza que ha sobrado, y no la tortilla.</span></li>
+      </ul>
+      <p class="note">En morado, los <strong>seis actos regulados</strong>: van al mapa. El resto son candidatos para
+      la franja de abajo.</p>
+
+      <h2 style="margin-top:12px">Y tres más: elígelos de esta lista</h2>
+      <ol class="sit">
+        <li>Comprar unas zapatillas por internet y devolverlas una semana después.</li>
+        <li>Trabajar en julio en una heladería, con dieciséis años.</li>
+        <li>Renovar el DNI.</li>
+        <li>Abrirte una cuenta en una red social.</li>
+        <li>Publicar en las redes lo que opinas de un partido político.</li>
+        <li>Pagar la tarifa del móvil cada mes.</li>
+        <li>Pedir cita en el centro de salud.</li>
+        <li>Pedir tabaco en el quiosco con diecisiete años, y que no te lo vendan.</li>
+        <li>Felicitar a una amiga por su cumpleaños.</li>
+        <li>Dar las gracias a quien te abre la puerta.</li>
+      </ol>
+      <p class="note">Ojo: no todas tienen norma jurídica. Si eliges una que no la tiene, va a la franja.</p>
+    </div>
+
+    <div>
+      <h2>Así queda una fila hecha</h2>
+      <table class="ex">
+        <tr><th>Acto del día</th><th>Norma que lo ampara, y por qué</th><th>Rango</th><th>Quién la dictó</th></tr>
+        <tr>
+          <td class="hand">Los padres de Aitana pagan cada mes el alquiler del piso donde viven</td>
+          <td class="hand">Ley 29/1994, de 24 de noviembre, de Arrendamientos Urbanos, art. 2.1 · BOE-A-1994-26003
+            <span class="why">Es arrendamiento de vivienda porque el piso es donde viven: su «necesidad permanente de vivienda». El contrato de alquiler los obliga, pero no es fuente del derecho.</span></td>
+          <td class="hand">Ley ordinaria del Estado</td>
+          <td class="hand">Cortes Generales</td>
+        </tr>
+      </table>
+
+      <table class="ex fr">
+        <caption>Y una de la franja</caption>
+        <tr><th>Acto</th><th>A qué obedece</th><th>Quién la pone</th></tr>
+        <tr>
+          <td class="hand">Aitana sube la compra a la vecina del tercero</td>
+          <td class="hand">A una norma moral: ayudar a quien lo necesita. Si no lo hace, ninguna autoridad puede obligarla.</td>
+          <td class="hand">Su conciencia</td>
+        </tr>
+      </table>
+
+      <h2 style="margin-top:12px">Las reglas</h2>
+      <ol class="rules">
+        <li><strong>Nombre completo</strong> de la norma, <strong>artículo</strong> y <strong>referencia</strong>, tal como vienen en el banco. No «la ley del IVA».</li>
+        <li><strong>Y por qué</strong>: una frase que una el artículo con el acto, como en el ejemplo. Sin eso no hay razonamiento.</li>
+        <li>El <strong>rango</strong> y <strong>quién la dictó</strong> no están en el banco: los sacas del nombre, con la pirámide de los apuntes.</li>
+        <li><strong>Ordena las filas por rango</strong>: la norma de más rango, arriba. Si dos se contradicen, gana la de arriba (art. 1.2 CC).</li>
+        <li>Dos trampas: <strong>un contrato obliga pero no es fuente del derecho</strong>, y <strong>votar una norma no la hace jurídica</strong>.</li>
+        <li>Si ninguna norma del banco encaja, quizá es que <strong>no hay norma jurídica</strong>: entonces va a la franja.</li>
+      </ol>
+    </div>
+  </div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="sheet">
+  <div class="band">
+    <span class="tag">Mi mapa</span>
+    <span class="who">los seis actos de Aitana + tres de la lista · ordenados por rango</span>
+    <span class="name">Nombre y grupo: ________________________________</span>
+  </div>
+
+  <table class="map">
+    <tr>
+      <th class="c1">Acto del día</th>
+      <th class="c2">Norma que lo ampara, y por qué <small>· nombre completo, artículo, referencia</small></th>
+      <th class="c3">Rango</th>
+      <th class="c4">Quién la dictó</th>
+    </tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <table class="fr">
+    <caption>Esto no lo regula ninguna norma jurídica</caption>
+    <tr><th class="c1">Acto</th><th class="c2">A qué obedece <small>· norma social, moral, regla de casa, decisión propia…</small></th><th class="c3">Quién la pone</th></tr>
+    <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+  </table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<footer>SA 1 · El Derecho invisible · sesiones 7-8 · el mapa. La fila de ejemplo usa una norma del banco que no toca ningún acto del mapa.</footer>
+
+</body>
+</html>

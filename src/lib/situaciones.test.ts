@@ -10,6 +10,8 @@ import {
   materialPdfHref,
   selectGuias,
   situacionSlug,
+  usoDeMaterial,
+  etiquetaSituacion,
 } from './situaciones';
 
 const sa = {
@@ -103,6 +105,15 @@ describe('published situaciones link only to content that exists', () => {
     }
   });
 
+  it('every guia_docente has its guide file (ES and CA) with that material id', () => {
+    for (const { asig, f, data } of sas.filter((s) => s.data.estado === 'publicado' && s.data.guia_docente)) {
+      const base = join(root, asig, 'situaciones', 'guias', `${data.guia_docente}-guia`);
+      const ext = data.lang === 'ca' ? '.ca.md' : '.md';
+      expect(existsSync(`${base}${ext}`), `${f}: guide ${data.guia_docente}`).toBe(true);
+      expect(matter(readFileSync(`${base}${ext}`, 'utf8')).data.material, f).toBe(data.guia_docente);
+    }
+  });
+
   it('every unidades_libro number has a book unit', () => {
     for (const { asig, f, data } of sas.filter((s) => s.data.estado === 'publicado')) {
       const libro = join(root, asig, 'libro');
@@ -111,5 +122,37 @@ describe('published situaciones link only to content that exists', () => {
         expect(units, `${f}: unit ${u}`).toContain(u);
       }
     }
+  });
+});
+
+describe('usoDeMaterial', () => {
+  const meta = {
+    'x/ficha.pdf': { pages: 3, ratio: 0.71 },
+    'x/ficha.ca.pdf': { pages: 2, ratio: 0.71 },
+    'x/deck.pdf': { pages: 9, ratio: 1.78 },
+  };
+  it('A4 PDF is for printing, sheets counted double-sided, per language', () => {
+    expect(usoDeMaterial('x', { id: 'ficha', html: true, pdf: true }, 'es', meta)).toEqual({ uso: 'imprimir', paginas: 3, hojas: 2, papel: 'a4' });
+    expect(usoDeMaterial('x', { id: 'ficha', html: true, pdf: true }, 'ca', meta)).toEqual({ uso: 'imprimir', paginas: 2, hojas: 1, papel: 'a4' });
+  });
+  it('labels A4 only when the PDF is A4 (portrait or landscape)', () => {
+    const m = { 'x/h.pdf': { pages: 2, ratio: 1.42 }, 'x/l.pdf': { pages: 1, ratio: 0.77 } };
+    expect(usoDeMaterial('x', { id: 'h', html: false, pdf: true }, 'es', m)).toMatchObject({ uso: 'imprimir', papel: 'a4-apaisado' });
+    expect(usoDeMaterial('x', { id: 'l', html: false, pdf: true }, 'es', m)).toMatchObject({ uso: 'imprimir', papel: null });
+  });
+  it('16:9 PDF is for projecting', () => {
+    expect(usoDeMaterial('x', { id: 'deck', html: true, pdf: true }, 'es', meta)).toEqual({ uso: 'proyectar', paginas: 9 });
+  });
+  it('HTML only is on screen; unknown PDF says nothing', () => {
+    expect(usoDeMaterial('x', { id: 'joc', html: true, pdf: false }, 'es', meta)).toEqual({ uso: 'pantalla' });
+    expect(usoDeMaterial('x', { id: 'nada', html: true, pdf: true }, 'es', meta)).toBeNull();
+  });
+});
+
+describe('etiquetaSituacion', () => {
+  it('lists units and counts materials', () => {
+    expect(etiquetaSituacion({ unidades_libro: [4, 3], materiales: [1, 2] }, 'es')).toBe('Unidades 3 y 4 · 2 materiales');
+    expect(etiquetaSituacion({ unidades_libro: [1, 2, 3], materiales: [1] }, 'ca')).toBe('Unitats 1, 2 i 3 · 1 material');
+    expect(etiquetaSituacion({ unidades_libro: [], materiales: [] }, 'es')).toBe('Material en preparación');
   });
 });

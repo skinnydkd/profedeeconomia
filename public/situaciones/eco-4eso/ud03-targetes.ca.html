@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dèbit o crèdit? · Economia i Emprenedoria 4t ESO</title>
+<style>@font-face{font-family:"Fraunces";font-style:normal;font-weight:300 700;font-display:swap;src:url("/fonts/fraunces-latin-normal.woff2") format("woff2")}@font-face{font-family:"Fraunces";font-style:italic;font-weight:300 700;font-display:swap;src:url("/fonts/fraunces-latin-italic.woff2") format("woff2")}</style>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ease-soft:cubic-bezier(.32,.72,.16,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--color-bg); color:var(--color-ink);
+  font-family:var(--font-sans); font-size:clamp(16px,1.55vw,26px); line-height:1.45;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+h1,h2,.marca{font-family:var(--font-serif); font-weight:500; letter-spacing:-.02em; margin:0}
+h1{font-size:2.5em; line-height:1.08}
+h2{font-size:1.75em; line-height:1.14; margin-bottom:.5em}
+
+/* ---------- xassís ---------- */
+header{
+  display:flex; align-items:baseline; gap:1em; padding:.9em 1.4em .5em;
+  border-bottom:1px solid var(--color-line); flex:none;
+}
+.kicker{font-size:.62em; letter-spacing:.09em; text-transform:uppercase; color:var(--color-mustard-deep)}
+.marca{margin-left:auto; font-size:.78em}
+.marca b{color:var(--color-terra); font-weight:600}
+.marca i{color:var(--color-mustard); font-style:normal; font-weight:600}
+main{flex:1; min-height:0; display:grid; place-items:center; padding:1.2em 1.4em}
+.pant{display:none; width:min(1180px,100%); max-height:100%; overflow:auto}
+.pant.on{display:block; animation:entra .28s var(--ease-soft)}
+@keyframes entra{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+footer{
+  flex:none; display:flex; align-items:center; gap:1em; padding:.5em 1.4em .9em;
+  border-top:1px solid var(--color-line); font-size:.72em; color:var(--color-ink-mute);
+}
+footer .cnt{margin-left:auto; font-variant-numeric:tabular-nums}
+button{font:inherit; font-family:var(--font-sans); cursor:pointer}
+.nav{
+  border:1px solid var(--color-line); background:var(--color-paper); color:var(--color-ink);
+  border-radius:6px; padding:.25em .8em; transition:background .15s var(--ease-soft);
+}
+.nav:hover{background:var(--color-bg-cream)}
+.nav:active{background:var(--color-mustard-soft)}
+:focus-visible{outline:3px solid var(--color-mustard-deep); outline-offset:2px}
+
+/* ---------- peces ---------- */
+.dalt{color:var(--color-mustard-deep); font-size:.7em; letter-spacing:.08em;
+      text-transform:uppercase; margin-bottom:.4em}
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:1.1em}
+.carta{background:var(--color-paper); border:1px solid var(--color-line); border-radius:6px; padding:1em 1.2em}
+.carta.deb{border-color:var(--color-mustard); background:#fffdf7}
+.carta.cre{border-color:var(--color-terra); background:#fffaf7}
+.etq{font-family:var(--font-serif); font-size:1.25em; font-weight:600; margin-bottom:.35em}
+.deb .etq{color:var(--color-mustard-deep)}
+.cre .etq{color:var(--color-terra-deep)}
+ul{margin:.3em 0 0; padding-left:1.1em}
+li{margin:.3em 0}
+p{margin:.5em 0}
+.gran{font-size:1.35em}
+.xicotet{font-size:.8em; color:var(--color-ink-soft)}
+b.deb{color:var(--color-mustard-deep)} b.cre{color:var(--color-terra-deep)}
+
+.situacio{
+  background:var(--color-paper); border:1px solid var(--color-line); border-left:6px solid var(--color-mustard);
+  border-radius:6px; padding:1em 1.3em; font-size:1.3em;
+}
+.opcions{display:flex; gap:.8em; margin:.9em 0}
+.opcio{
+  flex:1; text-align:center; padding:.5em; border:1px solid var(--color-line);
+  border-radius:6px; background:var(--color-paper); font-weight:600;
+}
+.opcio.d{color:var(--color-mustard-deep)} .opcio.c{color:var(--color-terra-deep)}
+.opcio.x{color:var(--color-ink-soft)}
+.revela{display:none}
+.revela.on{display:block; animation:entra .28s var(--ease-soft)}
+.resposta{
+  background:var(--color-mustard-soft); border:1px solid var(--color-mustard);
+  border-radius:6px; padding:.85em 1.2em;
+}
+.resposta.cre{background:var(--color-terra-soft); border-color:var(--color-terra)}
+.resposta.cap{background:var(--color-bg-cream); border-color:var(--color-line)}
+.resposta .q{font-family:var(--font-serif); font-size:1.2em; font-weight:600; display:block; margin-bottom:.1em}
+
+table{border-collapse:collapse; width:100%; background:var(--color-paper); font-size:.92em}
+th,td{border:1px solid var(--color-line); padding:.5em .7em; text-align:left; vertical-align:top}
+th{background:var(--color-bg-cream); font-weight:600; font-size:.82em;
+   letter-spacing:.05em; text-transform:uppercase; color:var(--color-mustard-deep)}
+td:first-child{font-weight:600}
+
+/* ---------- calculadora ---------- */
+.tria{display:flex; flex-wrap:wrap; align-items:center; gap:.5em; margin:.5em 0}
+.tria span{font-size:.85em; color:var(--color-ink-soft); min-width:7.5em}
+.tria button{
+  border:1px solid var(--color-line); background:var(--color-paper); border-radius:6px;
+  padding:.3em .9em; color:var(--color-ink); transition:all .15s var(--ease-soft);
+}
+.tria button[aria-pressed="true"]{background:var(--color-mustard-deep); border-color:var(--color-mustard-deep); color:#fff}
+.marcador{display:grid; grid-template-columns:repeat(3,1fr); gap:.9em; margin-top:1em}
+.xifra{background:var(--color-paper); border:1px solid var(--color-line); border-radius:6px; padding:.8em 1em}
+.xifra .n{font-family:var(--font-serif); font-size:2.1em; font-weight:600; line-height:1}
+.xifra.alerta{background:var(--color-terra-soft); border-color:var(--color-terra)}
+.xifra.alerta .n{color:var(--color-terra-deep)}
+.xifra .t{font-size:.72em; letter-spacing:.06em; text-transform:uppercase; color:var(--color-ink-mute)}
+
+.pistes{list-style:none; padding:0; margin:.8em 0 0}
+.pistes li{display:flex; gap:.7em; align-items:baseline; margin:.45em 0}
+.pistes .num{
+  font-family:var(--font-serif); font-weight:600; color:var(--color-terra);
+  min-width:1.2em; text-align:right;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+@media (max-width:760px){.duo,.marcador{grid-template-columns:1fr} body{overflow:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="kicker">Economia i Emprenedoria · 4t d'ESO · UD3</span>
+  <span class="marca"><b>p</b><i>.</i>profedeeconomia</span>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="pant on">
+  <p class="dalt">La pregunta del dia</p>
+  <h1>Dèbit o crèdit?</h1>
+  <p class="gran" style="margin-top:.8em">Dues targetes del mateix banc. Les dues són de plàstic,
+  les dues caben a la cartera i les dues paguen una compra de <b>60 €</b>.</p>
+  <p class="gran"><b>Què canvia, llavors?</b></p>
+  <p class="xicotet">Avança amb → o amb la barra espaiadora. Torna arrere amb ←.</p>
+</section>
+
+<!-- 2 -->
+<section class="pant">
+  <h2>La mateixa compra, 60 €</h2>
+  <div class="duo">
+    <div class="carta deb">
+      <div class="etq">Targeta de dèbit</div>
+      <p><b>Els diners ixen del teu compte ara mateix.</b></p>
+      <ul>
+        <li>Si tens 60 € o més, la compra passa.</li>
+        <li>Si en tens 45, <b>la targeta la rebutja</b>.</li>
+        <li>Al compte es veu el moviment el mateix dia.</li>
+        <li>No pots gastar el que no tens.</li>
+      </ul>
+    </div>
+    <div class="carta cre">
+      <div class="etq">Targeta de crèdit</div>
+      <p><b>Els 60 € els posa el banc. Tu els tornes després.</b></p>
+      <ul>
+        <li>La compra passa encara que el compte estiga a zero.</li>
+        <li>El banc t'ho cobra tot junt el dia 1 o el 5 del mes següent.</li>
+        <li>Fins a eixe dia, eixos diners <b>no són teus: són un préstec</b>.</li>
+        <li>Tens un límit mensual (300 €, 600 €, el que el banc et pose).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="xicotet">Hi ha una tercera: la <b>targeta de prepagament</b>. No està lligada al compte;
+  hi carregues diners abans i gastes només això. És la que es dona als menors de 18 anys.</p>
+</section>
+
+<!-- 3 -->
+<section class="pant">
+  <h2>La diferència, en una línia</h2>
+  <div class="duo">
+    <div class="carta deb">
+      <div class="etq">Dèbit</div>
+      <p class="gran">Pagues amb <b>els teus</b> diners.</p>
+      <p>Quan el compte es buida, s'acaba.</p>
+    </div>
+    <div class="carta cre">
+      <div class="etq">Crèdit</div>
+      <p class="gran">Pagues amb els diners <b>del banc</b>.</p>
+      <p>I el banc sempre cobra: si no ho tornes tot de colp, amb interessos.</p>
+    </div>
+  </div>
+  <p class="gran" style="margin-top:1em">Per això la de crèdit <b>no és «més diners»</b>:
+  són els mateixos diners, però més tard i, de vegades, més cars.</p>
+</section>
+
+<!-- RONDA 1 -->
+<section class="pant">
+  <p class="dalt">Ronda 1</p>
+  <h1>Dèbit, crèdit o cap de les dues?</h1>
+  <p class="gran" style="margin-top:.8em">Vuit situacions. Per a cadascuna, decidiu <b>en equip</b>
+  quina targeta usaríeu i, sobretot, <b>per què</b>.</p>
+  <p class="gran">La resposta curta no val: ha d'incloure la raó.</p>
+</section>
+<div id="situacions"></div>
+
+<!-- RONDA 2 -->
+<section class="pant">
+  <p class="dalt">Ronda 2</p>
+  <h1>Què costa ajornar-ho</h1>
+  <p class="gran" style="margin-top:.8em">La targeta de crèdit té un botó que l'anunci no destaca:
+  <b>pagar a terminis</b>. En compte de tornar-ho tot el mes que ve, ho tornes de poc en poc.</p>
+  <p class="gran">Sona bé. Mirem-ne els números.</p>
+</section>
+
+<section class="pant">
+  <h2>La calculadora de la lletra menuda</h2>
+  <div class="tria"><span>Compra</span>
+    <button data-p="300">300 €</button><button data-p="600">600 €</button>
+    <button data-p="1200">1.200 €</button></div>
+  <div class="tria"><span>Ho pague en</span>
+    <button data-n="3">3 mesos</button><button data-n="6">6 mesos</button>
+    <button data-n="12">12 mesos</button><button data-n="24">24 mesos</button></div>
+  <div class="tria"><span>Interés (TAE)</span>
+    <button data-t="0">0 % · al comptat</button><button data-t="12">12 %</button>
+    <button data-t="20">20 % · habitual</button><button data-t="26">26 % · revolving</button></div>
+
+  <div class="marcador">
+    <div class="xifra"><div class="t">Quota al mes</div><div class="n" id="quota">—</div></div>
+    <div class="xifra"><div class="t">Total que pagues</div><div class="n" id="total">—</div></div>
+    <div class="xifra alerta"><div class="t">De més que al comptat</div><div class="n" id="extra">—</div></div>
+  </div>
+  <p class="xicotet" id="llegenda">Tria una compra, un termini i un interés.</p>
+</section>
+
+<section class="pant">
+  <h2>El que acabem de vore</h2>
+  <ul class="pistes">
+    <li><span class="num">1</span><span>La quota al mes sempre pareix xicoteta. <b>Per això l'anunci la destaca.</b>
+      El número que importa és el de la dreta.</span></li>
+    <li><span class="num">2</span><span>Com més mesos, més barata és la quota i <b>més car ix tot</b>.
+      Passa perquè pagues interessos durant més temps.</span></li>
+    <li><span class="num">3</span><span>El <b>revolving</b> és la modalitat on la quota és fixa i xicoteta i el deute
+      no baixa quasi mai. Amb un 26 % una compra es pot acabar pagant dues vegades.</span></li>
+    <li><span class="num">4</span><span>Pagar <b>tot el saldo</b> cada mes amb la targeta de crèdit no costa res.
+      Els interessos només apareixen quan ajornes.</span></li>
+  </ul>
+</section>
+
+<!-- RONDA 3 -->
+<section class="pant">
+  <p class="dalt">Ronda 3</p>
+  <h1>Verdader o fals</h1>
+  <p class="gran" style="margin-top:.8em">Quatre frases que se senten sovint. Mà amunt els que
+  diguen verdader, mà avall els que diguen fals. Després, la raó.</p>
+</section>
+<div id="mites"></div>
+
+<!-- RESUM -->
+<section class="pant">
+  <h2>Les tres targetes, de costat</h2>
+  <table>
+    <tr><th></th><th>Dèbit</th><th>Crèdit</th><th>Prepagament</th></tr>
+    <tr><td>D'on ixen els diners</td><td>Del teu compte, a l'instant</td><td>Els avança el banc</td><td>Del saldo que hi has carregat abans</td></tr>
+    <tr><td>Pots gastar més del que tens?</td><td>No</td><td>Sí, fins al límit</td><td>No</td></tr>
+    <tr><td>Quan es paga</td><td>Hui</td><td>El mes que ve, tot junt o a terminis</td><td>Ja està pagat</td></tr>
+    <tr><td>Pot costar interessos</td><td>Mai</td><td>Sí, si ajornes</td><td>Mai</td></tr>
+    <tr><td>Edat</td><td>Des dels 14 amb permís</td><td>18 anys i ingressos</td><td>Des dels 14</td></tr>
+    <tr><td>Per a què va bé</td><td>El dia a dia</td><td>Garanties (hotel, cotxe), compres per internet i imprevistos que pots tornar sencers</td><td>Controlar el que es gasta i comprar en webs poc fiables</td></tr>
+  </table>
+</section>
+
+<!-- TANCAMENT -->
+<section class="pant">
+  <p class="dalt">Per a la llibreta</p>
+  <h1>Tres coses que no s'obliden</h1>
+  <ul class="pistes" style="font-size:1.2em; margin-top:.9em">
+    <li><span class="num">1</span><span>El <b>dèbit</b> gasta els teus diners; el <b>crèdit</b> gasta els del banc
+      i te'ls reclama.</span></li>
+    <li><span class="num">2</span><span>La targeta de crèdit no és cara: <b>el que és car és ajornar</b>.
+      Si pagues tot el saldo cada mes, no pagues res de més.</span></li>
+    <li><span class="num">3</span><span>Si necessites ajornar una compra per a poder fer-la, la pregunta important
+      és <b>si te la pots permetre</b>, més que quina targeta uses.</span></li>
+  </ul>
+  <p class="gran" style="margin-top:1.2em">A la llibreta: explica amb les teues paraules la diferència
+  entre dèbit i crèdit, i posa un exemple on tu triaries cadascuna.</p>
+</section>
+
+</main>
+
+<footer>
+  <button class="nav" id="ant">← Arrere</button>
+  <button class="nav" id="seg">Avant →</button>
+  <span>Dèbit o crèdit? · UD3 Planificació financera</span>
+  <span class="cnt"><span id="i">1</span> / <span id="n">1</span></span>
+</footer>
+
+<script>
+// ---- Ronda 1: situacions. r = resposta (d, c, x), per = la raó.
+const SITUACIONS = [
+  {s:'Pagues el bitllet del bus: 1,20 €.', r:'d',
+   q:'Dèbit', per:'Una cosa que gastes hui i val poc no es finança mai. Pagar un bitllet amb diners prestats és absurd.'},
+  {s:'Tens 16 anys i vols pagar la compra del súper.', r:'d',
+   q:'Dèbit (o prepagament)', per:'Una targeta de crèdit és un préstec, i un préstec no es dona a un menor d\'edat. Fins als 18 i amb ingressos propis, no n\'hi ha.'},
+  {s:'Reserves un hotel i et demanen una targeta «de garantia».', r:'c',
+   q:'Crèdit', per:'L\'hotel no et cobra: reté un import per si de cas. Amb crèdit és una retenció sobre el límit; amb dèbit et bloquegen diners de veritat del teu compte durant dies.'},
+  {s:'Compres en una web que no coneixes de res.', r:'c',
+   q:'Crèdit', per:'Si és una estafa, els diners encara no han eixit del teu compte i el banc pot anul·lar el càrrec. Amb dèbit ja els has perdut i els has de reclamar.'},
+  {s:'La compra del mes: 85 €. Al compte en tens 300.', r:'d',
+   q:'Dèbit', per:'Tens els diners i la despesa és prevista. El crèdit ací només afegiria un deute que has de recordar el mes que ve.'},
+  {s:'Se\'t trenca la nevera: 420 €. Al compte en tens 150 i cap estalvi.', r:'c',
+   q:'Crèdit, i amb un problema de fons', per:'La nevera no pot esperar, i el crèdit et dona un mes de marge. Però el problema real no és la targeta: és no tindre un fons d\'emergència. Eixos 420 € els hauràs de traure d\'algun lloc igualment.'},
+  {s:'Un videojoc de 70 €. Al compte en tens 12 i cobres la paga d\'ací a dues setmanes.', r:'x',
+   q:'Cap de les dues: espera dues setmanes', per:'El crèdit no et fa més ric, només mou la data. Si el joc encara el vols d\'ací a quinze dies, el compraràs amb diners teus; si ja no el vols, t\'has estalviat 70 €.'},
+  {s:'Llogues un cotxe i et demanen una fiança de 600 €.', r:'c',
+   q:'Crèdit', per:'És el mateix cas de l\'hotel, però amb més diners: 600 € bloquejats del compte durant una setmana et poden deixar sense pagar el lloguer.'},
+];
+
+// ---- Ronda 3: mites.
+const MITES = [
+  {s:'«Amb la targeta de crèdit, eixos diners són meus.»', v:false,
+   per:'Són un préstec del banc. Mentre no els tornes, deus eixos diners.'},
+  {s:'«Pagar amb targeta de crèdit sempre costa interessos.»', v:false,
+   per:'Si el dia que toca pagues tot el saldo de colp, no pagues ni un cèntim de més. Els interessos apareixen quan ajornes.'},
+  {s:'«Amb la targeta de dèbit no em puc quedar en números roigs.»', v:true,
+   per:'En general sí: si no hi ha saldo, la compra es rebutja. Compte amb els descoberts que alguns bancs permeten, que es cobren a part.'},
+  {s:'«Si la quota al mes és xicoteta, la compra ix barata.»', v:false,
+   per:'És al revés. Com més menuda és la quota, més mesos pagues interessos i més car ix el total.'},
+];
+
+const main = document.querySelector('main');
+
+function monta(cont, html) {
+  const sec = document.createElement('section');
+  sec.className = 'pant';
+  sec.innerHTML = html;
+  cont.replaceWith(sec, cont);
+}
+
+// situacions
+{
+  const anc = document.getElementById('situacions');
+  SITUACIONS.forEach((x, k) => {
+    const cls = x.r === 'c' ? 'cre' : (x.r === 'x' ? 'cap' : '');
+    monta(anc, `
+      <p class="dalt">Situació ${k + 1} de ${SITUACIONS.length}</p>
+      <div class="situacio">${x.s}</div>
+      <div class="opcions">
+        <div class="opcio d">Dèbit</div><div class="opcio c">Crèdit</div>
+        <div class="opcio x">Cap de les dues</div>
+      </div>
+      <div class="revela"><div class="resposta ${cls}">
+        <span class="q">${x.q}</span>${x.per}</div></div>`);
+  });
+  anc.remove();
+}
+
+// mites
+{
+  const anc = document.getElementById('mites');
+  MITES.forEach((x, k) => {
+    monta(anc, `
+      <p class="dalt">Frase ${k + 1} de ${MITES.length}</p>
+      <div class="situacio">${x.s}</div>
+      <div class="revela"><div class="resposta ${x.v ? '' : 'cre'}">
+        <span class="q">${x.v ? 'Verdader' : 'Fals'}</span>${x.per}</div></div>`);
+  });
+  anc.remove();
+}
+
+// ---- calculadora: quota francesa amb el tipus mensual equivalent a la TAE
+let P = 0, N = 0, TAE = null;
+
+function quotaMensual(p, n, tae) {
+  if (tae === 0) return p / n;
+  const i = Math.pow(1 + tae / 100, 1 / 12) - 1;      // mensual equivalent a la TAE
+  return p * i / (1 - Math.pow(1 + i, -n));
+}
+const eur = x => x.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
+
+function pinta() {
+  const q = document.getElementById('quota'), t = document.getElementById('total'),
+        e = document.getElementById('extra'), l = document.getElementById('llegenda');
+  if (!P || !N || TAE === null) { q.textContent = t.textContent = e.textContent = '—'; return; }
+  const c = quotaMensual(P, N, TAE), tot = c * N;
+  q.textContent = eur(c); t.textContent = eur(tot); e.textContent = eur(tot - P);
+  l.textContent = TAE === 0
+    ? 'Al comptat no hi ha interessos: pagues exactament el que val.'
+    : `${eur(c)} al mes durant ${N} mesos. Eixos ${eur(tot - P)} de més són el preu d'haver-ho tingut abans de poder pagar-ho.`;
+}
+
+document.querySelectorAll('.tria button').forEach(b => {
+  b.addEventListener('click', () => {
+    const grup = b.parentElement;
+    grup.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b));
+    if (b.dataset.p) P = +b.dataset.p;
+    if (b.dataset.n) N = +b.dataset.n;
+    if (b.dataset.t) TAE = +b.dataset.t;
+    pinta();
+  });
+});
+
+// ---- navegació
+const pants = [...document.querySelectorAll('.pant')];
+let i = 0;
+document.getElementById('n').textContent = pants.length;
+
+function mostra() {
+  pants.forEach((p, k) => p.classList.toggle('on', k === i));
+  document.getElementById('i').textContent = i + 1;
+  pants[i].scrollTop = 0;
+}
+function seguent() {
+  const r = pants[i].querySelector('.revela');
+  if (r && !r.classList.contains('on')) { r.classList.add('on'); return; }
+  if (i < pants.length - 1) { i++; mostra(); }
+}
+function anterior() {
+  if (i > 0) { i--; mostra(); pants[i].querySelectorAll('.revela').forEach(r => r.classList.add('on')); }
+}
+document.getElementById('seg').addEventListener('click', seguent);
+document.getElementById('ant').addEventListener('click', anterior);
+addEventListener('keydown', ev => {
+  if (ev.target.closest('.tria')) return;                 // no robar l'espai als botons
+  if (ev.key === 'ArrowRight' || ev.key === ' ' || ev.key === 'PageDown') { ev.preventDefault(); seguent(); }
+  if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); anterior(); }
+});
+mostra();
+</script>
+</body>
+</html>

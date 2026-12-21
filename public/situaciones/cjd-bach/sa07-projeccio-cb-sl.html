@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuándo una empresa es una persona · CB y SL, y preparación del debate — para proyectar</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-bg-soft:#f8e8d0; --color-bg-cream:#f5edd9;
+  --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-line-soft:#efe2cb;
+  --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20; --color-mustard-soft:#f5e5bc;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0; --cjd-ink:#4a3b8f;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One slide = one 16:9 page. Sizes in mm/pt so screen and PDF match. */
+.slide{width:297mm;height:167mm;margin:18px auto;background:var(--color-paper);
+  border:1px solid var(--color-line);border-radius:6px;padding:11mm 15mm 9mm;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.eyebrow{font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);
+  font-weight:600;margin:0 0 2mm}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:25pt;
+  line-height:1.1;margin:0 0 5mm;color:var(--color-ink)}
+.prose{columns:2;column-gap:12mm;flex:1}
+.prose p{margin:0 0 3.5mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose ul{margin:0 0 3.5mm;padding-left:6mm;font-size:14.5pt;line-height:1.4;break-inside:avoid}
+.prose li{margin:0 0 1.5mm}
+.punch{font-family:var(--font-serif);font-weight:600;font-size:19pt;color:var(--color-terra-deep);
+  letter-spacing:-0.02em;margin:3mm 0 0;text-align:right}
+.big{font-size:17pt;line-height:1.45;max-width:240mm;margin:0 0 4mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font-size:16pt;line-height:1.4;margin:0 0 3.5mm;padding-left:12mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:8mm;height:8mm;
+  border-radius:50%;background:var(--cjd-soft);color:var(--cjd-ink);font-weight:600;
+  font-size:12pt;display:flex;align-items:center;justify-content:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 5mm}
+.cols div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;text-align:center;
+  font-weight:600;font-size:14pt;color:var(--cjd-ink);background:var(--cjd-soft)}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm 12mm;margin:0;padding:0;list-style:none}
+.moments li{font-size:14.5pt;border-bottom:1px solid var(--color-line-soft);padding:1.6mm 0}
+.moments b{color:var(--cjd);font-family:var(--font-serif);font-weight:600;margin-right:3mm}
+.note{margin-top:auto;font-size:12.5pt;color:var(--color-ink-mute)}
+.note strong{color:var(--color-ink)}
+.intro2{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;flex:1}
+.intro2 h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;letter-spacing:-0.02em;
+  margin:0 0 2mm;color:var(--cjd-ink)}
+.intro2 p{font-size:13.5pt;line-height:1.4;margin:0 0 5mm}
+.intro2 ol{font-size:13.5pt;line-height:1.5;margin:0 0 5mm;padding-left:7mm}
+.flag{border:2px solid var(--color-terra);background:var(--color-terra-soft);border-radius:6px;padding:3mm 5mm;
+  font-size:13.5pt;line-height:1.4;color:var(--color-ink)}
+.flag strong{color:var(--color-terra-deep)}
+.q5{margin-top:auto;margin-bottom:4mm;border-left:3px solid var(--color-mustard);background:var(--color-bg-cream);
+  padding:3mm 5mm;border-radius:0 6px 6px 0;font-size:14pt;line-height:1.4;max-width:240mm}
+.ap{margin:0;padding-left:7mm;font-size:14.5pt;line-height:1.4}
+.ap li{margin:0 0 3mm}
+.ap li::marker{color:var(--cjd);font-weight:600}
+.brand{position:absolute;right:15mm;bottom:5mm;font-family:var(--font-serif);font-weight:500;
+  font-size:10pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+@page{size:297mm 167mm;margin:0}
+@media print{
+  body{background:#fff}
+  .slide{margin:0;border:none;border-radius:0;page-break-after:always;break-after:page}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+.q{font-family:var(--font-serif);font-weight:500;font-size:32pt;line-height:1.2;letter-spacing:-0.02em;
+  margin:2mm 0 5mm;color:var(--cjd-ink);max-width:255mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+.side{border:2.5px solid var(--cjd);border-radius:6px;padding:3.5mm 5mm;background:var(--color-paper);
+  display:flex;flex-direction:column}
+.side.b{border-color:var(--color-terra)}
+.side h2{font-family:var(--font-serif);font-weight:600;font-size:17pt;margin:0 0 2mm;letter-spacing:-0.02em;color:var(--cjd-ink)}
+.side.b h2{color:var(--color-terra-deep)}
+.side p{font-size:13.5pt;line-height:1.38;margin:0 0 2mm}
+.side .slogan{font-family:var(--font-serif);font-size:27pt;line-height:1.25;margin:2mm 0 3mm}
+.tag{display:inline-block;font-family:var(--font-serif);font-weight:600;font-size:20pt;color:#fff;
+  background:var(--cjd);border-radius:6px;padding:0 3.5mm;margin-right:3mm;vertical-align:middle}
+.tag.b{background:var(--color-terra)}
+.cite{border-left:3px solid var(--cjd);background:var(--cjd-soft);padding:1.6mm 3.5mm;margin:0 0 2mm;
+  font-family:var(--font-serif);font-size:12.5pt;line-height:1.32;border-radius:0 4px 4px 0}
+.side.b .cite{border-left-color:var(--color-terra);background:var(--color-terra-soft)}
+.cite small{display:block;font-family:var(--font-sans);font-size:9.5pt;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--color-ink-mute);margin-bottom:.5mm}
+.rd .side p{font-size:13.5pt;line-height:1.33;margin:0 0 1.6mm}
+.rd .cite{font-size:12.3pt;padding:1.2mm 3mm;margin:0 0 1.5mm}
+.rd .side h2{font-size:15pt;margin:0 0 1.2mm}
+.reply{margin-top:auto;border-top:1.5px dashed var(--color-line);padding-top:2mm;font-size:12.5pt;line-height:1.35}
+.reply b{color:var(--color-mustard-deep)}
+.frame{border:2px solid var(--cjd);border-radius:6px;padding:4mm 6mm;margin:0 0 4mm;font-size:17pt;line-height:1.55;background:var(--color-paper)}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:15pt;margin:0 0 1mm;color:var(--cjd-ink)}
+.frame u{text-decoration:none;border-bottom:2px solid var(--color-mustard);padding:0 9mm}
+table.t{width:100%;border-collapse:collapse;font-size:14.5pt;line-height:1.35}
+table.t td{border-bottom:1px solid var(--color-line);padding:2.3mm 3mm;vertical-align:top}
+table.t td:first-child{font-family:var(--font-serif);font-weight:600;color:var(--cjd-ink);width:24%}
+table.t td:last-child{text-align:right;font-weight:600;color:var(--color-terra-deep);width:14%}
+table.r{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+table.r th,table.r td{border:1.5px solid var(--cjd);padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+table.r th{background:var(--cjd);color:#fff;font-weight:600}
+table.r td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 4mm}
+.roles div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 4mm;background:var(--cjd-soft);font-size:13.5pt;line-height:1.35}
+.roles b{display:block;font-family:var(--font-serif);font-size:17pt;color:var(--cjd-ink);margin-bottom:1mm}
+.guide{margin:0;padding-left:7mm;font-size:11.5pt;line-height:1.38}
+.guide li{margin:0 0 1.4mm}
+.guide li::marker{color:var(--cjd);font-weight:600}
+.live{font-size:18pt;line-height:1.6;margin:2mm 0 0;padding:0;list-style:none}
+.live li{border-bottom:1px solid var(--color-line);padding:1.5mm 0;display:flex;justify-content:space-between}
+.live li span:last-child{font-weight:600;color:var(--color-terra-deep)}
+
+.copy{border:2px solid var(--color-mustard);background:var(--color-mustard-soft);border-radius:6px;padding:2.5mm 5mm;font-size:15pt;line-height:1.4;margin-top:auto}
+.copy b.k{color:var(--color-mustard-deep);text-transform:uppercase;font-size:10.5pt;letter-spacing:.05em;display:block}
+table.g{width:100%;border-collapse:collapse;font-size:13pt;line-height:1.3;table-layout:fixed}
+table.g th,table.g td{border:2px solid var(--cjd);padding:2mm 3mm;text-align:left;vertical-align:top}
+table.g th{background:var(--cjd);color:#fff;font-weight:600}
+table.g th.b{background:var(--color-terra)}
+table.g td:first-child{font-weight:600;background:var(--cjd-soft);color:var(--cjd-ink);width:20%}
+table.g td.no{color:var(--color-terra-deep);font-weight:600}
+.vf{list-style:none;margin:0;padding:0}
+.vf li{font-size:16pt;line-height:1.35;border-bottom:1px solid var(--color-line);padding:2mm 0;display:flex;gap:4mm}
+.vf li b{min-width:12mm;font-family:var(--font-serif);color:var(--color-terra-deep)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.pc div{border-radius:6px;padding:2.5mm 4mm;font-size:13.5pt;line-height:1.4}
+.pc .pro{background:var(--cjd-soft);border:2px solid var(--cjd)}
+.pc .con{background:var(--color-terra-soft);border:2px solid var(--color-terra)}
+.pc b{display:block;font-family:var(--font-serif);font-size:14pt;margin-bottom:1mm}
+.pc ul{margin:0;padding-left:5mm}
+.calc{font-family:var(--font-mono,monospace);font-size:15pt;line-height:1.6;background:var(--color-bg-cream);border:1px solid var(--color-line);border-radius:6px;padding:3mm 5mm}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;margin:0;padding:0;list-style:none}
+.ideas li{border:1.5px solid var(--color-line);border-left:4px solid var(--cjd);border-radius:0 6px 6px 0;padding:2mm 4mm;font-size:14pt;line-height:1.3;background:var(--color-paper);display:flex;justify-content:space-between;gap:4mm}
+.ideas li span{color:var(--color-terra-deep);font-weight:600;white-space:nowrap}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:3mm}
+.pair div{border:2px solid var(--cjd);border-radius:6px;padding:3mm 5mm;background:var(--cjd-soft);font-size:15pt;line-height:1.4}
+.pair div b{display:block;font-family:var(--font-serif);font-size:19pt;color:var(--cjd-ink);margin-bottom:1mm}
+.pair div.b{border-color:var(--color-terra);background:var(--color-terra-soft)}.pair div.b b{color:var(--color-terra-deep)}
+.pair ul{margin:1mm 0 0;padding-left:5mm}.pair li{margin:0 0 1mm}
+.myth{list-style:none;margin:0;padding:0}
+.myth li{border-bottom:1px solid var(--color-line);padding:2mm 0;font-size:14.5pt;line-height:1.35}
+.myth li b{color:var(--color-terra-deep)}
+.big2{font-size:21pt;line-height:1.45;margin:0 0 3mm}
+table.g.sm{font-size:15pt}
+table.g.sm td{padding:2mm 3mm}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="eyebrow">Solo para el profesor · no proyectar</p>
+  <h1>Sesión de preparación · explicar CB y SL y preparar el debate (55 min) · 16 alumnos</h1>
+  <ol class="guide">
+    <li><strong>Sorteo (5').</strong> Abre <code>debat-eina.html</code>, escribe los 16 nombres y sortea. Salen <strong>8 parejas</strong> (4 CB y 4 SL), una por cada postura de cada ronda. Proyéctalo: cada uno anota en la ficha individual la postura, la ronda y el papel. Si son 15 o 17, la herramienta hace un equipo de 1 o de 3.</li>
+    <li><strong>Explicación (13').</strong> Diapositivas 3-11. Reparte la <strong>ficha de características</strong> (una por pareja, a doble cara).</li>
+    <li><strong>Verdadero o falso (4').</strong> Diapositivas 12-13, en el cuaderno.</li>
+    <li><strong>Preparación individual (10').</strong> Diapositivas 14-20. Cada uno escribe <strong>su papel</strong> en la ficha, con sus palabras.</li>
+    <li><strong>Entrenamiento (8').</strong> Cada pareja dice sus papeles en voz alta.</li>
+    <li><strong>Prueba de paso (10').</strong> Pasas por las 8 parejas; cada persona te dice su papel en 30 segundos y <strong>firmas la ficha</strong>. Quien espera escribe su <strong>pregunta para el otro bando</strong> (diapositiva 21). Quien no consigue la firma repasa el papel y vuelve después.</li>
+    <li><strong>Margen (5').</strong> Recoge las preguntas o deja que las guarden.</li>
+  </ol>
+  <p class="note"><strong>Para que nadie pueda esconderse:</strong> el papel es individual y público (sale en el sorteo), la firma es personal y mañana cada uno <strong>habla una vez y hace de juez el resto del tiempo</strong>.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · mañana, el debate</p>
+  <h1>Hoy preparamos el debate de mañana</h1>
+  <ul class="steps">
+    <li><strong>Entendemos las dos formas</strong>: qué es una CB y qué es una SL, con números.</li>
+    <li><strong>Nos toca una postura y un papel</strong>, por sorteo. Defender lo que no compartes también puntúa.</li>
+    <li><strong>Escribimos nuestro texto con nuestras palabras</strong> y se lo decimos al profesor: 30 segundos, y firma.</li>
+    <li><strong>Escribimos una pregunta</strong> para el otro bando. Mañana se sortean y las hace quien las ha escrito.</li>
+  </ul>
+  <p class="punch">Mañana todos hablan una vez, y todos son jueces en cada ronda.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · el caso</p>
+  <h1>Ressò: el negocio de Nil y Rita</h1>
+  <p class="big2">Nil y Rita quieren montar <strong>Ressò</strong>: equipo de sonido y música para fiestas, bodas y comisiones de Vilamar.</p>
+  <ul class="steps">
+    <li>Nil pone <strong>2.000 €</strong> y Rita, <strong>1.000 €</strong>. El banco prestaría <strong>3.000 €</strong>.</li>
+    <li>Rita tiene un coche pagado y un sueldo de media jornada. Nil, solo ahorros.</li>
+    <li>Tienen que elegir: <strong>autónomos en una comunidad de bienes (CB)</strong>, o una <strong>sociedad limitada (SL)</strong>.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · las dos formas</p>
+  <h1>La diferencia de fondo</h1>
+  <div class="pair">
+    <div><b>A · CB</b>Dos personas <strong>hacen el negocio juntas</strong>. Legalmente no hay una empresa aparte: <strong>están Nil y Rita</strong>, unidos por un contrato.
+      <ul><li>Las deudas son <strong>suyas</strong>.</li><li>Empieza en días, sin notario.</li></ul></div>
+    <div class="b"><b>B · SL</b>Nil y Rita crean una <strong>persona jurídica</strong>: una empresa que tiene nombre, NIF y dinero propios. <strong>El negocio es de la SL</strong>; ellos son socios.
+      <ul><li>Las deudas son <strong>de la SL</strong>.</li><li>Hace falta notario y Registro.</li></ul></div>
+  </div>
+  <p class="note">Es lo mismo que vimos con las personas: la SL <strong>nace</strong> cuando se inscribe y es una persona jurídica; la CB no.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · las dos formas · empezar</p>
+  <h1>Para empezar</h1>
+  <table class="g sm"><tr><th style="width:18%"></th><th>A · Comunidad de bienes (CB)</th><th class="b">B · Sociedad limitada (SL)</th></tr><tr><td>Qué es</td><td>Dos o más personas que hacen el negocio juntas. <strong>No es una persona nueva</strong>: para la ley, el negocio son ellas.</td><td>Una <strong>empresa con personalidad propia</strong>: nombre, NIF y dinero propios. El negocio es de la SL; Nil y Rita son socios.</td></tr><tr><td>Cuántos socios</td><td>2 o más (<em>comuneros</em>)</td><td>1 o más</td></tr><tr><td>Dinero para empezar</td><td>Sin mínimo: cada uno aporta lo que tiene</td><td><strong>Capital mínimo 1 €</strong> (antes, 3.000 €)</td></tr><tr><td>Papeles para empezar</td><td>Contrato entre ellos (mejor por escrito), NIF, y cada comunero <strong>se da de alta como autónomo</strong>. Ni notario ni Registro.</td><td><strong>Notario + Registro Mercantil</strong> + NIF. La empresa <strong>nace cuando se inscribe</strong>.</td></tr><tr><td>Tiempo y coste</td><td>Unos días. Casi nada: la cuota de autónomo.</td><td>Un par de semanas. Unos cientos de euros, una vez.</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · las dos formas · funcionar</p>
+  <h1>Para funcionar</h1>
+  <table class="g sm"><tr><th style="width:18%"></th><th>A · Comunidad de bienes (CB)</th><th class="b">B · Sociedad limitada (SL)</th></tr><tr><td>Quién manda</td><td>Lo que pacten en el contrato; si no, manda quien tiene más parte.</td><td>La <strong>junta de socios</strong> (cada uno vota según lo que ha puesto) y un/a <strong>administrador/a</strong> para el día a día.</td></tr><tr><td>Papeles cada año</td><td>Como un autónomo: facturas y declaraciones trimestrales de IVA e IRPF.</td><td>Contabilidad completa, <strong>cuentas anuales en el Registro Mercantil</strong>, gestoría cada mes.</td></tr><tr><td>Impuestos</td><td>No paga Impuesto sobre Sociedades. El beneficio se reparte y <strong>cada comunero lo declara en el IRPF</strong>: sube con lo que gana.</td><td>Paga <strong>Impuesto sobre Sociedades: en general el 25 %</strong> (menos, los primeros años). Si reparte dividendos, los socios pagan IRPF por ellos.</td></tr><tr><td>Si un socio se va</td><td>Hay que liquidar las cuentas y rehacer el contrato: es complicado.</td><td>Vende sus <strong>participaciones</strong> y la empresa continúa. Si las vende a un desconocido, la junta tiene que aprobarlo.</td></tr></table>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · las dos formas · el riesgo</p>
+  <h1>Si va mal: ¿quién paga?</h1>
+  <p class="big2">Ressò cierra debiendo <strong>1.500 €</strong> al proveedor de luces y no tiene dinero.</p>
+  <div class="pair">
+    <div><b>A · CB</b>El proveedor puede reclamar los 1.500 € a <strong>Nil</strong> o a <strong>Rita</strong>, con todo lo que tengan: ahorros, coche, sueldo.<br>Eso es la <strong>responsabilidad ilimitada</strong>.</div>
+    <div class="b"><b>B · SL</b>El proveedor solo puede reclamar a <strong>Ressò, SL</strong>. Nil y Rita pierden lo que han puesto (2.000 € y 1.000 €) <strong>y nada más</strong>.<br>Eso es la <strong>responsabilidad limitada</strong>.</div>
+  </div>
+  <p class="note">La SL protege los bienes personales de los socios. Pero no en todos los casos: veamos las dos excepciones.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · las dos formas · el riesgo</p>
+  <h1>La SL no protege del todo</h1>
+  <ul class="steps">
+    <li><strong>1 · El aval.</strong> El banco sabe que una SL nueva no tiene bienes. Suele pedir que <strong>Nil y Rita avalen</strong> el préstamo: si Ressò no paga, pagan ellos, con sus bienes.</li>
+    <li><strong>2 · El capital menor de 3.000 €.</strong> Si el capital es de 1 € y la SL cierra con deudas, los socios tienen que poner la diferencia hasta 3.000 €: <strong>como máximo 2.999 €</strong>.</li>
+  </ul>
+  <div class="calc">Ressò, SL, capital 1 €, cierra y faltan 5.000 € al proveedor.<br>Los socios pagan como máximo 3.000 − 1 = <strong>2.999 €</strong>. Los otros 2.001 € no los cobra nadie.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · las dos formas · impuestos</p>
+  <h1>Impuestos: IRPF o Sociedades</h1>
+  <div class="pair">
+    <div><b>A · CB: IRPF</b>El beneficio de Ressò se reparte entre Nil y Rita, y <strong>cada uno lo declara en su renta</strong>. El IRPF es <strong>progresivo</strong>: cuanto más ganas, más sube el porcentaje.</div>
+    <div class="b"><b>B · SL: Impuesto sobre Sociedades</b>La SL paga un <strong>porcentaje fijo</strong> de su beneficio: en general el 25 %, y menos los primeros años. Si después reparte <strong>dividendos</strong>, los socios pagan IRPF por ellos.</div>
+  </div>
+  <ul class="steps" style="margin-top:4mm">
+    <li><strong>Poco beneficio:</strong> el IRPF es bajo y la CB suele salir más barata.</li>
+    <li><strong>Mucho beneficio:</strong> el porcentaje fijo de la SL compensa, sobre todo si el dinero se queda en la empresa para comprar equipo.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · las dos formas · errores típicos</p>
+  <h1>Cinco errores que oiremos mañana</h1>
+  <ul class="myth">
+    <li><b>«Una CB es una sociedad como la SL.»</b> No: la CB no es una persona jurídica; la SL, sí.</li>
+    <li><b>«Con una SL nunca pagas la deuda.»</b> Sí puedes: el aval y la regla de los 3.000 €.</li>
+    <li><b>«Una SL necesita 3.000 €.»</b> Desde 2022, 1 €. Pero mientras el capital sea menor de 3.000 €, vale la regla de la excepción 2.</li>
+    <li><b>«Con una SL ya no hace falta ser autónomo.»</b> Normalmente sí: los socios que trabajan y mandan en la empresa también pagan cuota de autónomo.</li>
+    <li><b>«La SL paga más impuestos.»</b> Depende: con poco beneficio no suele salir a cuenta; con mucho, sí.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · las dos formas · resumen</p>
+  <h1>Cuándo una CB y cuándo una SL</h1>
+  <div class="pair">
+    <div><b>Una CB tiene sentido si…</b><ul><li>empiezas en pequeño, con poco dinero</li><li>el riesgo es bajo y las deudas posibles, pequeñas</li><li>quieres probar el negocio antes de pagar notario</li><li>ningún socio tiene un patrimonio grande que proteger</li></ul></div>
+    <div class="b"><b>Una SL tiene sentido si…</b><ul><li>puedes perder mucho si va mal</li><li>tratas con ayuntamientos, empresas o proveedores grandes</li><li>quieres dejar claro quién ha puesto qué</li><li>piensas crecer, o que entre alguien nuevo</li></ul></div>
+  </div>
+  <p class="punch">La forma jurídica se elige pensando en quién pierde qué si va mal.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · comprobamos</p>
+  <h1>¿Verdadero o falso? <span style="font-size:14pt;color:var(--color-ink-mute)">· en el cuaderno, V o F</span></h1>
+  <ul class="vf"><li><b>1</b>Una CB se puede hacer sin notario.</li><li><b>2</b>Si Ressò es una CB y debe 1.500 €, el proveedor puede reclamárselos a Nil.</li><li><b>3</b>Una SL solo se puede hacer con 3.000 € de capital.</li><li><b>4</b>En una SL los socios pierden como máximo lo que han puesto, sin excepciones.</li><li><b>5</b>Una CB paga el Impuesto sobre Sociedades.</li><li><b>6</b>Si un socio de una SL se va, vende sus participaciones y la empresa continúa.</li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · comprobamos · respuestas</p>
+  <h1>Respuestas</h1>
+  <ul class="vf"><li><b>V</b><span>Una CB se puede hacer sin notario. <em style="color:var(--color-ink-soft)">Basta un contrato entre los comuneros.</em></span></li><li><b>V</b><span>Si Ressò es una CB y debe 1.500 €, el proveedor puede reclamárselos a Nil. <em style="color:var(--color-ink-soft)">Los comuneros responden con todos sus bienes.</em></span></li><li><b>F</b><span>Una SL solo se puede hacer con 3.000 € de capital. <em style="color:var(--color-ink-soft)">Desde 2022 se puede con 1 €.</em></span></li><li><b>F</b><span>En una SL los socios pierden como máximo lo que han puesto, sin excepciones. <em style="color:var(--color-ink-soft)">El aval y la regla de los 3.000 € son excepciones.</em></span></li><li><b>F</b><span>Una CB paga el Impuesto sobre Sociedades. <em style="color:var(--color-ink-soft)">No: tributan los comuneros por IRPF.</em></span></li><li><b>V</b><span>Si un socio de una SL se va, vende sus participaciones y la empresa continúa. <em style="color:var(--color-ink-soft)">Sí; si son para un desconocido, la junta tiene que aprobarlo.</em></span></li></ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · ahora te preparas</p>
+  <h1>Tu papel, paso a paso</h1>
+  <ul class="steps">
+    <li><strong>1 · Mira tu ronda</strong> (las cuatro diapositivas siguientes). Ahí están el argumento, el dato y la réplica de tu postura.</li>
+    <li><strong>2 · Escríbelo en la ficha con tus palabras.</strong> No copies: dos o tres frases que entiendas.</li>
+    <li><strong>3 · Dilo en voz alta a tu pareja.</strong> Corregíos.</li>
+    <li><strong>4 · Prueba de paso:</strong> me lo dices a mí en 30 segundos y te firmo. Si no sale, lo repasas y vuelvo.</li>
+    <li><strong>5 · Escribe tu pregunta</strong> para el otro bando.</li>
+  </ul>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · ahora te preparas</p>
+  <h1>Quién hace qué en cada pareja</h1>
+  <div class="pair">
+    <div><b>Persona 1 · argumento y dato</b>Abre la ronda y dice qué piensa el equipo y por qué, con <strong>un dato o un ejemplo</strong> y qué significa para Nil y Rita. <strong>1'15"</strong></div>
+    <div class="b"><b>Persona 2 · réplica</b>Escucha el argumento del otro equipo y le responde con <strong>un dato</strong>. <strong>45"</strong></div>
+  </div>
+  <p class="note">Si sois tres, el dato lo dice la persona 3. Si alguien falta, su compañero hace los dos papeles.</p>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · ahora te preparas</p>
+  <h1>Cómo se dice</h1>
+  <div class="frame"><h2>Argumento y dato</h2>Nosotros pensamos que <u></u> porque <u></u>. El dato es que <u></u>. Para Nil y Rita, eso significa que <u></u>.</div>
+  <div class="frame"><h2>Réplica</h2>Habéis dicho que <u></u>. Pero <u></u>. Por tanto, <u></u>.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 1 · preparación</p>
+  <h1>¿Cuánto cuesta empezar? <span style="font-size:14pt;color:var(--color-ink-mute)">· Abre A</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Como autónomos en una CB, Nil y Rita empiezan <strong>mañana</strong>: alta en línea, sin notario ni Registro. Cada euro que no gastan en papeles lo gastan en equipo. <strong>Por tanto</strong>, para empezar en pequeño, la CB es mejor.</p><div class="cite"><small>El dato</small>Alta de autónomo: un trámite en línea, en un día. El primer año, cuota reducida.</div><div class="reply"><b>Réplica.</b> Si dicen «la SL se hace con 1 €»: el capital es 1 €, pero el notario, el Registro y la gestoría se pagan igual.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Una SL ya no pide 3.000 €: se puede hacer <strong>desde 1 €</strong>. El notario y el Registro cuestan unos cientos de euros, <strong>una vez</strong>. Un solo verano malo puede costar miles. <strong>Por tanto</strong>, el coste de la SL es pequeño al lado del riesgo.</p><div class="cite"><small>El dato</small>Capital mínimo de la SL: 1 € (antes, 3.000 €).</div><div class="reply"><b>Réplica.</b> Si dicen «es más rápido»: un par de semanas de diferencia no importan si el equipo aún no ha llegado.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 2 · preparación</p>
+  <h1>¿Y si va mal? <span style="font-size:14pt;color:var(--color-ink-mute)">· Abre B</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>El banco no es ingenuo: a una SL nueva y sin bienes le pedirá que <strong>Nil y Rita avalen</strong> el préstamo. Si va mal, pagan igual. <strong>Por tanto</strong>, la SL no les protege de la deuda más grande.</p><div class="cite"><small>El dato</small>El préstamo del banco (3.000 €) es la mitad de todo lo que necesita Ressò.</div><div class="reply"><b>Réplica.</b> Si dicen «la SL protege»: solo de los proveedores. Y si el capital es 1 €, los socios responden igualmente hasta 3.000 €.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Si Ressò cierra debiendo <strong>1.500 €</strong> al proveedor de luces, como SL el proveedor cobra <strong>de la sociedad</strong>. Rita no pierde el coche ni el sueldo. En una CB, sí. <strong>Por tanto</strong>, la SL protege lo que es suyo.</p><div class="cite"><small>El ejemplo</small>Una autónoma paga las deudas con todo lo que tiene y tendrá. Ejemplo: Marta y la floristería, 6.000 €.</div><div class="reply"><b>Réplica.</b> Si dicen «el banco pide aval»: solo para el préstamo. Los proveedores, los alquileres de furgoneta y las averías quedan dentro de la SL.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 3 · preparación</p>
+  <h1>¿Papeles e impuestos? <span style="font-size:14pt;color:var(--color-ink-mute)">· Abre A</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Una SL tiene que llevar contabilidad y presentar las cuentas <strong>cada año</strong>: gestoría cada mes. Y el autónomo que gana poco paga poco IRPF. <strong>Por tanto</strong>, el primer año la SL es más cara.</p><div class="cite"><small>El dato</small>El IRPF es progresivo: con pocos beneficios, el porcentaje es bajo.</div><div class="reply"><b>Réplica.</b> Si dicen «la SL paga un % fijo»: eso solo compensa cuando se gana mucho. Ressò, el primer año, ganará poco.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Si Ressò va bien, el IRPF de Nil y Rita <strong>sube</strong> con lo que ganan. La SL paga un <strong>% fijo</strong>, y menos los primeros años. Y el dinero que se queda en la empresa para comprar equipo no pasa por el IRPF de los socios. <strong>Por tanto</strong>, si crecen, la SL sale más barata.</p><div class="cite"><small>El dato</small>Impuesto sobre Sociedades: en general, el 25 %; las empresas nuevas, menos.</div><div class="reply"><b>Réplica.</b> Si dicen «la gestoría cuesta»: muchos autónomos también pagan una.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Ronda 4 · preparación</p>
+  <h1>Clientes y socios <span style="font-size:14pt;color:var(--color-ink-mute)">· Abre B</span></h1>
+  <div class="two rd"><div class="side"><h2><span class="tag">A</span>CB</h2><p>Para una boda o una fiesta de calle, el cliente mira <strong>el precio y que suene bien</strong>, no si pone SL. Y en una CB, Nil y Rita también firman un contrato que dice quién pone qué. Si va bien, <strong>siempre pueden pasar a SL</strong> más adelante. <strong>Por tanto</strong>, que empiecen en pequeño.</p><div class="cite"><small>El ejemplo</small>Muchos negocios empiezan como autónomos y se hacen SL cuando crecen.</div><div class="reply"><b>Réplica.</b> Si dicen «Nil tiene 2/3 de los votos»: justo. En una CB pueden pactar que manden igual.</div></div><div class="side b"><h2><span class="tag b">B</span>SL</h2><p>Un ayuntamiento o una comisión de fiestas contrata más tranquilo con una <strong>empresa con nombre y NIF propios</strong>. Y en la SL queda claro quién ha puesto qué: <strong>Nil 2.000 y Rita 1.000</strong>. Si uno se va, vende las participaciones y Ressò continúa. <strong>Por tanto</strong>, la SL da seguridad a clientes y socios.</p><div class="cite"><small>El dato</small>En una SL, cada socio vota según lo que ha puesto: Nil, 2/3; Rita, 1/3.</div><div class="reply"><b>Réplica.</b> Si dicen «pueden pasar a SL después»: cambiar cuesta papeleo y dinero. Mejor hacerlo bien desde el principio.</div></div></div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · la pregunta</p>
+  <h1>Una pregunta para el otro bando</h1>
+  <p class="big2">Escríbela en la ficha, para una ronda <strong>que no sea la tuya</strong>. Mañana se sortean y la hace quien la ha escrito.</p>
+  <ul class="steps">
+    <li><strong>Corta</strong> y con un dato o un caso.</li>
+    <li>Que el otro equipo tenga que contestar <strong>«quién paga»</strong>, <strong>«cuánto»</strong> o <strong>«qué pasa si…»</strong>.</li>
+  </ul>
+  <div class="calc">Ejemplo: «Si Ressò, SL cierra con 5.000 € de deuda y un capital de 1 €, ¿cuánto tienen que pagar Nil y Rita?»</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Cuándo una empresa es una persona · hasta mañana</p>
+  <h1>Para mañana</h1>
+  <div class="copy"><b class="k">En el cuaderno</b>Mañana: el debate. Trae la ficha <strong>firmada</strong>. Cada uno habla una vez y es juez en todas las rondas.</div>
+  <span class="brand"><b>p</b><i>.</i>profedeeconomia</span>
+</section>
+
+</body>
+</html>

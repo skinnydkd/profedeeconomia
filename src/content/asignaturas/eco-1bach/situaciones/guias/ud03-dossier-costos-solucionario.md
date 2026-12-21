@@ -1,29 +1,33 @@
 ---
 asignatura: eco-1bach
 material: ud03-dossier-costos
-title: "Dossier de costes · solucionario"
+title: "Dossier de costes, ingresos y umbral de rentabilidad · ¿Cuánto cuesta producir? · solucionario"
 tipo: solucionario
 lang: es
 estado: publicado
 ---
 
-**Economía · 1.º de Bachillerato.** Acompaña la hoja del alumnado (4 páginas).
+No se reparte al alumnado. Acompaña al dossier de costes (4 páginas).
+Economía · 1.º de Bachillerato.
 
 ## Dónde encaja
 
-Complementa, no repite: la teoría está en el resumen de esta situación y el caso guiado, en «¿Cuánto cuesta una paella para 200?». Esto son **ejercicios de drill** sobre la misma empresa, un obrador de cocas, que es también la del caso nuevo («Tres decisiones en el obrador») y la del dossier de EDMN. Quien haga Empresa el año que viene reconocerá el escenario.
+Complementa, no repite: la teoría está en el resumen de «¿Cuánto cuesta producir?» y el caso guiado, en
+el caso de la paella. Esto son **ejercicios para hacer en casa**, por eso cada bloque abre
+con un ejemplo resuelto. Misma empresa que el caso del obrador y que el
+dossier de costes de EDMN: quien haga Empresa el año que viene
+reconocerá el escenario.
 
-Criterios de evaluación: **1.1, 1.4, 6.1**. Saberes: bloque 1, subbloque 1.3.
+La **productividad ya no está aquí**: tiene dossier propio.
 
-**El ejercicio 9 va marcado como ampliación**: producir o comprar no forma parte del núcleo de esta situación —es
-de Empresa y diseño de modelos de negocio—, pero sale de los mismos datos. Si vas justo de tiempo, es lo primero que se quita.
+Criterios de «¿Cuánto cuesta producir?»: **1.1, 1.4, 6.1**. Saberes: bloque 1, subbloque 1.3.
 
-| Sesión | Ejercicios | Minutos |
+| Entrega | Ejercicios | Tiempo estimado en casa |
 |---|---|---|
-| 1 | Ejemplo resuelto + 1 y 2 | 50 |
-| 2 | 3 y 4 | 50 |
-| 3 | 5, 6 y 7 | 50 |
-| 4 | 8 y 9, y corrección | 50 |
+| 1.ª | 1, 2 y 3 | 40 min |
+| 2.ª | 4, 5 y 6 | 40 min |
+| 3.ª | 7, 8 y 9 | 45 min |
+| 4.ª | 10 y 11 | 30 min |
 
 ## Datos maestros
 
@@ -32,89 +36,128 @@ de Empresa y diseño de modelos de negocio—, pero sale de los mismos datos. Si
 | Precio | 4,00 €/coca |
 | Costes fijos | 900 + 1.500 + 200 + 300 = **2.900 €/mes** |
 | Coste variable unitario | 1,10 + 0,25 + 0,15 = **1,50 €/coca** |
-| Margen | 4,00 − 1,50 = **2,50 €/coca** |
+| Margen unitario | 4,00 − 1,50 = **2,50 €/coca** |
 | Punto muerto | 2.900 / 2,50 = **1.160 cocas** = **4.640 €** |
 | Ventas actuales | 2.000 cocas → CT 5.900 · IT 8.000 · **B 2.100 €** · CMe 2,95 € |
 
 ---
 
-## 1 · Completa la tabla
+## 1 · ¿Fijo o variable?
 
-| Q (cocas/día) | 0 | 20 | 40 | 60 | 80 | 100 |
+| # | | Por qué |
+|---|---|---|
+| 1 | Alquiler — **fijo** | Se paga se haga lo que se haga. |
+| 2 | Harina — **variable** | Solo se gasta si hace cocas. |
+| 3 | Sueldo fijo de la dependienta — **fijo** | Pactado por mes, no por coca. |
+| 4 | Electricidad del horno mientras cuece — **variable** | Depende de las horas de horno. |
+| 5 | Seguro — **fijo** | Prima anual cerrada. |
+| 6 | Cajas de cartón — **variable** | Una por coca que sale. |
+| 7 | Amortización de la amasadora — **fijo** | La máquina se deprecia igual. |
+| 8 | Horas extra de los días festivos — **variable** | Solo se pagan si hay más trabajo. |
+
+**a)** La que más cuesta es la **8**. Como es «sueldo», tienden a clasificarla como fija por
+analogía con la 3, pero el criterio no es la clase de coste sino **si varía con la producción**: las
+extras solo se pagan cuando hay picos de trabajo. El 4 también genera discusión, porque la factura de
+la luz mezcla la parte del local (fija) con la del horno (variable); aquí solo preguntamos por el horno.
+
+**b)** **2.900 €**: los fijos se pagan igual. Es la respuesta que prepara el ejercicio 2a.
+
+## 2 · Completa la tabla
+
+| Q | 0 | 20 | 40 | 60 | 80 | 100 |
 |---|---|---|---|---|---|---|
 | CF | 120 | 120 | 120 | 120 | 120 | 120 |
 | CV | 0 | 20 | 44 | 84 | 160 | 250 |
 | **CT** | **120** | **140** | **164** | **204** | **280** | **370** |
 | **IT** | **0** | **80** | **160** | **240** | **320** | **400** |
-| **B** | **−120** | **−60** | **−4** | **+36** | **+40** | **+30** |
+| **B** | **−120** | **−60** | **−4** | **36** | **40** | **30** |
 
-**a)** Porque los costes fijos **no dependen de la producción**: el alquiler, el sueldo y el seguro se
-pagan igual aunque el horno esté apagado. Por eso la fila es plana y por eso, con Q = 0, la
-pérdida es exactamente el coste fijo.
+**a)** Porque no dependen de la producción. Con Q = 0 el CV es cero pero el CF continúa: es exactamente
+la respuesta de 1b, vista ahora en una tabla.
 
-**b)** Entre **40 y 60 cocas**: a 40 todavía pierde 4 € y a 60 ya gana 36. No se puede afinar más
-porque la tabla solo da valores de 20 en 20 y el **coste variable no crece de manera constante** —
-cada tramo cuesta más que el anterior. Para dar un punto muerto exacto haría falta un coste variable
-unitario fijo, que es lo que haremos en el ejercicio 4 con los datos del mes.
+**b)** **Entre 40 y 60 cocas.** A 40 todavía pierde 4 € y a 60 ya gana 36. No se puede afinar más
+porque la tabla **va de 20 en 20**: el punto exacto cae dentro de ese tramo y habría que calcularlo con
+la fórmula del punto muerto, que es el ejercicio 6.
 
-> Vale la pena pararse aquí: aquí es donde entienden por qué el punto muerto, tal como lo calculan con la
-> fórmula, es un **modelo simplificado**.
+**c)** El CV crece **cada vez más deprisa**: +20, +24, +40, +76, +90. Son los **rendimientos
+decrecientes**: con un solo horno y un solo local, cada coca adicional cuesta más de conseguir. Es el
+mismo fenómeno que explica el ejercicio 3b, y el que se trabaja de lleno en el dossier de productividad.
 
-## 2 · Coste medio y coste marginal
+## 3 · El coste medio y el coste marginal
 
 | Q | 20 | 40 | 60 | 80 | 100 |
 |---|---|---|---|---|---|
-| **CMe = CT/Q** | **7,00** | **4,10** | **3,40** | **3,50** | **3,70** |
+| **CMe = CT / Q** | **7,00** | **4,10** | **3,40** | **3,50** | **3,70** |
 | **CMg del tramo** | **1,00** | **1,20** | **2,00** | **3,80** | **4,50** |
 
-El CMg de cada tramo es (CT nuevo − CT anterior) / 20. Por ejemplo, el de 60 a 80: (280 − 204)/20 = 3,80.
+**a)** El mínimo está en **Q = 60**, con 3,40 €/coca. Bajaba porque los 120 € de coste fijo se
+**reparten entre más unidades**; sube porque el CMg crece tanto que acaba **arrastrando la media
+hacia arriba**. La media gira cuando el marginal la supera: a Q = 80, el CMg de 3,80 ya es mayor que el
+CMe de 3,40 del tramo anterior.
 
-**a)** Mínimo en **Q = 60** (3,40 €). Bajaba porque los 120 € de coste fijo se repartían entre cada
-vez más cocas —el efecto de dilución—; sube después porque el coste marginal ya se ha hecho tan grande
-que arrastra la media hacia arriba.
+**b)** Los **rendimientos decrecientes**.
 
-**b)** La **ley de los rendimientos decrecientes**: a corto plazo hay factores fijos (el horno, el
-local), y añadir más trabajo sobre la misma instalación da cada vez menos producción
-adicional. Dicho al revés: cada coca extra cuesta más.
+**c)** A Q = 60 el beneficio es **36 €**; a Q = 80 es **40 €**. El CMe mínimo es el punto donde cada coca
+sale más barata, pero el beneficio depende **también de los ingresos**, y cada coca de más todavía aporta
+4. Minimizar el coste por unidad y maximizar el beneficio son **dos preguntas distintas**. Este
+apartado prepara el ejercicio 10.
 
-**c)** El CMe es mínimo en 60, pero el beneficio es máximo en **80** (40 € frente a 36 €). Son preguntas
-distintas: el CMe mínimo responde *dónde produzco cada unidad más barata*, y el beneficio máximo responde
-*cuántas unidades me conviene hacer*. Como el precio (4 €) es más alto que el CMe en esa zona, todavía
-compensa hacer cocas más allá del mínimo de coste medio, porque cada una sigue aportando margen.
+## 4 · Ejemplo resuelto de los ingresos
 
-> **Error que hay que desmontar.** Muchos dirán que lo mejor es producir donde el coste medio es mínimo. No:
-> lo que decide es el **marginal frente al precio**.
+No tiene respuesta: es modelo. Lo que debe quedar es que **con precio fijo IMe = IMg = P**, y el porqué
+—el obrador es precio-aceptante. Si alguien pregunta cuándo deja de pasar esto, es «¿Por qué hay cuatro eléctricas y treinta panaderías?».
 
-## 3 · Hasta dónde merece la pena hacer más
+## 5 · Un pedido a otro precio
 
-**a)** El CMg del tramo de 80 a 100 es **4,50 €**, por encima del precio de 4,00 €.
+**a)** **1,50 €**, el coste variable unitario. Los fijos ya están pagados con las 2.000 cocas del mes,
+y por tanto **no se vuelven a contar**.
 
-**b)** **No hacerla.** Si una coca cuesta 4,50 € y se vende a 4,00 €, cada una de esas resta 0,50 € al
-beneficio.
+**b)** IT = 300 × 2,80 = **840 €**. Coste adicional = 300 × 1,50 = **450 €**. Le quedan netos
+840 − 450 = **390 €**. Vía margen: 300 × (2,80 − 1,50) = 300 × 1,30 = 390 €.
 
-**c)** Regla: **producir mientras el coste marginal sea menor que el precio, y parar cuando lo supere.**
-Con esta tabla, el obrador debería hacer **80 cocas al día**: el tramo de 60 a 80 todavía cuesta 3,80 €
-(por debajo de 4) y el de 80 a 100 ya cuesta 4,50 € (por encima).
+**c)** El compañero compara el precio con el **coste medio**, y el coste medio de 2,95 € **lleva dentro el
+reparto de los costes fijos**, que ya están cubiertos. Para decidir sobre un pedido adicional
+la única comparación válida es **precio contra coste variable**: 2,80 > 1,50, y por tanto cada coca
+aporta 1,30 € que antes no tenía. Rechazarlo sería renunciar a 390 €.
 
-**d)** Coincide: en la fila del beneficio, el máximo es +40 € en Q = 80.
+**d)** **No.** Si es lo único que hace, ese pedido tiene que pagar todos los costes fijos: aporta
+390 € de margen contra 2.900 € de fijos, o sea **2.510 € de pérdida**. Lo que cambia no es el precio
+sino **si los fijos ya están cubiertos o no**. Es el apartado que impide que se vayan con la idea
+falsa de que «siempre conviene vender por encima del coste variable».
 
-## 4 · El punto muerto: dibujarlo y leerlo
+## 6 · Cálculo y comprobación
 
-**a)** IT = 4Q, una recta que sale del origen. CT = 2.900 + 1,5Q, una recta que arranca en 2.900 €.
-El coste fijo es una horizontal en 2.900 €.
+**a)** 4,00 − 1,50 = **2,50 €/coca**.
 
-**b)** Se cortan en **Q = 1.160**, donde las dos valen **4.640 €**. Coincide con 2.900 / 2,50.
+**b)** Q* = 2.900 / 2,50 = **1.160 cocas**; en euros, 1.160 × 4,00 = **4.640 €**.
 
-**c)** Pérdidas a la izquierda de 1.160 (la recta de costes va por encima de la de ingresos) y
-beneficios a la derecha.
+**c)** IT = 4 × 1.160 = 4.640 € · CT = 2.900 + 1,50 × 1.160 = 2.900 + 1.740 = 4.640 € ·
+**B = 0** ✓
 
-**d)** Porque con producción cero los ingresos son cero pero los **costes fijos ya existen**: el
-alquiler y los sueldos se pagan igual. La ordenada en el origen del CT es el coste fijo.
+**d)** Respuesta abierta. Tiene que decir que es el **nivel de ventas a partir del cual empieza a ganar
+dinero**: hasta aquí los márgenes solo sirven para pagar alquiler, sueldos y máquinas. No vale
+contestar «es cuando los ingresos son iguales a los costes» y parar: eso es repetir la definición, no
+leerla.
 
-**e)** Perdería exactamente los **2.900 €** de costes fijos, que en el gráfico es el punto donde la recta del
-CT corta el eje vertical.
+## 7 · Dibujarlo y leerlo
 
-## 5 · Cuando cambian las cosas
+**a)** El IT sale del origen porque **sin vender nada no ingresa nada**. El CT arranca en 2.900 €
+porque **los costes fijos existen aunque Q = 0**. La ordenada en el origen del CT **es** el coste
+fijo.
+
+**b)** El **punto muerto**: Q = 1.160 cocas, donde las dos rectas valen 4.640 €.
+
+**c)** Pérdidas a la **izquierda** de 1.160 (la recta de costes va por encima de la de ingresos) y
+beneficios a la **derecha**. En los números del mes se lee en que vende 2.000, que está a la derecha de
+1.160, y por eso el beneficio es positivo.
+
+**d)** Perdería exactamente los **2.900 €** de costes fijos, que en el gráfico es donde la recta del CT corta
+el eje vertical.
+
+**e)** A Q = 2.000: IT 8.000 − CT 5.900 = **2.100 €**. Esa distancia vertical **es el beneficio**.
+A la izquierda del punto muerto la misma distancia, leída al revés, es la pérdida.
+
+## 8 · Cuando cambian las cosas
 
 | | Cambio | Nuevo punto muerto |
 |---|---|---|
@@ -126,88 +169,54 @@ CT corta el eje vertical.
 **e)** De peor a mejor: **b (1.450) · a (1.240) · c (1.000)**, que de hecho mejora la situación.
 
 La clave es que **subir el alquiler 200 € y subir 0,50 € el coste de cada coca no son el mismo
-problema**. El alquiler es un coste fijo: añade una cantidad cerrada que hay que cubrir, y se diluye
+problema**. El alquiler es un coste fijo: añade una cantidad cerrada que hay que cubrir, y **se diluye**
 cuanto más se venda. El coste variable ataca el **margen de cada unidad**: reduce lo que aporta cada
-coca, y por tanto el problema **crece** con el volumen. Un coste fijo más alto se compensa vendiendo más;
-un margen más fino, no tanto.
+coca, y por tanto el problema **crece** con el volumen. Un coste fijo más alto se compensa vendiendo más; un
+margen más fino, no tanto.
 
-## 6 · Margen de seguridad
+## 9 · Margen de seguridad
 
 **a)** 2.000 − 1.160 = **840 cocas**, es decir 840 / 2.000 = **42 %**.
 
-**b)** 1.450 − 1.160 = **290 cocas**, es decir 290 / 1.450 = **20 %**.
+**b)** Con Q* = 1.450: 2.000 − 1.450 = **550 cocas**, es decir 550 / 2.000 = **27,5 %**.
 
-**c)** El del **42 %**: las ventas pueden caer casi a la mitad antes de entrar en pérdidas, mientras
-que el del 20 % entra en pérdidas con una caída de una quinta parte. El margen de seguridad es, de
-hecho, una **medida de riesgo**.
+> Ojo: el margen de seguridad se calcula siempre sobre las **ventas reales** (2.000), no sobre el punto
+> muerto. Es el error de división más frecuente de este ejercicio.
 
-## 7 · Productividad
+**c)** La **b** es más arriesgada. Con el 42 % las ventas pueden caer casi a la mitad antes
+de entrar en pérdidas; con el 27,5 %, una caída de poco más de una cuarta parte ya la pone en números
+rojos. Por eso es una **medida de riesgo**: no dice cuánto gana la empresa, dice **cuánto aguanta si las
+cosas van mal**.
 
-**a)**
+## 10 · Hasta dónde vale la pena hacer más
 
-| | Por persona y día | Por hora de trabajo |
-|---|---|---|
-| Obrador A | 80 / 2 = **40 cocas** | 80 / 16 = **5 cocas** |
-| Obrador B | 96 / 3 = **32 cocas** | 96 / 24 = **4 cocas** |
+**a)** En el tramo **80 → 100**, donde el CMg es **4,50 €** y el precio solo 4,00 €.
 
-**b)** Produce más **el obrador B** (96 frente a 80), pero es más productivo **el A** (40 frente a 32 por
-persona). No es la misma pregunta: la producción es una cifra **absoluta** y la productividad es
-un **cociente** —cuánto se saca de cada unidad de factor. El obrador B llega a más cocas solo porque
-pone una persona más.
+**b)** **No hacerla.** Le cuesta más de lo que le pagan: cada coca de ese tramo le quita dinero.
 
-**c)** Nueva productividad: 100 / 2 = **50 cocas por persona**. Variación: (50 − 40) / 40 =
-**+25 %**. Por hora: de 5 a 6,25, que también es +25 %.
+**c)** La regla: **producir mientras el coste marginal sea menor que el precio, y parar cuando lo supere.**
+Aquí, **80 cocas al día** (el tramo 60 → 80 todavía tiene CMg 3,80 < 4,00).
 
-**d)** Es un **coste fijo**: la amortización se paga igual tanto si hace 1 coca como 100. Por tanto el CF
-pasa de 2.900 a 3.100 € y el punto muerto sube a **1.240 cocas**. Es el mismo resultado que
-el ejercicio 5a, visto desde otro ángulo: **mejorar la productividad a menudo cuesta coste fijo**, y eso
-sube el listón de ventas que hay que superar.
+**d)** En la fila del beneficio, el máximo es **40 € a Q = 80**. Coincide con la regla. Que los dos
+caminos (el marginal y el del beneficio total) den lo mismo es la comprobación que buscábamos.
 
-## 8 · Verdadero o falso
+## 11 · Verdadero o falso
 
 | # | | Por qué |
 |---|---|---|
-| 1 | **Falso** | Con Q = 0 los costes variables son cero, pero los **fijos** continúan: en la tabla, 120 €/día. |
-| 2 | **Falso** | Cada unidad adicional aporta siempre el mismo margen (2,50 €): el beneficio **total** crece, pero no lo que aporta cada unidad. Lo que sí baja es el coste medio. |
-| 3 | **Falso** | El CMe es el coste **por unidad producida** de media; el CMg es lo que cuesta **la última** unidad. En la tabla se ve: en Q = 80, CMe 3,50 y CMg 3,80. |
-| 4 | **Verdadero** | Sube el margen y, con el mismo coste fijo, hacen falta menos unidades para cubrirlo. En el ejercicio 5c: de 1.160 a 1.000. |
-| 5 | **Falso** | Es el error del ejercicio 7b: producir mucho puede ser solo cuestión de tamaño. El obrador B hace más y es menos productivo. |
-| 6 | **Verdadero** | Con los costes fijos altos el punto muerto es más alto y el margen de seguridad más fino: si caen las ventas, no se pueden recortar esos costes. |
-
-## 9 · Hacer la masa o comprarla *(ampliación)*
-
-**a)** Hacerla: **C = 200 + 0,60Q** · Comprarla: **C = 0,85Q**
-
-**b)** 200 + 0,60Q = 0,85Q → 200 = 0,25Q → **Q = 800 cocas al mes**. Por encima de 800 conviene
-**hacerla**; por debajo, comprarla.
-
-**c)** Con 2.000: hacerla 200 + 1.200 = **1.400 €**; comprarla 0,85 × 2.000 = **1.700 €**. Le conviene
-**hacerla** y se ahorra **300 € al mes**.
-
-**d)** **Sí cambiaría.** Con 600 cocas: hacerla 200 + 360 = 560 €; comprarla 510 €. Ahora conviene
-**comprarla**, y se ahorra 50 €. El motivo es que los 200 € fijos de la amasadora se reparten
-entre pocas cocas y pesan demasiado por unidad.
-
-**e)** Sí: las dos rectas se cortan en Q = 800, donde las dos valen 680 €.
-
-**f)** Respuesta abierta. Se dan por buenos:
-
-| Hacerla | Comprarla |
-|---|---|
-| Control de la calidad y de la receta | Libera tiempo y espacio para otras tareas |
-| No depender de nadie (ni de precios ni de retrasos) | Convierte un coste fijo en variable: menos riesgo |
-| Puede ser un argumento de venta («masa propia») | No hay que invertir ni mantener maquinaria |
-| Flexibilidad para cambiar la receta | El proveedor puede comprar más barato por volumen |
-
----
+| 1 | **Falso** | Con Q = 0 los variables son cero, pero los **fijos** continúan: en la tabla, 120 €/día. |
+| 2 | **Falso** | Cada coca deja siempre el mismo margen (2,50 €). Lo que baja es el **coste medio**, que no es lo mismo. |
+| 3 | **Falso** | El CMe es el coste **por unidad** de media; el CMg es lo que cuesta **la última**. A Q = 80: CMe 3,50 y CMg 3,80. |
+| 4 | **Verdadero** | Sube el margen y, con el mismo coste fijo, hacen falta menos unidades para cubrirlo: de 1.160 a 1.000 (8c). |
+| 5 | **Falso** | Es el ejercicio 5: a 2,80 € está por debajo del CMe de 2,95 € y aun así gana 390 €, porque los fijos ya estaban cubiertos. |
+| 6 | **Verdadero** | Punto muerto más alto y margen de seguridad más fino; esos costes no se pueden recortar si caen las ventas. |
+| 7 | **Falso** | A partir de un punto el CMg supera al precio (ejercicio 10) y cada unidad de más resta beneficio. |
 
 ## Errores que se repiten cada año
 
-1. **Poner la amortización como coste variable** porque «se gasta la máquina». Es fija: se contabiliza
-   por tiempo, no por unidades.
-2. **Sumar el coste fijo dentro del coste variable unitario** y dividirlo todo entre Q. Sale un punto muerto
-   absurdo.
-3. **Dividir el coste fijo entre el precio** en lugar de entre el margen. Da 725 cocas en lugar de 1.160.
-4. **Confundir el coste marginal con el coste variable unitario.** En el mes son iguales porque hemos supuesto
-   el CVu constante; en la tabla diaria, no.
-5. **Dar el resultado sin unidad.** «1.160» no es una respuesta; «1.160 cocas al mes», sí.
+1. **Dividir el margen de seguridad entre el punto muerto** en lugar de entre las ventas reales (9b).
+2. Comparar el precio de un pedido con el **coste medio** en lugar del variable (5c). Es el ejercicio que
+   más discusión genera y vale la pena corregirlo en voz alta.
+3. Dar el punto muerto **sin unidad**, o darlo en euros cuando se piden unidades.
+4. Decir que el CMe mínimo es donde más se gana (3c).
+5. Olvidar que el beneficio de la tabla puede ser **negativo** y dejar la casilla en blanco (2).

@@ -41,9 +41,9 @@ razonar con una palabra.
 - **b)** 100 × 1,07¹⁰ = **196,72**: casi el doble, lo que confirma los 10 años de la regla (el exacto es
   10,2).
 - **c)** En una vida laboral de 40 años, la economía del 7 % se duplica **cuatro veces** (×16) y la del 2 %,
-  **una** (×2). La diferencia no es de cinco puntos: al final la economía del 7 % es 8 veces mayor que la del 2 % (16 / 2).
-- **d)** Un país pobre que crece deprisa puede alcanzar a uno rico en una generación, y unas décimas de crecimiento
-  sostenido importan más que un año bueno aislado. Al comparar países ricos y en desarrollo, lo que cuenta es el ritmo sostenido, no la cifra de un año.
+  **una** (×2). Cinco puntos de diferencia dan ×16 frente a ×2.
+- **d)** Permite explicar por qué un país pobre que crece deprisa puede alcanzar a uno rico en una generación, y
+  por qué unas décimas de crecimiento sostenido importan más que un año bueno aislado.
 
 ## 4 · La tabla de los tres sistemas
 
@@ -70,7 +70,7 @@ razonar con una palabra.
   tomar»—; **en A la parte normativa está escondida**: del hecho de que los planes llegan tarde, se deduce
   que no hay que intervenir, y esa deducción ya es un juicio de valor. *Quien lo detecta, tiene el sobresaliente.*
 - **d)** A defiende el mercado; B, la intervención pública. Ninguno de los dos pide un sistema puro: A no dice que
-  no deba haber reglas y B habla de **algunos** bienes —salud, educación, vivienda—, no de toda
+  no deba haber reglas y B habla de **algunos** bienes (salud, educación, vivienda), no de toda
   la economía. Los dos describen, de hecho, economías mixtas con el péndulo en sitios distintos.
 - **e)** Se valora que el tercer texto **no diga «un poquito de cada»**: tiene que decir en qué bienes manda el
   mercado, en cuáles el sector público y con qué instrumento.

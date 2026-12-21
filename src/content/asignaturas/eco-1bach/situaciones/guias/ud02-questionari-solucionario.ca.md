@@ -1,7 +1,7 @@
 ---
 asignatura: eco-1bach
 material: ud02-questionari
-title: "Solucionari — Qüestionari de «Qui decidix què es produïx?»"
+title: "Solucionari · Qüestionari de «Qui decidix què es produïx?»"
 tipo: solucionario
 lang: ca
 estado: publicado
@@ -26,7 +26,7 @@ encadenat (cotxes elèctrics → fàbriques automatitzades → menys ocupació i
 
 **2** És el conjunt d'institucions amb què una societat respon les tres preguntes: propietat dels mitjans
 de producció, qui decideix i com es coordinen les decisions. El mercat no és natural perquè és una
-construcció històrica amb regles (propietat, contractes, moneda) i han existit i existixen altres formes
+construcció històrica amb regles (propietat, contractes, moneda) i han existit i existeixen altres formes
 d'organitzar la producció.
 
 **3** Les responen milions de decisions individuals coordinades pels **preus**. Pilars: **propietat
@@ -58,7 +58,7 @@ es prioritza. Eixa tria ja és **economia normativa**.
 
 **8** Combina el mercat com a mecanisme principal d'assignació amb **intervenció pública correctora**.
 És el model de totes les economies reals; el debat és **de grau** (quanta intervenció, on i com), no
-entre dos models purs que no existixen.
+entre dos models purs que no existeixen.
 
 **9** Regular els mercats (competència, consum, normativa laboral i ambiental) · proveir béns públics i
 preferents (defensa, justícia, infraestructures, educació, sanitat) · redistribuir la renda (impostos
@@ -110,7 +110,7 @@ hi afig què fa la gent amb la renda i quant de temps viu per a gaudir-la.
 - **b)** Recta: capital = 40 − 0,67 × consum. País A (45 de consum) → **10 de capital**. País B (30) →
   **20 de capital**.
 - **c)** El **B**: els béns de capital augmenten la capacitat productiva futura, així que d'ací a deu anys
-  la seua frontera serà més gran. Ha pagat **menys consum hui** — cost d'oportunitat.
+  la seua frontera serà més gran. Ho ha pagat amb **menys consum hui**: eixe és el cost d'oportunitat.
 - **d)** Nous màxims: **66** de consum i **44** de capital. El cost d'oportunitat **no canvia** (44/66 =
   0,67): els dos béns han crescut el mateix i la recta és paral·lela.
 - **e)** La frontera **gira** sobre l'eix del consum: el màxim de capital puja i el de consum es queda
@@ -123,7 +123,7 @@ hi afig què fa la gent amb la renda i quant de temps viu per a gaudir-la.
   mitjana, estudia tres anys més i reparteix molt millor la renda.
 - **c)** El Gini mesura la **desigualtat** en el repartiment de la renda: 0 és repartiment perfecte i 1,
   concentració total. Que A tinga 0,45 vol dir que la seua renda està molt més concentrada que la de B.
-- **d)** Perquè la renda sola no diu què fa la gent amb ella: es pot ser ric i viure poc i mal format.
+- **d)** Perquè la renda sola no diu què fa la gent amb ella: es pot ser ric i viure pocs anys i amb poca formació.
   L'IDH afig salut i educació, que són resultats, no mitjans.
 - **e)** «Som més rics» és **positiva** (es comprova amb la renda per capita, i és certa). «Per tant vivim
   millor» és, en principi, **normativa** (depén de què s'entenga per «viure millor»). S'accepta també classificar-la com a positiva si s'argumenta amb les dades (B té més esperança de vida, més escolarització i menys desigualtat). Val qualsevol de les dues si està ben raonada.
@@ -141,8 +141,8 @@ hi afig què fa la gent amb la renda i quant de temps viu per a gaudir-la.
 | 7 | Mixt · sector públic | Què i com produir (incentiu per a orientar la producció) |
 | 8 | Mercat | Què produir |
 
-*Errors a caçar:* posar «mixt» a tot perquè Espanya és mixta — el que es demana és el **mecanisme** de
-cada cas; i classificar la 4 com a «què produir»: la fàbrica no canvia el producte, canvia la tècnica.
+*Errors a caçar:* posar «mixt» a tot perquè Espanya és mixta (el que es demana és el **mecanisme** de
+cada cas) i classificar la 4 com a «què produir»: la fàbrica no canvia el producte, canvia la tècnica.
 
 ### 19 · De què depén que una economia cresca
 
@@ -154,7 +154,7 @@ cada cas; i classificar la 4 com a «què produir»: la fàbrica no canvia el pr
 | 4 Digitalització dels processos | **Tecnologia** (productivitat) |
 | 5 Població jove que arriba | **Treball** (quantitat) |
 
-Pregunta final: val qualsevol resposta ben argumentada. Orientació — la formació dual i la justícia
+Pregunta final: val qualsevol resposta ben argumentada. Orientació: la formació dual i la justícia
 ràpida produeixen desenvolupament amb bastanta claredat (millora d'oportunitats i de seguretat jurídica);
 la digitalització pot augmentar la producció i **destruir ocupació** si no va acompanyada de formació;
 l'arribada de població fa créixer el PIB total però no necessàriament el PIB per capita ni el benestar si

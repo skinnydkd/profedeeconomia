@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de la empresa · Cuándo una empresa es una persona</title>
+<style>
+:root{
+  --color-bg:#fbf6ec; --color-paper:#fff; --color-ink:#2a1f18; --color-ink-soft:#5c4a3d; --color-ink-mute:#6e5a47;
+  --color-line:#e5d4bd; --color-terra:#c44e2c; --color-terra-deep:#9c3a1c; --color-terra-soft:#fbe3d6;
+  --color-mustard:#d4a24c; --color-mustard-deep:#835f20;
+  --cjd:#4a3b8f; --cjd-soft:#e0dcf0;
+  --font-serif:"Fraunces","Newsreader",Georgia,serif;
+  --font-sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans)}
+/* One A4 sheet = two identical A5 halves, cut along the dashed line. */
+.sheet{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line)}
+.half{height:148mm;overflow:hidden;padding:6.5mm 12mm 5mm;display:flex;flex-direction:column;position:relative}
+.half + .half{border-top:1.5px dashed var(--color-ink-mute)}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+.eyebrow{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cjd);font-weight:600;margin:0}
+.brand{font-family:var(--font-serif);font-weight:500;font-size:9pt;color:var(--color-ink-mute)}
+.brand b{color:var(--color-terra);font-weight:500}
+.brand i{color:var(--color-mustard);font-style:normal}
+h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-0.02em;font-size:14pt;line-height:1.2;margin:0 0 2mm;color:var(--cjd)}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:1mm 6mm;font-size:10pt;margin:0 0 2.5mm}
+.who div{border-bottom:1px solid var(--color-line);padding:1mm 0}
+.who b{font-weight:600}
+.opt{display:inline-block;border:1px solid var(--color-ink-mute);border-radius:4px;padding:0 2mm;margin-left:1.5mm}
+.frame{border:1.5px solid var(--cjd);border-radius:6px;padding:1.6mm 4mm;margin:0 0 2mm;font-size:10.5pt;line-height:1.95}
+.frame h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.4;color:var(--cjd)}
+.frame h2 span{font-family:var(--font-sans);font-weight:400;font-size:9pt;color:var(--color-ink-mute)}
+.l{display:inline-block;border-bottom:1px solid var(--color-ink-soft);min-width:30mm;height:1em}
+.l.w{min-width:62mm}.l.xw{min-width:100%}
+.rule{margin-top:auto;font-size:9pt;line-height:1.35;color:var(--color-ink-soft);border-left:3px solid var(--color-mustard);padding-left:3mm}
+.rule b{color:var(--color-ink)}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;margin:12px auto;background:var(--color-paper);border:1px solid var(--color-line);padding:9mm 13mm 7mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
+.intro{font-size:10pt;color:var(--color-ink-soft);margin:0 0 2.5mm;line-height:1.4}
+.rule{margin-top:auto}
+h2.ex{font-family:var(--font-serif);font-weight:600;font-size:12.5pt;color:var(--cjd);margin:3mm 0 1.2mm;border-bottom:1.5px solid var(--cjd-soft);padding-bottom:.6mm;display:flex;justify-content:space-between}
+h2.ex span{font-family:var(--font-sans);font-weight:400;font-size:8.5pt;color:var(--color-ink-mute)}
+p.en{font-size:10.2pt;line-height:1.42;margin:0 0 1.5mm}
+table.d{width:100%;border-collapse:collapse;font-size:9.6pt;table-layout:fixed}
+table.d th,table.d td{border:1.2px solid var(--cjd);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+table.d th{background:var(--cjd);color:#fff;font-weight:600}
+table.d td:first-child{background:var(--cjd-soft);color:var(--cjd);font-weight:600}
+.case{border:1px solid var(--color-line);border-left:4px solid var(--color-mustard);border-radius:0 5px 5px 0;padding:1.6mm 3mm;margin:0 0 1.4mm;font-size:10pt;line-height:1.4}
+.case b.k{color:var(--color-mustard-deep)}
+.lines div{border-bottom:1px solid var(--color-ink-mute);height:7.2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:4.5mm;font-size:8pt;color:var(--color-ink-mute);display:flex;justify-content:space-between}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid var(--color-ink-mute);border-radius:1px;vertical-align:middle;margin:0 1mm 0 2mm}
+.who{grid-template-columns:1.4fr 1fr;font-size:10.5pt}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page,.sheet{margin:0;border:none}}
+
+.f{border:1.5px solid var(--cjd);border-radius:6px;padding:1.8mm 4mm 2mm;margin:0 0 2.2mm;font-size:10.4pt;line-height:2.05}
+.f h2{font-family:var(--font-serif);font-weight:600;font-size:11pt;margin:0;line-height:1.5;color:var(--cjd)}
+.f h2 span{font-family:var(--font-sans);font-weight:400;font-size:8.8pt;color:var(--color-ink-mute)}
+table.s{width:100%;border-collapse:collapse;font-size:9.8pt;margin:.5mm 0 0}
+table.s th,table.s td{border:1px solid var(--color-line);padding:.6mm 2mm;text-align:left;height:6.4mm}
+table.s th{background:var(--cjd-soft);color:var(--cjd);font-weight:600;height:auto}
+.say{border-left:4px solid var(--cjd);background:var(--color-paper);padding:1.1mm 4mm;margin:0 0 1.6mm;font-size:10.2pt;line-height:1.85}
+.say b.w{display:block;font-size:8.8pt;letter-spacing:.05em;text-transform:uppercase;color:var(--cjd);line-height:1.6}
+.say.q{border-left-color:var(--color-mustard)}.say.q b.w{color:var(--color-mustard-deep)}
+</style>
+</head>
+<body>
+<div class="page"><div class="top"><p class="eyebrow">Cuándo una empresa es una persona · simulación · la ficha de la empresa</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>La ficha de nuestra empresa</h1><div class="who"><div><b>Grupo:</b></div><div><b>Idea n.º:</b></div></div><div class="f"><h2>1 · Nombre y forma</h2>Nombre: <span class="l" style="min-width:70mm"></span> , <span class="l" style="min-width:18mm"></span> &nbsp;(la forma al final, como «Ressò, SL»)<br>Forma:<span class="box"></span>Autónomo<span class="box"></span>CB<span class="box"></span>SL<span class="box"></span>SLU<span class="box"></span>SA<span class="box"></span>Cooperativa<span class="box"></span>Laboral</div><div class="f"><h2>2 · Qué hacemos <span>· una frase: qué vendemos y a quién</span></h2><span class="l" style="min-width:178mm"></span></div><div class="f"><h2>3 · Socios y dinero</h2><table class="s"><tr><th style="width:30%">Socio</th><th>Pone dinero (€)</th><th>¿Pone trabajo? (sí/no)</th><th>Votos o %</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>Empezar cuesta <span class="l" style="min-width:22mm"></span> €. Ponemos <span class="l" style="min-width:22mm"></span> €. Pedimos al banco <span class="l" style="min-width:22mm"></span> € a <span class="l" style="min-width:10mm"></span> años.</div><div class="f"><h2>4 · Por qué esta forma <span>· dos razones de negocio: riesgo, dinero, socios, papeles, impuestos, clientes</span></h2>1) <span class="l" style="min-width:170mm"></span><br>2) <span class="l" style="min-width:170mm"></span></div><div class="f"><h2>5 · Quién manda</h2>Las decisiones grandes las toma <span class="l" style="min-width:60mm"></span> y se vota <span class="l" style="min-width:60mm"></span>.<br>El día a día lo lleva (administrador/a): <span class="l" style="min-width:100mm"></span></div><div class="f"><h2>6 · Si va mal <span>· con números</span></h2>Si cerramos con deudas, cada socio pierde <span class="l" style="min-width:70mm"></span> .<br>¿Avalaríamos el préstamo del banco? <span class="box"></span>Sí <span class="box"></span>No. Si avalamos, eso quiere decir que <span class="l" style="min-width:85mm"></span> .</div><div class="f"><h2>7 · Si un socio se va</h2><span class="l" style="min-width:178mm"></span></div><div class="foot"><span>Cuándo una empresa es una persona · simulación · 1/2 · una ficha por grupo</span><span>Gira la hoja →</span></div></div>
+<div class="page"><div class="top"><p class="eyebrow">Cuándo una empresa es una persona · simulación · el guion de la presentación</p><span class="brand"><b>p</b><i>.</i>profedeeconomia</span></div><h1>En el banco: 3 minutos, un trozo cada uno</h1><p class="intro">Rellenadlo con la ficha delante. Cada socio <b>dice su trozo</b>: puedes leerlo, pero mejor con tus palabras. Si sois tres, el socio 3 dice también el trozo 4.</p><div class="say"><b class="w">Socio 1 · el negocio</b>Buenos días. Somos <span class="l" style="min-width:60mm"></span> , una <span class="l" style="min-width:14mm"></span> . Queremos <span class="l" style="min-width:95mm"></span><br>para <span class="l" style="min-width:70mm"></span> . Funcionará porque <span class="l" style="min-width:90mm"></span> .</div><div class="say"><b class="w">Socio 2 · la forma</b>Hemos elegido <span class="l" style="min-width:45mm"></span> por dos razones. La primera: <span class="l" style="min-width:95mm"></span><br>La segunda: <span class="l" style="min-width:150mm"></span> .</div><div class="say"><b class="w">Socio 3 · el dinero</b>Empezar cuesta <span class="l" style="min-width:22mm"></span> €. Nosotros ponemos <span class="l" style="min-width:22mm"></span> €: <span class="l" style="min-width:80mm"></span><br>Os pedimos <span class="l" style="min-width:22mm"></span> € y los devolveremos en <span class="l" style="min-width:10mm"></span> años con <span class="l" style="min-width:85mm"></span> .</div><div class="say"><b class="w">Socio 4 · si va mal</b>Si la empresa cierra con deudas, cada socio pierde <span class="l" style="min-width:70mm"></span><br>porque <span class="l" style="min-width:110mm"></span> . <span class="l" style="min-width:60mm"></span> avalaríamos el préstamo.</div><h2 class="ex">Las preguntas del banco <span>preparadlas antes: ¿quién contesta cada una?</span></h2><div class="say q"><b class="w">Si cerráis con deudas, ¿quién paga? ¿Y cuánto?</b>Contesta: <span class="l" style="min-width:30mm"></span> · Respuesta: <span class="l" style="min-width:110mm"></span></div><div class="say q"><b class="w">¿Por qué esta forma y no otra?</b>Contesta: <span class="l" style="min-width:30mm"></span> · Respuesta: <span class="l" style="min-width:110mm"></span></div><div class="say q"><b class="w">¿Quién manda si no os ponéis de acuerdo?</b>Contesta: <span class="l" style="min-width:30mm"></span> · Respuesta: <span class="l" style="min-width:110mm"></span></div><div class="say q"><b class="w">¿Qué pasa si uno de vosotros se va?</b>Contesta: <span class="l" style="min-width:30mm"></span> · Respuesta: <span class="l" style="min-width:110mm"></span></div><p class="rule"><b>Palabras que el banco quiere oír bien dichas:</b> socio (propietario) ≠ administrador (quien dirige) · capital (lo que ponéis) · aval (pagar vosotros si la empresa no paga) · participaciones o acciones.</p><div class="foot"><span>Cuándo una empresa es una persona · simulación · 2/2</span><span></span></div></div>
+
+</body>
+</html>
