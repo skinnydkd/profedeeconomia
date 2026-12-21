@@ -99,10 +99,13 @@ export function isNeverPublished(fileName: string): boolean {
 
 export type PdfMeta = Record<string, { pages: number; ratio: number }>;
 export type UsoMaterial =
-  | { uso: 'imprimir'; paginas: number; hojas: number }
+  | { uso: 'imprimir'; paginas: number; hojas: number; papel: 'a4' | 'a4-apaisado' | null }
   | { uso: 'proyectar'; paginas: number }
   | { uso: 'pantalla' }
   | null;
+
+// A4 is 1:1.414; anything else (Letter 0.77…) is not labelled.
+const papelDe = (r: number) => (Math.abs(r - 0.707) < 0.01 ? 'a4' : Math.abs(r - 1.414) < 0.01 ? 'a4-apaisado' : null);
 
 /** What a teacher does with a material, read from its PDF (16:9 slides → project; else print). */
 export function usoDeMaterial(
@@ -115,7 +118,7 @@ export function usoDeMaterial(
   if (pdf) {
     return pdf.ratio > 1.6
       ? { uso: 'proyectar', paginas: pdf.pages }
-      : { uso: 'imprimir', paginas: pdf.pages, hojas: Math.ceil(pdf.pages / 2) };
+      : { uso: 'imprimir', paginas: pdf.pages, hojas: Math.ceil(pdf.pages / 2), papel: papelDe(pdf.ratio) };
   }
   return m.html && !m.pdf ? { uso: 'pantalla' } : null;
 }

@@ -4,6 +4,7 @@ import { breadcrumbLd, subjectTitle } from '@/lib/seo';
 import { ASIGNATURAS } from '@/lib/asignaturas';
 import { getCollection } from 'astro:content';
 import { getLocale } from '@/i18n/locale';
+import { localizeAsignatura } from '@/i18n/asignaturas-ca';
 import { pickLocalizedEntry } from '@/i18n/content-locale';
 import { getGuias } from '@/lib/situaciones-sources';
 import {
@@ -33,7 +34,7 @@ export const getStaticPaths = (async () => {
 
 const locale = getLocale(Astro.currentLocale);
 const saEs = Astro.props.sa;
-const a = ASIGNATURAS[saEs.data.asignatura];
+const a = localizeAsignatura(ASIGNATURAS[saEs.data.asignatura], locale);
 const caById = new Map(
   (await getCollection('situaciones'))
     .filter((s) => s.data.estado === 'publicado' && s.data.lang === 'ca')

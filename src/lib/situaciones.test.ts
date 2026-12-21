@@ -132,8 +132,13 @@ describe('usoDeMaterial', () => {
     'x/deck.pdf': { pages: 9, ratio: 1.78 },
   };
   it('A4 PDF is for printing, sheets counted double-sided, per language', () => {
-    expect(usoDeMaterial('x', { id: 'ficha', html: true, pdf: true }, 'es', meta)).toEqual({ uso: 'imprimir', paginas: 3, hojas: 2 });
-    expect(usoDeMaterial('x', { id: 'ficha', html: true, pdf: true }, 'ca', meta)).toEqual({ uso: 'imprimir', paginas: 2, hojas: 1 });
+    expect(usoDeMaterial('x', { id: 'ficha', html: true, pdf: true }, 'es', meta)).toEqual({ uso: 'imprimir', paginas: 3, hojas: 2, papel: 'a4' });
+    expect(usoDeMaterial('x', { id: 'ficha', html: true, pdf: true }, 'ca', meta)).toEqual({ uso: 'imprimir', paginas: 2, hojas: 1, papel: 'a4' });
+  });
+  it('labels A4 only when the PDF is A4 (portrait or landscape)', () => {
+    const m = { 'x/h.pdf': { pages: 2, ratio: 1.42 }, 'x/l.pdf': { pages: 1, ratio: 0.77 } };
+    expect(usoDeMaterial('x', { id: 'h', html: false, pdf: true }, 'es', m)).toMatchObject({ uso: 'imprimir', papel: 'a4-apaisado' });
+    expect(usoDeMaterial('x', { id: 'l', html: false, pdf: true }, 'es', m)).toMatchObject({ uso: 'imprimir', papel: null });
   });
   it('16:9 PDF is for projecting', () => {
     expect(usoDeMaterial('x', { id: 'deck', html: true, pdf: true }, 'es', meta)).toEqual({ uso: 'proyectar', paginas: 9 });

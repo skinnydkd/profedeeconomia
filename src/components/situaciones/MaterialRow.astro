@@ -16,21 +16,23 @@ const { titulo, tipo, uso, htmlHref, pdfHref, guias, locale } = Astro.props;
 const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
 const t = {
   es: {
-    ver: 'Ver en pantalla', pdf: 'Descargar PDF',
-    imprimir: (p: number, h: number) => `Para imprimir · A4, ${n(p, 'página', 'páginas')} (${n(h, 'hoja', 'hojas')} a doble cara)`,
+    ver: 'Ver en pantalla', pdf: 'Descargar PDF', para: 'Para imprimir',
+    papel: { a4: 'A4, ', 'a4-apaisado': 'A4 apaisado, ' },
+    imprimir: (p: number, h: number) => `${n(p, 'página', 'páginas')}${p > 1 ? ` (${n(h, 'hoja', 'hojas')}\u00a0a\u00a0doble\u00a0cara)` : ''}`,
     proyectar: (p: number) => `Para proyectar · ${n(p, 'diapositiva', 'diapositivas')}`,
     pantalla: 'En pantalla (interactivo)',
   },
   ca: {
-    ver: 'Veure en pantalla', pdf: 'Descarregar PDF',
-    imprimir: (p: number, h: number) => `Per a imprimir · A4, ${n(p, 'pàgina', 'pàgines')} (${n(h, 'full', 'fulls')} a doble cara)`,
+    ver: 'Veure en pantalla', pdf: 'Descarregar PDF', para: 'Per a imprimir',
+    papel: { a4: 'A4, ', 'a4-apaisado': 'A4 apaïsat, ' },
+    imprimir: (p: number, h: number) => `${n(p, 'pàgina', 'pàgines')}${p > 1 ? ` (${n(h, 'full', 'fulls')}\u00a0a\u00a0doble\u00a0cara)` : ''}`,
     proyectar: (p: number) => `Per a projectar · ${n(p, 'diapositiva', 'diapositives')}`,
     pantalla: 'En pantalla (interactiu)',
   },
 }[locale];
 
 const usoText =
-  uso?.uso === 'imprimir' ? t.imprimir(uso.paginas, uso.hojas)
+  uso?.uso === 'imprimir' ? `${t.para} · ${uso.papel ? t.papel[uso.papel] : ''}${t.imprimir(uso.paginas, uso.hojas)}`
   : uso?.uso === 'proyectar' ? t.proyectar(uso.paginas)
   : uso?.uso === 'pantalla' ? t.pantalla
   : '';
