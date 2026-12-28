@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import preact from '@astrojs/preact';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -151,14 +152,19 @@ export default defineConfig({
   // by each context's own CSS.
   markdown: {
     syntaxHighlight: false,
-    // ```deck fences are slide-authoring data for the deck builder, not book
-    // content — strip them from every rendered page (see lib/slides/authored.ts).
-    remarkPlugins: [stripDeckBlocks],
-    // Every Markdown table scrolls inside its own labelled box on narrow
-    // screens instead of pushing the page sideways (see lib/rehype/table-scroll.mjs).
-    // Teacher-only h2 sections get data-docente so the student workbook can hide them.
-    rehypePlugins: [rehypeTableScroll, rehypeDocenteSections],
+    processor: unified({
+      // ```deck fences are slide-authoring data for the deck builder, not book
+      // content — strip them from every rendered page (see lib/slides/authored.ts).
+      remarkPlugins: [stripDeckBlocks],
+      // Every Markdown table scrolls inside its own labelled box on narrow
+      // screens instead of pushing the page sideways (see lib/rehype/table-scroll.mjs).
+      // Teacher-only h2 sections get data-docente so the student workbook can hide them.
+      rehypePlugins: [rehypeTableScroll, rehypeDocenteSections],
+    }),
   },
+
+  // Astro 7 defaults to 'jsx', which drops the space between inline elements.
+  compressHTML: true,
 
   // Fully static: no page opts out via `export const prerender = false`.
   output: 'static',
@@ -179,6 +185,9 @@ export default defineConfig({
     // for indexing. The /diapositivas/ index and individual /tests/[slug]/ stay.
     sitemap({
       filter: (page) =>
+        // Astro 7 lists the i18n fallback /ca/ pages here too; sitemapI18nAlternates
+        // below adds them, so without this every one appears twice.
+        !new URL(page).pathname.startsWith('/ca/') &&
         !page.includes('/imprimir/') &&
         !/\/diapositivas\/[^/]+\/$/.test(page) &&
         // /[asignatura]/tests/ index is noindex (the tests hub moved to
@@ -224,6 +233,9 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Vite 5/6 default browser targets: without this Vite 8 drops -webkit-
+    // prefixes and emits range media queries older Safari cannot read.
+    build: { cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'] },
   },
 
   build: {
